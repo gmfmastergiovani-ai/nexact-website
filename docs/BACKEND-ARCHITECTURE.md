@@ -1,0 +1,218 @@
+# NEXACT Backend Architecture
+
+Esta documentação descreve a infraestrutura técnica preparada para a Plataforma NEXACT. A Sprint cria contratos, camadas e endpoints mock sem alterar páginas existentes e sem conectar banco, autenticação ou pagamentos reais.
+
+## Objetivo
+
+Preparar a plataforma para produção com uma arquitetura modular, segura, escalável e compatível com múltiplos aplicativos do ecossistema NEXACT.
+
+## Camadas
+
+```txt
+src/server/
+├── api/              # Helpers de resposta HTTP
+├── auth/             # Estratégias, providers, RBAC e tokens
+├── config/           # Variáveis de ambiente e feature flags
+├── database/         # Arquitetura conceitual Prisma/PostgreSQL/Supabase
+├── domain/           # Modelos de domínio em TypeScript
+├── events/           # Eventos de domínio e event bus
+├── mock/             # Dados simulados temporários
+├── observability/    # Logs e health check
+├── repositories/     # Contratos e implementação em memória
+├── security/         # Políticas de segurança
+├── services/         # Serviços por domínio
+├── storage/          # Abstração para S3, Supabase Storage e R2
+└── testing/          # Estratégia de testes
+```
+
+## Domínios estruturados
+
+- Usuários
+- Empresas
+- Aplicativos
+- Licenças
+- Assinaturas
+- Planos
+- Feedbacks
+- Downloads
+- Documentação
+- Notificações
+- Autenticação
+- Auditoria
+- Logs
+- IA
+- Configurações
+
+## Serviços
+
+Serviços preparados:
+
+- `UserService`
+- `CompanyService`
+- `AppService`
+- `LicenseService`
+- `SubscriptionService`
+- `PlanService`
+- `FeedbackService`
+- `DownloadService`
+- `DocumentationService`
+- `NotificationService`
+- `AuthService`
+- `AIService`
+
+Os serviços utilizam repositories por contrato, permitindo trocar a implementação em memória por Prisma/Supabase futuramente.
+
+## Repositories
+
+A camada de repository define um contrato genérico:
+
+- `create`
+- `findById`
+- `list`
+- `update`
+- `delete`
+
+Nesta Sprint, a implementação `InMemoryRepository` sustenta os endpoints mock. Ela não deve ser usada como persistência definitiva.
+
+## APIs REST mock
+
+Endpoints preparados:
+
+- `GET /api/health`
+- `GET /api/v1/users`
+- `GET /api/v1/companies`
+- `GET /api/v1/apps`
+- `GET /api/v1/licenses`
+- `GET /api/v1/subscriptions`
+- `GET /api/v1/plans`
+- `GET /api/v1/feedbacks`
+- `GET /api/v1/downloads`
+- `GET /api/v1/documentation`
+- `GET /api/v1/notifications`
+- `GET /api/v1/auth`
+- `GET /api/v1/audit`
+- `GET /api/v1/logs`
+- `GET /api/v1/ai`
+- `GET /api/v1/settings`
+
+Todos retornam dados simulados ou descrições de arquitetura.
+
+## Autenticação preparada
+
+Arquitetura preparada para:
+
+- JWT
+- Refresh Token com rotação
+- OAuth
+- Google
+- Microsoft
+- GitHub
+- Apple
+- Magic Link
+- 2FA
+- RBAC
+
+Nenhum provider real foi conectado nesta Sprint.
+
+## Banco de dados
+
+Compatibilidade planejada:
+
+- PostgreSQL
+- Supabase
+- Prisma
+
+As migrations definitivas ainda não foram criadas. A modelagem atual deve orientar a futura criação do `schema.prisma`.
+
+## Eventos
+
+Eventos previstos:
+
+- `UserCreated`
+- `LicenseActivated`
+- `FeedbackCreated`
+- `AppDownloaded`
+- `SubscriptionRenewed`
+
+O event bus atual é em memória e serve como contrato inicial.
+
+## Storage
+
+Abstração compatível com:
+
+- Amazon S3
+- Supabase Storage
+- Cloudflare R2
+
+Downloads e arquivos futuros devem ser associados a IDs/refs, não a caminhos absolutos locais.
+
+## Segurança
+
+Políticas documentadas em código para:
+
+- Rate limit
+- CSRF
+- CORS
+- Headers seguros
+- Sanitização
+- Validação na borda da API
+
+Bibliotecas concretas devem ser escolhidas na Sprint de backend real.
+
+## Observabilidade
+
+Preparado para:
+
+- Health check
+- Logs estruturados
+- Auditoria
+- Monitoramento futuro
+
+## Testes
+
+Estratégia preparada para:
+
+- Unitários
+- Integração
+- E2E
+
+Candidatos previstos: Vitest e Playwright.
+
+## Próxima etapa recomendada
+
+Criar o `schema.prisma`, conectar Supabase/PostgreSQL em ambiente de desenvolvimento e substituir gradualmente os repositories em memória por implementations reais.
+
+## Atualização — integração real preparada
+
+A plataforma agora possui:
+
+- Prisma instalado e configurado.
+- Supabase JS instalado.
+- `prisma/schema.prisma` com modelos, relacionamentos, índices, constraints e soft delete.
+- `prisma/seed.mjs` para dados iniciais.
+- Clients reais para Prisma e Supabase.
+- Supabase Auth preparado para login, cadastro e recuperação de senha.
+- Supabase Storage preparado para URLs assinadas.
+- Middleware global com headers de segurança.
+- Endpoints principais alternando entre Prisma real e fallback mock quando `DATABASE_URL` não existir.
+
+### Importante
+
+Sem `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY`, a aplicação permanece em modo seguro local/mock. Para homologação, configurar essas variáveis em `.env.local` ou no provedor de deploy.
+
+### Scripts de banco
+
+```bash
+npm run db:generate
+npm run db:validate
+npm run db:migrate:dev
+npm run db:migrate:deploy
+npm run db:seed
+```
+
+### Namespaces de API
+
+- Public: rotas públicas existentes e leitura de catálogo quando aplicável.
+- Authenticated: `/api/v1/users`, `/api/v1/feedbacks`, `/api/v1/notifications`.
+- Admin: preparado para `/api/admin/*`.
+- Internal: preparado para `/api/internal/*`.

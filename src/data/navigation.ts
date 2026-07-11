@@ -1,0 +1,61 @@
+export type NavigationItem = {
+  href: string;
+  label: string;
+};
+
+export type NavigationGroup = {
+  items: readonly NavigationItem[];
+  label: string;
+};
+
+export const mainNavigation: readonly NavigationItem[] = [
+  { href: "/", label: "Home" },
+  { href: "/produtos", label: "Produtos" },
+  { href: "/solucoes", label: "Soluções" },
+  { href: "/feedback-beta", label: "Feedback Beta" },
+  { href: "/blog", label: "Blog" },
+  { href: "/sobre", label: "Sobre" },
+  { href: "/contato", label: "Contato" },
+] as const;
+
+export const footerNavigation: readonly NavigationGroup[] = [
+  {
+    label: "Empresa",
+    items: [
+      { href: "/sobre", label: "Sobre a NEXACT" },
+      { href: "/sobre#filosofia", label: "Nossa filosofia" },
+      { href: "/contato", label: "Contato" },
+    ],
+  },
+  {
+    label: "Produtos",
+    items: [
+      { href: "/produtos", label: "Todos os produtos" },
+      { href: "/solucoes", label: "Soluções" },
+      { href: "/feedback-beta", label: "Programa Beta" },
+    ],
+  },
+  {
+    label: "Recursos",
+    items: [
+      { href: "/blog", label: "Blog" },
+      { href: "/design-system", label: "Design System" },
+      { href: "/login", label: "Acessar plataforma" },
+    ],
+  },
+  {
+    label: "Suporte",
+    items: [
+      { href: "/contato", label: "Central de contato" },
+      { href: "mailto:contato@nexact.com", label: "E-mail" },
+      { href: "/feedback-beta", label: "Enviar feedback" },
+    ],
+  },
+  {
+    label: "Legal",
+    items: [
+      { href: "/privacidade", label: "Privacidade" },
+      { href: "/termos", label: "Termos de uso" },
+    ],
+  },
+] as const;

@@ -1,0 +1,480 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  CLIENT
+  BETA_TESTER
+  SUPPORT
+  DEVELOPER
+}
+
+enum EntityStatus {
+  ACTIVE
+  INACTIVE
+  PENDING
+  SUSPENDED
+  ARCHIVED
+}
+
+enum AppStatus {
+  AVAILABLE
+  BETA
+  COMING_SOON
+  DEPRECATED
+}
+
+enum Platform {
+  ANDROID
+  IOS
+  WEB
+  WINDOWS
+  MACOS
+  LINUX
+}
+
+enum LicenseStatus {
+  ACTIVE
+  TRIAL
+  EXPIRED
+  REVOKED
+  PENDING
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  PAUSED
+}
+
+enum FeedbackStatus {
+  RECEIVED
+  TRIAGE
+  PLANNED
+  ANSWERED
+  CLOSED
+  ARCHIVED
+}
+
+enum NotificationChannel {
+  IN_APP
+  EMAIL
+  PUSH
+}
+
+model Company {
+  id            String         @id @default(cuid())
+  name          String
+  slug          String         @unique
+  document      String?
+  billingEmail  String?
+  status        EntityStatus   @default(ACTIVE)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  deletedAt     DateTime?
+  users         User[]
+  licenses      License[]
+  subscriptions Subscription[]
+  auditLogs     AuditLog[]
+
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model User {
+  id             String         @id @default(cuid())
+  supabaseAuthId String         @unique
+  companyId      String?
+  email          String         @unique
+  fullName       String
+  avatarUrl      String?
+  role           UserRole       @default(CLIENT)
+  status         EntityStatus   @default(ACTIVE)
+  emailVerified  Boolean        @default(false)
+  twoFactorReady Boolean        @default(false)
+  lastLoginAt    DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  deletedAt      DateTime?
+  company        Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  profile        UserProfile?
+  preferences    UserPreference?
+  devices        UserDevice[]
+  sessions       UserSession[]
+  feedbacks      Feedback[]
+  notifications  Notification[]
+  auditLogs      AuditLog[]
+
+  @@index([companyId])
+  @@index([role])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model UserProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  phone     String?
+  locale    String   @default("pt-BR")
+  timezone  String   @default("America/Sao_Paulo")
+  bio       String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserPreference {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  theme          String   @default("system")
+  language       String   @default("pt-BR")
+  emailAlerts    Boolean  @default(true)
+  pushAlerts     Boolean  @default(false)
+  reducedMotion  Boolean  @default(false)
+  highContrast   Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserDevice {
+  id          String       @id @default(cuid())
+  userId      String
+  name        String
+  fingerprint String       @unique
+  trusted     Boolean      @default(false)
+  lastSeenAt  DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions    UserSession[]
+
+  @@index([userId])
+}
+
+model UserSession {
+  id             String    @id @default(cuid())
+  userId         String
+  deviceId       String?
+  refreshTokenId String?   @unique
+  ipAddress      String?
+  userAgent      String?
+  expiresAt      DateTime
+  revokedAt      DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device         UserDevice? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model App {
+  id                 String       @id @default(cuid())
+  slug               String       @unique
+  name               String
+  shortName          String
+  description        String
+  longDescription    String?
+  category           String
+  status             AppStatus    @default(COMING_SOON)
+  version            String       @default("0.0.0")
+  iconAssetId        String?
+  coverAssetId       String?
+  supportedPlatforms Platform[]
+  tags               String[]
+  featured           Boolean      @default(false)
+  order              Int          @default(0)
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  deletedAt          DateTime?
+  licenses           License[]
+  downloads          Download[]
+  feedbacks          Feedback[]
+  documentation      DocumentationArticle[]
+
+  @@index([category])
+  @@index([status])
+  @@index([featured])
+  @@index([deletedAt])
+}
+
+model Plan {
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  name          String
+  description   String
+  priceCents    Int?
+  currency      String         @default("BRL")
+  appLimit      Int?
+  features      String[]
+  status        EntityStatus   @default(ACTIVE)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  deletedAt     DateTime?
+  licenses      License[]
+  subscriptions Subscription[]
+
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model License {
+  id          String        @id @default(cuid())
+  companyId   String
+  appId       String
+  planId      String
+  status      LicenseStatus @default(PENDING)
+  seats       Int           @default(1)
+  deviceLimit Int?
+  validFrom   DateTime      @default(now())
+  validUntil  DateTime?
+  activatedAt DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+  company     Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  app         App           @relation(fields: [appId], references: [id], onDelete: Cascade)
+  plan        Plan          @relation(fields: [planId], references: [id], onDelete: Restrict)
+  history     LicenseHistory[]
+
+  @@index([companyId])
+  @@index([appId])
+  @@index([planId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model LicenseHistory {
+  id        String   @id @default(cuid())
+  licenseId String
+  action    String
+  notes     String?
+  createdAt DateTime @default(now())
+  license   License  @relation(fields: [licenseId], references: [id], onDelete: Cascade)
+
+  @@index([licenseId])
+}
+
+model Subscription {
+  id                  String             @id @default(cuid())
+  companyId           String
+  planId              String
+  status              SubscriptionStatus @default(TRIALING)
+  provider            String             @default("manual")
+  externalReference   String?
+  currentPeriodEndsAt DateTime?
+  canceledAt          DateTime?
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  deletedAt           DateTime?
+  company             Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  plan                Plan               @relation(fields: [planId], references: [id], onDelete: Restrict)
+
+  @@index([companyId])
+  @@index([planId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model Feedback {
+  id          String          @id @default(cuid())
+  appId       String?
+  authorId    String
+  title       String
+  description String
+  status      FeedbackStatus  @default(RECEIVED)
+  priority    String          @default("medium")
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  deletedAt   DateTime?
+  archivedAt  DateTime?
+  app         App?            @relation(fields: [appId], references: [id], onDelete: SetNull)
+  author      User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments    FeedbackComment[]
+  attachments FeedbackAttachment[]
+
+  @@index([appId])
+  @@index([authorId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model FeedbackComment {
+  id         String   @id @default(cuid())
+  feedbackId String
+  authorId   String?
+  body       String
+  internal   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  feedback   Feedback @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+
+  @@index([feedbackId])
+}
+
+model FeedbackAttachment {
+  id         String   @id @default(cuid())
+  feedbackId String
+  storageKey String
+  fileName   String
+  mimeType   String
+  sizeBytes  Int
+  createdAt  DateTime @default(now())
+  feedback   Feedback @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+
+  @@index([feedbackId])
+}
+
+model Download {
+  id           String        @id @default(cuid())
+  appId        String
+  platform     Platform
+  version      String
+  storageKey   String?
+  checksum     String?
+  status       EntityStatus  @default(PENDING)
+  downloadedAt DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+  app          App           @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@index([appId])
+  @@index([platform])
+  @@index([status])
+}
+
+model DocumentationCategory {
+  id        String                 @id @default(cuid())
+  slug      String                 @unique
+  name      String
+  order     Int                    @default(0)
+  createdAt DateTime               @default(now())
+  updatedAt DateTime               @updatedAt
+  articles  DocumentationArticle[]
+}
+
+model DocumentationArticle {
+  id          String                 @id @default(cuid())
+  appId       String?
+  categoryId  String?
+  slug        String                 @unique
+  title       String
+  excerpt     String
+  content     String
+  version     String                 @default("1.0.0")
+  publishedAt DateTime?
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+  deletedAt   DateTime?
+  app         App?                   @relation(fields: [appId], references: [id], onDelete: SetNull)
+  category    DocumentationCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([appId])
+  @@index([categoryId])
+  @@index([deletedAt])
+}
+
+model Notification {
+  id        String                @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  category  String
+  channel   NotificationChannel   @default(IN_APP)
+  readAt    DateTime?
+  createdAt DateTime              @default(now())
+  updatedAt DateTime              @updatedAt
+  deletedAt DateTime?
+  user      User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([readAt])
+  @@index([category])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  companyId  String?
+  action     String
+  entityType String
+  entityId   String?
+  ipAddress  String?
+  userAgent  String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  company    Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  @@index([actorId])
+  @@index([companyId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+model ApplicationLog {
+  id        String   @id @default(cuid())
+  level     String
+  context   String
+  message   String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([level])
+  @@index([context])
+  @@index([createdAt])
+}
+
+model PlatformEvent {
+  id          String   @id @default(cuid())
+  name        String
+  aggregateId String
+  payload     Json
+  version     Int      @default(1)
+  createdAt   DateTime @default(now())
+  processedAt DateTime?
+
+  @@index([name])
+  @@index([aggregateId])
+  @@index([processedAt])
+}
+
+model AIJob {
+  id          String   @id @default(cuid())
+  requestedBy String?
+  useCase     String
+  status      String   @default("queued")
+  inputRef    String?
+  outputRef   String?
+  error       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  @@index([requestedBy])
+  @@index([status])
+}
+
+model Setting {
+  id        String   @id @default(cuid())
+  scope     String
+  scopeId   String?
+  key       String
+  value     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([scope, scopeId, key])
+  @@index([scope])
+}
