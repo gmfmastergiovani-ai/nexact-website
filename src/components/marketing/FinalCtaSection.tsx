@@ -27,15 +27,15 @@ export function FinalCtaSection() {
             O próximo passo começa agora
           </p>
           <Heading className="mt-5 text-white" size="lg">
-            Transforme processos críticos em produtos digitais claros.
+            Escolha o melhor caminho dentro do Ecossistema Fácil.
           </Heading>
           <Paragraph
             className="mx-auto mt-5 max-w-2xl text-slate-300"
             size="lg"
           >
-            Conheça as soluções NEXACT e descubra uma forma mais simples, segura
-            e inteligente de organizar produtividade, inspeções, engenharia,
-            gestão e automação.
+            Conheça os aplicativos individuais, os pacotes Fácil Life e Fácil
+            Pro, os planos Fácil Plus, Fácil Max e Fácil 360, e o serviço Fácil
+            One para conectar sua experiência.
           </Paragraph>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <LinkButton href="/produtos" size="lg">

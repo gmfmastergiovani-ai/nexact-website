@@ -16,12 +16,12 @@ const homeOgImage = resolveMetadataImage(brandAssetIds.openGraph.home);
 export const metadata: Metadata = {
   title: "Tecnologia inteligente para resultados reais",
   description:
-    "A NEXACT cria aplicativos inteligentes para produtividade, engenharia, inspeções, gestão e automação de processos.",
+    "A NEXACT cria o Ecossistema Fácil: aplicativos para agenda, rotina, checklists, inventário, obras, financeiro e o serviço Fácil One.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "NEXACT — Tecnologia inteligente para resultados reais",
     description:
-      "Aplicativos inteligentes para transformar processos complexos em fluxos digitais simples, seguros e mensuráveis.",
+      "Conheça Agenda Fácil, Rotina Fácil, Checklist Fácil, Inventário Fácil, Obras Fácil, Financeiro Fácil e o serviço Fácil One.",
     locale: "pt_BR",
     siteName: "NEXACT",
     type: "website",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "NEXACT — Tecnologia inteligente para resultados reais",
     description:
-      "Aplicativos inteligentes para transformar processos complexos em fluxos digitais simples, seguros e mensuráveis.",
+      "Conheça Agenda Fácil, Rotina Fácil, Checklist Fácil, Inventário Fácil, Obras Fácil, Financeiro Fácil e o serviço Fácil One.",
     images: homeOgImage ? [homeOgImage] : undefined,
   },
 };
@@ -46,7 +46,7 @@ export default function HomePage() {
     name: "NEXACT",
     url: "https://nexact.com.br",
     description:
-      "Empresa de tecnologia especializada em aplicativos inteligentes para produtividade, engenharia, inspeções, gestão e automação de processos.",
+      "Empresa de tecnologia especializada no Ecossistema Fácil: aplicativos inteligentes conectados pelo serviço Fácil One.",
   };
 
   return (

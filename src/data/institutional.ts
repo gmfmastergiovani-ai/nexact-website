@@ -7,9 +7,9 @@ export const companyProfile = {
   phone: "Atendimento digital · telefone em breve",
   location: "Brasil · operação remota e atendimento nacional",
   description:
-    "Empresa de tecnologia especializada em aplicativos inteligentes para produtividade, engenharia, inspeções, gestão e automação de processos.",
+    "Empresa de tecnologia especializada no Ecossistema Fácil: aplicativos inteligentes para agenda, rotina, checklists, inventário, obras, gestão financeira e serviços conectados.",
   positioning:
-    "Criamos produtos digitais que organizam rotinas, reduzem falhas e transformam processos operacionais em fluxos claros, seguros e mensuráveis.",
+    "Criamos produtos digitais que organizam rotinas, reduzem falhas e conectam aplicativos individuais, pacotes e serviços em uma experiência simples, segura e mensurável.",
 } as const;
 
 export const socialLinks = [
@@ -46,25 +46,25 @@ export const aboutCommitments = [
 export const solutionSegments = [
   {
     icon: "bolt",
-    title: "Produtividade",
+    title: "Agenda e rotina",
     description:
-      "Aplicativos para organizar prioridades, reduzir tarefas repetitivas e dar ritmo a equipes que precisam executar melhor todos os dias.",
+      "Agenda Fácil e Rotina Fácil formam o pacote Fácil Life para organizar compromissos, hábitos, recorrências e execução diária.",
     benefits: [
-      "Priorização mais clara",
-      "Menos retrabalho operacional",
-      "Rotinas acompanháveis",
+      "Compromissos mais claros",
+      "Rotinas recorrentes acompanháveis",
+      "Menos esquecimentos no dia a dia",
     ],
     examples: [
-      "Gestão de tarefas recorrentes",
-      "Planejamento de atividades",
-      "Acompanhamento de pendências",
+      "Planejamento pessoal e profissional",
+      "Rotinas administrativas",
+      "Acompanhamento de prazos e lembretes",
     ],
   },
   {
     icon: "check",
     title: "Checklists",
     description:
-      "Padronização digital para processos que exigem consistência, qualidade e evidência de execução.",
+      "Checklist Fácil padroniza verificações, protocolos e etapas críticas para aumentar qualidade e rastreabilidade.",
     benefits: [
       "Execução mais uniforme",
       "Redução de falhas",
@@ -78,82 +78,82 @@ export const solutionSegments = [
   },
   {
     icon: "search",
-    title: "Inspeções",
+    title: "Inventário",
     description:
-      "Fluxos para registrar informações, evidências e não conformidades com rastreabilidade e clareza.",
+      "Inventário Fácil prepara empresas para controlar itens, ativos e materiais em uma base digital simples.",
     benefits: [
-      "Coleta estruturada",
-      "Evidências centralizadas",
-      "Visibilidade de campo",
+      "Itens e ativos organizados",
+      "Conferências mais confiáveis",
+      "Histórico preparado para evolução",
     ],
     examples: [
-      "Inspeções prediais",
-      "Auditorias operacionais",
-      "Vistorias com registro digital",
+      "Controle de equipamentos",
+      "Inventário de materiais",
+      "Conferência operacional",
     ],
   },
   {
     icon: "ruler",
-    title: "Engenharia",
+    title: "Obras",
     description:
-      "Ferramentas para apoiar documentação, acompanhamento técnico e controle de etapas em projetos complexos.",
+      "Obras Fácil organiza etapas, ocorrências e registros de campo para operações de construção civil.",
     benefits: [
-      "Precisão documental",
       "Acompanhamento por etapa",
-      "Menos perda de informação",
+      "Menos perda de informação em campo",
+      "Base para relatórios futuros",
     ],
     examples: [
-      "Relatórios técnicos",
-      "Controle de projetos",
-      "Registros de obra e campo",
+      "Frentes de serviço",
+      "Registros de obra",
+      "Pendências técnicas",
     ],
   },
   {
     icon: "chart",
-    title: "Gestão",
+    title: "Financeiro",
     description:
-      "Visões organizadas para conectar responsáveis, prazos, indicadores e decisões em uma operação mais transparente.",
+      "Financeiro Fácil organiza entradas, saídas e visão básica de controle para profissionais e pequenas empresas.",
     benefits: [
-      "Responsabilidades claras",
-      "Dados acionáveis",
-      "Melhor governança operacional",
+      "Movimentações centralizadas",
+      "Categorias financeiras claras",
+      "Mais previsibilidade para decisões",
     ],
     examples: [
-      "Painéis de acompanhamento",
-      "Gestão de processos",
-      "Controle de execução",
+      "Controle de caixa",
+      "Registro de despesas",
+      "Resumo financeiro operacional",
     ],
   },
   {
     icon: "refresh",
-    title: "Automação",
+    title: "Fácil One",
     description:
-      "Automatização gradual de etapas manuais para liberar tempo, reduzir riscos e tornar fluxos mais previsíveis.",
+      "Serviço central do ecossistema, responsável por NEXACT ID, sincronização em nuvem, backup, compartilhamento e licenciamento.",
     benefits: [
-      "Menos tarefas manuais",
-      "Processos mais rápidos",
-      "Escalabilidade com controle",
+      "Conta única para o ecossistema",
+      "Sincronização e backup preparados",
+      "Preferências e histórico conectados",
     ],
     examples: [
-      "Lembretes inteligentes",
-      "Fluxos de aprovação",
-      "Padronização de rotinas",
+      "NEXACT ID",
+      "Licenciamento e preferências",
+      "Compartilhamento e histórico",
     ],
   },
   {
     icon: "layers",
-    title: "Inteligência Artificial",
+    title: "IA compartilhada",
     description:
-      "Base preparada para recursos inteligentes que ajudem equipes a interpretar informações, sugerir caminhos e acelerar análises.",
+      "Camada planejada para ampliar o Fácil One com recursos inteligentes compartilhados entre aplicativos.",
     benefits: [
-      "Apoio à decisão",
-      "Leitura de padrões",
+      "Apoio inteligente entre aplicativos",
       "Experiências mais assistivas",
+      "Base preparada para automações futuras",
     ],
     examples: [
       "Sugestões contextuais",
-      "Classificação de registros",
-      "Resumo de informações operacionais",
+      "Resumo de dados do ecossistema",
+      "Preferências inteligentes",
     ],
   },
 ] satisfies Array<{
@@ -168,7 +168,7 @@ export const contactFaqs = [
   {
     question: "A NEXACT já possui produtos disponíveis?",
     answer:
-      "O catálogo público apresenta a base dos aplicativos e o estágio de cada produto. Alguns módulos estão disponíveis, outros seguem em beta ou preparação.",
+      "O catálogo público apresenta os seis aplicativos oficiais do Ecossistema Fácil e o estágio de cada produto: Disponível, Beta, Em breve, Preview ou Planejado.",
   },
   {
     question: "O formulário envia dados nesta versão?",

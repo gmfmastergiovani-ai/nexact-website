@@ -17,7 +17,7 @@ import { PageSchema } from "@/components/seo/PageSchema";
 import { createPageMetadata } from "@/lib/metadata";
 
 const description =
-  "Entre em contato com a NEXACT para conhecer produtos, participar do Beta ou conversar sobre soluções digitais.";
+  "Entre em contato com a NEXACT para conhecer o Ecossistema Fácil, seus aplicativos, pacotes e o serviço Fácil One.";
 export const metadata: Metadata = createPageMetadata({
   title: "Contato",
   description,
@@ -37,7 +37,7 @@ export default function ContactPage() {
         breadcrumbs={[{ label: "Contato" }]}
         eyebrow="Fale com a NEXACT"
         title="Vamos entender o processo que você quer transformar."
-        description="Use este espaço para conhecer produtos, demonstrar interesse no Beta ou iniciar uma conversa sobre produtividade, engenharia, inspeções, gestão e automação."
+        description="Use este espaço para conhecer aplicativos individuais, pacotes Fácil Life e Fácil Pro, planos Fácil Plus, Fácil Max e Fácil 360 ou o serviço Fácil One."
       />
       <Section spacing="spacious">
         <PageContainer>
@@ -94,7 +94,7 @@ export default function ContactPage() {
                     className="mt-2"
                     id="contact-interest"
                     name="interest"
-                    placeholder="Produtos, Beta, inspeções, automação..."
+                    placeholder="Agenda Fácil, Fácil Pro, Fácil One, Beta..."
                   />
                 </div>
                 <div>

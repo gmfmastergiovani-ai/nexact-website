@@ -239,27 +239,41 @@ export const adminModules: readonly AdminModule[] = adminNavigation
 export const adminRows: readonly AdminTableRow[] = [
   {
     id: "adm-001",
-    meta: "Premium · ativo",
+    meta: "Fácil Life · disponível",
     name: "Agenda Fácil",
-    owner: "Produtos",
+    owner: "Ecossistema Fácil",
     status: "Operacional",
   },
   {
     id: "adm-002",
-    meta: "Beta · triagem",
-    name: "Checklist Fácil",
-    owner: "Engenharia",
-    status: "Atenção",
+    meta: "Fácil Life · disponível",
+    name: "Rotina Fácil",
+    owner: "Ecossistema Fácil",
+    status: "Operacional",
   },
   {
     id: "adm-003",
+    meta: "Fácil Pro · disponível",
+    name: "Checklist Fácil",
+    owner: "Ecossistema Fácil",
+    status: "Operacional",
+  },
+  {
+    id: "adm-004",
+    meta: "Fácil Pro · preview",
+    name: "Inventário Fácil",
+    owner: "Ecossistema Fácil",
+    status: "Atenção",
+  },
+  {
+    id: "adm-005",
     meta: "Sandbox · preparado",
     name: "Pagamentos",
     owner: "Financeiro",
     status: "Preparado",
   },
   {
-    id: "adm-004",
+    id: "adm-006",
     meta: "IA · classificação",
     name: "Feedback Intelligence",
     owner: "AI Ops",
@@ -270,6 +284,7 @@ export const adminRows: readonly AdminTableRow[] = [
 export const adminEvents = [
   "LicenseActivated · Checklist Fácil · há 12 min",
   "FeedbackCreated · Agenda Fácil · há 28 min",
+  "AppPreviewUpdated · Inventário Fácil · há 42 min",
   "UserCreated · Cliente Beta · há 1 h",
   "AppDownloaded · Checklist Fácil Web · há 2 h",
 ] as const;

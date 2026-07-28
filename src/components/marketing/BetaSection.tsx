@@ -22,11 +22,12 @@ export function BetaSection() {
                   Construa conosco
                 </p>
                 <Heading className="mt-4 max-w-3xl">
-                  Sua experiência pode definir o próximo produto NEXACT.
+                  Sua experiência pode evoluir o Ecossistema Fácil.
                 </Heading>
                 <Paragraph className="mt-4 max-w-2xl" size="lg">
-                  Participe do programa beta, teste novos aplicativos e ajude a
-                  transformar desafios reais em soluções melhores.
+                  Participe do programa beta, teste aplicativos em evolução e
+                  ajude a priorizar melhorias para Fácil Life, Fácil Pro e Fácil
+                  One.
                 </Paragraph>
               </div>
               <LinkButton href="/feedback-beta" size="lg">

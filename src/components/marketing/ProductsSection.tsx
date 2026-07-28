@@ -29,8 +29,8 @@ export function ProductsSection() {
         <MotionReveal>
           <SectionIntro
             eyebrow="Produtos NEXACT"
-            title="Um catálogo de aplicativos para operações modernas."
-            description="A plataforma nasce com produtos para organizar, inspecionar, planejar, controlar e evoluir processos — com espaço para crescer por muitos anos."
+            title="O Ecossistema Fácil em aplicativos, pacotes e serviço."
+            description="Comece com aplicativos individuais, evolua para Fácil Life, Fácil Pro, Fácil Plus, Fácil Max ou Fácil 360, e conecte tudo com o serviço Fácil One."
           />
         </MotionReveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">

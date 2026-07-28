@@ -13,7 +13,7 @@ import { PageSchema } from "@/components/seo/PageSchema";
 import { createPageMetadata } from "@/lib/metadata";
 
 const description =
-  "Participe do programa Beta NEXACT e ajude a construir aplicativos inteligentes para produtividade, inspeções, engenharia, gestão e automação.";
+  "Participe do programa Beta NEXACT e ajude a evoluir os aplicativos do Ecossistema Fácil e o serviço Fácil One.";
 export const metadata: Metadata = createPageMetadata({
   title: "Feedback Beta",
   description,
@@ -74,8 +74,8 @@ export default function FeedbackBetaPage() {
       <PageHero
         breadcrumbs={[{ label: "Feedback Beta" }]}
         eyebrow="Construa conosco"
-        title="Ajude a moldar os próximos aplicativos NEXACT."
-        description="O programa Beta aproxima a NEXACT de empresas e profissionais que desejam testar soluções, compartilhar desafios e contribuir para produtos mais úteis, seguros e inteligentes."
+        title="Ajude a evoluir o Ecossistema Fácil."
+        description="O programa Beta aproxima a NEXACT de empresas e profissionais que desejam testar aplicativos em evolução, validar pacotes comerciais e contribuir para produtos mais úteis, seguros e inteligentes."
         action={
           <LinkButton
             href="mailto:contato@nexact.com.br?subject=Programa%20Beta%20NEXACT"
@@ -113,7 +113,7 @@ export default function FeedbackBetaPage() {
         <PageContainer>
           <CTASection
             title="Sua perspectiva pode mudar o próximo lançamento."
-            description="Participe do programa beta e ajude a NEXACT a criar soluções que funcionam no mundo real, com clareza, segurança e simplicidade."
+            description="Participe do programa beta e ajude a NEXACT a evoluir Agenda Fácil, Rotina Fácil, Checklist Fácil, Inventário Fácil, Obras Fácil, Financeiro Fácil e Fácil One."
             actionHref="mailto:contato@nexact.com.br?subject=Programa%20Beta%20NEXACT"
             actionLabel="Participar do Beta"
           />

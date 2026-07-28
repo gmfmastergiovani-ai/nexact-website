@@ -3,9 +3,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 const nodes = [
-  { label: "Inspeção", position: "left-4 top-20 sm:left-8" },
-  { label: "Checklist", position: "right-2 top-8 sm:right-6" },
-  { label: "Gestão", position: "bottom-8 left-8 sm:left-14" },
+  { label: "Fácil Life", position: "left-4 top-20 sm:left-8" },
+  { label: "Fácil Pro", position: "right-2 top-8 sm:right-6" },
+  { label: "Fácil One", position: "bottom-8 left-8 sm:left-14" },
 ] as const;
 
 export function HeroVisual() {
@@ -58,7 +58,7 @@ export function HeroVisual() {
           <div className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.8)]" />
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
-              NEXACT Flow
+              Fácil One
             </span>
           </div>
           <span className="rounded-full bg-success-700/20 px-2 py-1 text-[0.625rem] font-semibold text-green-300">

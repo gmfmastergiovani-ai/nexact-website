@@ -1,12 +1,14 @@
 import type { DomainEntity } from "./common";
 
 export type AppCategory =
-  | "checklist"
-  | "productivity"
   | "agenda"
+  | "routine"
+  | "checklist"
+  | "inventory"
+  | "construction"
+  | "finance"
   | "management"
   | "engineering"
-  | "construction"
   | "inspections"
   | "sanitation"
   | "infrastructure"
@@ -15,7 +17,7 @@ export type AppCategory =
   | "in-development";
 
 export type AppAvailability =
-  "available" | "beta" | "coming-soon" | "deprecated";
+  "available" | "beta" | "coming-soon" | "preview" | "planned";
 
 export type SupportedPlatform =
   "android" | "ios" | "web" | "windows" | "macos" | "linux";

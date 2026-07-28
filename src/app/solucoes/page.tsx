@@ -17,7 +17,7 @@ import { PageSchema } from "@/components/seo/PageSchema";
 import { createPageMetadata } from "@/lib/metadata";
 
 const description =
-  "Soluções digitais NEXACT para produtividade, inspeções, checklists, engenharia, gestão e automação.";
+  "Soluções digitais NEXACT organizadas pelo Ecossistema Fácil, seus aplicativos, pacotes comerciais e o serviço Fácil One.";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Soluções",
@@ -37,8 +37,8 @@ export default function SolutionsPage() {
       <PageHero
         breadcrumbs={[{ label: "Soluções" }]}
         eyebrow="Tecnologia aplicada"
-        title="Soluções digitais para operações que precisam evoluir."
-        description="A NEXACT organiza aplicativos por segmentos para atender produtividade, checklists, inspeções, engenharia, gestão, automação e inteligência artificial — sem perder simplicidade."
+        title="Soluções digitais conectadas pelo Ecossistema Fácil."
+        description="A NEXACT organiza aplicativos individuais, pacotes Fácil Life e Fácil Pro, planos Fácil Plus, Fácil Max e Fácil 360, além do serviço Fácil One."
         action={
           <LinkButton href="/produtos" size="lg">
             Explorar produtos
@@ -49,8 +49,8 @@ export default function SolutionsPage() {
         <PageContainer>
           <SectionTitle
             eyebrow="Áreas de atuação"
-            title="Uma arquitetura preparada para vários tipos de processo"
-            description="Cada segmento pode começar com um aplicativo simples e evoluir para fluxos mais inteligentes conforme a operação amadurece."
+            title="Uma arquitetura comercial preparada para crescer"
+            description="Cada operação pode começar com um aplicativo individual e evoluir para pacotes, ecossistemas e serviços conectados conforme amadurece."
           />
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             {solutionSegments.map((segment) => (

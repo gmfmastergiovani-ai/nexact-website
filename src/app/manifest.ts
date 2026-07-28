@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "NEXACT",
     short_name: "NEXACT",
     description:
-      "Aplicativos inteligentes para produtividade, engenharia, inspeções, gestão e automação de processos.",
+      "Ecossistema Fácil da NEXACT: aplicativos para agenda, rotina, checklists, inventário, obras, financeiro e serviços conectados.",
     start_url: "/",
     display: "standalone",
     background_color: "#071426",

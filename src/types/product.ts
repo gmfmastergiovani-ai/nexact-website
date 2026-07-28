@@ -1,25 +1,13 @@
 import type { LandingIconName } from "@/data/landing";
 
-export const productCategories = [
-  "Checklist",
-  "Produtividade",
-  "Agenda",
-  "Gestão",
-  "Engenharia",
-  "Construção Civil",
-  "Inspeções",
-  "Saneamento",
-  "Infraestrutura",
-  "Inteligência Artificial",
-  "Utilidades",
-  "Em desenvolvimento",
-] as const;
+export const productCategories = ["Fácil Life", "Fácil Pro"] as const;
 
 export const productStatuses = [
   "Disponível",
   "Beta",
   "Em breve",
-  "Descontinuado",
+  "Preview",
+  "Planejado",
 ] as const;
 
 export const supportedSystems = [

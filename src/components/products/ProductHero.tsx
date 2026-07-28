@@ -5,14 +5,14 @@ export function ProductHero() {
     <PageHero
       breadcrumbs={[{ label: "Produtos" }]}
       eyebrow="Catálogo NEXACT"
-      title="Aplicativos inteligentes para produtividade, engenharia e operação."
-      description="Explore o catálogo de softwares NEXACT: uma base modular para checklists, inspeções, planejamento, gestão, produtividade e automação de processos."
+      title="Ecossistema Fácil para rotinas, operações e gestão."
+      description="Conheça os aplicativos individuais, os pacotes Fácil Life e Fácil Pro, os ecossistemas Fácil Plus, Fácil Max e Fácil 360, e o serviço Fácil One."
       illustration={
         <div
           aria-hidden="true"
           className="mx-auto grid max-w-sm grid-cols-2 gap-3"
         >
-          {["Checklist", "Inspector", "Planner", "Gestão"].map(
+          {["Fácil Life", "Fácil Pro", "Fácil One", "Fácil 360"].map(
             (name, index) => (
               <div
                 className={`rounded-xl border border-white/10 bg-white/[0.05] p-4 shadow-inset transition duration-500 ${index % 2 ? "translate-y-5" : ""}`}

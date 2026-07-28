@@ -3,7 +3,7 @@ export const landingContent = {
     eyebrow: "Software inteligente para operações reais",
     title: "Tecnologia inteligente para resultados reais.",
     description:
-      "A NEXACT desenvolve aplicativos inteligentes para produtividade, engenharia, inspeções, gestão e automação de processos — com simplicidade, segurança e foco em resultado.",
+      "A NEXACT desenvolve o Ecossistema Fácil: aplicativos inteligentes para agenda, rotina, checklists, inventário, obras e gestão financeira, conectados pelo serviço Fácil One.",
     primaryAction: { href: "/produtos", label: "Conheça nossos produtos" },
     secondaryAction: { href: "/contato", label: "Entrar em contato" },
   },
@@ -48,43 +48,51 @@ export const landingContent = {
   products: [
     {
       accent: "blue",
-      icon: "check",
-      title: "Checklist",
+      icon: "message",
+      title: "Agenda Fácil",
       description:
-        "Padronize execuções, reduza falhas e acompanhe cada etapa com rastreabilidade.",
-      tag: "Organização",
+        "Organize compromissos, prazos e lembretes em uma agenda simples para pessoas e equipes.",
+      tag: "Fácil Life",
     },
     {
       accent: "cyan",
-      icon: "search",
-      title: "Inspeções",
+      icon: "refresh",
+      title: "Rotina Fácil",
       description:
-        "Registre evidências, acompanhe não conformidades e mantenha histórico confiável.",
-      tag: "Rastreabilidade",
+        "Transforme atividades recorrentes em rotinas digitais claras, consistentes e acompanháveis.",
+      tag: "Fácil Life",
     },
     {
       accent: "green",
-      icon: "bolt",
-      title: "Produtividade",
+      icon: "check",
+      title: "Checklist Fácil",
       description:
-        "Transforme rotinas repetitivas em fluxos mais inteligentes, rápidos e mensuráveis.",
-      tag: "Eficiência",
+        "Padronize verificações, reduza falhas e registre execuções críticas com rastreabilidade.",
+      tag: "Fácil Pro",
     },
     {
       accent: "blue",
-      icon: "chart",
-      title: "Gestão",
+      icon: "layers",
+      title: "Inventário Fácil",
       description:
-        "Conecte dados, responsáveis e indicadores em uma visão operacional clara.",
-      tag: "Controle",
+        "Controle itens, ativos e materiais em uma base visual preparada para inventários confiáveis.",
+      tag: "Fácil Pro",
     },
     {
       accent: "cyan",
       icon: "ruler",
-      title: "Engenharia",
+      title: "Obras Fácil",
       description:
-        "Leve precisão técnica, documentação e acompanhamento para cada projeto.",
-      tag: "Precisão",
+        "Acompanhe obras, etapas e registros de campo em uma experiência leve e objetiva.",
+      tag: "Fácil Pro",
+    },
+    {
+      accent: "green",
+      icon: "chart",
+      title: "Financeiro Fácil",
+      description:
+        "Organize entradas, saídas e visão financeira básica para operações em crescimento.",
+      tag: "Fácil Pro",
     },
   ],
   steps: [
@@ -92,23 +100,25 @@ export const landingContent = {
       number: "01",
       title: "Escolha",
       description:
-        "Identifique o aplicativo ideal para o processo que precisa evoluir.",
+        "Escolha um aplicativo individual, um pacote ou um plano do Ecossistema Fácil.",
     },
     {
       number: "02",
       title: "Configure",
-      description: "Ajuste etapas, responsáveis e padrões de execução.",
+      description:
+        "Ative sua conta NEXACT ID e prepare preferências, dados e sincronização.",
     },
     {
       number: "03",
       title: "Utilize",
-      description: "Use uma interface simples, segura e pronta para adoção.",
+      description:
+        "Use Agenda, Rotina, Checklist, Inventário, Obras ou Financeiro conforme sua operação.",
     },
     {
       number: "04",
       title: "Evolua",
       description:
-        "Acompanhe ganhos, aprenda com dados e melhore continuamente.",
+        "Evolua com Fácil One, nuvem, histórico, backup e inteligência compartilhada.",
     },
   ],
   before: [
@@ -124,13 +134,14 @@ export const landingContent = {
     "Decisões orientadas por dados confiáveis",
   ],
   metrics: [
-    { label: "Aplicativos", value: "6+" },
-    { label: "Segmentos", value: "7" },
-    { label: "Atualizações", value: "Contínuas" },
-    { label: "Feedbacks", value: "Abertos" },
+    { label: "Aplicativos", value: "6" },
+    { label: "Pacotes", value: "2" },
+    { label: "Ecossistemas", value: "3" },
+    { label: "Serviço", value: "Fácil One" },
   ],
 } as const;
 
 export type LandingIconName =
   | (typeof landingContent.differentiators)[number]["icon"]
-  | (typeof landingContent.products)[number]["icon"];
+  | (typeof landingContent.products)[number]["icon"]
+  | "search";

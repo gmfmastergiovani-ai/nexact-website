@@ -13,7 +13,7 @@ import { blogPosts } from "@/data/blog";
 import { createPageMetadata } from "@/lib/metadata";
 
 const description =
-  "Conteúdo NEXACT sobre produtividade, operações, checklists, engenharia, automação e tecnologia segura.";
+  "Conteúdo NEXACT sobre o Ecossistema Fácil, produtividade, operações digitais, segurança e evolução de produtos SaaS.";
 export const metadata: Metadata = createPageMetadata({
   title: "Blog",
   description,
@@ -33,7 +33,7 @@ export default function BlogPage() {
         breadcrumbs={[{ label: "Blog" }]}
         eyebrow="Conhecimento aplicado"
         title="Conteúdo para operações mais inteligentes."
-        description="Artigos, guias e aprendizados sobre produtividade, engenharia, checklists, inspeções, automação, segurança e evolução de produtos digitais."
+        description="Artigos, guias e aprendizados sobre o Ecossistema Fácil, aplicativos conectados, operação digital, segurança e evolução de produtos SaaS."
       />
       <Section spacing="spacious">
         <PageContainer>

@@ -9,7 +9,7 @@ import { products } from "@/data/products";
 import { createPageMetadata } from "@/lib/metadata";
 
 const description =
-  "Explore o catálogo de aplicativos inteligentes da NEXACT para checklists, inspeções, engenharia, produtividade, gestão, utilidades e automação.";
+  "Explore o catálogo oficial do Ecossistema Fácil: Agenda Fácil, Rotina Fácil, Checklist Fácil, Inventário Fácil, Obras Fácil, Financeiro Fácil e Fácil One.";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Catálogo de Produtos",

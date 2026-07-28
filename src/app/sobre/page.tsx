@@ -100,7 +100,7 @@ export default function AboutPage() {
                 {
                   title: "O ecossistema NEXACT",
                   description:
-                    "Criar uma base tecnológica para vários produtos, preparada para produtividade, inspeções, checklists, gestão, engenharia e automação.",
+                    "Criar o Ecossistema Fácil com aplicativos individuais, pacotes comerciais e o serviço Fácil One como base de conta, nuvem, histórico e licenciamento.",
                 },
                 {
                   title: "O próximo ciclo",
@@ -124,8 +124,8 @@ export default function AboutPage() {
               </Heading>
               <Paragraph className="mt-4">
                 Ajudamos organizações e profissionais a executar com mais
-                clareza, reduzir falhas, automatizar rotinas e transformar
-                trabalho operacional em resultados mensuráveis.
+                clareza, reduzir falhas e conectar agenda, rotina, checklists,
+                inventário, obras e financeiro em uma experiência mensurável.
               </Paragraph>
             </Card>
             <Card className="p-8" variant="secondary">
@@ -137,7 +137,8 @@ export default function AboutPage() {
               </Heading>
               <Paragraph className="mt-4 text-slate-300">
                 Queremos construir um ecossistema de produtos confiáveis,
-                elegantes e escaláveis, capaz de acompanhar empresas em
+                elegantes e escaláveis, com Fácil Life, Fácil Pro, Fácil Plus,
+                Fácil Max, Fácil 360 e Fácil One acompanhando empresas em
                 diferentes estágios de maturidade digital.
               </Paragraph>
             </Card>

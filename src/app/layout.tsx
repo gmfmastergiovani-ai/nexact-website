@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | NEXACT",
   },
   description:
-    "Aplicativos inteligentes para produtividade, engenharia, inspeções, gestão e automação de processos.",
+    "Ecossistema Fácil da NEXACT: aplicativos para agenda, rotina, checklists, inventário, obras, financeiro e serviços conectados.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     description:
-      "Aplicativos inteligentes para produtividade, engenharia, inspeções, gestão e automação de processos.",
+      "Ecossistema Fácil da NEXACT: aplicativos para agenda, rotina, checklists, inventário, obras, financeiro e serviços conectados.",
     locale: "pt_BR",
     siteName: "NEXACT",
     title: "NEXACT — Tecnologia inteligente para resultados reais",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     description:
-      "Aplicativos inteligentes para produtividade, engenharia, inspeções, gestão e automação de processos.",
+      "Ecossistema Fácil da NEXACT: aplicativos para agenda, rotina, checklists, inventário, obras, financeiro e serviços conectados.",
     images: defaultOgImage ? [defaultOgImage] : undefined,
     title: "NEXACT — Tecnologia inteligente para resultados reais",
   },

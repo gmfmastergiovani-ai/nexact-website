@@ -160,14 +160,34 @@ export const clientApps: readonly ClientApp[] = [
     lastUpdated: "2026-07-09",
   },
   {
-    id: "app-inspector",
-    name: "Inspector",
-    slug: "inspector",
-    icon: "search",
-    version: "0.9.2",
+    id: "app-inventario-facil",
+    name: "Inventário Fácil",
+    slug: "inventario-facil",
+    icon: "layers",
+    version: "0.8.0",
     status: "Beta",
     license: "Beta",
-    lastUpdated: "2026-07-02",
+    lastUpdated: "2026-07-20",
+  },
+  {
+    id: "app-obras-facil",
+    name: "Obras Fácil",
+    slug: "obras-facil",
+    icon: "ruler",
+    version: "0.4.0",
+    status: "Em breve",
+    license: "Planejado",
+    lastUpdated: "2026-07-20",
+  },
+  {
+    id: "app-financeiro-facil",
+    name: "Financeiro Fácil",
+    slug: "financeiro-facil",
+    icon: "chart",
+    version: "0.3.0",
+    status: "Em breve",
+    license: "Planejado",
+    lastUpdated: "2026-07-20",
   },
 ] as const;
 
@@ -223,12 +243,17 @@ export const clientDownloads: readonly ClientDownload[] = [
     status: "Preparado",
     version: "1.4.0",
   },
-  { app: "Planner", platform: "macOS", status: "Em breve", version: "1.1.0" },
   {
-    app: "Field Notes",
+    app: "Inventário Fácil",
+    platform: "macOS",
+    status: "Em breve",
+    version: "0.8.0",
+  },
+  {
+    app: "Obras Fácil",
     platform: "Linux",
     status: "Em breve",
-    version: "1.0.3",
+    version: "0.4.0",
   },
 ] as const;
 
@@ -250,8 +275,8 @@ export const clientNotifications: readonly ClientNotification[] = [
   {
     id: "ntf-app-001",
     category: "Aplicativos",
-    title: "Inspector em Beta",
-    description: "Aplicativo disponível para acompanhamento futuro.",
+    title: "Inventário Fácil em Preview",
+    description: "Aplicativo preparado para acompanhamento e evolução futura.",
     read: true,
   },
   {

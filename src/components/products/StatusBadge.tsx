@@ -5,7 +5,8 @@ const statusStyles: Record<ProductStatus, string> = {
   Disponível: "border-success-100 bg-success-50 text-success-700",
   Beta: "border-brand-200 bg-brand-50 text-brand-700",
   "Em breve": "border-warning-100 bg-warning-50 text-warning-700",
-  Descontinuado: "border-slate-200 bg-slate-100 text-slate-600",
+  Preview: "border-cyan-100 bg-cyan-50 text-cyan-700",
+  Planejado: "border-slate-200 bg-slate-100 text-slate-600",
 };
 
 type StatusBadgeProps = { className?: string; status: ProductStatus };
