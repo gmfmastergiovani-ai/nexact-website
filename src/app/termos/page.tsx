@@ -37,7 +37,7 @@ export default function TermsPage() {
           },
           {
             title: "Contato",
-            body: "Dúvidas sobre estes termos podem ser encaminhadas para contato@nexact.com.",
+            body: "Dúvidas sobre estes termos podem ser encaminhadas para contato@nexact.com.br.",
           },
         ]}
       />

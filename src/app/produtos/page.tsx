@@ -28,7 +28,7 @@ export default function ProductsPage() {
       "@type": "ListItem",
       position: index + 1,
       name: product.name,
-      url: `https://nexact.com/produtos#${product.slug}`,
+      url: `https://nexact.com.br/produtos#${product.slug}`,
     })),
   };
 

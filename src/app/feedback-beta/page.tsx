@@ -78,7 +78,7 @@ export default function FeedbackBetaPage() {
         description="O programa Beta aproxima a NEXACT de empresas e profissionais que desejam testar soluções, compartilhar desafios e contribuir para produtos mais úteis, seguros e inteligentes."
         action={
           <LinkButton
-            href="mailto:contato@nexact.com?subject=Programa%20Beta%20NEXACT"
+            href="mailto:contato@nexact.com.br?subject=Programa%20Beta%20NEXACT"
             size="lg"
           >
             Quero participar
@@ -114,7 +114,7 @@ export default function FeedbackBetaPage() {
           <CTASection
             title="Sua perspectiva pode mudar o próximo lançamento."
             description="Participe do programa beta e ajude a NEXACT a criar soluções que funcionam no mundo real, com clareza, segurança e simplicidade."
-            actionHref="mailto:contato@nexact.com?subject=Programa%20Beta%20NEXACT"
+            actionHref="mailto:contato@nexact.com.br?subject=Programa%20Beta%20NEXACT"
             actionLabel="Participar do Beta"
           />
         </PageContainer>

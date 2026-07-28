@@ -47,7 +47,7 @@ export const footerNavigation: readonly NavigationGroup[] = [
     label: "Suporte",
     items: [
       { href: "/contato", label: "Central de contato" },
-      { href: "mailto:contato@nexact.com", label: "E-mail" },
+      { href: "mailto:contato@nexact.com.br", label: "E-mail" },
       { href: "/feedback-beta", label: "Enviar feedback" },
     ],
   },

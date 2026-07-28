@@ -68,7 +68,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     operatingSystem: product.supportedSystems.join(", "),
     softwareVersion: product.version,
     description: product.shortDescription,
-    url: `https://nexact.com/produtos/${product.slug}`,
+    url: `https://nexact.com.br/produtos/${product.slug}`,
     offers: product.plans.map((plan) => ({
       "@type": "Offer",
       name: plan.name,

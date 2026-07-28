@@ -16,11 +16,11 @@ export function PageSchema({
     "@type": type,
     name,
     description,
-    url: `https://nexact.com${path}`,
+    url: `https://nexact.com.br${path}`,
     isPartOf: {
       "@type": "WebSite",
       name: "NEXACT",
-      url: "https://nexact.com",
+      url: "https://nexact.com.br",
     },
   };
 

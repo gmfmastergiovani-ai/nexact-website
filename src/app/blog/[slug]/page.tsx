@@ -40,7 +40,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    url: `https://nexact.com/blog/${post.slug}`,
+    url: `https://nexact.com.br/blog/${post.slug}`,
     publisher: { "@type": "Organization", name: "NEXACT" },
   };
 

@@ -13,7 +13,7 @@ const faviconSvg = resolveMetadataImage(brandAssetIds.favicon.svg);
 const appleTouchIcon = resolveMetadataImage(brandAssetIds.icon.appleTouch);
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nexact.com"),
+  metadataBase: new URL("https://nexact.com.br"),
   title: {
     default: "NEXACT — Tecnologia inteligente para resultados reais",
     template: "%s | NEXACT",

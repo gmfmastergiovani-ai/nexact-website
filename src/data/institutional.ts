@@ -3,7 +3,7 @@ import type { LandingIconName } from "@/data/landing";
 export const companyProfile = {
   name: "NEXACT",
   version: "Site v0.4.0",
-  email: "contato@nexact.com",
+  email: "contato@nexact.com.br",
   phone: "Atendimento digital · telefone em breve",
   location: "Brasil · operação remota e atendimento nacional",
   description:

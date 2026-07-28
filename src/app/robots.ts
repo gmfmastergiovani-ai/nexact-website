@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/cliente", "/dashboard", "/login"],
       },
     ],
-    sitemap: "https://nexact.com/sitemap.xml",
+    sitemap: "https://nexact.com.br/sitemap.xml",
   };
 }

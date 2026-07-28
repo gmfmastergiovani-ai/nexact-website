@@ -4,7 +4,7 @@ import { blogPosts } from "@/data/blog";
 import { products } from "@/data/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://nexact.com";
+  const baseUrl = "https://nexact.com.br";
   const routes = [
     "",
     "/produtos",

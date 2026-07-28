@@ -33,7 +33,7 @@ export default function PrivacyPage() {
           },
           {
             title: "Direitos e contato",
-            body: "Solicitações relacionadas a privacidade poderão ser encaminhadas para contato@nexact.com. O processo formal será ampliado antes da entrada em operação da plataforma.",
+            body: "Solicitações relacionadas a privacidade poderão ser encaminhadas para contato@nexact.com.br. O processo formal será ampliado antes da entrada em operação da plataforma.",
           },
           {
             title: "Cookies",

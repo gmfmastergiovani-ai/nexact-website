@@ -4,7 +4,7 @@
 **Versão:** 1.0  
 **Data:** 2 de julho de 2026  
 **Classificação:** documento vivo e fonte de verdade do produto  
-**Domínio previsto:** `nexact.com`
+**Domínio previsto:** `nexact.com.br`
 
 ---
 

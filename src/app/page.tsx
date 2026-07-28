@@ -44,7 +44,7 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "NEXACT",
-    url: "https://nexact.com",
+    url: "https://nexact.com.br",
     description:
       "Empresa de tecnologia especializada em aplicativos inteligentes para produtividade, engenharia, inspeções, gestão e automação de processos.",
   };
