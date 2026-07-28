@@ -23,11 +23,13 @@ export function Logo({
   variant = "horizontal",
 }: LogoProps) {
   const themedVariant =
-    theme === "light"
-      ? "light"
-      : theme === "monochrome"
-        ? "monochrome"
-        : variant;
+    theme === "dark"
+      ? "dark"
+      : theme === "light"
+        ? "light"
+        : theme === "monochrome"
+          ? "monochrome"
+          : variant;
   const logoSrc = resolveAssetPath(brandAssetIds.logo[themedVariant]);
 
   return (

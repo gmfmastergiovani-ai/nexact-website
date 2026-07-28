@@ -10,17 +10,15 @@ import type {
 import { supportedSystems } from "@/types/product";
 
 const productCoverAssets = {
-  agendaFacil:
-    "/assets/documents/brand-pack/brand-pack-hero-images-banners.png",
-  rotinaFacil: "/assets/documents/brand-pack/brand-pack-ui-assets.png",
-  checklistFacil: "/assets/documents/brand-pack/brand-pack-data-components.png",
-  inspector: "/assets/documents/brand-pack/brand-pack-icons.png",
-  planner:
-    "/assets/documents/brand-pack/brand-pack-design-system-visual-patterns.png",
-  projectFlow:
-    "/assets/documents/brand-pack/brand-pack-advanced-components.png",
-  taskControl: "/assets/documents/brand-pack/brand-pack-ui-assets.png",
-  fieldNotes: "/assets/documents/brand-pack/brand-pack-illustrations.png",
+  agendaFacil: "/assets/apps/agenda-facil/mockups/agenda-facil-cover.webp",
+  rotinaFacil: "/assets/apps/rotina-facil/mockups/rotina-facil-cover.webp",
+  checklistFacil:
+    "/assets/apps/checklist-facil/mockups/checklist-facil-cover.webp",
+  inspector: "/assets/banners/institutional/banner-institutional.webp",
+  planner: "/assets/banners/campaigns/banner-newsletter.webp",
+  projectFlow: "/assets/banners/products/banner-products.webp",
+  taskControl: "/assets/banners/campaigns/banner-final-cta.webp",
+  fieldNotes: "/assets/banners/campaigns/banner-feedback-beta.webp",
 } as const;
 
 const defaultPlans: readonly ProductPlan[] = [
