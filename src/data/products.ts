@@ -9,6 +9,20 @@ import type {
 } from "@/types/product";
 import { supportedSystems } from "@/types/product";
 
+const productCoverAssets = {
+  agendaFacil:
+    "/assets/documents/brand-pack/brand-pack-hero-images-banners.png",
+  rotinaFacil: "/assets/documents/brand-pack/brand-pack-ui-assets.png",
+  checklistFacil: "/assets/documents/brand-pack/brand-pack-data-components.png",
+  inspector: "/assets/documents/brand-pack/brand-pack-icons.png",
+  planner:
+    "/assets/documents/brand-pack/brand-pack-design-system-visual-patterns.png",
+  projectFlow:
+    "/assets/documents/brand-pack/brand-pack-advanced-components.png",
+  taskControl: "/assets/documents/brand-pack/brand-pack-ui-assets.png",
+  fieldNotes: "/assets/documents/brand-pack/brand-pack-illustrations.png",
+} as const;
+
 const defaultPlans: readonly ProductPlan[] = [
   {
     name: "Gratuito",
@@ -121,7 +135,7 @@ export const products: readonly Product[] = [
       "Agenda Fácil é o aplicativo NEXACT para transformar compromissos, lembretes, prazos e atividades recorrentes em uma rotina visualmente organizada. A proposta é reduzir esquecimentos, centralizar compromissos importantes e tornar o planejamento diário mais confiável para profissionais, equipes e pequenas operações.",
     category: "Agenda",
     icon: "message",
-    coverImage: "/products/agenda-facil-cover.svg",
+    coverImage: productCoverAssets.agendaFacil,
     gallery: createGallery("Agenda Fácil"),
     version: "1.0.0",
     status: "Disponível",
@@ -179,7 +193,7 @@ export const products: readonly Product[] = [
       "Rotina Fácil foi pensado para pessoas e equipes que precisam transformar repetição em consistência. O aplicativo organiza atividades recorrentes, ajuda a visualizar o que precisa ser feito e cria uma base para acompanhar evolução, disciplina operacional e produtividade sem excesso de complexidade.",
     category: "Produtividade",
     icon: "refresh",
-    coverImage: "/products/rotina-facil-cover.svg",
+    coverImage: productCoverAssets.rotinaFacil,
     gallery: createGallery("Rotina Fácil"),
     version: "1.0.0",
     status: "Disponível",
@@ -237,7 +251,7 @@ export const products: readonly Product[] = [
       "Checklist Fácil é o aplicativo NEXACT para estruturar listas de verificação, protocolos operacionais e etapas críticas de execução. Ele foi pensado para empresas e profissionais que precisam garantir qualidade, padronização e registro confiável sem depender de papel, planilhas soltas ou comunicação informal.",
     category: "Checklist",
     icon: "check",
-    coverImage: "/products/checklist-cover.svg",
+    coverImage: productCoverAssets.checklistFacil,
     gallery: createGallery("Checklist Fácil"),
     version: "1.4.0",
     status: "Disponível",
@@ -295,7 +309,7 @@ export const products: readonly Product[] = [
       "Inspector centraliza inspeções, registros, evidências e observações em um fluxo digital preparado para ambientes que exigem precisão e rastreabilidade.",
     category: "Inspeções",
     icon: "search",
-    coverImage: "/products/inspector-cover.svg",
+    coverImage: productCoverAssets.inspector,
     gallery: createGallery("Inspector"),
     version: "0.9.2",
     status: "Beta",
@@ -352,7 +366,7 @@ export const products: readonly Product[] = [
       "Planner conecta objetivos, tarefas e responsáveis em uma experiência leve para organizar prioridades e acompanhar progresso.",
     category: "Produtividade",
     icon: "layers",
-    coverImage: "/products/planner-cover.svg",
+    coverImage: productCoverAssets.planner,
     gallery: createGallery("Planner"),
     version: "1.1.0",
     status: "Disponível",
@@ -409,7 +423,7 @@ export const products: readonly Product[] = [
       "Project Flow organiza entregas, dependências e marcos de projetos em uma visão preparada para operações multidisciplinares.",
     category: "Engenharia",
     icon: "ruler",
-    coverImage: "/products/project-flow-cover.svg",
+    coverImage: productCoverAssets.projectFlow,
     gallery: createGallery("Project Flow"),
     version: "0.6.0",
     status: "Em breve",
@@ -466,7 +480,7 @@ export const products: readonly Product[] = [
       "Task Control centraliza demandas operacionais e ajuda equipes a acompanhar responsáveis, status e execução sem criar complexidade desnecessária.",
     category: "Gestão",
     icon: "chart",
-    coverImage: "/products/task-control-cover.svg",
+    coverImage: productCoverAssets.taskControl,
     gallery: createGallery("Task Control"),
     version: "0.8.4",
     status: "Beta",
@@ -523,7 +537,7 @@ export const products: readonly Product[] = [
       "Field Notes permite capturar observações rápidas, registros de campo e contexto operacional em uma experiência leve e preparada para colaboração futura.",
     category: "Utilidades",
     icon: "message",
-    coverImage: "/products/field-notes-cover.svg",
+    coverImage: productCoverAssets.fieldNotes,
     gallery: createGallery("Field Notes"),
     version: "1.0.3",
     status: "Disponível",

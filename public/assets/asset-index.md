@@ -85,3 +85,18 @@
 - NXT-DEVELOPER-000004: tailwind-brand-theme.ts (pending) ? /assets/developer/tailwind-brand-theme.ts
 - NXT-PWA-000004: manifest.webmanifest (pending) ? /assets/pwa/manifest.webmanifest
 - NXT-DEVELOPER-000005: browserconfig.xml (pending) ? /assets/developer/browserconfig.xml
+
+## Document / Brand Pack
+
+- NXT-DOCUMENT-000001: brand-pack-logotypes.png (published) → /assets/documents/brand-pack/brand-pack-logotypes.png
+- NXT-DOCUMENT-000002: brand-pack-icons.png (published) → /assets/documents/brand-pack/brand-pack-icons.png
+- NXT-DOCUMENT-000003: brand-pack-favicons-web-assets.png (published) → /assets/documents/brand-pack/brand-pack-favicons-web-assets.png
+- NXT-DOCUMENT-000004: brand-pack-colors.png (published) → /assets/documents/brand-pack/brand-pack-colors.png
+- NXT-DOCUMENT-000005: brand-pack-typography.png (published) → /assets/documents/brand-pack/brand-pack-typography.png
+- NXT-DOCUMENT-000006: brand-pack-hero-images-banners.png (published) → /assets/documents/brand-pack/brand-pack-hero-images-banners.png
+- NXT-DOCUMENT-000007: brand-pack-illustrations.png (published) → /assets/documents/brand-pack/brand-pack-illustrations.png
+- NXT-DOCUMENT-000008: brand-pack-social-media-open-graph.png (published) → /assets/documents/brand-pack/brand-pack-social-media-open-graph.png
+- NXT-DOCUMENT-000009: brand-pack-ui-assets.png (published) → /assets/documents/brand-pack/brand-pack-ui-assets.png
+- NXT-DOCUMENT-000010: brand-pack-data-components.png (published) → /assets/documents/brand-pack/brand-pack-data-components.png
+- NXT-DOCUMENT-000011: brand-pack-design-system-visual-patterns.png (published) → /assets/documents/brand-pack/brand-pack-design-system-visual-patterns.png
+- NXT-DOCUMENT-000012: brand-pack-advanced-components.png (published) → /assets/documents/brand-pack/brand-pack-advanced-components.png

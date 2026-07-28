@@ -37,11 +37,11 @@ export const brandAssetIds = {
     adminMobile: "NXT-HERO-000014",
   },
   openGraph: {
-    default: "NXT-SOCIAL-000001",
-    home: "NXT-SOCIAL-000002",
-    products: "NXT-SOCIAL-000003",
-    about: "NXT-SOCIAL-000004",
-    feedback: "NXT-SOCIAL-000005",
+    default: "NXT-DOCUMENT-000008",
+    home: "NXT-DOCUMENT-000008",
+    products: "NXT-DOCUMENT-000008",
+    about: "NXT-DOCUMENT-000008",
+    feedback: "NXT-DOCUMENT-000008",
   },
   pwa: {
     icon192: "NXT-PWA-000001",
