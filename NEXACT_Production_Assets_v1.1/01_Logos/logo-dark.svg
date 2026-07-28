@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="360" viewBox="0 0 1320 360" role="img" aria-labelledby="title desc">
+  <title id="title">Logo horizontal NEXACT</title>
+  <desc id="desc">Logo oficial da NEXACT para uso em produtos digitais e materiais institucionais.</desc>
+  <rect width="1320" height="360" rx="48" fill="#071426"/>
+  <svg x="80" y="70" width="220" height="220" viewBox="0 0 512 512">
+    
+  <title id="title">NEXACT Symbol</title>
+  <desc id="desc">Símbolo oficial geométrico da NEXACT.</desc>
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 368V144l248 224V144" stroke="#FFFFFF" stroke-width="54"/>
+    <path d="M146 144h220" stroke="#17D9E6" stroke-width="34"/>
+    <path d="M146 368h220" stroke="#17D9E6" stroke-width="34"/>
+    <circle cx="132" cy="144" r="22" fill="#17D9E6"/>
+    <circle cx="380" cy="368" r="22" fill="#17D9E6"/>
+  </g>
+
+  </svg>
+  <text x="360" y="214" text-anchor="start" fill="#FFFFFF" font-family="'Plus Jakarta Sans','Inter','Segoe UI',Arial,sans-serif" font-size="132" font-weight="800" letter-spacing="-4">NEXACT</text>
+  <text x="360" y="275" text-anchor="start" fill="#5B6B84" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="32" font-weight="600" letter-spacing="3">TECNOLOGIA INTELIGENTE</text>
+</svg>

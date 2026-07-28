@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="720" viewBox="0 0 1920 720" role="img" aria-labelledby="title desc">
+  <title id="title">Ecossistema Fácil</title>
+  <desc id="desc">Aplicativos simples para rotinas inteligentes.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#071426"/>
+      <stop offset="0.55" stop-color="#0B1F3B"/>
+      <stop offset="1" stop-color="#083C5A"/>
+    </linearGradient>
+    <radialGradient id="r" cx="72%" cy="28%" r="55%">
+      <stop offset="0" stop-color="#17D9E6" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#17D9E6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="720" fill="url(#g)"/>
+  <rect width="1920" height="720" fill="url(#r)"/>
+  <g opacity=".16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 0H1920"/><path d="M0 96H1920"/><path d="M0 192H1920"/><path d="M0 288H1920"/><path d="M0 384H1920"/><path d="M0 480H1920"/><path d="M0 576H1920"/><path d="M0 672H1920"/><path d="M0 768H1920"/><path d="M0 864H1920"/><path d="M0 960H1920"/><path d="M0 1056H1920"/><path d="M0 1152H1920"/><path d="M0 1248H1920"/><path d="M0 1344H1920"/><path d="M0 1440H1920"/>
+    <path d="M0 0V720"/><path d="M96 0V720"/><path d="M192 0V720"/><path d="M288 0V720"/><path d="M384 0V720"/><path d="M480 0V720"/><path d="M576 0V720"/><path d="M672 0V720"/><path d="M768 0V720"/><path d="M864 0V720"/><path d="M960 0V720"/><path d="M1056 0V720"/><path d="M1152 0V720"/><path d="M1248 0V720"/><path d="M1344 0V720"/><path d="M1440 0V720"/><path d="M1536 0V720"/><path d="M1632 0V720"/><path d="M1728 0V720"/><path d="M1824 0V720"/><path d="M1920 0V720"/><path d="M2016 0V720"/>
+  </g>
+  <svg x="88" y="72" width="260" height="72" viewBox="0 0 1320 360">
+    
+  <title id="title">Logo horizontal NEXACT</title>
+  <desc id="desc">Logo oficial da NEXACT para uso em produtos digitais e materiais institucionais.</desc>
+  
+  
+    
+  <title id="title">NEXACT Symbol</title>
+  <desc id="desc">Símbolo oficial geométrico da NEXACT.</desc>
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 368V144l248 224V144" stroke="#FFFFFF" stroke-width="54"/>
+    <path d="M146 144h220" stroke="#17D9E6" stroke-width="34"/>
+    <path d="M146 368h220" stroke="#17D9E6" stroke-width="34"/>
+    <circle cx="132" cy="144" r="22" fill="#17D9E6"/>
+    <circle cx="380" cy="368" r="22" fill="#17D9E6"/>
+  </g>
+
+  
+  <text x="360" y="214" text-anchor="start" fill="#FFFFFF" font-family="'Plus Jakarta Sans','Inter','Segoe UI',Arial,sans-serif" font-size="132" font-weight="800" letter-spacing="-4">NEXACT</text>
+  <text x="360" y="275" text-anchor="start" fill="#5B6B84" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="32" font-weight="600" letter-spacing="3">TECNOLOGIA INTELIGENTE</text>
+
+  </svg>
+  <text x="92" y="403.20000000000005" fill="#FFFFFF" font-family="'Plus Jakarta Sans','Inter','Segoe UI',Arial,sans-serif" font-size="105.6" font-weight="800" letter-spacing="-2">Ecossistema Fácil</text>
+  <text x="96" y="460.8" fill="#B7C7DD" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="38.4" font-weight="500">Aplicativos simples para rotinas inteligentes.</text>
+  <g transform="translate(1590 390)" opacity=".92">
+    <circle cx="150" cy="150" r="150" fill="#0F5BFF" opacity=".14"/>
+    <svg x="30" y="30" width="240" height="240" viewBox="0 0 512 512">
+      
+  <title id="title">NEXACT Symbol</title>
+  <desc id="desc">Símbolo oficial geométrico da NEXACT.</desc>
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 368V144l248 224V144" stroke="#FFFFFF" stroke-width="54"/>
+    <path d="M146 144h220" stroke="#17D9E6" stroke-width="34"/>
+    <path d="M146 368h220" stroke="#17D9E6" stroke-width="34"/>
+    <circle cx="132" cy="144" r="22" fill="#17D9E6"/>
+    <circle cx="380" cy="368" r="22" fill="#17D9E6"/>
+  </g>
+
+    </svg>
+  </g>
+</svg>

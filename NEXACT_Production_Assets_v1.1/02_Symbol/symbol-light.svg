@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">NEXACT Symbol</title>
+  <desc id="desc">Símbolo oficial geométrico da NEXACT.</desc>
+  <rect width="512" height="512" rx="112.64" fill="#071426"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 368V144l248 224V144" stroke="#FFFFFF" stroke-width="54"/>
+    <path d="M146 144h220" stroke="#17D9E6" stroke-width="34"/>
+    <path d="M146 368h220" stroke="#17D9E6" stroke-width="34"/>
+    <circle cx="132" cy="144" r="22" fill="#17D9E6"/>
+    <circle cx="380" cy="368" r="22" fill="#17D9E6"/>
+  </g>
+</svg>

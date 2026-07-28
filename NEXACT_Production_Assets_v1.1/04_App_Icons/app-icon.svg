@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="App Icon NEXACT generic">
+  <defs>
+    <linearGradient id="app-bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#071426"/>
+      <stop offset=".62" stop-color="#09244A"/>
+      <stop offset="1" stop-color="#075B72"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#app-bg)"/>
+  <circle cx="724" cy="236" r="260" fill="#17D9E6" opacity=".14"/>
+  <rect x="118" y="118" width="788" height="788" rx="178" fill="none" stroke="#FFFFFF" stroke-width="18" opacity=".14"/>
+  <svg x="206" y="238" width="520" height="520" viewBox="0 0 512 512">
+    
+  <title id="title">NEXACT Symbol</title>
+  <desc id="desc">Símbolo oficial geométrico da NEXACT.</desc>
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 368V144l248 224V144" stroke="#FFFFFF" stroke-width="54"/>
+    <path d="M146 144h220" stroke="#17D9E6" stroke-width="34"/>
+    <path d="M146 368h220" stroke="#17D9E6" stroke-width="34"/>
+    <circle cx="132" cy="144" r="22" fill="#17D9E6"/>
+    <circle cx="380" cy="368" r="22" fill="#17D9E6"/>
+  </g>
+
+  </svg>
+  <circle cx="784" cy="728" r="68" fill="#17D9E6" opacity=".88"/>
+</svg>
