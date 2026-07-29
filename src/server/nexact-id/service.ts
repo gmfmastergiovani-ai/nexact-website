@@ -1,6 +1,11 @@
 import { randomUUID } from "node:crypto";
 
 import { prisma } from "@/server/database/prisma";
+import {
+  createEmailVerificationTemplate,
+  createPasswordResetTemplate,
+  transactionalEmailService,
+} from "@/server/email";
 import { checkRateLimit } from "@/server/middleware/rate-limit";
 import {
   serviceError,
@@ -26,6 +31,9 @@ import type {
 const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
 const createNexactPublicId = () => `nxt_${randomUUID()}`;
+
+const shouldExposeTransactionalToken = () =>
+  process.env.NODE_ENV !== "production" || !transactionalEmailService.isConfigured();
 
 const maskAuthResponse = async (
   input: {
@@ -114,7 +122,19 @@ export const nexactIdService = {
       password: string;
     },
     context: NexactIdClientContext,
-  ): Promise<ServiceResult<NexactIdAuthResponse & { emailVerificationToken: string }>> {
+  ): Promise<
+    ServiceResult<
+      NexactIdAuthResponse & {
+        emailDelivery: {
+          error?: string;
+          id: null | string;
+          provider: "disabled" | "resend";
+          sent: boolean;
+        };
+        emailVerificationToken?: string;
+      }
+    >
+  > {
     const email = normalizeEmail(input.email);
     const rateLimit = checkRateLimit(`nexact-id:register:${context.ipAddress ?? email}`, 12, 60);
     if (!rateLimit.allowed) {
@@ -203,10 +223,47 @@ export const nexactIdService = {
     });
 
     const authResponse = await maskAuthResponse(user, context);
+    const verificationTemplate = createEmailVerificationTemplate({
+      fullName: user.fullName,
+      token: emailVerificationToken,
+    });
+    const emailDelivery = await transactionalEmailService.sendSafely({
+      ...verificationTemplate,
+      idempotencyKey: `nexact-id-email-verification-${user.id}`,
+      tags: {
+        flow: "email-verification",
+        product: "nexact-id",
+      },
+      to: user.email,
+    });
+
+    await prisma.auditLog.create({
+      data: {
+        action: "nexact_id.email_verification_requested",
+        actorId: user.id,
+        companyId: user.companyId,
+        entityId: user.id,
+        entityType: "User",
+        ipAddress: context.ipAddress,
+        metadata: {
+          deliveryId: emailDelivery.id,
+          error: emailDelivery.error ?? null,
+          provider: emailDelivery.provider,
+          sent: emailDelivery.status === "sent",
+        },
+        userAgent: context.userAgent,
+      },
+    });
 
     return serviceOk({
       ...authResponse,
-      emailVerificationToken,
+      emailDelivery: {
+        ...(emailDelivery.error ? { error: emailDelivery.error } : {}),
+        id: emailDelivery.id,
+        provider: emailDelivery.provider,
+        sent: emailDelivery.status === "sent",
+      },
+      ...(shouldExposeTransactionalToken() ? { emailVerificationToken } : {}),
     });
   },
 
@@ -371,12 +428,28 @@ export const nexactIdService = {
 
   async requestPasswordReset(
     emailInput: string,
-  ): Promise<ServiceResult<{ resetToken: null | string; status: "accepted" }>> {
+  ): Promise<
+    ServiceResult<{
+      emailDelivery: {
+        error?: string;
+        id: null | string;
+        provider: "disabled" | "resend";
+        sent: boolean;
+      };
+      resetToken?: null | string;
+      status: "accepted";
+    }>
+  > {
     const email = normalizeEmail(emailInput);
     const user = await prisma.user.findUnique({ where: { email } });
 
     if (!user || user.deletedAt) {
       return serviceOk({
+        emailDelivery: {
+          id: null,
+          provider: "disabled",
+          sent: false,
+        },
         resetToken: null,
         status: "accepted" as const,
       });
@@ -391,9 +464,28 @@ export const nexactIdService = {
         userId: user.id,
       },
     });
+    const resetTemplate = createPasswordResetTemplate({
+      fullName: user.fullName,
+      token: resetToken,
+    });
+    const emailDelivery = await transactionalEmailService.sendSafely({
+      ...resetTemplate,
+      idempotencyKey: `nexact-id-password-reset-${user.id}-${hashToken(resetToken).slice(0, 16)}`,
+      tags: {
+        flow: "password-reset",
+        product: "nexact-id",
+      },
+      to: user.email,
+    });
 
     return serviceOk({
-      resetToken,
+      emailDelivery: {
+        ...(emailDelivery.error ? { error: emailDelivery.error } : {}),
+        id: emailDelivery.id,
+        provider: emailDelivery.provider,
+        sent: emailDelivery.status === "sent",
+      },
+      ...(shouldExposeTransactionalToken() ? { resetToken } : {}),
       status: "accepted" as const,
     });
   },

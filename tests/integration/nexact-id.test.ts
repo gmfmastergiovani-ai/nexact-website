@@ -5,6 +5,11 @@ import { describe, expect, it } from "vitest";
 
 import { hashPassword, verifyPassword } from "@/server/nexact-id/password";
 import { createJwt, tokenTtl, verifyJwt } from "@/server/nexact-id/tokens";
+import {
+  createEmailVerificationTemplate,
+  createPasswordResetTemplate,
+  transactionalEmailService,
+} from "@/server/email";
 
 describe("NEXACT ID", () => {
   it("hashes and verifies passwords without storing plaintext", async () => {
@@ -56,5 +61,43 @@ describe("NEXACT ID", () => {
 
     expect(docs).toContain("NexactCAD");
     expect(apiReference).toContain("https://nexact.com.br/api/v1/nexact-id");
+  });
+
+  it("creates transactional email templates for account verification and password reset", () => {
+    const verification = createEmailVerificationTemplate({
+      fullName: "Usuário NEXACT",
+      token: "verify_token",
+    });
+    const reset = createPasswordResetTemplate({
+      fullName: "Usuário NEXACT",
+      token: "reset_token",
+    });
+
+    expect(verification.subject).toContain("Confirme");
+    expect(verification.html).toContain("verify_token");
+    expect(reset.subject).toContain("senha");
+    expect(reset.text).toContain("reset_token");
+  });
+
+  it("keeps transactional email safe when no provider key is configured", async () => {
+    const previousKey = process.env.RESEND_API_KEY;
+    delete process.env.RESEND_API_KEY;
+
+    const delivery = await transactionalEmailService.send({
+      html: "<p>Teste</p>",
+      idempotencyKey: "test-email-disabled",
+      subject: "Teste",
+      text: "Teste",
+      to: "usuario@nexact.com.br",
+    });
+
+    if (previousKey) {
+      process.env.RESEND_API_KEY = previousKey;
+    } else {
+      delete process.env.RESEND_API_KEY;
+    }
+
+    expect(delivery.status).toBe("disabled");
+    expect(delivery.provider).toBe("disabled");
   });
 });

@@ -23,6 +23,7 @@ http://localhost:3000/api/v1/nexact-id
 | `POST` | `/api/v1/nexact-id/password/forgot` | Pública | Solicitar recuperação |
 | `POST` | `/api/v1/nexact-id/password/reset` | Pública | Redefinir senha |
 | `POST` | `/api/v1/nexact-id/password/change` | Bearer Token | Alterar senha |
+| `GET` | `/api/v1/nexact-id/email/verify?token=<token>` | Pública | Verificar e-mail por link |
 | `POST` | `/api/v1/nexact-id/email/verify` | Pública | Verificar e-mail |
 | `POST` | `/api/v1/nexact-id/session/refresh` | Refresh Token | Renovar sessão |
 | `GET` | `/api/v1/nexact-id/sessions` | Bearer Token | Listar sessões |
@@ -49,6 +50,11 @@ Authorization: Bearer <access-token>
       "id": "<session-id>",
       "expiresAt": "2026-08-28T00:00:00.000Z"
     },
+    "emailDelivery": {
+      "provider": "resend",
+      "id": "<message-id>",
+      "sent": true
+    },
     "user": {
       "id": "<user-id>",
       "nexactId": "nxt_<uuid>",
@@ -60,3 +66,18 @@ Authorization: Bearer <access-token>
   }
 }
 ```
+
+## E-mail transacional
+
+Provider oficial preparado: Resend.
+
+Variáveis obrigatórias para envio real:
+
+```env
+RESEND_API_KEY=
+TRANSACTIONAL_EMAIL_FROM=NEXACT <noreply@nexact.com.br>
+TRANSACTIONAL_EMAIL_REPLY_TO=contato@nexact.com.br
+```
+
+Quando `RESEND_API_KEY` não estiver configurada, os endpoints continuam
+funcionando em modo seguro sem envio externo.

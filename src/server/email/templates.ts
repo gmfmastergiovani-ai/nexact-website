@@ -1,0 +1,84 @@
+import { appConfig } from "@/server/config/env";
+
+const baseStyles = `
+  font-family: Inter, Arial, sans-serif;
+  color: #0f172a;
+  line-height: 1.6;
+`;
+
+const buttonStyle = `
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #0f5fff;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+`;
+
+const shell = (content: string) => `
+  <div style="${baseStyles} background:#f8fafc; padding:32px;">
+    <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:32px;">
+      <p style="margin:0 0 24px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#0f5fff;font-weight:800;">NEXACT ID</p>
+      ${content}
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:32px 0;" />
+      <p style="font-size:13px;color:#64748b;margin:0;">
+        Se você não solicitou esta mensagem, ignore este e-mail com segurança.
+      </p>
+    </div>
+  </div>
+`;
+
+const safeUrl = (path: string, token: string) => {
+  const url = new URL(path, appConfig.appUrl);
+  url.searchParams.set("token", token);
+  return url.toString();
+};
+
+export function createEmailVerificationTemplate(input: {
+  fullName: string;
+  token: string;
+}) {
+  const verificationUrl = safeUrl("/api/v1/nexact-id/email/verify", input.token);
+
+  return {
+    html: shell(`
+      <h1 style="font-size:28px;line-height:1.2;margin:0 0 16px;">Confirme seu e-mail na NEXACT</h1>
+      <p>Olá, ${input.fullName}.</p>
+      <p>Use o botão abaixo para confirmar seu e-mail e ativar sua identidade digital NEXACT ID.</p>
+      <p style="margin:28px 0;"><a href="${verificationUrl}" style="${buttonStyle}">Confirmar e-mail</a></p>
+      <p style="font-size:14px;color:#475569;">Link seguro: <br /><a href="${verificationUrl}">${verificationUrl}</a></p>
+    `),
+    subject: "Confirme seu e-mail na NEXACT",
+    text: [
+      `Olá, ${input.fullName}.`,
+      "Confirme seu e-mail para ativar sua identidade digital NEXACT ID.",
+      verificationUrl,
+    ].join("\n\n"),
+  };
+}
+
+export function createPasswordResetTemplate(input: {
+  fullName: string;
+  token: string;
+}) {
+  const resetUrl = safeUrl("/login", input.token);
+
+  return {
+    html: shell(`
+      <h1 style="font-size:28px;line-height:1.2;margin:0 0 16px;">Redefinição de senha</h1>
+      <p>Olá, ${input.fullName}.</p>
+      <p>Recebemos uma solicitação para redefinir a senha do seu NEXACT ID.</p>
+      <p style="margin:28px 0;"><a href="${resetUrl}" style="${buttonStyle}">Redefinir senha</a></p>
+      <p style="font-size:14px;color:#475569;">Token de recuperação: <strong>${input.token}</strong></p>
+      <p style="font-size:14px;color:#475569;">Link seguro: <br /><a href="${resetUrl}">${resetUrl}</a></p>
+    `),
+    subject: "Redefina sua senha NEXACT ID",
+    text: [
+      `Olá, ${input.fullName}.`,
+      "Recebemos uma solicitação para redefinir a senha do seu NEXACT ID.",
+      `Token de recuperação: ${input.token}`,
+      resetUrl,
+    ].join("\n\n"),
+  };
+}

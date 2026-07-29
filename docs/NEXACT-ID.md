@@ -27,8 +27,28 @@ Variáveis:
 - `NEXACT_ID_REFRESH_TOKEN_TTL_SECONDS`
 - `NEXACT_ID_PASSWORD_RESET_TTL_SECONDS`
 - `NEXACT_ID_EMAIL_VERIFICATION_TTL_SECONDS`
+- `RESEND_API_KEY`
+- `TRANSACTIONAL_EMAIL_FROM`
+- `TRANSACTIONAL_EMAIL_REPLY_TO`
 
 Em produção, `NEXACT_ID_JWT_SECRET` deve ser configurado no ambiente seguro.
+
+## E-mail transacional
+
+O NEXACT ID utiliza envio transacional real através do Resend quando
+`RESEND_API_KEY` está configurada.
+
+Fluxos integrados:
+
+- verificação de e-mail após cadastro;
+- recuperação de senha.
+
+Em desenvolvimento ou em ambientes sem `RESEND_API_KEY`, o serviço não tenta
+enviar e-mail externo. O retorno informa `emailDelivery.sent: false` e
+`emailDelivery.provider: "disabled"`.
+
+Em produção com Resend configurado, os tokens de verificação e reset não são
+expostos na resposta da API; eles são enviados exclusivamente por e-mail.
 
 ## Fluxo
 
@@ -59,7 +79,8 @@ sequenceDiagram
 | `POST` | `/api/v1/nexact-id/password/forgot` | Pública | Solicitar recuperação |
 | `POST` | `/api/v1/nexact-id/password/reset` | Pública | Redefinir senha |
 | `POST` | `/api/v1/nexact-id/password/change` | Bearer Token | Alterar senha |
-| `POST` | `/api/v1/nexact-id/email/verify` | Pública | Verificar e-mail |
+| `GET` | `/api/v1/nexact-id/email/verify?token=<token>` | Pública | Verificar e-mail por link |
+| `POST` | `/api/v1/nexact-id/email/verify` | Pública | Verificar e-mail por API |
 | `POST` | `/api/v1/nexact-id/session/refresh` | Refresh Token | Renovar sessão |
 | `GET` | `/api/v1/nexact-id/sessions` | Bearer Token | Listar sessões |
 | `DELETE` | `/api/v1/nexact-id/sessions?sessionId=<id>` | Bearer Token | Encerrar sessão |

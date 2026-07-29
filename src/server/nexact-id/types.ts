@@ -19,6 +19,12 @@ export type NexactIdClientContext = {
 
 export type NexactIdAuthResponse = {
   accessToken: string;
+  emailDelivery?: {
+    error?: string;
+    id: null | string;
+    provider: "disabled" | "resend";
+    sent: boolean;
+  };
   expiresInSeconds: number;
   refreshToken: string;
   session: {
