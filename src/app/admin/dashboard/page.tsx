@@ -8,19 +8,23 @@ import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { Card } from "@/components/ui/Card";
 import { Heading } from "@/components/ui/Heading";
 import { Paragraph } from "@/components/ui/Paragraph";
-import {
-  adminEvents,
-  adminMetrics,
-  adminModules,
-  adminRows,
-} from "@/data/admin";
+import { adminModules } from "@/data/admin";
+import { adminOverviewService } from "@/server/admin/admin-overview-service";
 
 export const metadata: Metadata = {
   title: "Dashboard Executivo",
   description: "Visão executiva do ecossistema administrativo NEXACT.",
 };
 
-export default function AdminDashboardPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AdminDashboardPage() {
+  const overviewResult = await adminOverviewService.getOverview();
+  const overview = overviewResult.ok ? overviewResult.data : null;
+  const metrics = overview?.metrics ?? [];
+  const rows = overview?.rows ?? [];
+  const events = overview?.events ?? [];
+
   return (
     <>
       <AdminPageHeader
@@ -32,13 +36,13 @@ export default function AdminDashboardPage() {
         aria-label="Métricas executivas"
         className="grid gap-4 md:grid-cols-2 2xl:grid-cols-6"
       >
-        {adminMetrics.map((metric) => (
+        {metrics.map((metric) => (
           <AdminMetricCard key={metric.label} metric={metric} />
         ))}
       </section>
 
       <section className="mt-8 grid gap-6 xl:grid-cols-[1.4fr_0.8fr]">
-        <AdminDataTable rows={adminRows} title="Operação em destaque" />
+        <AdminDataTable rows={rows} title="Operação em destaque" />
         <Card className="p-6">
           <Heading as="h2" size="sm">
             Últimos eventos
@@ -47,7 +51,7 @@ export default function AdminDashboardPage() {
             Eventos operacionais preparados para auditoria, logs e automações.
           </Paragraph>
           <div className="mt-5 grid gap-3">
-            {adminEvents.map((event) => (
+            {events.map((event) => (
               <div
                 className="rounded-2xl border border-slate-200 bg-white p-4 text-sm font-medium text-content-secondary"
                 key={event}
@@ -56,6 +60,15 @@ export default function AdminDashboardPage() {
               </div>
             ))}
           </div>
+          {overview ? (
+            <Paragraph className="mt-4" size="sm">
+              Modo:{" "}
+              {overview.database.mode === "live"
+                ? "dados reais do banco central"
+                : "fallback seguro até o banco estar configurado"}
+              .
+            </Paragraph>
+          ) : null}
         </Card>
       </section>
 

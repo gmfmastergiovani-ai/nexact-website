@@ -289,3 +289,19 @@ Foram adicionados e/ou consolidados domínios para:
 - Configurações globais e organizacionais.
 
 Documentação complementar: `docs/DATABASE-CENTRAL.md`.
+
+## P06 — NEXACT Admin
+
+A Sprint P06 adicionou a camada administrativa oficial da Plataforma NEXACT sem alterar a experiência pública.
+
+Estrutura preparada:
+
+- interface modular em `/admin`;
+- módulos de usuários, organizações, produtos, licenças, dispositivos, feedback, downloads, auditoria e configurações;
+- API protegida `GET /api/admin/overview`;
+- serviço `adminOverviewService` para métricas executivas;
+- validação administrativa server-side via `assertAdminUser`;
+- permissões administrativas mapeadas em `adminRoutePermissions`;
+- fallback seguro quando o banco central ainda não está configurado no ambiente.
+
+As operações administrativas devem evoluir sempre por APIs da Plataforma e serviços server-side, evitando dependência de acesso direto ao banco pela interface.

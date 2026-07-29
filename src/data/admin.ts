@@ -29,15 +29,15 @@ export type AdminModule = {
 
 export type AdminTableRow = {
   id: string;
-  name: string;
   meta: string;
+  name: string;
   owner: string;
   status: string;
 };
 
 export const adminProfile = {
   name: "Equipe NEXACT",
-  email: "admin@nexact.demo",
+  email: "admin@nexact.com.br",
   role: "Administrador",
   workspace: "NEXACT Operations",
 } as const;
@@ -51,10 +51,17 @@ export const adminNavigation: readonly AdminNavItem[] = [
     permission: "admin:read",
   },
   {
-    description: "Contas e sessões",
+    description: "Contas, sessões e NEXACT ID",
     href: "/admin/users",
     icon: "message",
     label: "Usuários",
+    permission: "admin:write",
+  },
+  {
+    description: "Empresas e workspaces",
+    href: "/admin/organizations",
+    icon: "layers",
+    label: "Organizações",
     permission: "admin:write",
   },
   {
@@ -65,18 +72,32 @@ export const adminNavigation: readonly AdminNavItem[] = [
     permission: "admin:write",
   },
   {
-    description: "Catálogo e versões",
+    description: "Catálogo, versões e produtos",
+    href: "/admin/products",
+    icon: "layers",
+    label: "Produtos",
+    permission: "apps:write",
+  },
+  {
+    description: "Catálogo legado e aplicativos",
     href: "/admin/apps",
     icon: "layers",
     label: "Aplicativos",
     permission: "apps:write",
   },
   {
-    description: "Ativação e histórico",
+    description: "Ativação, vigência e histórico",
     href: "/admin/licenses",
     icon: "check",
     label: "Licenças",
     permission: "licenses:write",
+  },
+  {
+    description: "Autorizações e máquinas",
+    href: "/admin/devices",
+    icon: "shield",
+    label: "Dispositivos",
+    permission: "licenses:read",
   },
   {
     description: "Preços e recursos",
@@ -173,46 +194,46 @@ export const adminNavigation: readonly AdminNavItem[] = [
 
 export const adminMetrics: readonly AdminMetric[] = [
   {
-    delta: "+12% esta semana",
+    delta: "via /api/admin/overview",
     icon: "message",
-    label: "Usuários ativos",
+    label: "Usuários cadastrados",
     tone: "brand",
-    value: "128",
+    value: "0",
   },
   {
-    delta: "24 novos",
+    delta: "ativos no banco central",
     icon: "spark",
-    label: "Novos cadastros",
+    label: "Usuários ativos",
     tone: "success",
-    value: "42",
+    value: "0",
   },
   {
-    delta: "93% saudáveis",
-    icon: "check",
-    label: "Licenças ativas",
-    tone: "success",
-    value: "86",
-  },
-  {
-    delta: "sandbox",
+    delta: "catálogo NEXACT",
     icon: "chart",
-    label: "Receita estimada",
+    label: "Produtos cadastrados",
     tone: "brand",
-    value: "R$ 12,4k",
+    value: "0",
   },
   {
-    delta: "+31 downloads",
+    delta: "por tipo e status",
+    icon: "check",
+    label: "Licenças",
+    tone: "success",
+    value: "0",
+  },
+  {
+    delta: "autorizados",
     icon: "bolt",
-    label: "Downloads",
+    label: "Dispositivos ativos",
     tone: "warning",
-    value: "349",
+    value: "0",
   },
   {
-    delta: "7 críticos",
+    delta: "triagem beta",
     icon: "refresh",
     label: "Feedbacks",
     tone: "danger",
-    value: "58",
+    value: "0",
   },
 ] as const;
 
@@ -221,13 +242,17 @@ export const adminModules: readonly AdminModule[] = adminNavigation
   .map((item) => ({
     actions: [
       "Pesquisar e filtrar registros",
-      "Criar, editar e arquivar",
-      "Auditar alterações críticas",
+      "Executar operações essenciais por API",
+      "Registrar alterações críticas em auditoria",
     ],
     description: item.description,
     href: item.href,
     icon: item.icon,
-    kpis: ["Dados reais via API", "RBAC preparado", "Histórico auditável"],
+    kpis: [
+      "Dados via APIs centrais",
+      "RBAC administrativo",
+      "Histórico auditável",
+    ],
     label: item.label,
     permission: item.permission,
     status:
@@ -239,54 +264,39 @@ export const adminModules: readonly AdminModule[] = adminNavigation
 export const adminRows: readonly AdminTableRow[] = [
   {
     id: "adm-001",
-    meta: "Fácil Life · disponível",
-    name: "Agenda Fácil",
-    owner: "Ecossistema Fácil",
+    meta: "NEXACT ID · autenticação",
+    name: "Usuários",
+    owner: "Platform Core",
     status: "Operacional",
   },
   {
     id: "adm-002",
-    meta: "Fácil Life · disponível",
-    name: "Rotina Fácil",
-    owner: "Ecossistema Fácil",
+    meta: "Licenças · validação server-side",
+    name: "Licenciamento",
+    owner: "Licensing Core",
     status: "Operacional",
   },
   {
     id: "adm-003",
-    meta: "Fácil Pro · disponível",
-    name: "Checklist Fácil",
-    owner: "Ecossistema Fácil",
+    meta: "Dispositivos · NexactCAD",
+    name: "Dispositivos",
+    owner: "Device Core",
     status: "Operacional",
   },
   {
     id: "adm-004",
-    meta: "Fácil Pro · preview",
-    name: "Inventário Fácil",
-    owner: "Ecossistema Fácil",
-    status: "Atenção",
-  },
-  {
-    id: "adm-005",
-    meta: "Sandbox · preparado",
-    name: "Pagamentos",
-    owner: "Financeiro",
-    status: "Preparado",
-  },
-  {
-    id: "adm-006",
-    meta: "IA · classificação",
-    name: "Feedback Intelligence",
-    owner: "AI Ops",
-    status: "Preparado",
+    meta: "Produtos · ecossistema",
+    name: "Produtos",
+    owner: "NEXACT Platform",
+    status: "Operacional",
   },
 ] as const;
 
 export const adminEvents = [
-  "LicenseActivated · Checklist Fácil · há 12 min",
-  "FeedbackCreated · Agenda Fácil · há 28 min",
-  "AppPreviewUpdated · Inventário Fácil · há 42 min",
-  "UserCreated · Cliente Beta · há 1 h",
-  "AppDownloaded · Checklist Fácil Web · há 2 h",
+  "AdminOverviewRequested · API administrativa",
+  "LicenseValidated · Licensing Core",
+  "DeviceRegistered · Device Core",
+  "UserAuthenticated · NEXACT ID",
 ] as const;
 
 export const adminPermissions = [

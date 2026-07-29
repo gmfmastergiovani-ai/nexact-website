@@ -124,12 +124,18 @@ describe("backend architecture", () => {
       encoding: "utf8",
     });
     const migration = readFileSync(
-      join(process.cwd(), "prisma/migrations/000002_device_management/migration.sql"),
+      join(
+        process.cwd(),
+        "prisma/migrations/000002_device_management/migration.sql",
+      ),
       { encoding: "utf8" },
     );
-    const docs = readFileSync(join(process.cwd(), "docs/DEVICE-MANAGEMENT.md"), {
-      encoding: "utf8",
-    });
+    const docs = readFileSync(
+      join(process.cwd(), "docs/DEVICE-MANAGEMENT.md"),
+      {
+        encoding: "utf8",
+      },
+    );
 
     expect(schema).toContain("appVersion   String?");
     expect(schema).toContain("deletedAt   DateTime?");
@@ -145,7 +151,10 @@ describe("backend architecture", () => {
       encoding: "utf8",
     });
     const migration = readFileSync(
-      join(process.cwd(), "prisma/migrations/000003_central_licensing/migration.sql"),
+      join(
+        process.cwd(),
+        "prisma/migrations/000003_central_licensing/migration.sql",
+      ),
       { encoding: "utf8" },
     );
     const docs = readFileSync(join(process.cwd(), "docs/LICENSING-SYSTEM.md"), {
@@ -161,5 +170,30 @@ describe("backend architecture", () => {
     expect(docs).toContain("/api/v1/licensing/validate");
     expect(docs).toContain("Assinatura de decisões");
     expect(docs).toContain("NexactCAD");
+  });
+
+  it("keeps the NEXACT Admin module aligned with P06", () => {
+    const adminData = readFileSync(join(process.cwd(), "src/data/admin.ts"), {
+      encoding: "utf8",
+    });
+    const overviewApi = readFileSync(
+      join(process.cwd(), "src/app/api/admin/overview/route.ts"),
+      { encoding: "utf8" },
+    );
+    const overviewService = readFileSync(
+      join(process.cwd(), "src/server/admin/admin-overview-service.ts"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(join(process.cwd(), "docs/NEXACT-ADMIN.md"), {
+      encoding: "utf8",
+    });
+
+    expect(adminData).toContain("/admin/organizations");
+    expect(adminData).toContain("/admin/products");
+    expect(adminData).toContain("/admin/devices");
+    expect(overviewApi).toContain("assertAdminUser");
+    expect(overviewService).toContain("adminOverviewService");
+    expect(docs).toContain("/api/admin/overview");
+    expect(docs).toContain("NEXACT ID");
   });
 });
