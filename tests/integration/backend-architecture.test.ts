@@ -118,4 +118,25 @@ describe("backend architecture", () => {
     expect(schema).toContain("enum AuthProvider");
     expect(migration).toContain('CREATE TYPE "AuthProvider"');
   });
+
+  it("keeps device management schema, migration and documentation aligned with P04", () => {
+    const schema = readFileSync(join(process.cwd(), "prisma/schema.prisma"), {
+      encoding: "utf8",
+    });
+    const migration = readFileSync(
+      join(process.cwd(), "prisma/migrations/000002_device_management/migration.sql"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(join(process.cwd(), "docs/DEVICE-MANAGEMENT.md"), {
+      encoding: "utf8",
+    });
+
+    expect(schema).toContain("appVersion   String?");
+    expect(schema).toContain("deletedAt   DateTime?");
+    expect(migration).toContain('ADD COLUMN "appVersion" TEXT');
+    expect(migration).toContain('ADD COLUMN "deletedAt" TIMESTAMP(3)');
+    expect(docs).toContain("/api/v1/devices");
+    expect(docs).toContain("/api/admin/devices");
+    expect(docs).toContain("NexactCAD");
+  });
 });

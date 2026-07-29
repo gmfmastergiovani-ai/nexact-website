@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import { prisma } from "@/server/database/prisma";
+import { deviceService } from "@/server/devices";
 import {
   createEmailVerificationTemplate,
   createPasswordResetTemplate,
@@ -270,7 +271,12 @@ export const nexactIdService = {
   async login(
     input: {
       device?: {
+        appId?: string;
+        appSlug?: string;
+        appVersion?: string;
         fingerprint?: string;
+        licenseId?: string;
+        metadata?: Record<string, unknown>;
         name?: string;
         platform?: "ANDROID" | "IOS" | "WEB" | "WINDOWS" | "MACOS" | "LINUX";
       };
@@ -293,25 +299,23 @@ export const nexactIdService = {
 
     let deviceId: string | undefined;
     if (input.device?.fingerprint) {
-      const device = await prisma.userDevice.upsert({
-        create: {
-          activationStatus: "ACTIVE",
-          activatedAt: new Date(),
+      const deviceRegistration = await deviceService.register(
+        {
+          appId: input.device.appId,
+          appSlug: input.device.appSlug,
+          appVersion: input.device.appVersion,
           fingerprint: input.device.fingerprint,
-          lastSeenAt: new Date(),
+          licenseId: input.device.licenseId,
+          metadata: input.device.metadata,
           name: input.device.name ?? "Dispositivo NEXACT",
           platform: input.device.platform ?? "WEB",
-          trustLevel: "UNKNOWN",
-          userId: user.id,
         },
-        update: {
-          lastSeenAt: new Date(),
-          name: input.device.name,
-          platform: input.device.platform,
-        },
-        where: { fingerprint: input.device.fingerprint },
-      });
-      deviceId = device.id;
+        user,
+        context,
+      );
+      if (!deviceRegistration.ok) return deviceRegistration;
+
+      deviceId = deviceRegistration.data.device.id;
     }
 
     await prisma.user.update({

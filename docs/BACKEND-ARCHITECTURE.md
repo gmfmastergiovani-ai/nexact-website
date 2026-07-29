@@ -1,5 +1,13 @@
 # NEXACT Backend Architecture
 
+## Atualização P04 — Gerenciamento de Dispositivos
+
+O módulo central de dispositivos foi implementado com APIs autenticadas,
+integração com NEXACT ID e consulta administrativa preparada para o NEXACT
+Admin.
+
+Documentação complementar: `docs/DEVICE-MANAGEMENT.md`.
+
 Esta documentação descreve a infraestrutura técnica preparada para a Plataforma NEXACT. A Sprint cria contratos, camadas e endpoints mock sem alterar páginas existentes e sem conectar banco, autenticação ou pagamentos reais.
 
 ## Objetivo

@@ -102,6 +102,10 @@ sequenceDiagram
 O cliente desktop deve armazenar tokens apenas em storage seguro do sistema
 operacional e nunca persistir a senha localmente.
 
+O payload `device` também registra/atualiza o dispositivo no módulo central de
+Gerenciamento de Dispositivos. A documentação completa está em
+`docs/DEVICE-MANAGEMENT.md`.
+
 ## Respostas
 
 Sucesso:

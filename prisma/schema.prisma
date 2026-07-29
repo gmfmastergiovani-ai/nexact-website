@@ -268,12 +268,14 @@ model UserDevice {
   name        String
   fingerprint String       @unique
   platform    Platform     @default(WEB)
+  appVersion   String?
   trustLevel  DeviceTrustLevel @default(UNKNOWN)
   activationStatus DeviceActivationStatus @default(PENDING)
   trusted     Boolean      @default(false)
   activatedAt DateTime?
   lastSeenAt  DateTime?
   revokedAt   DateTime?
+  deletedAt   DateTime?
   metadata    Json?
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
@@ -287,6 +289,8 @@ model UserDevice {
   @@index([licenseId])
   @@index([activationStatus])
   @@index([trustLevel])
+  @@index([platform])
+  @@index([deletedAt])
 }
 
 model UserSession {

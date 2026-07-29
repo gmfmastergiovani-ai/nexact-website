@@ -20,7 +20,12 @@ export const nexactIdRegisterSchema = z.object({
 export const nexactIdLoginSchema = z.object({
   device: z
     .object({
+      appId: z.string().min(1).optional(),
+      appSlug: z.string().min(1).max(120).optional(),
+      appVersion: z.string().min(1).max(80).optional(),
       fingerprint: z.string().min(8).max(180).optional(),
+      licenseId: z.string().min(1).optional(),
+      metadata: z.record(z.string(), z.unknown()).optional(),
       name: z.string().min(2).max(120).optional(),
       platform: z
         .enum(["ANDROID", "IOS", "WEB", "WINDOWS", "MACOS", "LINUX"])
