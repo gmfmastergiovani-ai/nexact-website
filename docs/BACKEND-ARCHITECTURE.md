@@ -216,3 +216,23 @@ npm run db:seed
 - Authenticated: `/api/v1/users`, `/api/v1/feedbacks`, `/api/v1/notifications`.
 - Admin: preparado para `/api/admin/*`.
 - Internal: preparado para `/api/internal/*`.
+
+## Atualização PMC-001.10 — início da Fase 2
+
+A arquitetura passa a considerar a Plataforma NEXACT como backend compartilhado para produtos do ecossistema. O primeiro consumidor previsto é o NexactCAD, sem acoplamento exclusivo a esse produto.
+
+Foram adicionados:
+
+- Registro lógico da Fase 2 em `src/modules/phase-2`.
+- Contratos de domínio para dispositivos, instaladores e atualizações.
+- Documentação específica em `docs/PHASE-2-ARCHITECTURE.md`.
+
+### Novos domínios preparados
+
+- `Device`: ativação, confiança, vínculo com usuário, empresa, licença e produto.
+- `InstallerPackage`: distribuição de instaladores por plataforma, canal, versão e checksum.
+- `ProductRelease`: releases, canais, rollout, changelog e compatibilidade.
+
+### Preservação obrigatória
+
+Esta preparação não altera páginas públicas, URLs, SEO, navegação, layouts ou funcionalidades existentes. A Fase 2 deve evoluir o backend de forma independente da experiência institucional.
