@@ -7,6 +7,14 @@ import { checkRateLimit } from "@/server/middleware/rate-limit";
 import { hasPermission } from "@/server/middleware/rbac";
 import { adminRoutePermissions } from "@/server/admin/admin-permissions";
 import { aiProvider } from "@/server/ai/provider";
+import {
+  createPlatformError,
+  createPlatformLog,
+  getPlatformModule,
+  platformConfig,
+  platformModuleManifest,
+  toKebabCase,
+} from "@/platform";
 
 describe("backend architecture", () => {
   it("exposes health status without requiring a database connection", () => {
@@ -54,5 +62,29 @@ describe("backend architecture", () => {
 
     expect(response.provider).toBe("mock");
     expect(response.content.length).toBeGreaterThan(20);
+  });
+
+  it("exposes the central platform infrastructure manifest", () => {
+    expect(platformConfig.appName).toBe("NEXACT Platform");
+    expect(platformConfig.primaryInitialConsumer).toBe("NexactCAD");
+    expect(platformModuleManifest.length).toBeGreaterThanOrEqual(10);
+    expect(getPlatformModule("identity")?.status).toBe("prepared");
+    expect(getPlatformModule("institutional")?.layer).toBe(
+      "institutional-site",
+    );
+  });
+
+  it("standardizes platform errors, logs and shared utilities", () => {
+    const error = createPlatformError(
+      "VALIDATION_ERROR",
+      "Campo obrigatório ausente.",
+      "tests",
+    );
+    const log = createPlatformLog("info", "platform", "Contrato validado.");
+
+    expect(error.code).toBe("VALIDATION_ERROR");
+    expect(error.severity).toBe("error");
+    expect(log.context).toBe("platform");
+    expect(toKebabCase("NEXACT ID Central")).toBe("nexact-id-central");
   });
 });

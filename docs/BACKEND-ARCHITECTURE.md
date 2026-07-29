@@ -236,3 +236,19 @@ Foram adicionados:
 ### Preservação obrigatória
 
 Esta preparação não altera páginas públicas, URLs, SEO, navegação, layouts ou funcionalidades existentes. A Fase 2 deve evoluir o backend de forma independente da experiência institucional.
+
+## Atualização P01 — infraestrutura central implantada
+
+A Plataforma NEXACT agora possui uma camada central em `src/platform`, responsável por contratos globais e independentes de UI.
+
+Essa camada centraliza:
+
+- Configuração da plataforma.
+- Manifesto de módulos.
+- Limites entre site institucional, plataforma, backend, APIs, serviços, administração e recursos compartilhados.
+- Contratos de erro.
+- Contratos de log.
+- Tipagens comuns.
+- Utilitários puros.
+
+Documentação complementar: `docs/PLATFORM-INFRASTRUCTURE.md`.
