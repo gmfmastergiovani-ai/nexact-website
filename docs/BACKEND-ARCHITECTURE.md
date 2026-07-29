@@ -322,3 +322,20 @@ Estrutura adicionada:
 - rate limit básico no proxy para proteção contra abuso.
 
 As APIs centrais passam a ser o canal oficial para NexactCAD, NEXACT Admin, Website institucional e futuros produtos, preservando a regra de que nenhum aplicativo deve acessar diretamente o banco central.
+
+## P08 — Distribuição e Atualizações
+
+A Sprint P08 adicionou a infraestrutura oficial de distribuição de instaladores e gerenciamento de atualizações.
+
+Estrutura criada:
+
+- serviço `distributionService`;
+- catálogo em `GET /api/v1/distribution`;
+- releases em `GET /api/v1/distribution/releases`;
+- instaladores em `GET /api/v1/distribution/installers`;
+- verificação de atualização em `POST /api/v1/updates/check`;
+- rota administrativa protegida `GET /api/admin/downloads`;
+- manifesto de atualização assinado com HMAC-SHA256;
+- documentação em `docs/DISTRIBUTION-UPDATES.md`.
+
+A infraestrutura suporta múltiplos produtos, plataformas, arquiteturas e canais, com fallback seguro quando o banco central ainda não possui releases publicadas.

@@ -27,6 +27,8 @@ https://www.nexact.com.br/api/v1
 - Licenciamento: `/api/v1/licensing/*`
 - Dispositivos: `/api/v1/devices`
 - Downloads: `/api/v1/downloads`
+- Distribuição: `/api/v1/distribution`
+- Atualizações: `/api/v1/updates/check`
 - Feedback: `/api/v1/feedback`
 - Configurações: `/api/v1/configurations`
 - Auditoria: `/api/v1/audit`
@@ -37,6 +39,17 @@ Aliases de compatibilidade preservados:
 - `/api/v1/companies`
 - `/api/v1/feedbacks`
 - `/api/v1/settings`
+
+## Distribuição e atualizações
+
+Endpoints oficiais:
+
+- `GET /api/v1/distribution`
+- `GET /api/v1/distribution/releases`
+- `GET /api/v1/distribution/installers`
+- `POST /api/v1/updates/check`
+
+Esses endpoints centralizam instaladores, canais, plataformas, versões, release notes e manifestos assinados. Eles são a base para o NexactCAD e futuros produtos validarem atualizações sem acessar banco, storage ou CDN diretamente.
 
 ## Envelope padrão de sucesso
 

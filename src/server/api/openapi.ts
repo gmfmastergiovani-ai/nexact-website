@@ -92,6 +92,42 @@ export const platformOpenApiDocument = {
         tags: ["Devices"],
       },
     },
+    "/api/v1/distribution": {
+      get: {
+        parameters: [
+          { in: "query", name: "product", schema: { type: "string" } },
+          {
+            in: "query",
+            name: "platform",
+            schema: {
+              enum: ["windows", "macos", "linux", "android", "ios", "web"],
+            },
+          },
+          {
+            in: "query",
+            name: "channel",
+            schema: { enum: ["stable", "beta", "preview", "development"] },
+          },
+        ],
+        responses: { "200": jsonResponse },
+        summary: "Catálogo oficial de distribuição de software.",
+        tags: ["downloads"],
+      },
+    },
+    "/api/v1/distribution/installers": {
+      get: {
+        responses: { "200": jsonResponse },
+        summary: "Lista instaladores disponíveis ou preparados.",
+        tags: ["downloads"],
+      },
+    },
+    "/api/v1/distribution/releases": {
+      get: {
+        responses: { "200": jsonResponse },
+        summary: "Lista releases, canais e release notes.",
+        tags: ["downloads"],
+      },
+    },
     "/api/v1/licensing/validate": {
       post: {
         responses: {
@@ -102,6 +138,42 @@ export const platformOpenApiDocument = {
         security: [{ bearerAuth: [] }],
         summary: "Valida acesso/licença de um produto.",
         tags: ["Licensing"],
+      },
+    },
+    "/api/v1/updates/check": {
+      post: {
+        requestBody: {
+          content: {
+            "application/json": {
+              schema: {
+                properties: {
+                  channel: {
+                    enum: ["stable", "beta", "preview", "development"],
+                  },
+                  currentVersion: { example: "0.1.0", type: "string" },
+                  platform: {
+                    enum: [
+                      "windows",
+                      "macos",
+                      "linux",
+                      "android",
+                      "ios",
+                      "web",
+                    ],
+                  },
+                  product: { example: "nexactcad", type: "string" },
+                },
+                required: ["product"],
+                type: "object",
+              },
+            },
+          },
+          required: true,
+        },
+        responses: { "200": jsonResponse, "400": errorResponse },
+        summary:
+          "Verifica atualização disponível e retorna manifesto assinado.",
+        tags: ["updates"],
       },
     },
     "/api/v1/nexact-id/login": {

@@ -240,4 +240,37 @@ describe("backend architecture", () => {
     expect(docs).toContain("https://www.nexact.com.br/api/v1");
     expect(docs).toContain("Nenhum produto deve acessar diretamente o banco");
   });
+
+  it("keeps distribution and updates infrastructure aligned with P08", () => {
+    const service = readFileSync(
+      join(process.cwd(), "src/server/distribution/distribution-service.ts"),
+      { encoding: "utf8" },
+    );
+    const updatesRoute = readFileSync(
+      join(process.cwd(), "src/app/api/v1/updates/check/route.ts"),
+      { encoding: "utf8" },
+    );
+    const distributionRoute = readFileSync(
+      join(process.cwd(), "src/app/api/v1/distribution/route.ts"),
+      { encoding: "utf8" },
+    );
+    const adminDownloadsRoute = readFileSync(
+      join(process.cwd(), "src/app/api/admin/downloads/route.ts"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(
+      join(process.cwd(), "docs/DISTRIBUTION-UPDATES.md"),
+      { encoding: "utf8" },
+    );
+
+    expect(service).toContain("HMAC-SHA256");
+    expect(service).toContain("NexactCAD");
+    expect(service).toContain("stable");
+    expect(service).toContain("development");
+    expect(updatesRoute).toContain("updateCheckSchema");
+    expect(distributionRoute).toContain("distributionService.getCatalog");
+    expect(adminDownloadsRoute).toContain("assertAdminUser");
+    expect(docs).toContain("/api/v1/updates/check");
+    expect(docs).toContain("UPDATE_SIGNING_SECRET");
+  });
 });

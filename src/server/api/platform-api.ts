@@ -76,10 +76,22 @@ export const centralApiModules: readonly PlatformApiModule[] = [
   },
   {
     description: "Instaladores, releases e distribuição de arquivos.",
-    endpoints: ["/api/v1/downloads"],
+    endpoints: [
+      "/api/v1/downloads",
+      "/api/v1/distribution",
+      "/api/v1/distribution/releases",
+      "/api/v1/distribution/installers",
+    ],
     key: "downloads",
     owner: "Platform Core",
-    status: "prepared",
+    status: "operational",
+  },
+  {
+    description: "Verificação de versões, canais e manifestos assinados.",
+    endpoints: ["/api/v1/updates/check"],
+    key: "updates",
+    owner: "Platform Core",
+    status: "operational",
   },
   {
     description: "Feedbacks beta, comentários e triagem.",
