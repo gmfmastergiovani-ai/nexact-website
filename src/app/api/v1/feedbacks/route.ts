@@ -1,24 +1,53 @@
 import type { NextRequest } from "next/server";
 
-import { apiFromServiceResult, apiOk } from "@/server/api/http";
+import { apiFromServiceResult } from "@/server/api/http";
 import { parseJsonBody } from "@/server/api/request";
+import {
+  parseApiListQuery,
+  platformApiFromServiceResult,
+  platformApiListMeta,
+  platformApiOk,
+} from "@/server/api/platform-api";
 import { isDatabaseConfigured, prisma } from "@/server/database/prisma";
 import { services } from "@/server/services/platform-services";
 import { serviceError } from "@/server/services/service-result";
 import { feedbackSchema } from "@/server/validation/schemas";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const query = parseApiListQuery(request);
+
   if (isDatabaseConfigured()) {
     const feedbacks = await prisma.feedback.findMany({
       include: { app: true, attachments: true, comments: true },
+      take: query.limit,
+      skip: (query.page - 1) * query.limit,
       orderBy: { createdAt: "desc" },
-      where: { deletedAt: null },
+      where: {
+        deletedAt: null,
+        title: query.search
+          ? { contains: query.search, mode: "insensitive" }
+          : undefined,
+      },
+    });
+    const total = await prisma.feedback.count({
+      where: {
+        deletedAt: null,
+        title: query.search
+          ? { contains: query.search, mode: "insensitive" }
+          : undefined,
+      },
     });
 
-    return apiOk(feedbacks);
+    return platformApiOk(feedbacks, {
+      meta: platformApiListMeta(query, total),
+      request,
+    });
   }
 
-  return apiFromServiceResult(await services.feedbacks.list());
+  return platformApiFromServiceResult(await services.feedbacks.list(), {
+    meta: platformApiListMeta(query),
+    request,
+  });
 }
 
 export async function POST(request: NextRequest) {
@@ -64,5 +93,11 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  return apiOk(feedback, { status: 201 });
+  return platformApiOk(feedback, {
+    meta: {
+      module: "feedback",
+    },
+    request,
+    status: 201,
+  });
 }

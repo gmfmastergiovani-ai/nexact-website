@@ -1,6 +1,17 @@
-import { apiFromServiceResult } from "@/server/api/http";
+import type { NextRequest } from "next/server";
+
+import {
+  parseApiListQuery,
+  platformApiFromServiceResult,
+  platformApiListMeta,
+} from "@/server/api/platform-api";
 import { services } from "@/server/services/platform-services";
 
-export async function GET() {
-  return apiFromServiceResult(await services.companies.list());
+export async function GET(request: NextRequest) {
+  const query = parseApiListQuery(request);
+
+  return platformApiFromServiceResult(await services.companies.list(), {
+    meta: platformApiListMeta(query),
+    request,
+  });
 }

@@ -196,4 +196,48 @@ describe("backend architecture", () => {
     expect(docs).toContain("/api/admin/overview");
     expect(docs).toContain("NEXACT ID");
   });
+
+  it("keeps central platform APIs aligned with P07", () => {
+    const contracts = readFileSync(
+      join(process.cwd(), "src/server/api/platform-api.ts"),
+      { encoding: "utf8" },
+    );
+    const openApi = readFileSync(
+      join(process.cwd(), "src/server/api/openapi.ts"),
+      { encoding: "utf8" },
+    );
+    const manifestRoute = readFileSync(
+      join(process.cwd(), "src/app/api/v1/route.ts"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(join(process.cwd(), "docs/CENTRAL-APIS.md"), {
+      encoding: "utf8",
+    });
+    const proxy = readFileSync(join(process.cwd(), "src/proxy.ts"), {
+      encoding: "utf8",
+    });
+
+    for (const apiModule of [
+      "authentication",
+      "users",
+      "organizations",
+      "products",
+      "licensing",
+      "devices",
+      "downloads",
+      "feedback",
+      "configurations",
+      "audit",
+    ]) {
+      expect(contracts).toContain(apiModule);
+    }
+
+    expect(openApi).toContain("openapi");
+    expect(openApi).toContain("/api/v1/openapi.json");
+    expect(manifestRoute).toContain("centralApiModules");
+    expect(proxy).toContain("API_CORS_ORIGIN");
+    expect(proxy).toContain("RATE_LIMITED");
+    expect(docs).toContain("https://www.nexact.com.br/api/v1");
+    expect(docs).toContain("Nenhum produto deve acessar diretamente o banco");
+  });
 });

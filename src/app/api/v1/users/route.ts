@@ -1,15 +1,25 @@
 import type { NextRequest } from "next/server";
 
-import { apiFromServiceResult, apiOk } from "@/server/api/http";
+import { apiFromServiceResult } from "@/server/api/http";
 import { parseJsonBody } from "@/server/api/request";
+import {
+  parseApiListQuery,
+  platformApiFromServiceResult,
+  platformApiListMeta,
+  platformApiOk,
+} from "@/server/api/platform-api";
 import { isDatabaseConfigured, prisma } from "@/server/database/prisma";
 import { services } from "@/server/services/platform-services";
 import { serviceError } from "@/server/services/service-result";
 import { registerSchema } from "@/server/validation/schemas";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const query = parseApiListQuery(request);
+
   if (isDatabaseConfigured()) {
     const users = await prisma.user.findMany({
+      take: query.limit,
+      skip: (query.page - 1) * query.limit,
       orderBy: { createdAt: "desc" },
       select: {
         companyId: true,
@@ -21,13 +31,32 @@ export async function GET() {
         status: true,
         updatedAt: true,
       },
-      where: { deletedAt: null },
+      where: {
+        deletedAt: null,
+        email: query.search
+          ? { contains: query.search, mode: "insensitive" }
+          : undefined,
+      },
+    });
+    const total = await prisma.user.count({
+      where: {
+        deletedAt: null,
+        email: query.search
+          ? { contains: query.search, mode: "insensitive" }
+          : undefined,
+      },
     });
 
-    return apiOk(users);
+    return platformApiOk(users, {
+      meta: platformApiListMeta(query, total),
+      request,
+    });
   }
 
-  return apiFromServiceResult(await services.users.list());
+  return platformApiFromServiceResult(await services.users.list(), {
+    meta: platformApiListMeta(query),
+    request,
+  });
 }
 
 export async function POST(request: NextRequest) {
@@ -71,5 +100,11 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  return apiOk(user, { status: 201 });
+  return platformApiOk(user, {
+    meta: {
+      module: "users",
+    },
+    request,
+    status: 201,
+  });
 }

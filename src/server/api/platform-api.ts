@@ -1,0 +1,205 @@
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
+
+import type { ServiceResult } from "@/server/services/service-result";
+
+export const platformApiVersion = "v1";
+
+export type PlatformApiModule = {
+  description: string;
+  endpoints: readonly string[];
+  key: string;
+  owner: "NEXACT Admin" | "NEXACT ID" | "Platform Core";
+  status: "operational" | "prepared";
+};
+
+export type ApiListQuery = {
+  filters: Record<string, string>;
+  limit: number;
+  order: "asc" | "desc";
+  page: number;
+  search: string | null;
+  sort: string | null;
+};
+
+export const centralApiModules: readonly PlatformApiModule[] = [
+  {
+    description: "Cadastro, login, sessões, refresh token e recuperação.",
+    endpoints: [
+      "/api/v1/nexact-id",
+      "/api/v1/nexact-id/register",
+      "/api/v1/nexact-id/login",
+      "/api/v1/nexact-id/session/refresh",
+    ],
+    key: "authentication",
+    owner: "NEXACT ID",
+    status: "operational",
+  },
+  {
+    description: "Contas, perfis e preferências do ecossistema.",
+    endpoints: ["/api/v1/users", "/api/v1/users/{id}"],
+    key: "users",
+    owner: "Platform Core",
+    status: "operational",
+  },
+  {
+    description: "Organizações, empresas e workspaces.",
+    endpoints: ["/api/v1/organizations", "/api/v1/companies"],
+    key: "organizations",
+    owner: "Platform Core",
+    status: "operational",
+  },
+  {
+    description: "Produtos, aplicativos e catálogo oficial.",
+    endpoints: ["/api/v1/products", "/api/v1/apps"],
+    key: "products",
+    owner: "Platform Core",
+    status: "operational",
+  },
+  {
+    description: "Planos, licenças, validação e limites de uso.",
+    endpoints: [
+      "/api/v1/licensing/licenses",
+      "/api/v1/licensing/validate",
+      "/api/v1/licenses",
+    ],
+    key: "licensing",
+    owner: "Platform Core",
+    status: "operational",
+  },
+  {
+    description: "Registro, consulta e revogação de dispositivos.",
+    endpoints: ["/api/v1/devices", "/api/v1/devices/{id}"],
+    key: "devices",
+    owner: "Platform Core",
+    status: "operational",
+  },
+  {
+    description: "Instaladores, releases e distribuição de arquivos.",
+    endpoints: ["/api/v1/downloads"],
+    key: "downloads",
+    owner: "Platform Core",
+    status: "prepared",
+  },
+  {
+    description: "Feedbacks beta, comentários e triagem.",
+    endpoints: ["/api/v1/feedback", "/api/v1/feedbacks"],
+    key: "feedback",
+    owner: "Platform Core",
+    status: "operational",
+  },
+  {
+    description: "Feature flags, preferências e parâmetros globais.",
+    endpoints: ["/api/v1/configurations", "/api/v1/settings"],
+    key: "configurations",
+    owner: "Platform Core",
+    status: "prepared",
+  },
+  {
+    description: "Eventos críticos e rastreabilidade administrativa.",
+    endpoints: ["/api/v1/audit", "/api/admin/overview"],
+    key: "audit",
+    owner: "NEXACT Admin",
+    status: "prepared",
+  },
+] as const;
+
+export const parseApiListQuery = (request: NextRequest): ApiListQuery => {
+  const searchParams = request.nextUrl.searchParams;
+  const page = Math.max(Number(searchParams.get("page") ?? 1), 1);
+  const limit = Math.min(
+    Math.max(Number(searchParams.get("limit") ?? 50), 1),
+    100,
+  );
+  const filters: Record<string, string> = {};
+
+  searchParams.forEach((value, key) => {
+    if (key.startsWith("filter[")) {
+      filters[key.replace(/^filter\[(.+)\]$/, "$1")] = value;
+    }
+  });
+
+  return {
+    filters,
+    limit,
+    order: searchParams.get("order") === "asc" ? "asc" : "desc",
+    page,
+    search: searchParams.get("q") || searchParams.get("search"),
+    sort: searchParams.get("sort"),
+  };
+};
+
+export const platformApiMeta = (
+  request?: NextRequest,
+  meta: Record<string, unknown> = {},
+) => ({
+  apiVersion: platformApiVersion,
+  generatedAt: new Date().toISOString(),
+  requestId:
+    request?.headers.get("x-request-id") ??
+    request?.headers.get("x-vercel-id") ??
+    crypto.randomUUID(),
+  ...meta,
+});
+
+export const platformApiOk = <T>(
+  data: T,
+  init?: ResponseInit & {
+    meta?: Record<string, unknown>;
+    request?: NextRequest;
+  },
+) => {
+  const { meta, request, ...responseInit } = init ?? {};
+
+  return NextResponse.json(
+    {
+      data,
+      meta: platformApiMeta(request, meta),
+      ok: true,
+    },
+    responseInit,
+  );
+};
+
+export const platformApiFromServiceResult = <T>(
+  result: ServiceResult<T>,
+  init?: ResponseInit & {
+    meta?: Record<string, unknown>;
+    request?: NextRequest;
+  },
+) => {
+  if (result.ok) return platformApiOk(result.data, init);
+
+  const statusByCode = {
+    CONFLICT: 409,
+    FORBIDDEN: 403,
+    INTERNAL_ERROR: 500,
+    NOT_FOUND: 404,
+    RATE_LIMITED: 429,
+    UNAUTHORIZED: 401,
+    VALIDATION_ERROR: 400,
+  } satisfies Record<typeof result.error.code, number>;
+
+  const { meta, request, ...responseInit } = init ?? {};
+
+  return NextResponse.json(
+    {
+      error: result.error,
+      meta: platformApiMeta(request, meta),
+      ok: false,
+    },
+    { ...responseInit, status: statusByCode[result.error.code] },
+  );
+};
+
+export const platformApiListMeta = (
+  query: ApiListQuery,
+  total?: number | null,
+) => ({
+  pagination: {
+    limit: query.limit,
+    page: query.page,
+    total: total ?? null,
+  },
+  query,
+});

@@ -305,3 +305,20 @@ Estrutura preparada:
 - fallback seguro quando o banco central ainda não está configurado no ambiente.
 
 As operações administrativas devem evoluir sempre por APIs da Plataforma e serviços server-side, evitando dependência de acesso direto ao banco pela interface.
+
+## P07 — APIs Centrais
+
+A Sprint P07 consolidou a camada oficial e versionada de APIs da Plataforma NEXACT.
+
+Estrutura adicionada:
+
+- manifesto em `GET /api/v1`;
+- documentação OpenAPI em `GET /api/v1/openapi.json`;
+- contratos padronizados de resposta com `ok`, `data`, `error` e `meta`;
+- metadados com versão, data de geração e `requestId`;
+- parser centralizado de paginação, filtros, busca e ordenação;
+- aliases oficiais para Organizações, Produtos, Configurações e Feedback;
+- CORS configurável e resposta `OPTIONS`;
+- rate limit básico no proxy para proteção contra abuso.
+
+As APIs centrais passam a ser o canal oficial para NexactCAD, NEXACT Admin, Website institucional e futuros produtos, preservando a regra de que nenhum aplicativo deve acessar diretamente o banco central.

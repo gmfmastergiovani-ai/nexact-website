@@ -1,0 +1,132 @@
+# P07 — APIs Centrais da Plataforma NEXACT
+
+As APIs centrais são o meio oficial de comunicação entre os produtos do ecossistema NEXACT e os serviços da plataforma.
+
+Nenhum produto deve acessar diretamente o banco de dados central. NexactCAD, NEXACT Admin, Website institucional e futuros aplicativos devem utilizar exclusivamente endpoints versionados.
+
+## Base URL
+
+Produção:
+
+```txt
+https://www.nexact.com.br/api/v1
+```
+
+## Descoberta e documentação
+
+- Manifesto versionado: `GET /api/v1`
+- OpenAPI: `GET /api/v1/openapi.json`
+- Health check: `GET /api/health`
+
+## Módulos oficiais
+
+- Autenticação: `/api/v1/nexact-id/*`
+- Usuários: `/api/v1/users`
+- Organizações: `/api/v1/organizations`
+- Produtos: `/api/v1/products`
+- Licenciamento: `/api/v1/licensing/*`
+- Dispositivos: `/api/v1/devices`
+- Downloads: `/api/v1/downloads`
+- Feedback: `/api/v1/feedback`
+- Configurações: `/api/v1/configurations`
+- Auditoria: `/api/v1/audit`
+
+Aliases de compatibilidade preservados:
+
+- `/api/v1/apps`
+- `/api/v1/companies`
+- `/api/v1/feedbacks`
+- `/api/v1/settings`
+
+## Envelope padrão de sucesso
+
+```json
+{
+  "ok": true,
+  "data": {},
+  "meta": {
+    "apiVersion": "v1",
+    "generatedAt": "2026-07-29T00:00:00.000Z",
+    "requestId": "request-id"
+  }
+}
+```
+
+## Envelope padrão de erro
+
+```json
+{
+  "ok": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Dados inválidos."
+  },
+  "meta": {
+    "apiVersion": "v1",
+    "generatedAt": "2026-07-29T00:00:00.000Z",
+    "requestId": "request-id"
+  }
+}
+```
+
+## Paginação, filtros e ordenação
+
+Parâmetros suportados:
+
+- `page`: página atual, começando em `1`;
+- `limit`: limite por página, máximo `100`;
+- `q` ou `search`: busca textual;
+- `sort`: campo de ordenação;
+- `order`: `asc` ou `desc`;
+- `filter[campo]`: filtros preparados para expansão futura.
+
+Exemplo:
+
+```txt
+GET /api/v1/products?page=1&limit=20&q=facil&sort=name&order=asc
+```
+
+## Segurança
+
+As APIs centrais foram preparadas com:
+
+- JWT via `Authorization: Bearer <token>`;
+- refresh token no NEXACT ID;
+- autorização baseada em perfis;
+- rate limit por origem;
+- CORS configurável por variável `API_CORS_ORIGIN`;
+- validação server-side;
+- logs e auditoria preparados;
+- erros padronizados.
+
+APIs administrativas em `/api/admin/*` exigem token e perfil administrativo.
+
+## Integrações
+
+As APIs centrais integram:
+
+- Banco de Dados Central via Prisma;
+- NEXACT ID;
+- Sistema de Licenciamento;
+- Gerenciamento de Dispositivos;
+- NEXACT Admin;
+- Website institucional.
+
+## Regras para produtos NEXACT
+
+- Não acessar Prisma, Supabase ou PostgreSQL diretamente a partir de aplicativos.
+- Sempre consumir `/api/v1`.
+- Sempre enviar `Authorization` quando o endpoint exigir sessão.
+- Sempre tratar `ok: false` e códigos HTTP.
+- Nunca duplicar regra crítica no cliente.
+- Usar `/api/v1/openapi.json` como fonte para geração futura de SDK.
+
+## Evolução futura
+
+- Swagger UI visual.
+- SDK oficial TypeScript.
+- SDK desktop para NexactCAD.
+- Webhooks.
+- API keys por produto.
+- Escopos OAuth.
+- Versionamento `v2` quando houver breaking changes.
