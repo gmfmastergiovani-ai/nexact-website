@@ -26,7 +26,8 @@ enum AppStatus {
   AVAILABLE
   BETA
   COMING_SOON
-  DEPRECATED
+  PREVIEW
+  PLANNED
 }
 
 enum Platform {
@@ -69,6 +70,61 @@ enum NotificationChannel {
   PUSH
 }
 
+enum AuthProvider {
+  NEXACT_ID
+  SUPABASE
+  GOOGLE
+  MICROSOFT
+  GITHUB
+  APPLE
+  MAGIC_LINK
+}
+
+enum TokenPurpose {
+  ACCESS
+  REFRESH
+  PASSWORD_RESET
+  EMAIL_CONFIRMATION
+  DEVICE_ACTIVATION
+  TWO_FACTOR
+}
+
+enum DeviceTrustLevel {
+  UNKNOWN
+  TRUSTED
+  BLOCKED
+}
+
+enum DeviceActivationStatus {
+  PENDING
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum ReleaseChannel {
+  STABLE
+  BETA
+  PREVIEW
+  INTERNAL
+}
+
+enum ReleaseStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  PAUSED
+  ARCHIVED
+}
+
+enum InstallerStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  BLOCKED
+  ARCHIVED
+}
+
 model Company {
   id            String         @id @default(cuid())
   name          String
@@ -83,6 +139,7 @@ model Company {
   licenses      License[]
   subscriptions Subscription[]
   auditLogs     AuditLog[]
+  settings      OrganizationSetting[]
 
   @@index([status])
   @@index([deletedAt])
@@ -90,9 +147,11 @@ model Company {
 
 model User {
   id             String         @id @default(cuid())
-  supabaseAuthId String         @unique
+  nexactId       String         @unique
+  supabaseAuthId String?        @unique
   companyId      String?
   email          String         @unique
+  passwordHash   String?
   fullName       String
   avatarUrl      String?
   role           UserRole       @default(CLIENT)
@@ -104,6 +163,9 @@ model User {
   updatedAt      DateTime       @updatedAt
   deletedAt      DateTime?
   company        Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  identity       NexactIdentity?
+  authAccounts   AuthAccount[]
+  authTokens     AuthToken[]
   profile        UserProfile?
   preferences    UserPreference?
   devices        UserDevice[]
@@ -116,6 +178,60 @@ model User {
   @@index([role])
   @@index([status])
   @@index([deletedAt])
+}
+
+model NexactIdentity {
+  id           String       @id @default(cuid())
+  userId       String       @unique
+  publicId     String       @unique
+  displayName  String
+  primaryEmail String       @unique
+  status       EntityStatus @default(ACTIVE)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  deletedAt    DateTime?
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model AuthAccount {
+  id                 String       @id @default(cuid())
+  userId             String
+  provider           AuthProvider
+  providerAccountId  String
+  accessTokenHash    String?
+  refreshTokenHash   String?
+  accessTokenExpires DateTime?
+  status             EntityStatus @default(ACTIVE)
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  deletedAt          DateTime?
+  user               User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@index([provider])
+  @@index([status])
+}
+
+model AuthToken {
+  id        String       @id @default(cuid())
+  userId    String?
+  purpose   TokenPurpose
+  tokenHash String       @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+  metadata  Json?
+  createdAt DateTime     @default(now())
+  user      User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([purpose])
+  @@index([expiresAt])
+  @@index([revokedAt])
 }
 
 model UserProfile {
@@ -147,17 +263,30 @@ model UserPreference {
 model UserDevice {
   id          String       @id @default(cuid())
   userId      String
+  appId       String?
+  licenseId   String?
   name        String
   fingerprint String       @unique
+  platform    Platform     @default(WEB)
+  trustLevel  DeviceTrustLevel @default(UNKNOWN)
+  activationStatus DeviceActivationStatus @default(PENDING)
   trusted     Boolean      @default(false)
+  activatedAt DateTime?
   lastSeenAt  DateTime?
   revokedAt   DateTime?
+  metadata    Json?
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
   user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  app         App?         @relation(fields: [appId], references: [id], onDelete: SetNull)
+  license     License?     @relation(fields: [licenseId], references: [id], onDelete: SetNull)
   sessions    UserSession[]
 
   @@index([userId])
+  @@index([appId])
+  @@index([licenseId])
+  @@index([activationStatus])
+  @@index([trustLevel])
 }
 
 model UserSession {
@@ -199,6 +328,9 @@ model App {
   deletedAt          DateTime?
   licenses           License[]
   downloads          Download[]
+  installers         InstallerPackage[]
+  releases           ProductRelease[]
+  devices            UserDevice[]
   feedbacks          Feedback[]
   documentation      DocumentationArticle[]
 
@@ -246,6 +378,7 @@ model License {
   company     Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
   app         App           @relation(fields: [appId], references: [id], onDelete: Cascade)
   plan        Plan          @relation(fields: [planId], references: [id], onDelete: Restrict)
+  devices     UserDevice[]
   history     LicenseHistory[]
 
   @@index([companyId])
@@ -352,6 +485,65 @@ model Download {
   @@index([appId])
   @@index([platform])
   @@index([status])
+  @@index([deletedAt])
+}
+
+model InstallerPackage {
+  id                      String          @id @default(cuid())
+  appId                   String
+  releaseId               String?
+  platform                Platform
+  channel                 ReleaseChannel  @default(STABLE)
+  version                 String
+  fileName                String
+  storageKey              String?
+  checksum                String?
+  sizeBytes               Int?
+  minimumSupportedVersion String?
+  status                  InstallerStatus @default(DRAFT)
+  requiresLicense         Boolean         @default(true)
+  publishedAt             DateTime?
+  expiresAt               DateTime?
+  createdAt               DateTime        @default(now())
+  updatedAt               DateTime        @updatedAt
+  deletedAt               DateTime?
+  app                     App             @relation(fields: [appId], references: [id], onDelete: Cascade)
+  release                 ProductRelease? @relation(fields: [releaseId], references: [id], onDelete: SetNull)
+
+  @@unique([appId, platform, channel, version, fileName])
+  @@index([appId])
+  @@index([releaseId])
+  @@index([platform])
+  @@index([channel])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model ProductRelease {
+  id                   String             @id @default(cuid())
+  appId                String
+  version              String
+  channel              ReleaseChannel     @default(STABLE)
+  status               ReleaseStatus      @default(DRAFT)
+  title                String
+  releaseNotes         String?
+  changelog            String[]
+  minimumClientVersion String?
+  rolloutPercentage    Int                @default(0)
+  breakingChange       Boolean            @default(false)
+  publishedAt          DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  deletedAt            DateTime?
+  app                  App                @relation(fields: [appId], references: [id], onDelete: Cascade)
+  installers           InstallerPackage[]
+
+  @@unique([appId, channel, version])
+  @@index([appId])
+  @@index([channel])
+  @@index([status])
+  @@index([publishedAt])
+  @@index([deletedAt])
 }
 
 model DocumentationCategory {
@@ -477,4 +669,19 @@ model Setting {
 
   @@unique([scope, scopeId, key])
   @@index([scope])
+}
+
+model OrganizationSetting {
+  id        String   @id @default(cuid())
+  companyId String
+  key       String
+  value     Json
+  encrypted Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, key])
+  @@index([companyId])
+  @@index([encrypted])
 }

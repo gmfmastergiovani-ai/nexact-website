@@ -56,6 +56,7 @@ export async function POST(request: NextRequest) {
     data: {
       email: parsed.data.email,
       fullName: parsed.data.fullName,
+      nexactId: `nxt_${crypto.randomUUID()}`,
       preferences: { create: {} },
       profile: { create: {} },
       supabaseAuthId: `pending-${crypto.randomUUID()}`,

@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { authProviders } from "@/server/auth/auth-architecture";
@@ -86,5 +89,33 @@ describe("backend architecture", () => {
     expect(error.severity).toBe("error");
     expect(log.context).toBe("platform");
     expect(toKebabCase("NEXACT ID Central")).toBe("nexact-id-central");
+  });
+
+  it("keeps the central database schema and baseline migration aligned with P02 domains", () => {
+    const schema = readFileSync(join(process.cwd(), "prisma/schema.prisma"), {
+      encoding: "utf8",
+    });
+    const migration = readFileSync(
+      join(process.cwd(), "prisma/migrations/000001_init/migration.sql"),
+      { encoding: "utf8" },
+    );
+
+    for (const model of [
+      "NexactIdentity",
+      "AuthAccount",
+      "AuthToken",
+      "Company",
+      "UserDevice",
+      "InstallerPackage",
+      "ProductRelease",
+      "AuditLog",
+      "OrganizationSetting",
+    ]) {
+      expect(schema).toContain(`model ${model}`);
+      expect(migration).toContain(`CREATE TABLE "${model}"`);
+    }
+
+    expect(schema).toContain("enum AuthProvider");
+    expect(migration).toContain('CREATE TYPE "AuthProvider"');
   });
 });

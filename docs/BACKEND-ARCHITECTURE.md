@@ -252,3 +252,24 @@ Essa camada centraliza:
 - Utilitários puros.
 
 Documentação complementar: `docs/PLATFORM-INFRASTRUCTURE.md`.
+
+## Atualização P02 — Banco de Dados Central
+
+A modelagem Prisma foi consolidada como Banco de Dados Central da Plataforma NEXACT.
+
+Foram adicionados e/ou consolidados domínios para:
+
+- NEXACT ID.
+- Contas de autenticação.
+- Tokens seguros.
+- Organizações.
+- Produtos.
+- Licenças e assinaturas.
+- Dispositivos.
+- Downloads e instaladores.
+- Releases e atualizações.
+- Feedback.
+- Auditoria, logs e eventos.
+- Configurações globais e organizacionais.
+
+Documentação complementar: `docs/DATABASE-CENTRAL.md`.
