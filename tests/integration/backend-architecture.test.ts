@@ -139,4 +139,27 @@ describe("backend architecture", () => {
     expect(docs).toContain("/api/admin/devices");
     expect(docs).toContain("NexactCAD");
   });
+
+  it("keeps central licensing schema, migration and documentation aligned with P05", () => {
+    const schema = readFileSync(join(process.cwd(), "prisma/schema.prisma"), {
+      encoding: "utf8",
+    });
+    const migration = readFileSync(
+      join(process.cwd(), "prisma/migrations/000003_central_licensing/migration.sql"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(join(process.cwd(), "docs/LICENSING-SYSTEM.md"), {
+      encoding: "utf8",
+    });
+
+    expect(schema).toContain("SUSPENDED");
+    expect(schema).toContain("userId      String?");
+    expect(schema).toContain("features    String[]");
+    expect(schema).toContain("lastValidatedAt DateTime?");
+    expect(migration.toLowerCase()).toContain("central licensing");
+    expect(migration).toContain('ADD COLUMN "features" TEXT[]');
+    expect(docs).toContain("/api/v1/licensing/validate");
+    expect(docs).toContain("Assinatura de decisões");
+    expect(docs).toContain("NexactCAD");
+  });
 });

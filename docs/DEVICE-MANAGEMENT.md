@@ -165,6 +165,12 @@ O endpoint de login do NEXACT ID aceita o payload `device`.
 Quando informado, o dispositivo é registrado automaticamente e a sessão criada
 é vinculada ao `deviceId`.
 
+## Integração com Licenciamento
+
+O Sistema Central de Licenciamento pode vincular dispositivos autorizados a uma
+licença. Quando uma licença é expirada, suspensa ou revogada, os dispositivos
+relacionados são sincronizados automaticamente e perdem autorização.
+
 Exemplo:
 
 ```json

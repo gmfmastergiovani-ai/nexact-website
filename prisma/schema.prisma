@@ -45,6 +45,7 @@ enum LicenseStatus {
   EXPIRED
   REVOKED
   PENDING
+  SUSPENDED
 }
 
 enum SubscriptionStatus {
@@ -170,6 +171,7 @@ model User {
   preferences    UserPreference?
   devices        UserDevice[]
   sessions       UserSession[]
+  licenses       License[]
   feedbacks      Feedback[]
   notifications  Notification[]
   auditLogs      AuditLog[]
@@ -367,40 +369,59 @@ model Plan {
 model License {
   id          String        @id @default(cuid())
   companyId   String
+  userId      String?
   appId       String
   planId      String
   status      LicenseStatus @default(PENDING)
+  type        String        @default("FREE")
+  source      String        @default("SYSTEM")
   seats       Int           @default(1)
   deviceLimit Int?
+  features    String[]
   validFrom   DateTime      @default(now())
   validUntil  DateTime?
+  graceUntil  DateTime?
   activatedAt DateTime?
+  renewedAt   DateTime?
+  suspendedAt DateTime?
   revokedAt   DateTime?
+  lastValidatedAt DateTime?
+  metadata    Json?
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
   deletedAt   DateTime?
   company     Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user        User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
   app         App           @relation(fields: [appId], references: [id], onDelete: Cascade)
   plan        Plan          @relation(fields: [planId], references: [id], onDelete: Restrict)
   devices     UserDevice[]
   history     LicenseHistory[]
 
   @@index([companyId])
+  @@index([userId])
   @@index([appId])
   @@index([planId])
   @@index([status])
+  @@index([type])
+  @@index([validUntil])
   @@index([deletedAt])
 }
 
 model LicenseHistory {
   id        String   @id @default(cuid())
   licenseId String
+  actorId   String?
   action    String
+  statusFrom LicenseStatus?
+  statusTo   LicenseStatus?
   notes     String?
+  metadata  Json?
   createdAt DateTime @default(now())
   license   License  @relation(fields: [licenseId], references: [id], onDelete: Cascade)
 
   @@index([licenseId])
+  @@index([actorId])
+  @@index([action])
 }
 
 model Subscription {

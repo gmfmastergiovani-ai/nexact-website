@@ -8,6 +8,14 @@ Admin.
 
 Documentação complementar: `docs/DEVICE-MANAGEMENT.md`.
 
+## Atualização P05 — Sistema Central de Licenciamento
+
+O módulo central de licenciamento foi implementado como fonte server-side de
+decisão sobre uso de produtos, planos, vigência, limites de dispositivos e
+status de licença.
+
+Documentação complementar: `docs/LICENSING-SYSTEM.md`.
+
 Esta documentação descreve a infraestrutura técnica preparada para a Plataforma NEXACT. A Sprint cria contratos, camadas e endpoints mock sem alterar páginas existentes e sem conectar banco, autenticação ou pagamentos reais.
 
 ## Objetivo

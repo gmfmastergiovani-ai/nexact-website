@@ -1,17 +1,68 @@
-import { apiFromServiceResult, apiOk } from "@/server/api/http";
-import { isDatabaseConfigured, prisma } from "@/server/database/prisma";
-import { services } from "@/server/services/platform-services";
+import type { NextRequest } from "next/server";
 
-export async function GET() {
-  if (isDatabaseConfigured()) {
-    const licenses = await prisma.license.findMany({
-      include: { app: true, history: true, plan: true },
-      orderBy: { createdAt: "desc" },
-      where: { deletedAt: null },
-    });
+import { isDatabaseConfigured } from "@/server/database/prisma";
+import {
+  createLicenseSchema,
+  licenseListQuerySchema,
+  licensingService,
+} from "@/server/licensing";
+import {
+  nexactIdResponse,
+  parseNexactIdBody,
+  requireNexactIdUser,
+  runNexactIdAction,
+} from "@/server/nexact-id/route-handlers";
+import { serviceError } from "@/server/services/service-result";
 
-    return apiOk(licenses);
+export async function GET(request: NextRequest) {
+  if (!isDatabaseConfigured()) {
+    return nexactIdResponse(
+      serviceError(
+        "INTERNAL_ERROR",
+        "DATABASE_URL não configurado para consulta real de licenças.",
+      ),
+    );
   }
 
-  return apiFromServiceResult(await services.licenses.list());
+  const user = await requireNexactIdUser(request);
+  if (!user.ok) return nexactIdResponse(user);
+
+  const params = Object.fromEntries(new URL(request.url).searchParams.entries());
+  const parsed = licenseListQuerySchema.safeParse(params);
+  if (!parsed.success) {
+    return nexactIdResponse(
+      serviceError("VALIDATION_ERROR", "Filtros de licenças inválidos.", {
+        issues: parsed.error.issues,
+      }),
+    );
+  }
+
+  return nexactIdResponse(
+    await runNexactIdAction(() =>
+      licensingService.listForUser(user.data, parsed.data),
+    ),
+  );
+}
+
+export async function POST(request: NextRequest) {
+  if (!isDatabaseConfigured()) {
+    return nexactIdResponse(
+      serviceError(
+        "INTERNAL_ERROR",
+        "DATABASE_URL não configurado para criação real de licenças.",
+      ),
+    );
+  }
+
+  const user = await requireNexactIdUser(request);
+  if (!user.ok) return nexactIdResponse(user);
+
+  const parsed = await parseNexactIdBody(request, createLicenseSchema);
+  if (!parsed.ok) return nexactIdResponse(parsed);
+
+  return nexactIdResponse(
+    await runNexactIdAction(() =>
+      licensingService.createAutomatic(parsed.data, user.data),
+    ),
+  );
 }
