@@ -176,6 +176,33 @@ export const platformOpenApiDocument = {
         tags: ["updates"],
       },
     },
+    "/api/admin/releases": {
+      get: {
+        responses: { "200": jsonResponse, "401": errorResponse },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista releases para administração.",
+        tags: ["Admin Releases"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Cria uma nova release administrativa.",
+        tags: ["Admin Releases"],
+      },
+    },
+    "/api/admin/releases/{id}/publish": {
+      post: {
+        responses: { "200": jsonResponse, "401": errorResponse },
+        security: [{ bearerAuth: [] }],
+        summary: "Publica uma release.",
+        tags: ["Admin Releases"],
+      },
+    },
     "/api/v1/nexact-id/login": {
       post: {
         responses: { "200": jsonResponse, "401": errorResponse },

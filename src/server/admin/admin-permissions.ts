@@ -27,6 +27,7 @@ export const adminRoutePermissions: readonly AdminRoutePermission[] = [
   { href: "/admin/plans", permission: "admin:write", roles: ["admin"] },
   { href: "/admin/payments", permission: "admin:write", roles: ["admin"] },
   { href: "/admin/downloads", permission: "apps:write", roles: ["admin"] },
+  { href: "/admin/releases", permission: "apps:write", roles: ["admin"] },
   { href: "/admin/content", permission: "admin:write", roles: ["admin"] },
   { href: "/admin/blog", permission: "admin:write", roles: ["admin"] },
   {

@@ -339,3 +339,20 @@ Estrutura criada:
 - documentação em `docs/DISTRIBUTION-UPDATES.md`.
 
 A infraestrutura suporta múltiplos produtos, plataformas, arquiteturas e canais, com fallback seguro quando o banco central ainda não possui releases publicadas.
+
+## P09 — Gerenciamento de Releases
+
+A Sprint P09 adicionou o sistema administrativo central para gerenciar releases.
+
+Estrutura criada:
+
+- serviço `releaseManagementService`;
+- interface `/admin/releases`;
+- APIs protegidas em `/api/admin/releases`;
+- criação, edição, publicação, cancelamento e clonagem de releases;
+- histórico em `/api/admin/releases/:id/history`;
+- validação server-side com Zod;
+- registro de auditoria em `AuditLog`;
+- documentação em `docs/RELEASE-MANAGEMENT.md`.
+
+O fluxo usa as tabelas `ProductRelease` e `InstallerPackage` já existentes no Banco de Dados Central e mantém a distribuição pública através das APIs da Sprint P08.

@@ -1,0 +1,68 @@
+import type { NextRequest } from "next/server";
+
+import { apiFromServiceResult } from "@/server/api/http";
+import { parseJsonBody } from "@/server/api/request";
+import {
+  assertAdminUser,
+  assertAdminWriteUser,
+} from "@/server/admin/admin-auth";
+import {
+  createReleaseSchema,
+  releaseListQuerySchema,
+  releaseManagementService,
+} from "@/server/releases";
+import {
+  requireNexactIdUser,
+  runNexactIdAction,
+} from "@/server/nexact-id/route-handlers";
+import { serviceError } from "@/server/services/service-result";
+
+export async function GET(request: NextRequest) {
+  const user = await requireNexactIdUser(request);
+  if (!user.ok) return apiFromServiceResult(user);
+
+  const admin = assertAdminUser(user.data);
+  if (!admin.ok) return apiFromServiceResult(admin);
+
+  const params = Object.fromEntries(request.nextUrl.searchParams.entries());
+  const parsed = releaseListQuerySchema.safeParse(params);
+  if (!parsed.success) {
+    return apiFromServiceResult(
+      serviceError("VALIDATION_ERROR", "Filtros de releases inválidos.", {
+        issues: parsed.error.issues,
+      }),
+    );
+  }
+
+  return apiFromServiceResult(
+    await runNexactIdAction(() =>
+      releaseManagementService.listReleases(parsed.data),
+    ),
+  );
+}
+
+export async function POST(request: NextRequest) {
+  const user = await requireNexactIdUser(request);
+  if (!user.ok) return apiFromServiceResult(user);
+
+  const admin = assertAdminWriteUser(user.data);
+  if (!admin.ok) return apiFromServiceResult(admin);
+
+  const body = await parseJsonBody<unknown>(request);
+  if (!body.ok) return apiFromServiceResult(body);
+
+  const parsed = createReleaseSchema.safeParse(body.data);
+  if (!parsed.success) {
+    return apiFromServiceResult(
+      serviceError("VALIDATION_ERROR", "Release inválida.", {
+        issues: parsed.error.issues,
+      }),
+    );
+  }
+
+  return apiFromServiceResult(
+    await runNexactIdAction(() =>
+      releaseManagementService.createRelease(parsed.data, user.data),
+    ),
+  );
+}

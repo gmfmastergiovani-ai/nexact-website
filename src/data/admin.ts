@@ -121,6 +121,13 @@ export const adminNavigation: readonly AdminNavItem[] = [
     permission: "apps:write",
   },
   {
+    description: "Versões, canais e publicação",
+    href: "/admin/releases",
+    icon: "refresh",
+    label: "Releases",
+    permission: "apps:write",
+  },
+  {
     description: "Landing, banners e docs",
     href: "/admin/content",
     icon: "spark",

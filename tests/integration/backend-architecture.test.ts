@@ -273,4 +273,33 @@ describe("backend architecture", () => {
     expect(docs).toContain("/api/v1/updates/check");
     expect(docs).toContain("UPDATE_SIGNING_SECRET");
   });
+
+  it("keeps release management aligned with P09", () => {
+    const service = readFileSync(
+      join(process.cwd(), "src/server/releases/release-management-service.ts"),
+      { encoding: "utf8" },
+    );
+    const route = readFileSync(
+      join(process.cwd(), "src/app/api/admin/releases/route.ts"),
+      { encoding: "utf8" },
+    );
+    const page = readFileSync(
+      join(process.cwd(), "src/app/admin/releases/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(
+      join(process.cwd(), "docs/RELEASE-MANAGEMENT.md"),
+      {
+        encoding: "utf8",
+      },
+    );
+
+    expect(service).toContain("createReleaseSchema");
+    expect(service).toContain("ReleasePublished");
+    expect(service).toContain("ReleaseCloned");
+    expect(route).toContain("assertAdminWriteUser");
+    expect(page).toContain("/api/admin/releases/:id/publish");
+    expect(docs).toContain("/api/admin/releases/:id/history");
+    expect(docs).toContain("NexactCAD");
+  });
 });

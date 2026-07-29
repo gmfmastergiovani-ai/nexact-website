@@ -145,3 +145,12 @@ Enquanto a variável não estiver configurada, a aplicação usa fallback local 
 - Rollout progressivo.
 - Atualizações obrigatórias por versão mínima.
 - SDK de atualização para NexactCAD.
+
+## Gerenciamento administrativo
+
+A partir da P09, releases são gerenciadas por:
+
+- `/admin/releases`
+- `/api/admin/releases`
+
+O Admin pode criar, editar, publicar, cancelar e clonar releases por APIs protegidas, sem alteração manual no servidor.
