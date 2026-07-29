@@ -7,14 +7,27 @@ import {
   rbacMatrix,
   tokenArchitecture,
 } from "@/server/auth/auth-architecture";
-import { supabaseAuthService } from "@/server/auth/supabase-auth-service";
+import {
+  nexactIdContext,
+  nexactIdResponse,
+  runNexactIdAction,
+} from "@/server/nexact-id/route-handlers";
+import {
+  nexactIdForgotPasswordSchema,
+  nexactIdLoginSchema,
+  nexactIdRegisterSchema,
+} from "@/server/nexact-id/schemas";
+import { nexactIdService } from "@/server/nexact-id/service";
 import { services } from "@/server/services/platform-services";
 import { serviceError } from "@/server/services/service-result";
-import { loginSchema, registerSchema } from "@/server/validation/schemas";
 
 export function GET() {
   return apiOk({
     architecture: services.auth.describe(),
+    nexactId: {
+      canonicalBasePath: "/api/v1/nexact-id",
+      status: "operational",
+    },
     providers: authProviders,
     rbacMatrix,
     tokenArchitecture,
@@ -26,39 +39,42 @@ export async function POST(request: NextRequest) {
   if (!body.ok) return apiFromServiceResult(body);
 
   const action = new URL(request.url).searchParams.get("action") ?? "login";
+  const context = nexactIdContext(request);
 
   if (action === "register") {
-    const parsed = registerSchema.safeParse(body.data);
+    const parsed = nexactIdRegisterSchema.safeParse(body.data);
     if (!parsed.success) {
-      return apiFromServiceResult(
+      return nexactIdResponse(
         serviceError("VALIDATION_ERROR", "Cadastro inválido."),
       );
     }
 
     return apiFromServiceResult(
-      await supabaseAuthService.register(parsed.data),
+      await runNexactIdAction(() => nexactIdService.register(parsed.data, context)),
     );
   }
 
   if (action === "reset-password") {
-    const parsed = loginSchema.pick({ email: true }).safeParse(body.data);
+    const parsed = nexactIdForgotPasswordSchema.safeParse(body.data);
     if (!parsed.success) {
-      return apiFromServiceResult(
+      return nexactIdResponse(
         serviceError("VALIDATION_ERROR", "E-mail inválido."),
       );
     }
 
     return apiFromServiceResult(
-      await supabaseAuthService.resetPassword(parsed.data.email),
+      await runNexactIdAction(() =>
+        nexactIdService.requestPasswordReset(parsed.data.email),
+      ),
     );
   }
 
-  const parsed = loginSchema.safeParse(body.data);
+  const parsed = nexactIdLoginSchema.safeParse(body.data);
   if (!parsed.success) {
-    return apiFromServiceResult(
-      serviceError("VALIDATION_ERROR", "Login inválido."),
-    );
+    return nexactIdResponse(serviceError("VALIDATION_ERROR", "Login inválido."));
   }
 
-  return apiFromServiceResult(await supabaseAuthService.login(parsed.data));
+  return apiFromServiceResult(
+    await runNexactIdAction(() => nexactIdService.login(parsed.data, context)),
+  );
 }
