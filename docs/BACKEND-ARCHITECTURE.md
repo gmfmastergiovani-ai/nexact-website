@@ -53,6 +53,8 @@ src/server/
 - Painel Central de Feedback com categorias, status, prioridade, origem técnica,
   anexos preparados e histórico auditável.
 - Downloads
+- Central de Downloads com catálogo, filtros, histórico, release notes, recomendados,
+  autorização por licença e auditoria de eventos.
 - Documentação
 - Notificações
 - Autenticação
@@ -109,6 +111,9 @@ Endpoints preparados:
 - `PATCH /api/admin/feedback/:id`
 - `GET /api/admin/feedback/:id/history`
 - `GET /api/v1/downloads`
+- `GET /api/v1/downloads/latest`
+- `GET /api/v1/downloads/history`
+- `GET /api/v1/downloads/:id`
 - `GET /api/v1/documentation`
 - `GET /api/v1/notifications`
 - `GET /api/v1/auth`
@@ -345,6 +350,20 @@ Estrutura criada:
 - documentação em `docs/DISTRIBUTION-UPDATES.md`.
 
 A infraestrutura suporta múltiplos produtos, plataformas, arquiteturas e canais, com fallback seguro quando o banco central ainda não possui releases publicadas.
+
+### P11 — Central de Downloads
+
+A Sprint P11 adicionou a Central Oficial de Downloads:
+
+- serviço `downloadCenterService`;
+- interface `/admin/downloads`;
+- catálogo em `GET /api/v1/downloads`;
+- versão recomendada em `GET /api/v1/downloads/latest`;
+- histórico em `GET /api/v1/downloads/history`;
+- solicitação de arquivo em `GET /api/v1/downloads/:id`;
+- API administrativa protegida `GET /api/admin/downloads`;
+- validação de acesso por sessão, licença e perfil administrativo;
+- auditoria de solicitações como `download.requested`.
 
 ## P09 — Gerenciamento de Releases
 

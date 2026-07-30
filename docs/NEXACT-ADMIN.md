@@ -35,6 +35,7 @@ As rotas de interface usam componentes reutilizáveis em `src/components/admin`.
 
 - `GET /api/admin/overview`
 - `GET /api/admin/devices`
+- `GET /api/admin/downloads`
 - `GET /api/admin/feedback`
 - `PATCH /api/admin/feedback/:id`
 - `GET /api/admin/feedback/:id/history`
@@ -45,6 +46,10 @@ Todas as APIs administrativas exigem autenticação via NEXACT ID e validação 
 ## Painel Central de Feedback
 
 O módulo de feedback permite triagem por categoria, prioridade, status, canal, plataforma e produto. A página `/admin/feedback` apresenta indicadores, pesquisa, filtros rápidos, caixa de entrada operacional e endpoints de suporte para atualização futura por interface interativa.
+
+## Central de Downloads
+
+A página `/admin/downloads` apresenta a Central Oficial de Downloads com busca, filtros por produto/plataforma/canal/categoria/acesso, versões recomendadas, release notes, histórico por produto e endpoints de distribuição. A autorização de downloads protegidos é preparada por NEXACT ID e Sistema Central de Licenciamento.
 
 ## Segurança
 

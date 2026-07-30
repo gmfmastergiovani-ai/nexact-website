@@ -75,12 +75,17 @@ export const centralApiModules: readonly PlatformApiModule[] = [
     status: "operational",
   },
   {
-    description: "Instaladores, releases e distribuição de arquivos.",
+    description:
+      "Central oficial de downloads, instaladores, atualizações, histórico, release notes e grants de acesso.",
     endpoints: [
       "/api/v1/downloads",
+      "/api/v1/downloads/latest",
+      "/api/v1/downloads/history",
+      "/api/v1/downloads/{id}",
       "/api/v1/distribution",
       "/api/v1/distribution/releases",
       "/api/v1/distribution/installers",
+      "/api/admin/downloads",
     ],
     key: "downloads",
     owner: "Platform Core",

@@ -356,4 +356,46 @@ describe("backend architecture", () => {
     expect(docs).toContain("POST /api/v1/feedbacks");
     expect(docs).toContain("NexactCAD");
   });
+
+  it("keeps the official Download Center aligned with P11", () => {
+    const service = readFileSync(
+      join(process.cwd(), "src/server/downloads/download-center-service.ts"),
+      { encoding: "utf8" },
+    );
+    const publicRoute = readFileSync(
+      join(process.cwd(), "src/app/api/v1/downloads/route.ts"),
+      { encoding: "utf8" },
+    );
+    const downloadRoute = readFileSync(
+      join(process.cwd(), "src/app/api/v1/downloads/[id]/route.ts"),
+      { encoding: "utf8" },
+    );
+    const adminRoute = readFileSync(
+      join(process.cwd(), "src/app/api/admin/downloads/route.ts"),
+      { encoding: "utf8" },
+    );
+    const page = readFileSync(
+      join(process.cwd(), "src/app/admin/downloads/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(join(process.cwd(), "docs/DOWNLOAD-CENTER.md"), {
+      encoding: "utf8",
+    });
+    const openApi = readFileSync(
+      join(process.cwd(), "src/server/api/openapi.ts"),
+      { encoding: "utf8" },
+    );
+
+    expect(service).toContain("downloadCenterService");
+    expect(service).toContain("download.requested");
+    expect(service).toContain("licensingService.validateAccess");
+    expect(publicRoute).toContain("downloadCenterService.getCatalog");
+    expect(downloadRoute).toContain("requestDownload");
+    expect(adminRoute).toContain("assertAdminUser");
+    expect(page).toContain("Central de Downloads");
+    expect(page).toContain("GET /api/v1/downloads/latest");
+    expect(docs).toContain("GET /api/v1/downloads/:id");
+    expect(docs).toContain("NexactCAD");
+    expect(openApi).toContain("/api/v1/downloads/history");
+  });
 });

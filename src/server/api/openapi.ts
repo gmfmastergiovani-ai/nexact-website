@@ -128,6 +128,66 @@ export const platformOpenApiDocument = {
         tags: ["downloads"],
       },
     },
+    "/api/v1/downloads": {
+      get: {
+        parameters: [
+          { in: "query", name: "q", schema: { type: "string" } },
+          { in: "query", name: "product", schema: { type: "string" } },
+          {
+            in: "query",
+            name: "platform",
+            schema: {
+              enum: ["windows", "macos", "linux", "android", "ios", "web"],
+            },
+          },
+          {
+            in: "query",
+            name: "channel",
+            schema: { enum: ["stable", "beta", "preview", "development"] },
+          },
+          {
+            in: "query",
+            name: "access",
+            schema: {
+              enum: ["public", "authenticated", "license", "admin"],
+            },
+          },
+        ],
+        responses: { "200": jsonResponse },
+        summary:
+          "Central oficial de downloads com filtros, recomendados, histórico e controle de acesso preparado.",
+        tags: ["downloads"],
+      },
+    },
+    "/api/v1/downloads/latest": {
+      get: {
+        responses: { "200": jsonResponse },
+        summary: "Retorna a versão recomendada mais recente.",
+        tags: ["downloads"],
+      },
+    },
+    "/api/v1/downloads/history": {
+      get: {
+        responses: { "200": jsonResponse },
+        summary: "Lista histórico de versões disponíveis por produto.",
+        tags: ["downloads"],
+      },
+    },
+    "/api/v1/downloads/{id}": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "302": { description: "Redirecionamento para arquivo público." },
+          "401": errorResponse,
+          "403": errorResponse,
+          "404": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary:
+          "Solicita download e aplica autorização por sessão, licença ou perfil administrativo quando necessário.",
+        tags: ["downloads"],
+      },
+    },
     "/api/v1/feedbacks": {
       get: {
         parameters: [
@@ -274,6 +334,18 @@ export const platformOpenApiDocument = {
         security: [{ bearerAuth: [] }],
         summary: "Cria feedback administrativamente.",
         tags: ["Admin Feedback"],
+      },
+    },
+    "/api/admin/downloads": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista a Central de Downloads para operação administrativa.",
+        tags: ["Admin Downloads"],
       },
     },
     "/api/admin/feedback/{id}": {

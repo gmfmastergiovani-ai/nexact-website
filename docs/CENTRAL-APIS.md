@@ -27,6 +27,7 @@ https://www.nexact.com.br/api/v1
 - Licenciamento: `/api/v1/licensing/*`
 - Dispositivos: `/api/v1/devices`
 - Downloads: `/api/v1/downloads`
+- Downloads latest/history/grants: `/api/v1/downloads/latest`, `/api/v1/downloads/history`, `/api/v1/downloads/:id`
 - Distribuição: `/api/v1/distribution`
 - Atualizações: `/api/v1/updates/check`
 - Feedback: `/api/v1/feedback`, `/api/v1/feedbacks`
@@ -45,12 +46,18 @@ Aliases de compatibilidade preservados:
 
 Endpoints oficiais:
 
+- `GET /api/v1/downloads`
+- `GET /api/v1/downloads/latest`
+- `GET /api/v1/downloads/history`
+- `GET /api/v1/downloads/:id`
 - `GET /api/v1/distribution`
 - `GET /api/v1/distribution/releases`
 - `GET /api/v1/distribution/installers`
 - `POST /api/v1/updates/check`
 
 Esses endpoints centralizam instaladores, canais, plataformas, versões, release notes e manifestos assinados. Eles são a base para o NexactCAD e futuros produtos validarem atualizações sem acessar banco, storage ou CDN diretamente.
+
+`GET /api/v1/downloads/:id` é a borda oficial para solicitar arquivos. Downloads protegidos validam sessão NEXACT ID e licença antes de retornar ou redirecionar para o arquivo.
 
 ## Feedback centralizado
 
