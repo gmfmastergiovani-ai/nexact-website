@@ -94,8 +94,14 @@ export const centralApiModules: readonly PlatformApiModule[] = [
     status: "operational",
   },
   {
-    description: "Feedbacks beta, comentários e triagem.",
-    endpoints: ["/api/v1/feedback", "/api/v1/feedbacks"],
+    description:
+      "Feedbacks, bugs, sugestões, origem técnica, triagem, histórico e observações internas.",
+    endpoints: [
+      "/api/v1/feedback",
+      "/api/v1/feedbacks",
+      "/api/admin/feedback",
+      "/api/admin/feedback/{id}/history",
+    ],
     key: "feedback",
     owner: "Platform Core",
     status: "operational",

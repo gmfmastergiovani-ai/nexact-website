@@ -29,7 +29,8 @@ https://www.nexact.com.br/api/v1
 - Downloads: `/api/v1/downloads`
 - Distribuição: `/api/v1/distribution`
 - Atualizações: `/api/v1/updates/check`
-- Feedback: `/api/v1/feedback`
+- Feedback: `/api/v1/feedback`, `/api/v1/feedbacks`
+- Admin Feedback: `/api/admin/feedback`, `/api/admin/feedback/:id/history`
 - Configurações: `/api/v1/configurations`
 - Auditoria: `/api/v1/audit`
 
@@ -50,6 +51,12 @@ Endpoints oficiais:
 - `POST /api/v1/updates/check`
 
 Esses endpoints centralizam instaladores, canais, plataformas, versões, release notes e manifestos assinados. Eles são a base para o NexactCAD e futuros produtos validarem atualizações sem acessar banco, storage ou CDN diretamente.
+
+## Feedback centralizado
+
+Produtos como NexactCAD devem enviar sugestões, bugs, dúvidas, elogios, arquivos preparados e diagnósticos exclusivamente por `POST /api/v1/feedbacks`.
+
+O NEXACT Admin consome a triagem por `GET /api/admin/feedback`, com autenticação via NEXACT ID, RBAC, pesquisa, filtros, status, prioridade, categoria e histórico auditável.
 
 ## Envelope padrão de sucesso
 

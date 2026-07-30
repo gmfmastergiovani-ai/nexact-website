@@ -137,8 +137,8 @@ describe("backend architecture", () => {
       },
     );
 
-    expect(schema).toContain("appVersion   String?");
-    expect(schema).toContain("deletedAt   DateTime?");
+    expect(schema).toMatch(/appVersion\s+String\?/);
+    expect(schema).toMatch(/deletedAt\s+DateTime\?/);
     expect(migration).toContain('ADD COLUMN "appVersion" TEXT');
     expect(migration).toContain('ADD COLUMN "deletedAt" TIMESTAMP(3)');
     expect(docs).toContain("/api/v1/devices");
@@ -162,8 +162,8 @@ describe("backend architecture", () => {
     });
 
     expect(schema).toContain("SUSPENDED");
-    expect(schema).toContain("userId      String?");
-    expect(schema).toContain("features    String[]");
+    expect(schema).toMatch(/userId\s+String\?/);
+    expect(schema).toMatch(/features\s+String\[\]/);
     expect(schema).toContain("lastValidatedAt DateTime?");
     expect(migration.toLowerCase()).toContain("central licensing");
     expect(migration).toContain('ADD COLUMN "features" TEXT[]');
@@ -300,6 +300,60 @@ describe("backend architecture", () => {
     expect(route).toContain("assertAdminWriteUser");
     expect(page).toContain("/api/admin/releases/:id/publish");
     expect(docs).toContain("/api/admin/releases/:id/history");
+    expect(docs).toContain("NexactCAD");
+  });
+
+  it("keeps the central feedback panel aligned with P10", () => {
+    const schema = readFileSync(join(process.cwd(), "prisma/schema.prisma"), {
+      encoding: "utf8",
+    });
+    const migration = readFileSync(
+      join(
+        process.cwd(),
+        "prisma/migrations/000004_feedback_center/migration.sql",
+      ),
+      { encoding: "utf8" },
+    );
+    const service = readFileSync(
+      join(process.cwd(), "src/server/feedback/feedback-center-service.ts"),
+      { encoding: "utf8" },
+    );
+    const publicRoute = readFileSync(
+      join(process.cwd(), "src/app/api/v1/feedbacks/route.ts"),
+      { encoding: "utf8" },
+    );
+    const adminRoute = readFileSync(
+      join(process.cwd(), "src/app/api/admin/feedback/route.ts"),
+      { encoding: "utf8" },
+    );
+    const page = readFileSync(
+      join(process.cwd(), "src/app/admin/feedback/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(join(process.cwd(), "docs/FEEDBACK-CENTER.md"), {
+      encoding: "utf8",
+    });
+
+    for (const field of [
+      "category",
+      "productVersion",
+      "channel",
+      "platform",
+      "architecture",
+      "diagnostics",
+    ]) {
+      expect(schema).toContain(field);
+      expect(migration).toContain(field);
+    }
+
+    expect(service).toContain("feedbackCreateSchema");
+    expect(service).toContain("FeedbackUpdated");
+    expect(service).toContain("getHistory");
+    expect(publicRoute).toContain("feedbackCenterService.createFeedback");
+    expect(adminRoute).toContain("assertAdminWriteUser");
+    expect(page).toContain("Painel Central de Feedback");
+    expect(page).toContain("/api/admin/feedback/:id/history");
+    expect(docs).toContain("POST /api/v1/feedbacks");
     expect(docs).toContain("NexactCAD");
   });
 });

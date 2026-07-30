@@ -128,6 +128,56 @@ export const platformOpenApiDocument = {
         tags: ["downloads"],
       },
     },
+    "/api/v1/feedbacks": {
+      get: {
+        parameters: [
+          { in: "query", name: "q", schema: { type: "string" } },
+          {
+            in: "query",
+            name: "filter[status]",
+            schema: {
+              enum: [
+                "new",
+                "in-review",
+                "in-development",
+                "resolved",
+                "published",
+                "archived",
+              ],
+            },
+          },
+          {
+            in: "query",
+            name: "filter[category]",
+            schema: {
+              enum: [
+                "bug",
+                "suggestion",
+                "question",
+                "praise",
+                "performance",
+                "interface",
+                "licensing",
+                "update",
+                "other",
+              ],
+            },
+          },
+        ],
+        responses: { "200": jsonResponse },
+        summary: "Lista feedbacks recebidos pela plataforma.",
+        tags: ["feedback"],
+      },
+      post: {
+        responses: {
+          "201": jsonResponse,
+          "400": errorResponse,
+        },
+        summary:
+          "Recebe feedback com origem técnica, categoria, prioridade e anexos preparados.",
+        tags: ["feedback"],
+      },
+    },
     "/api/v1/licensing/validate": {
       post: {
         responses: {
@@ -201,6 +251,75 @@ export const platformOpenApiDocument = {
         security: [{ bearerAuth: [] }],
         summary: "Publica uma release.",
         tags: ["Admin Releases"],
+      },
+    },
+    "/api/admin/feedback": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista feedbacks para triagem administrativa.",
+        tags: ["Admin Feedback"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Cria feedback administrativamente.",
+        tags: ["Admin Feedback"],
+      },
+    },
+    "/api/admin/feedback/{id}": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+          "404": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Consulta feedback detalhado.",
+        tags: ["Admin Feedback"],
+      },
+      patch: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Atualiza status, prioridade, categoria e observação interna.",
+        tags: ["Admin Feedback"],
+      },
+      delete: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Arquiva feedback.",
+        tags: ["Admin Feedback"],
+      },
+    },
+    "/api/admin/feedback/{id}/history": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista histórico, observações internas e auditoria.",
+        tags: ["Admin Feedback"],
       },
     },
     "/api/v1/nexact-id/login": {

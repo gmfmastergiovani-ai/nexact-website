@@ -35,9 +35,16 @@ As rotas de interface usam componentes reutilizáveis em `src/components/admin`.
 
 - `GET /api/admin/overview`
 - `GET /api/admin/devices`
+- `GET /api/admin/feedback`
+- `PATCH /api/admin/feedback/:id`
+- `GET /api/admin/feedback/:id/history`
 - `GET /api/admin/licenses`
 
 Todas as APIs administrativas exigem autenticação via NEXACT ID e validação administrativa server-side com `assertAdminUser`.
+
+## Painel Central de Feedback
+
+O módulo de feedback permite triagem por categoria, prioridade, status, canal, plataforma e produto. A página `/admin/feedback` apresenta indicadores, pesquisa, filtros rápidos, caixa de entrada operacional e endpoints de suporte para atualização futura por interface interativa.
 
 ## Segurança
 

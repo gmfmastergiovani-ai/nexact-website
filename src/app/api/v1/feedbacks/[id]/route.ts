@@ -1,77 +1,49 @@
 import type { NextRequest } from "next/server";
 
-import { apiFromServiceResult, apiOk } from "@/server/api/http";
 import { parseJsonBody } from "@/server/api/request";
-import { isDatabaseConfigured, prisma } from "@/server/database/prisma";
+import { platformApiFromServiceResult } from "@/server/api/platform-api";
+import { feedbackCenterService, feedbackUpdateSchema } from "@/server/feedback";
 import { serviceError } from "@/server/services/service-result";
-import { feedbackSchema } from "@/server/validation/schemas";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
 };
 
-export async function GET(_request: NextRequest, context: RouteContext) {
+export async function GET(request: NextRequest, context: RouteContext) {
   const { id } = await context.params;
 
-  if (!isDatabaseConfigured()) {
-    return apiFromServiceResult(
-      serviceError("INTERNAL_ERROR", "DATABASE_URL não configurado."),
-    );
-  }
-
-  const feedback = await prisma.feedback.findFirst({
-    include: { app: true, attachments: true, comments: true },
-    where: { deletedAt: null, id },
-  });
-
-  if (!feedback) {
-    return apiFromServiceResult(
-      serviceError("NOT_FOUND", "Feedback não encontrado."),
-    );
-  }
-
-  return apiOk(feedback);
+  return platformApiFromServiceResult<unknown>(
+    await feedbackCenterService.getFeedback(id),
+    { request },
+  );
 }
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   const { id } = await context.params;
   const body = await parseJsonBody<unknown>(request);
-  if (!body.ok) return apiFromServiceResult(body);
+  if (!body.ok) return platformApiFromServiceResult(body, { request });
 
-  const parsed = feedbackSchema.partial().safeParse(body.data);
+  const parsed = feedbackUpdateSchema.safeParse(body.data);
   if (!parsed.success) {
-    return apiFromServiceResult(
-      serviceError("VALIDATION_ERROR", "Feedback inválido."),
+    return platformApiFromServiceResult(
+      serviceError("VALIDATION_ERROR", "Feedback inválido.", {
+        issues: parsed.error.flatten(),
+      }),
+      { request },
     );
   }
 
-  if (!isDatabaseConfigured()) {
-    return apiFromServiceResult(
-      serviceError("INTERNAL_ERROR", "DATABASE_URL não configurado."),
-    );
-  }
-
-  const feedback = await prisma.feedback.update({
-    data: parsed.data,
-    where: { id },
-  });
-
-  return apiOk(feedback);
+  return platformApiFromServiceResult<unknown>(
+    await feedbackCenterService.updateFeedback(id, parsed.data),
+    { request },
+  );
 }
 
-export async function DELETE(_request: NextRequest, context: RouteContext) {
+export async function DELETE(request: NextRequest, context: RouteContext) {
   const { id } = await context.params;
 
-  if (!isDatabaseConfigured()) {
-    return apiFromServiceResult(
-      serviceError("INTERNAL_ERROR", "DATABASE_URL não configurado."),
-    );
-  }
-
-  const feedback = await prisma.feedback.update({
-    data: { archivedAt: new Date(), deletedAt: new Date(), status: "ARCHIVED" },
-    where: { id },
-  });
-
-  return apiOk(feedback);
+  return platformApiFromServiceResult<unknown>(
+    await feedbackCenterService.archiveFeedback(id),
+    { request },
+  );
 }

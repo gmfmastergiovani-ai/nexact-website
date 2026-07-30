@@ -59,8 +59,11 @@ enum SubscriptionStatus {
 enum FeedbackStatus {
   RECEIVED
   TRIAGE
+  IN_DEVELOPMENT
   PLANNED
   ANSWERED
+  RESOLVED
+  PUBLISHED
   CLOSED
   ARCHIVED
 }
@@ -127,14 +130,14 @@ enum InstallerStatus {
 }
 
 model Company {
-  id            String         @id @default(cuid())
+  id            String                @id @default(cuid())
   name          String
-  slug          String         @unique
+  slug          String                @unique
   document      String?
   billingEmail  String?
-  status        EntityStatus   @default(ACTIVE)
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
+  status        EntityStatus          @default(ACTIVE)
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
   deletedAt     DateTime?
   users         User[]
   licenses      License[]
@@ -147,23 +150,23 @@ model Company {
 }
 
 model User {
-  id             String         @id @default(cuid())
-  nexactId       String         @unique
-  supabaseAuthId String?        @unique
+  id             String          @id @default(cuid())
+  nexactId       String          @unique
+  supabaseAuthId String?         @unique
   companyId      String?
-  email          String         @unique
+  email          String          @unique
   passwordHash   String?
   fullName       String
   avatarUrl      String?
-  role           UserRole       @default(CLIENT)
-  status         EntityStatus   @default(ACTIVE)
-  emailVerified  Boolean        @default(false)
-  twoFactorReady Boolean        @default(false)
+  role           UserRole        @default(CLIENT)
+  status         EntityStatus    @default(ACTIVE)
+  emailVerified  Boolean         @default(false)
+  twoFactorReady Boolean         @default(false)
   lastLoginAt    DateTime?
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
   deletedAt      DateTime?
-  company        Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  company        Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
   identity       NexactIdentity?
   authAccounts   AuthAccount[]
   authTokens     AuthToken[]
@@ -249,42 +252,42 @@ model UserProfile {
 }
 
 model UserPreference {
-  id             String   @id @default(cuid())
-  userId         String   @unique
-  theme          String   @default("system")
-  language       String   @default("pt-BR")
-  emailAlerts    Boolean  @default(true)
-  pushAlerts     Boolean  @default(false)
-  reducedMotion  Boolean  @default(false)
-  highContrast   Boolean  @default(false)
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  theme         String   @default("system")
+  language      String   @default("pt-BR")
+  emailAlerts   Boolean  @default(true)
+  pushAlerts    Boolean  @default(false)
+  reducedMotion Boolean  @default(false)
+  highContrast  Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model UserDevice {
-  id          String       @id @default(cuid())
-  userId      String
-  appId       String?
-  licenseId   String?
-  name        String
-  fingerprint String       @unique
-  platform    Platform     @default(WEB)
-  appVersion   String?
-  trustLevel  DeviceTrustLevel @default(UNKNOWN)
+  id               String                 @id @default(cuid())
+  userId           String
+  appId            String?
+  licenseId        String?
+  name             String
+  fingerprint      String                 @unique
+  platform         Platform               @default(WEB)
+  appVersion       String?
+  trustLevel       DeviceTrustLevel       @default(UNKNOWN)
   activationStatus DeviceActivationStatus @default(PENDING)
-  trusted     Boolean      @default(false)
-  activatedAt DateTime?
-  lastSeenAt  DateTime?
-  revokedAt   DateTime?
-  deletedAt   DateTime?
-  metadata    Json?
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
-  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  app         App?         @relation(fields: [appId], references: [id], onDelete: SetNull)
-  license     License?     @relation(fields: [licenseId], references: [id], onDelete: SetNull)
-  sessions    UserSession[]
+  trusted          Boolean                @default(false)
+  activatedAt      DateTime?
+  lastSeenAt       DateTime?
+  revokedAt        DateTime?
+  deletedAt        DateTime?
+  metadata         Json?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  user             User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  app              App?                   @relation(fields: [appId], references: [id], onDelete: SetNull)
+  license          License?               @relation(fields: [licenseId], references: [id], onDelete: SetNull)
+  sessions         UserSession[]
 
   @@index([userId])
   @@index([appId])
@@ -296,17 +299,17 @@ model UserDevice {
 }
 
 model UserSession {
-  id             String    @id @default(cuid())
+  id             String      @id @default(cuid())
   userId         String
   deviceId       String?
-  refreshTokenId String?   @unique
+  refreshTokenId String?     @unique
   ipAddress      String?
   userAgent      String?
   expiresAt      DateTime
   revokedAt      DateTime?
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
-  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   device         UserDevice? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
 
   @@index([userId])
@@ -314,23 +317,23 @@ model UserSession {
 }
 
 model App {
-  id                 String       @id @default(cuid())
-  slug               String       @unique
+  id                 String                 @id @default(cuid())
+  slug               String                 @unique
   name               String
   shortName          String
   description        String
   longDescription    String?
   category           String
-  status             AppStatus    @default(COMING_SOON)
-  version            String       @default("0.0.0")
+  status             AppStatus              @default(COMING_SOON)
+  version            String                 @default("0.0.0")
   iconAssetId        String?
   coverAssetId       String?
   supportedPlatforms Platform[]
   tags               String[]
-  featured           Boolean      @default(false)
-  order              Int          @default(0)
-  createdAt          DateTime     @default(now())
-  updatedAt          DateTime     @updatedAt
+  featured           Boolean                @default(false)
+  order              Int                    @default(0)
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
   deletedAt          DateTime?
   licenses           License[]
   downloads          Download[]
@@ -367,35 +370,35 @@ model Plan {
 }
 
 model License {
-  id          String        @id @default(cuid())
-  companyId   String
-  userId      String?
-  appId       String
-  planId      String
-  status      LicenseStatus @default(PENDING)
-  type        String        @default("FREE")
-  source      String        @default("SYSTEM")
-  seats       Int           @default(1)
-  deviceLimit Int?
-  features    String[]
-  validFrom   DateTime      @default(now())
-  validUntil  DateTime?
-  graceUntil  DateTime?
-  activatedAt DateTime?
-  renewedAt   DateTime?
-  suspendedAt DateTime?
-  revokedAt   DateTime?
+  id              String           @id @default(cuid())
+  companyId       String
+  userId          String?
+  appId           String
+  planId          String
+  status          LicenseStatus    @default(PENDING)
+  type            String           @default("FREE")
+  source          String           @default("SYSTEM")
+  seats           Int              @default(1)
+  deviceLimit     Int?
+  features        String[]
+  validFrom       DateTime         @default(now())
+  validUntil      DateTime?
+  graceUntil      DateTime?
+  activatedAt     DateTime?
+  renewedAt       DateTime?
+  suspendedAt     DateTime?
+  revokedAt       DateTime?
   lastValidatedAt DateTime?
-  metadata    Json?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  deletedAt   DateTime?
-  company     Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  user        User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
-  app         App           @relation(fields: [appId], references: [id], onDelete: Cascade)
-  plan        Plan          @relation(fields: [planId], references: [id], onDelete: Restrict)
-  devices     UserDevice[]
-  history     LicenseHistory[]
+  metadata        Json?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  deletedAt       DateTime?
+  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user            User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  app             App              @relation(fields: [appId], references: [id], onDelete: Cascade)
+  plan            Plan             @relation(fields: [planId], references: [id], onDelete: Restrict)
+  devices         UserDevice[]
+  history         LicenseHistory[]
 
   @@index([companyId])
   @@index([userId])
@@ -408,16 +411,16 @@ model License {
 }
 
 model LicenseHistory {
-  id        String   @id @default(cuid())
-  licenseId String
-  actorId   String?
-  action    String
+  id         String         @id @default(cuid())
+  licenseId  String
+  actorId    String?
+  action     String
   statusFrom LicenseStatus?
   statusTo   LicenseStatus?
-  notes     String?
-  metadata  Json?
-  createdAt DateTime @default(now())
-  license   License  @relation(fields: [licenseId], references: [id], onDelete: Cascade)
+  notes      String?
+  metadata   Json?
+  createdAt  DateTime       @default(now())
+  license    License        @relation(fields: [licenseId], references: [id], onDelete: Cascade)
 
   @@index([licenseId])
   @@index([actorId])
@@ -446,25 +449,37 @@ model Subscription {
 }
 
 model Feedback {
-  id          String          @id @default(cuid())
-  appId       String?
-  authorId    String
-  title       String
-  description String
-  status      FeedbackStatus  @default(RECEIVED)
-  priority    String          @default("medium")
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
-  deletedAt   DateTime?
-  archivedAt  DateTime?
-  app         App?            @relation(fields: [appId], references: [id], onDelete: SetNull)
-  author      User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  comments    FeedbackComment[]
-  attachments FeedbackAttachment[]
+  id             String               @id @default(cuid())
+  appId          String?
+  authorId       String
+  title          String
+  description    String
+  category       String               @default("other")
+  status         FeedbackStatus       @default(RECEIVED)
+  priority       String               @default("medium")
+  productVersion String?
+  channel        ReleaseChannel?
+  platform       Platform?
+  architecture   String?
+  language       String               @default("pt-BR")
+  diagnostics    Json?
+  metadata       Json?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  deletedAt      DateTime?
+  archivedAt     DateTime?
+  app            App?                 @relation(fields: [appId], references: [id], onDelete: SetNull)
+  author         User                 @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments       FeedbackComment[]
+  attachments    FeedbackAttachment[]
 
   @@index([appId])
   @@index([authorId])
+  @@index([category])
   @@index([status])
+  @@index([priority])
+  @@index([channel])
+  @@index([platform])
   @@index([deletedAt])
 }
 
@@ -494,18 +509,18 @@ model FeedbackAttachment {
 }
 
 model Download {
-  id           String        @id @default(cuid())
+  id           String       @id @default(cuid())
   appId        String
   platform     Platform
   version      String
   storageKey   String?
   checksum     String?
-  status       EntityStatus  @default(PENDING)
+  status       EntityStatus @default(PENDING)
   downloadedAt DateTime?
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
   deletedAt    DateTime?
-  app          App           @relation(fields: [appId], references: [id], onDelete: Cascade)
+  app          App          @relation(fields: [appId], references: [id], onDelete: Cascade)
 
   @@index([appId])
   @@index([platform])
@@ -603,17 +618,17 @@ model DocumentationArticle {
 }
 
 model Notification {
-  id        String                @id @default(cuid())
+  id        String              @id @default(cuid())
   userId    String
   title     String
   message   String
   category  String
-  channel   NotificationChannel   @default(IN_APP)
+  channel   NotificationChannel @default(IN_APP)
   readAt    DateTime?
-  createdAt DateTime              @default(now())
-  updatedAt DateTime              @updatedAt
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
   deletedAt DateTime?
-  user      User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User                @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@index([readAt])
@@ -654,12 +669,12 @@ model ApplicationLog {
 }
 
 model PlatformEvent {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   name        String
   aggregateId String
   payload     Json
-  version     Int      @default(1)
-  createdAt   DateTime @default(now())
+  version     Int       @default(1)
+  createdAt   DateTime  @default(now())
   processedAt DateTime?
 
   @@index([name])
@@ -668,15 +683,15 @@ model PlatformEvent {
 }
 
 model AIJob {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   requestedBy String?
   useCase     String
-  status      String   @default("queued")
+  status      String    @default("queued")
   inputRef    String?
   outputRef   String?
   error       String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
   deletedAt   DateTime?
 
   @@index([requestedBy])

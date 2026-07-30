@@ -50,6 +50,8 @@ src/server/
 - Assinaturas
 - Planos
 - Feedbacks
+- Painel Central de Feedback com categorias, status, prioridade, origem técnica,
+  anexos preparados e histórico auditável.
 - Downloads
 - Documentação
 - Notificações
@@ -102,6 +104,10 @@ Endpoints preparados:
 - `GET /api/v1/subscriptions`
 - `GET /api/v1/plans`
 - `GET /api/v1/feedbacks`
+- `POST /api/v1/feedbacks`
+- `GET /api/admin/feedback`
+- `PATCH /api/admin/feedback/:id`
+- `GET /api/admin/feedback/:id/history`
 - `GET /api/v1/downloads`
 - `GET /api/v1/documentation`
 - `GET /api/v1/notifications`

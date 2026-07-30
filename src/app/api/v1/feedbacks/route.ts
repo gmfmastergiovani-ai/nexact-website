@@ -1,103 +1,71 @@
 import type { NextRequest } from "next/server";
 
-import { apiFromServiceResult } from "@/server/api/http";
 import { parseJsonBody } from "@/server/api/request";
 import {
   parseApiListQuery,
   platformApiFromServiceResult,
   platformApiListMeta,
-  platformApiOk,
 } from "@/server/api/platform-api";
-import { isDatabaseConfigured, prisma } from "@/server/database/prisma";
-import { services } from "@/server/services/platform-services";
+import {
+  feedbackCenterService,
+  feedbackCreateSchema,
+  feedbackListQuerySchema,
+} from "@/server/feedback";
 import { serviceError } from "@/server/services/service-result";
-import { feedbackSchema } from "@/server/validation/schemas";
 
 export async function GET(request: NextRequest) {
   const query = parseApiListQuery(request);
+  const parsed = feedbackListQuerySchema.partial().safeParse({
+    category: query.filters.category,
+    channel: query.filters.channel,
+    order: query.order,
+    platform: query.filters.platform,
+    priority: query.filters.priority,
+    product: query.filters.product,
+    q: query.search ?? undefined,
+    sort: query.sort ?? undefined,
+    status: query.filters.status,
+  });
 
-  if (isDatabaseConfigured()) {
-    const feedbacks = await prisma.feedback.findMany({
-      include: { app: true, attachments: true, comments: true },
-      take: query.limit,
-      skip: (query.page - 1) * query.limit,
-      orderBy: { createdAt: "desc" },
-      where: {
-        deletedAt: null,
-        title: query.search
-          ? { contains: query.search, mode: "insensitive" }
-          : undefined,
-      },
-    });
-    const total = await prisma.feedback.count({
-      where: {
-        deletedAt: null,
-        title: query.search
-          ? { contains: query.search, mode: "insensitive" }
-          : undefined,
-      },
-    });
-
-    return platformApiOk(feedbacks, {
-      meta: platformApiListMeta(query, total),
-      request,
-    });
+  if (!parsed.success) {
+    return platformApiFromServiceResult(
+      serviceError("VALIDATION_ERROR", "Filtros de feedback inválidos.", {
+        issues: parsed.error.issues,
+      }),
+      { request },
+    );
   }
 
-  return platformApiFromServiceResult(await services.feedbacks.list(), {
-    meta: platformApiListMeta(query),
+  const result = await feedbackCenterService.listFeedbacks(parsed.data);
+
+  return platformApiFromServiceResult<unknown>(result, {
+    meta: platformApiListMeta(query, result.ok ? result.data.total : null),
     request,
   });
 }
 
 export async function POST(request: NextRequest) {
   const body = await parseJsonBody<unknown>(request);
-  if (!body.ok) return apiFromServiceResult(body);
+  if (!body.ok) return platformApiFromServiceResult(body, { request });
 
-  const parsed = feedbackSchema.safeParse(body.data);
+  const parsed = feedbackCreateSchema.safeParse(body.data);
   if (!parsed.success) {
-    return apiFromServiceResult(
+    return platformApiFromServiceResult(
       serviceError("VALIDATION_ERROR", "Feedback inválido.", {
         issues: parsed.error.flatten(),
       }),
+      { request },
     );
   }
 
-  if (!isDatabaseConfigured()) {
-    return apiFromServiceResult(
-      serviceError(
-        "INTERNAL_ERROR",
-        "DATABASE_URL não configurado para criação real de feedbacks.",
-      ),
-    );
-  }
-
-  const fallbackUser = await prisma.user.findFirst({
-    where: { deletedAt: null },
-  });
-  if (!fallbackUser) {
-    return apiFromServiceResult(
-      serviceError(
-        "NOT_FOUND",
-        "Nenhum usuário disponível para associar o feedback.",
-      ),
-    );
-  }
-
-  const feedback = await prisma.feedback.create({
-    data: {
-      appId: parsed.data.appId,
-      authorId: fallbackUser.id,
-      description: parsed.data.description,
-      title: parsed.data.title,
+  return platformApiFromServiceResult(
+    await feedbackCenterService.createFeedback(parsed.data),
+    {
+      meta: {
+        module: "feedback",
+      },
+      request,
+      status: 201,
     },
-  });
-
-  return platformApiOk(feedback, {
-    meta: {
-      module: "feedback",
-    },
-    request,
-    status: 201,
-  });
+  );
 }
