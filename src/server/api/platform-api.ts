@@ -178,6 +178,19 @@ export const centralApiModules: readonly PlatformApiModule[] = [
   },
   {
     description:
+      "Telemetria opt-in, consentimento, eventos técnicos, relatórios diagnósticos e métricas agregadas.",
+    endpoints: [
+      "/api/v1/telemetry/consent",
+      "/api/v1/telemetry/events",
+      "/api/v1/telemetry/reports",
+      "/api/admin/telemetry",
+    ],
+    key: "telemetry",
+    owner: "Platform Core",
+    status: "operational",
+  },
+  {
+    description:
       "Portal do Desenvolvedor, documentação técnica, guias, arquitetura, versionamento e referência de APIs.",
     endpoints: [
       "/desenvolvedores",

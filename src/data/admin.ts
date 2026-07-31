@@ -170,6 +170,13 @@ export const adminNavigation: readonly AdminNavItem[] = [
     permission: "analytics:view",
   },
   {
+    description: "Opt-in, diagnóstico e crashes",
+    href: "/admin/telemetry",
+    icon: "chart",
+    label: "Telemetria",
+    permission: "telemetry:view",
+  },
+  {
     description: "Eventos e erros",
     href: "/admin/logs",
     icon: "search",

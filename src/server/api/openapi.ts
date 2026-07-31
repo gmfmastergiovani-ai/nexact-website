@@ -313,6 +313,56 @@ export const platformOpenApiDocument = {
         tags: ["organizations"],
       },
     },
+    "/api/v1/telemetry/consent": {
+      get: {
+        parameters: [
+          {
+            in: "query",
+            name: "appId",
+            required: true,
+            schema: { type: "string" },
+          },
+          {
+            in: "query",
+            name: "subjectId",
+            required: true,
+            schema: { type: "string" },
+          },
+        ],
+        responses: { "200": jsonResponse, "400": errorResponse },
+        summary: "Consulta consentimento de telemetria opt-in.",
+        tags: ["telemetry"],
+      },
+      post: {
+        responses: { "201": jsonResponse, "400": errorResponse },
+        summary: "Registra aceite, recusa ou revogação de telemetria.",
+        tags: ["telemetry"],
+      },
+    },
+    "/api/v1/telemetry/events": {
+      post: {
+        responses: {
+          "201": jsonResponse,
+          "400": errorResponse,
+          "403": errorResponse,
+        },
+        summary:
+          "Registra evento técnico somente quando há consentimento aceito.",
+        tags: ["telemetry"],
+      },
+    },
+    "/api/v1/telemetry/reports": {
+      post: {
+        responses: {
+          "201": jsonResponse,
+          "400": errorResponse,
+          "403": errorResponse,
+        },
+        summary:
+          "Recebe relatório diagnóstico manual após pré-visualização do usuário.",
+        tags: ["telemetry"],
+      },
+    },
     "/api/admin/users": {
       get: {
         parameters: [
@@ -862,6 +912,19 @@ export const platformOpenApiDocument = {
         },
         security: [{ bearerAuth: [] }],
         summary: "Registra métrica operacional.",
+        tags: ["Admin Observability"],
+      },
+    },
+    "/api/admin/telemetry": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary:
+          "Painel administrativo agregado de telemetria, diagnóstico e opt-ins.",
         tags: ["Admin Observability"],
       },
     },

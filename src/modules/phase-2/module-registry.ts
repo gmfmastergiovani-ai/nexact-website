@@ -11,7 +11,8 @@ export type Phase2ModuleId =
   | "devices"
   | "downloads"
   | "updates"
-  | "feedback";
+  | "feedback"
+  | "telemetry";
 
 export type Phase2Module = {
   id: Phase2ModuleId;
@@ -213,6 +214,26 @@ export const phase2Modules: readonly Phase2Module[] = [
       "triagem admin",
       "classificação por IA",
       "relacionamento com releases",
+    ],
+    publicExperienceImpact: "none",
+  },
+  {
+    id: "telemetry",
+    name: "Telemetria e Diagnóstico",
+    status: "existing",
+    purpose:
+      "Receber sinais técnicos opt-in, relatórios diagnósticos manuais, métricas de desempenho e falhas agregadas sem coletar arquivos ou dados pessoais desnecessários.",
+    initialConsumer: "NexactCAD",
+    existingAnchors: [
+      "src/server/telemetry",
+      "src/app/api/v1/telemetry",
+      "src/app/admin/telemetry",
+    ],
+    futureCapabilities: [
+      "persistência histórica por produto",
+      "correlação com releases",
+      "alertas automáticos",
+      "dashboards por versão e canal",
     ],
     publicExperienceImpact: "none",
   },

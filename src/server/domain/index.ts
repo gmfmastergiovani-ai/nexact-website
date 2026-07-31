@@ -15,5 +15,6 @@ export type * from "./notification";
 export type * from "./plan";
 export type * from "./settings";
 export type * from "./subscription";
+export type * from "./telemetry";
 export type * from "./update";
 export type * from "./user";
