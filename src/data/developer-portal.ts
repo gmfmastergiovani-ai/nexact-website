@@ -36,18 +36,27 @@ export type DeveloperArchitectureItem = {
 };
 
 export const developerPortalMeta = {
-  currentVersion: "v1",
+  currentVersion: "v1.1",
   description:
     "Documentação técnica oficial da Plataforma NEXACT para integrações, APIs, arquitetura, autenticação, licenciamento e operação.",
-  latestUpdatedAt: "2026-07-30",
+  latestUpdatedAt: "2026-07-31",
   title: "Portal do Desenvolvedor NEXACT",
 } as const;
 
 export const developerDocVersions = [
   {
+    compatibility:
+      "SDK NEXACT v1, Feature Flags, Configuração Remota e Sync v1",
+    label: "v1.1",
+    latest: true,
+    notes:
+      "SDK oficial, cache offline e configuração remota publicados para integração dos produtos.",
+    releasedAt: "2026-07-31",
+  },
+  {
     compatibility: "Next.js 16, Prisma 7, PostgreSQL/Supabase, NEXACT ID v1",
     label: "v1",
-    latest: true,
+    latest: false,
     notes:
       "Versão oficial inicial do Portal do Desenvolvedor, cobrindo APIs centrais e módulos da Fase 2.",
     releasedAt: "2026-07-30",
@@ -63,6 +72,18 @@ export const developerDocVersions = [
 ] as const;
 
 export const developerGuides: readonly DeveloperGuide[] = [
+  {
+    description:
+      "Integração recomendada de produtos por meio do SDK oficial da plataforma.",
+    href: "/desenvolvedores/sdk",
+    steps: [
+      "Inicialize NexactSdk com produto, versão e canal.",
+      "Forneça armazenamento e segredo do cofre da plataforma.",
+      "Consuma os módulos públicos em vez de chamar endpoints diretamente.",
+      "Inicie sincronização em segundo plano e encerre com destroy().",
+    ],
+    title: "SDK NEXACT",
+  },
   {
     description:
       "Sequência recomendada para consumir a plataforma com segurança.",
@@ -345,6 +366,15 @@ export const developerApiEndpoints: readonly DeveloperEndpoint[] = [
 ] as const;
 
 export const developerChangelog = [
+  {
+    date: "2026-07-31",
+    entries: [
+      "SDK interno oficial publicado com 12 módulos.",
+      "Feature Flags e Configuração Remota integradas.",
+      "Sincronização inteligente e cache offline integrados.",
+    ],
+    version: "v1.1.0",
+  },
   {
     date: "2026-07-30",
     entries: [

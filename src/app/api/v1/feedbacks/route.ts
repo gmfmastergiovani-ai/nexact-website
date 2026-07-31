@@ -12,6 +12,7 @@ import {
   feedbackListQuerySchema,
 } from "@/server/feedback";
 import { serviceError } from "@/server/services/service-result";
+import { requireNexactIdUser } from "@/server/nexact-id/route-handlers";
 
 export async function GET(request: NextRequest) {
   const query = parseApiListQuery(request);
@@ -45,6 +46,13 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const user = request.headers.has("authorization")
+    ? await requireNexactIdUser(request)
+    : null;
+  if (user && !user.ok) {
+    return platformApiFromServiceResult(user, { request });
+  }
+
   const body = await parseJsonBody<unknown>(request);
   if (!body.ok) return platformApiFromServiceResult(body, { request });
 
@@ -59,7 +67,7 @@ export async function POST(request: NextRequest) {
   }
 
   return platformApiFromServiceResult(
-    await feedbackCenterService.createFeedback(parsed.data),
+    await feedbackCenterService.createFeedback(parsed.data, user?.data),
     {
       meta: {
         module: "feedback",

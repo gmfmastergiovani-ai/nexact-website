@@ -135,10 +135,22 @@ export const centralApiModules: readonly PlatformApiModule[] = [
   },
   {
     description: "Feature flags, preferências e parâmetros globais.",
-    endpoints: ["/api/v1/configurations", "/api/v1/settings"],
+    endpoints: [
+      "/api/v1/configurations",
+      "/api/v1/settings",
+      "/api/v1/runtime-config",
+    ],
     key: "configurations",
     owner: "Platform Core",
-    status: "prepared",
+    status: "operational",
+  },
+  {
+    description:
+      "Sincronização incremental, fila offline, cursores, versões e conflitos.",
+    endpoints: ["/api/v1/sync"],
+    key: "synchronization",
+    owner: "Platform Core",
+    status: "operational",
   },
   {
     description: "Eventos críticos e rastreabilidade administrativa.",

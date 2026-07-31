@@ -4,6 +4,7 @@ export class PlatformSyncTransport implements SyncTransport {
   constructor(
     private readonly options: {
       baseUrl: string;
+      fetch?: typeof fetch;
       getAccessToken: () => Promise<string>;
       product: string;
     },
@@ -11,14 +12,17 @@ export class PlatformSyncTransport implements SyncTransport {
 
   private async request(path: string, init?: RequestInit) {
     const token = await this.options.getAccessToken();
-    const response = await fetch(new URL(path, this.options.baseUrl), {
-      ...init,
-      headers: {
-        ...init?.headers,
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
+    const response = await (this.options.fetch ?? globalThis.fetch)(
+      new URL(path, this.options.baseUrl),
+      {
+        ...init,
+        headers: {
+          ...init?.headers,
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
       },
-    });
+    );
     if (!response.ok) throw new Error(`sync-api:${response.status}`);
     return response.json() as Promise<{ data: unknown }>;
   }

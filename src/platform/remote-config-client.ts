@@ -49,6 +49,7 @@ export class RuntimeConfigClient {
       baseUrl: string;
       cache: RuntimeConfigCache;
       getAccessToken: () => Promise<string>;
+      fetch?: typeof fetch;
       product: string;
       channel?: "development" | "preview" | "beta" | "stable";
       version?: string;
@@ -81,7 +82,7 @@ export class RuntimeConfigClient {
     url.searchParams.set("version", this.options.version ?? "0.0.0");
     const previous = await this.getCached(true);
     try {
-      const response = await fetch(url, {
+      const response = await (this.options.fetch ?? globalThis.fetch)(url, {
         headers: {
           Authorization: `Bearer ${token}`,
           ...(previous?.etag

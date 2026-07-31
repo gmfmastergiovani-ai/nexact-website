@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 const items = [
   { href: "/desenvolvedores", label: "Visão geral" },
   { href: "/desenvolvedores/api", label: "APIs" },
+  { href: "/desenvolvedores/sdk", label: "SDK NEXACT" },
   { href: "/desenvolvedores/guias", label: "Guias" },
   { href: "/desenvolvedores/arquitetura", label: "Arquitetura" },
 ] as const;

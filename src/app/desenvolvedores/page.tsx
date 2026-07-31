@@ -84,8 +84,15 @@ export default async function DeveloperPortalPage({
             </Card>
           ) : null}
 
-          <section className="grid gap-6 lg:grid-cols-3">
+          <section className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {[
+              {
+                description:
+                  "Biblioteca oficial para autenticação, licença, flags, sincronização, downloads, telemetria e feedback.",
+                href: "/desenvolvedores/sdk",
+                label: "12 módulos",
+                title: "SDK NEXACT",
+              },
               {
                 description:
                   "Referência completa dos endpoints centrais, exemplos, parâmetros e códigos HTTP.",

@@ -5,13 +5,14 @@ import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 
-type IndicatorState = "online" | "offline" | "syncing" | "pending";
+type IndicatorState = "online" | "offline" | "syncing" | "pending" | "error";
 
 const labels: Record<IndicatorState, string> = {
   offline: "Offline · cache ativo",
   online: "Sincronizado",
   pending: "Sincronização pendente",
   syncing: "Sincronizando…",
+  error: "Sincronização necessária",
 };
 
 export function SyncStatusIndicator() {
@@ -51,7 +52,9 @@ export function SyncStatusIndicator() {
       ? "success"
       : status === "offline"
         ? "secondary"
-        : "primary";
+        : status === "error"
+          ? "danger"
+          : "primary";
 
   return (
     <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
@@ -66,7 +69,7 @@ export function SyncStatusIndicator() {
           ? `Última sincronização: ${new Date(lastSync).toLocaleString("pt-BR")}`
           : "Aguardando primeira sincronização"}
       </p>
-      {status === "pending" || status === "offline" ? (
+      {status === "pending" || status === "offline" || status === "error" ? (
         <Button
           className="mt-3 w-full"
           disabled={status === "offline"}
