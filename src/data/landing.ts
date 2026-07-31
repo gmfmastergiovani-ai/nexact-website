@@ -1,11 +1,14 @@
 export const landingContent = {
   hero: {
-    eyebrow: "Software inteligente para operações reais",
-    title: "Tecnologia inteligente para resultados reais.",
+    eyebrow: "NexactCAD Beta já disponível",
+    title: "Projetos técnicos com a precisão que o trabalho exige.",
     description:
-      "A NEXACT desenvolve o Ecossistema Fácil: aplicativos inteligentes para agenda, rotina, checklists, inventário, obras e gestão financeira, conectados pelo serviço Fácil One.",
-    primaryAction: { href: "/produtos", label: "Conheça nossos produtos" },
-    secondaryAction: { href: "/contato", label: "Entrar em contato" },
+      "Conheça o NexactCAD, o software desktop da NEXACT para desenho técnico, agora em Beta. Baixe a versão atual, participe dos testes e ajude a construir uma ferramenta cada vez mais sólida.",
+    primaryAction: {
+      href: "/cliente/downloads",
+      label: "Download do NexactCAD",
+    },
+    secondaryAction: { href: "#nexactcad", label: "Conhecer o NexactCAD" },
   },
   differentiators: [
     {
@@ -48,96 +51,128 @@ export const landingContent = {
   products: [
     {
       accent: "blue",
+      href: "#nexactcad",
+      icon: "ruler",
+      title: "NexactCAD",
+      description:
+        "Software desktop para desenho técnico, em validação pública com a comunidade NEXACT.",
+      status: "BETA",
+      tag: "Desktop",
+    },
+    {
+      accent: "cyan",
+      href: "/produtos",
+      icon: "layers",
+      title: "NexactCAD Mobile",
+      description:
+        "Experiência móvel complementar ao NexactCAD, atualmente em construção.",
+      status: "EM DESENVOLVIMENTO",
+      tag: "Mobile",
+    },
+    {
+      accent: "blue",
+      href: "/produtos/agenda-facil",
       icon: "message",
       title: "Agenda Fácil",
       description:
         "Organize compromissos, prazos e lembretes em uma agenda simples para pessoas e equipes.",
+      status: "TESTE FECHADO",
       tag: "Fácil Life",
     },
     {
       accent: "cyan",
+      href: "/produtos/rotina-facil",
       icon: "refresh",
       title: "Rotina Fácil",
       description:
         "Transforme atividades recorrentes em rotinas digitais claras, consistentes e acompanháveis.",
+      status: "DISPONÍVEL",
       tag: "Fácil Life",
     },
     {
       accent: "green",
+      href: "/produtos/checklist-facil",
       icon: "check",
       title: "Checklist Fácil",
       description:
         "Padronize verificações, reduza falhas e registre execuções críticas com rastreabilidade.",
+      status: "DISPONÍVEL",
       tag: "Fácil Pro",
     },
     {
       accent: "blue",
+      href: "/produtos/inventario-facil",
       icon: "layers",
       title: "Inventário Fácil",
       description:
         "Controle itens, ativos e materiais em uma base visual preparada para inventários confiáveis.",
+      status: "PREVIEW",
       tag: "Fácil Pro",
     },
     {
       accent: "cyan",
+      href: "/produtos/obras-facil",
       icon: "ruler",
       title: "Obras Fácil",
       description:
         "Acompanhe obras, etapas e registros de campo em uma experiência leve e objetiva.",
+      status: "PLANEJADO",
       tag: "Fácil Pro",
     },
     {
       accent: "green",
+      href: "/produtos/financeiro-facil",
       icon: "chart",
       title: "Financeiro Fácil",
       description:
         "Organize entradas, saídas e visão financeira básica para operações em crescimento.",
+      status: "PLANEJADO",
       tag: "Fácil Pro",
     },
   ],
   steps: [
     {
       number: "01",
-      title: "Escolha",
+      title: "Conheça",
       description:
-        "Escolha um aplicativo individual, um pacote ou um plano do Ecossistema Fácil.",
+        "Entenda a proposta do NexactCAD, o estágio Beta e os recursos disponíveis nesta versão.",
     },
     {
       number: "02",
-      title: "Configure",
+      title: "Baixe",
       description:
-        "Ative sua conta NEXACT ID e prepare preferências, dados e sincronização.",
+        "Acesse o canal oficial da NEXACT e obtenha o instalador indicado para seu computador.",
     },
     {
       number: "03",
-      title: "Utilize",
+      title: "Experimente",
       description:
-        "Use Agenda, Rotina, Checklist, Inventário, Obras ou Financeiro conforme sua operação.",
+        "Use o NexactCAD em seus fluxos de desenho técnico e avalie a experiência da versão Beta.",
     },
     {
       number: "04",
-      title: "Evolua",
+      title: "Colabore",
       description:
-        "Evolua com Fácil One, nuvem, histórico, backup e inteligência compartilhada.",
+        "Envie feedback com contexto para ajudar a equipe a priorizar correções e melhorias.",
     },
   ],
   before: [
-    "Processos dispersos em papel e planilhas",
-    "Informações difíceis de localizar",
-    "Retrabalho e execução inconsistente",
-    "Pouca visibilidade sobre resultados",
+    "Ferramentas complexas para tarefas técnicas cotidianas",
+    "Fluxos de desenho pouco objetivos",
+    "Dificuldade para registrar sugestões durante os testes",
+    "Downloads obtidos fora de um canal oficial",
   ],
   after: [
-    "Fluxos digitais organizados em um só lugar",
-    "Histórico seguro e fácil de consultar",
-    "Rotinas padronizadas e mais eficientes",
-    "Decisões orientadas por dados confiáveis",
+    "Experiência de desenho técnico clara e focada",
+    "Versão e status apresentados com transparência",
+    "Canal direto para contribuir com o Beta",
+    "Distribuição centralizada no portal oficial NEXACT",
   ],
   metrics: [
-    { label: "Aplicativos", value: "6" },
-    { label: "Pacotes", value: "2" },
-    { label: "Ecossistemas", value: "3" },
-    { label: "Serviço", value: "Fácil One" },
+    { label: "Produto em destaque", value: "NexactCAD" },
+    { label: "Canal atual", value: "Beta" },
+    { label: "Plataforma", value: "Windows" },
+    { label: "Evolução", value: "Com feedback" },
   ],
 } as const;
 

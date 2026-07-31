@@ -19,19 +19,19 @@ export function BetaSection() {
             <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
               <div>
                 <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-700">
-                  Construa conosco
+                  NexactCAD Beta
                 </p>
                 <Heading className="mt-4 max-w-3xl">
-                  Sua experiência pode evoluir o Ecossistema Fácil.
+                  Teste, explore e ajude a evoluir o NexactCAD.
                 </Heading>
                 <Paragraph className="mt-4 max-w-2xl" size="lg">
-                  Participe do programa beta, teste aplicativos em evolução e
-                  ajude a priorizar melhorias para Fácil Life, Fácil Pro e Fácil
-                  One.
+                  O canal Beta aproxima usuários e equipe de produto. Envie
+                  sugestões, relate comportamentos inesperados e compartilhe o
+                  contexto do seu fluxo de desenho técnico.
                 </Paragraph>
               </div>
               <LinkButton href="/feedback-beta" size="lg">
-                Participar do Beta <span aria-hidden="true">→</span>
+                Enviar feedback <span aria-hidden="true">→</span>
               </LinkButton>
             </div>
           </div>

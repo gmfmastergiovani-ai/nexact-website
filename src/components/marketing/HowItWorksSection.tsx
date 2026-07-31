@@ -14,9 +14,9 @@ export function HowItWorksSection() {
         <MotionReveal>
           <SectionIntro
             align="center"
-            eyebrow="Como funciona"
-            title="Da escolha ao resultado, sem atrito."
-            description="Uma jornada clara para digitalizar sua rotina e começar a capturar valor rapidamente."
+            eyebrow="Como participar"
+            title="Do primeiro contato ao feedback, em quatro passos."
+            description="Uma jornada objetiva para conhecer, baixar e experimentar o NexactCAD Beta pelo canal oficial."
           />
         </MotionReveal>
         <ol className="relative mt-14 grid gap-8 md:grid-cols-4 md:gap-4">

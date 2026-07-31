@@ -22,21 +22,21 @@ export function ProductsSection() {
   return (
     <Section
       className="bg-white [background-image:radial-gradient(circle_at_10%_10%,rgba(37,99,235,0.06),transparent_30%)]"
-      id="produtos"
+      id="nexactcad"
       spacing="spacious"
     >
       <Container>
         <MotionReveal>
           <SectionIntro
-            eyebrow="Produtos NEXACT"
-            title="O Ecossistema Fácil em aplicativos, pacotes e serviço."
-            description="Comece com aplicativos individuais, evolua para Fácil Life, Fácil Pro, Fácil Plus, Fácil Max ou Fácil 360, e conecte tudo com o serviço Fácil One."
+            eyebrow="Portfólio NEXACT"
+            title="Produtos em diferentes estágios, apresentados com transparência."
+            description="O NexactCAD está em Beta e recebe o destaque deste lançamento. Os demais produtos seguem com seu estágio atual claramente identificado."
           />
         </MotionReveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {landingContent.products.map((product, index) => (
             <MotionReveal
-              className={index < 2 ? "lg:col-span-3" : "lg:col-span-2"}
+              className={index === 0 ? "lg:col-span-2" : ""}
               delay={index * 0.06}
               key={product.title}
             >
@@ -54,7 +54,16 @@ export function ProductsSection() {
                   >
                     <LineIcon className="size-6" name={product.icon} />
                   </IconBox>
-                  <Badge variant="outline">{product.tag}</Badge>
+                  <div className="flex flex-wrap justify-end gap-2">
+                    <Badge variant="outline">{product.tag}</Badge>
+                    <Badge
+                      variant={
+                        product.status === "BETA" ? "primary" : "secondary"
+                      }
+                    >
+                      {product.status}
+                    </Badge>
+                  </div>
                 </div>
                 <Heading as="h3" className="mt-8" size="sm">
                   {product.title}
@@ -64,11 +73,13 @@ export function ProductsSection() {
                 </Paragraph>
                 <LinkButton
                   className="mt-6 px-0 hover:bg-transparent"
-                  href="/produtos"
+                  href={product.href}
                   size="sm"
                   variant="ghost"
                 >
-                  Saiba mais{" "}
+                  {product.title === "NexactCAD"
+                    ? "Conhecer o Beta"
+                    : "Saiba mais"}{" "}
                   <span
                     aria-hidden="true"
                     className="transition group-hover:translate-x-1"

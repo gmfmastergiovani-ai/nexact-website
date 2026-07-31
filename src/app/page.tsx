@@ -14,14 +14,14 @@ import { resolveMetadataImage } from "@/lib/assets";
 const homeOgImage = resolveMetadataImage(brandAssetIds.openGraph.home);
 
 export const metadata: Metadata = {
-  title: "Tecnologia inteligente para resultados reais",
+  title: "NexactCAD Beta — Download oficial e novidades",
   description:
-    "A NEXACT cria o Ecossistema Fácil: aplicativos para agenda, rotina, checklists, inventário, obras, financeiro e o serviço Fácil One.",
+    "Conheça e baixe o NexactCAD Beta para Windows no portal oficial da NEXACT. Consulte o status dos produtos e envie seu feedback.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "NEXACT — Tecnologia inteligente para resultados reais",
+    title: "NexactCAD Beta — Portal oficial NEXACT",
     description:
-      "Conheça Agenda Fácil, Rotina Fácil, Checklist Fácil, Inventário Fácil, Obras Fácil, Financeiro Fácil e o serviço Fácil One.",
+      "Baixe o NexactCAD Beta, conheça o software e participe da evolução do produto com seu feedback.",
     locale: "pt_BR",
     siteName: "NEXACT",
     type: "website",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NEXACT — Tecnologia inteligente para resultados reais",
+    title: "NexactCAD Beta — Portal oficial NEXACT",
     description:
-      "Conheça Agenda Fácil, Rotina Fácil, Checklist Fácil, Inventário Fácil, Obras Fácil, Financeiro Fácil e o serviço Fácil One.",
+      "Baixe o NexactCAD Beta, conheça o software e participe da evolução do produto com seu feedback.",
     images: homeOgImage ? [homeOgImage] : undefined,
   },
 };
@@ -46,7 +46,7 @@ export default function HomePage() {
     name: "NEXACT",
     url: "https://nexact.com.br",
     description:
-      "Empresa de tecnologia especializada no Ecossistema Fácil: aplicativos inteligentes conectados pelo serviço Fácil One.",
+      "Portal oficial do NexactCAD Beta e dos produtos digitais do ecossistema NEXACT.",
   };
 
   return (

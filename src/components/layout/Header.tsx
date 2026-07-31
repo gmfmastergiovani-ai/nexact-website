@@ -18,10 +18,10 @@ export function Header() {
           />
           <LinkButton
             className="hidden shadow-[0_12px_30px_rgba(37,99,235,0.22)] lg:inline-flex"
-            href="/contato"
+            href="/cliente/downloads"
             size="sm"
           >
-            Começar agora
+            Baixar NexactCAD
           </LinkButton>
           <MobileMenu />
         </div>

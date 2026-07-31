@@ -32,7 +32,7 @@ function ComparisonCard({ items, tone }: ComparisonCardProps) {
         <p
           className={`text-xs font-bold uppercase tracking-[0.18em] ${isAfter ? "text-cyan-300" : "text-slate-500"}`}
         >
-          {isAfter ? "Depois da NEXACT" : "Antes da NEXACT"}
+          {isAfter ? "Com o portal NEXACT" : "Sem um canal central"}
         </p>
         <Heading
           as="h3"
@@ -40,8 +40,8 @@ function ComparisonCard({ items, tone }: ComparisonCardProps) {
           size="sm"
         >
           {isAfter
-            ? "Operação conectada e previsível"
-            : "Rotina fragmentada e reativa"}
+            ? "Acesso oficial e participação clara"
+            : "Experiência fragmentada"}
         </Heading>
         <ul className="mt-6 space-y-4">
           {items.map((item) => (
@@ -71,9 +71,9 @@ export function BenefitsSection() {
         <MotionReveal>
           <SectionIntro
             align="center"
-            eyebrow="Impacto real"
-            title="Menos improviso. Mais clareza para avançar."
-            description="A tecnologia certa muda não apenas as ferramentas, mas a maneira como a operação pensa e executa."
+            eyebrow="Portal oficial"
+            title="Uma referência confiável para o NexactCAD Beta."
+            description="Informação atualizada, acesso ao produto e feedback reunidos em uma jornada simples."
           />
         </MotionReveal>
         <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">

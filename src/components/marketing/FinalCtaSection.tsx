@@ -24,30 +24,37 @@ export function FinalCtaSection() {
       <Container>
         <MotionReveal className="mx-auto max-w-4xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">
-            O próximo passo começa agora
+            Comece pelo NexactCAD Beta
           </p>
           <Heading className="mt-5 text-white" size="lg">
-            Escolha o melhor caminho dentro do Ecossistema Fácil.
+            Baixe, conheça e participe da evolução do produto.
           </Heading>
           <Paragraph
             className="mx-auto mt-5 max-w-2xl text-slate-300"
             size="lg"
           >
-            Conheça os aplicativos individuais, os pacotes Fácil Life e Fácil
-            Pro, os planos Fácil Plus, Fácil Max e Fácil 360, e o serviço Fácil
-            One para conectar sua experiência.
+            Acesse o canal oficial de distribuição, entenda a proposta do
+            NexactCAD e envie feedback diretamente à equipe NEXACT.
           </Paragraph>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <LinkButton href="/produtos" size="lg">
-              Começar agora <span aria-hidden="true">→</span>
+            <LinkButton href="/cliente/downloads" size="lg">
+              Download do NexactCAD <span aria-hidden="true">→</span>
             </LinkButton>
             <LinkButton
               className="border-white/20 bg-white/[0.04] text-white hover:border-white/35 hover:bg-white/10 hover:text-white"
-              href="/contato"
+              href="#nexactcad"
               size="lg"
               variant="outline"
             >
-              Falar com a NEXACT
+              Conhecer o NexactCAD
+            </LinkButton>
+            <LinkButton
+              className="border-white/20 bg-white/[0.04] text-white hover:border-white/35 hover:bg-white/10 hover:text-white"
+              href="/feedback-beta"
+              size="lg"
+              variant="outline"
+            >
+              Enviar feedback
             </LinkButton>
           </div>
         </MotionReveal>

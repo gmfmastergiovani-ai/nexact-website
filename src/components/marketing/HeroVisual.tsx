@@ -3,9 +3,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 const nodes = [
-  { label: "Fácil Life", position: "left-4 top-20 sm:left-8" },
-  { label: "Fácil Pro", position: "right-2 top-8 sm:right-6" },
-  { label: "Fácil One", position: "bottom-8 left-8 sm:left-14" },
+  { label: "Desenho técnico", position: "left-4 top-20 sm:left-8" },
+  { label: "Precisão", position: "right-2 top-8 sm:right-6" },
+  { label: "Feedback Beta", position: "bottom-8 left-8 sm:left-14" },
 ] as const;
 
 export function HeroVisual() {
@@ -14,7 +14,7 @@ export function HeroVisual() {
   return (
     <div
       className="relative mx-auto aspect-square w-full max-w-[34rem]"
-      aria-label="Fluxos digitais NEXACT conectando processos a resultados"
+      aria-label="Interface conceitual do NexactCAD conectando desenho técnico, precisão e feedback"
     >
       <div className="absolute inset-[8%] rounded-full border border-cyan-400/15 bg-cyan-400/[0.025] shadow-[inset_0_0_80px_rgba(6,182,212,0.05)]" />
       <div className="absolute inset-[20%] rounded-full border border-brand-400/20 bg-white/[0.01]" />
@@ -58,11 +58,11 @@ export function HeroVisual() {
           <div className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.8)]" />
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
-              Fácil One
+              NexactCAD
             </span>
           </div>
           <span className="rounded-full bg-success-700/20 px-2 py-1 text-[0.625rem] font-semibold text-green-300">
-            ATIVO
+            BETA
           </span>
         </div>
         <div className="mt-6 space-y-3">
@@ -91,9 +91,9 @@ export function HeroVisual() {
         <div className="mt-5 flex items-end justify-between border-t border-white/10 pt-4">
           <div>
             <p className="text-[0.625rem] uppercase tracking-wider text-slate-500">
-              Eficiência
+              Precisão
             </p>
-            <p className="mt-1 text-2xl font-bold text-white">+32%</p>
+            <p className="mt-1 text-2xl font-bold text-white">CAD</p>
           </div>
           <svg
             aria-hidden="true"

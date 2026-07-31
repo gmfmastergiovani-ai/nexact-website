@@ -52,9 +52,11 @@ export function Logo({
               ? "max-w-8"
               : "max-w-36",
           )}
-          height={32}
+          height={36}
+          priority
           src={logoSrc}
-          width={144}
+          style={{ width: "auto" }}
+          width={132}
         />
       ) : (
         <>

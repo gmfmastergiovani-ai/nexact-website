@@ -33,9 +33,9 @@ export function HeroSection() {
             {hero.eyebrow}
           </div>
           <h1 className="mt-7 max-w-3xl text-balance text-5xl font-bold leading-[1.02] tracking-[-0.055em] sm:text-6xl lg:text-[4.75rem]">
-            Ecossistema Fácil para operações que{" "}
+            NexactCAD Beta para projetos que{" "}
             <span className="bg-gradient-to-r from-brand-300 via-cyan-300 to-cyan-400 bg-clip-text text-transparent">
-              precisam evoluir.
+              pedem precisão.
             </span>
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
@@ -57,9 +57,9 @@ export function HeroSection() {
           </div>
           <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-400">
             {[
-              "Fácil Life e Fácil Pro",
-              "Fácil Plus, Fácil Max e Fácil 360",
-              "Fácil One como serviço central",
+              "Distribuição oficial NEXACT",
+              "Versão Beta para Windows",
+              "Evolução guiada por feedback",
             ].map((item) => (
               <span className="flex items-center gap-2" key={item}>
                 <span
@@ -74,9 +74,9 @@ export function HeroSection() {
           </div>
           <div className="mt-10 grid max-w-2xl gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 text-sm shadow-[0_24px_80px_-48px_rgba(103,232,249,0.85)] sm:grid-cols-3">
             {[
-              ["Apps", "6 oficiais"],
-              ["Pacotes", "Life e Pro"],
-              ["Serviço", "Fácil One"],
+              ["Produto", "NexactCAD"],
+              ["Status", "Beta"],
+              ["Acesso", "Download oficial"],
             ].map(([label, value]) => (
               <div className="bg-white/[0.045] p-4 backdrop-blur" key={label}>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
