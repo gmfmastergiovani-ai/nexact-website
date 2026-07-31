@@ -11,7 +11,7 @@ export type NavigationGroup = {
 export const mainNavigation: readonly NavigationItem[] = [
   { href: "/", label: "Home" },
   { href: "/produtos", label: "Produtos" },
-  { href: "/solucoes", label: "Soluções" },
+  { href: "/downloads", label: "Downloads" },
   { href: "/feedback-beta", label: "Feedback Beta" },
   { href: "/blog", label: "Blog" },
   { href: "/desenvolvedores", label: "Desenvolvedores" },
@@ -33,7 +33,7 @@ export const footerNavigation: readonly NavigationGroup[] = [
     items: [
       { href: "/produtos", label: "Todos os produtos" },
       { href: "/#nexactcad", label: "NexactCAD Beta" },
-      { href: "/cliente/downloads", label: "Downloads" },
+      { href: "/downloads", label: "Downloads" },
       { href: "/solucoes", label: "Soluções" },
       { href: "/feedback-beta", label: "Enviar feedback" },
     ],

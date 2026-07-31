@@ -66,7 +66,7 @@ export function MobileMenu() {
             <li className="mt-2 border-t border-white/10 pt-2">
               <Link
                 className="flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-b from-brand-500 to-brand-700 px-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:from-brand-400 hover:to-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 active:translate-y-0"
-                href="/cliente/downloads"
+                href="/downloads/nexactcad"
                 onClick={() => setIsOpen(false)}
               >
                 Baixar NexactCAD

@@ -8,6 +8,7 @@ import type { ComponentSize, ComponentVariant } from "@/types/design-system";
 type LinkButtonProps = {
   children: ReactNode;
   className?: string;
+  download?: string;
   href: string;
   size?: ComponentSize;
   variant?: ComponentVariant;
@@ -16,6 +17,7 @@ type LinkButtonProps = {
 export function LinkButton({
   children,
   className,
+  download,
   href,
   size = "md",
   variant = "primary",
@@ -28,6 +30,7 @@ export function LinkButton({
         buttonSizeStyles[size],
         className,
       )}
+      download={download}
       href={href}
     >
       {children}

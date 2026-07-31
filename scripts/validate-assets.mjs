@@ -32,6 +32,7 @@ const allowedExtensions = new Set([
   "ts",
   "webmanifest",
   "xml",
+  "exe",
 ]);
 
 const requiredCentralDocs = [

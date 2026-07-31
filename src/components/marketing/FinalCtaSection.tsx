@@ -37,7 +37,7 @@ export function FinalCtaSection() {
             NexactCAD e envie feedback diretamente à equipe NEXACT.
           </Paragraph>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <LinkButton href="/cliente/downloads" size="lg">
+            <LinkButton href="/downloads/nexactcad" size="lg">
               Download do NexactCAD <span aria-hidden="true">→</span>
             </LinkButton>
             <LinkButton

@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/produtos",
+    "/downloads",
+    "/downloads/nexactcad",
     "/solucoes",
     "/blog",
     "/feedback-beta",

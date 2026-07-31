@@ -5,7 +5,7 @@ export const landingContent = {
     description:
       "Conheça o NexactCAD, o software desktop da NEXACT para desenho técnico, agora em Beta. Baixe a versão atual, participe dos testes e ajude a construir uma ferramenta cada vez mais sólida.",
     primaryAction: {
-      href: "/cliente/downloads",
+      href: "/downloads/nexactcad",
       label: "Download do NexactCAD",
     },
     secondaryAction: { href: "#nexactcad", label: "Conhecer o NexactCAD" },

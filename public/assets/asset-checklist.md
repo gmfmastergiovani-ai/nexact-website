@@ -145,3 +145,7 @@
 - [x] NXT-DOCUMENT-000010 — brand-pack-data-components.png
 - [x] NXT-DOCUMENT-000011 — brand-pack-design-system-visual-patterns.png
 - [x] NXT-DOCUMENT-000012 — brand-pack-advanced-components.png
+
+## Download
+
+- [x] NXT-DOWNLOAD-000001 — nexactcad-beta-v0-1-0-build50-windows-x64.exe
