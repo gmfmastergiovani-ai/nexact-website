@@ -25,6 +25,17 @@ export function assertAdminWriteUser(user: Pick<User, "id" | "role">) {
   return serviceOk(user);
 }
 
+export function assertAdminSettingsUser(user: Pick<User, "id" | "role">) {
+  if (!hasIamPermission(user.role, "settings:configure")) {
+    return serviceError(
+      "FORBIDDEN",
+      "A configuração da plataforma exige a permissão settings:configure.",
+    );
+  }
+
+  return serviceOk(user);
+}
+
 export const adminRolePolicy = {
   read: Array.from(adminRoles),
   write: Array.from(writeRoles),

@@ -206,6 +206,29 @@ enum InstallerStatus {
   ARCHIVED
 }
 
+enum FeatureFlagKind {
+  TEMPORARY
+  PERMANENT
+  EXPERIMENTAL
+  INTERNAL
+  TEST
+}
+
+enum FeatureFlagStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum RemoteValueType {
+  BOOLEAN
+  NUMBER
+  STRING
+  LIST
+  OBJECT
+}
+
 model Company {
   id            String                   @id @default(cuid())
   name          String
@@ -513,12 +536,82 @@ model App {
   documentation      DocumentationArticle[]
   features           ProductFeature[]
   packageItems       PackageProduct[]
+  featureFlags       FeatureFlag[]
+  remoteConfigurations RemoteConfiguration[]
 
   @@index([catalogKind])
   @@index([category])
   @@index([status])
   @@index([featured])
   @@index([deletedAt])
+}
+
+model FeatureFlag {
+  id                String            @id @default(cuid())
+  appId             String
+  key               String
+  name              String
+  description       String
+  kind              FeatureFlagKind   @default(PERMANENT)
+  status            FeatureFlagStatus @default(DRAFT)
+  enabled           Boolean           @default(false)
+  rolloutPercentage Int               @default(100)
+  rules             Json?
+  cacheTtlSeconds   Int               @default(300)
+  responsibleId     String?
+  version           Int               @default(1)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  deletedAt         DateTime?
+  app               App               @relation(fields: [appId], references: [id], onDelete: Cascade)
+  history           ConfigurationChange[]
+
+  @@unique([appId, key])
+  @@index([appId, status])
+  @@index([enabled])
+  @@index([deletedAt])
+}
+
+model RemoteConfiguration {
+  id              String          @id @default(cuid())
+  appId           String
+  key             String
+  name            String
+  description     String
+  value           Json
+  valueType       RemoteValueType
+  enabled         Boolean         @default(true)
+  critical        Boolean         @default(false)
+  rules           Json?
+  cacheTtlSeconds Int             @default(300)
+  responsibleId   String?
+  version         Int             @default(1)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  deletedAt       DateTime?
+  app             App             @relation(fields: [appId], references: [id], onDelete: Cascade)
+  history         ConfigurationChange[]
+
+  @@unique([appId, key])
+  @@index([appId, enabled])
+  @@index([deletedAt])
+}
+
+model ConfigurationChange {
+  id                    String               @id @default(cuid())
+  featureFlagId         String?
+  remoteConfigurationId String?
+  actorId               String?
+  action                String
+  previousValue         Json?
+  nextValue             Json?
+  createdAt             DateTime             @default(now())
+  featureFlag           FeatureFlag?         @relation(fields: [featureFlagId], references: [id], onDelete: Cascade)
+  remoteConfiguration   RemoteConfiguration? @relation(fields: [remoteConfigurationId], references: [id], onDelete: Cascade)
+
+  @@index([featureFlagId, createdAt])
+  @@index([remoteConfigurationId, createdAt])
+  @@index([actorId])
 }
 
 model Plan {

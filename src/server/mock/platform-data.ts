@@ -136,6 +136,21 @@ export const mockApps: readonly NexactApp[] = [
     tags: ["financeiro", "facil-pro", "gestao"],
     version: "0.3.0",
   },
+  {
+    ...base,
+    id: "app-nexactcad",
+    availability: "preview",
+    category: "engineering",
+    description:
+      "Produto profissional de CAD integrado à infraestrutura central da Plataforma NEXACT.",
+    iconAssetId: null,
+    name: "NexactCAD",
+    shortName: "NexactCAD",
+    slug: "nexactcad",
+    supportedPlatforms: ["windows"],
+    tags: ["nexactcad", "desktop", "licenciamento", "configuracao-remota"],
+    version: "0.1.0",
+  },
 ];
 
 export const mockPlans: readonly Plan[] = [

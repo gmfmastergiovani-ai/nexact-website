@@ -305,6 +305,50 @@ async function main() {
       },
       where: { fingerprint: "seed-nexactcad-device-demo" },
     });
+
+    await prisma.featureFlag.upsert({
+      create: {
+        appId: nexactCad.id,
+        description:
+          "Habilita a sincronização incremental e resiliente no NexactCAD.",
+        enabled: true,
+        key: "sync.incremental",
+        kind: "EXPERIMENTAL",
+        name: "Sincronização incremental",
+        responsibleId: adminUser.id,
+        rolloutPercentage: 100,
+        rules: { channels: ["preview", "beta", "stable"] },
+        status: "ACTIVE",
+      },
+      update: {
+        enabled: true,
+        rolloutPercentage: 100,
+        status: "ACTIVE",
+      },
+      where: {
+        appId_key: { appId: nexactCad.id, key: "sync.incremental" },
+      },
+    });
+
+    await prisma.remoteConfiguration.upsert({
+      create: {
+        appId: nexactCad.id,
+        description:
+          "Intervalo padrão para atualização do snapshot remoto no NexactCAD.",
+        key: "config.refreshIntervalSeconds",
+        name: "Intervalo de atualização",
+        responsibleId: adminUser.id,
+        value: 300,
+        valueType: "NUMBER",
+      },
+      update: { enabled: true, value: 300 },
+      where: {
+        appId_key: {
+          appId: nexactCad.id,
+          key: "config.refreshIntervalSeconds",
+        },
+      },
+    });
   }
 
   await prisma.setting.upsert({
