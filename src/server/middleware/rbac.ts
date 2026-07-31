@@ -29,8 +29,10 @@ export const hasPermission = (role: UserRole, permission: Permission) =>
         domainRoleToIamRole[role],
         legacyPermissionMap[permission as keyof typeof legacyPermissionMap],
       )
-    : hasIamPermission(domainRoleToIamRole[role], permission as IamPermissionKey) ||
-      rbacMatrix[role].includes(permission);
+    : hasIamPermission(
+        domainRoleToIamRole[role],
+        permission as IamPermissionKey,
+      ) || rbacMatrix[role].includes(permission);
 
 export const publicRoleToDomainRole = (role: keyof typeof roleMap): UserRole =>
   roleMap[role];

@@ -38,6 +38,7 @@ https://www.nexact.com.br/api/v1
 - Admin Organizações: `/api/admin/organizations`, `/api/admin/organizations/teams`, `/api/admin/organizations/invitations`, `/api/admin/organizations/members/:id`
 - Admin Catálogo: `/api/admin/products`, `/api/admin/plans`, `/api/admin/catalog/features`, `/api/admin/catalog/packages`, `/api/admin/catalog/plan-features`
 - Admin IAM/RBAC: `/api/admin/iam/roles`, `/api/admin/iam/permissions`, `/api/admin/iam/assignments`, `/api/admin/iam/role-permissions`, `/api/admin/iam/bootstrap`
+- Admin Observabilidade: `/api/admin/observability`, `/api/admin/observability/logs`, `/api/admin/observability/audit`, `/api/admin/observability/metrics`, `/api/admin/observability/alerts`
 - Configurações: `/api/v1/configurations`
 - Auditoria: `/api/v1/audit`
 
@@ -152,6 +153,19 @@ As APIs centrais foram preparadas com:
 - erros padronizados.
 
 APIs administrativas em `/api/admin/*` exigem token e perfil administrativo.
+
+## Observabilidade
+
+O monitoramento administrativo é exposto por:
+
+- `GET /api/admin/observability`
+- `GET /api/admin/observability/logs`
+- `GET /api/admin/observability/audit`
+- `POST /api/admin/observability/metrics`
+- `GET /api/admin/observability/alerts`
+- `POST /api/admin/observability/alerts`
+
+Esses endpoints centralizam logs, auditoria, métricas, saúde dos serviços e alertas operacionais.
 
 ## IAM/RBAC central
 

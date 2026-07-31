@@ -84,6 +84,21 @@ O módulo de feedback permite triagem por categoria, prioridade, status, canal, 
 
 A página `/admin/downloads` apresenta a Central Oficial de Downloads com busca, filtros por produto/plataforma/canal/categoria/acesso, versões recomendadas, release notes, histórico por produto e endpoints de distribuição. A autorização de downloads protegidos é preparada por NEXACT ID e Sistema Central de Licenciamento.
 
+## Monitoramento, logs e auditoria
+
+As páginas `/admin/analytics`, `/admin/logs` e `/admin/audit` usam `observabilityService` para apresentar saúde dos serviços, métricas de runtime, erros recentes, alertas, logs técnicos e trilha permanente de auditoria.
+
+APIs:
+
+- `GET /api/admin/observability`
+- `GET /api/admin/observability/logs`
+- `GET /api/admin/observability/audit`
+- `POST /api/admin/observability/metrics`
+- `GET /api/admin/observability/alerts`
+- `POST /api/admin/observability/alerts`
+
+Documentação complementar: `docs/OBSERVABILITY-AUDIT.md`.
+
 ## Usuários e organizações
 
 As páginas `/admin/users` e `/admin/organizations` foram conectadas ao serviço `identityManagementService`.

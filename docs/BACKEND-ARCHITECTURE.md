@@ -25,6 +25,14 @@ críticas.
 
 Documentação complementar: `docs/IAM-RBAC.md`.
 
+## Atualização P15 — Monitoramento e Observabilidade
+
+A infraestrutura central de observabilidade foi implantada com logs técnicos,
+auditoria permanente, métricas operacionais, alertas, dashboard administrativo
+e APIs protegidas.
+
+Documentação complementar: `docs/OBSERVABILITY-AUDIT.md`.
+
 Esta documentação descreve a infraestrutura técnica preparada para a Plataforma NEXACT. A Sprint cria contratos, camadas e endpoints mock sem alterar páginas existentes e sem conectar banco, autenticação ou pagamentos reais.
 
 ## Objetivo
@@ -69,6 +77,7 @@ src/server/
 - Autenticação
 - IAM/RBAC com perfis, papéis, permissões, escopos, herança e políticas.
 - Auditoria
+- Observabilidade com logs, métricas, alertas e diagnóstico operacional.
 - Logs
 - IA
 - Configurações

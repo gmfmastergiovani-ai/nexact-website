@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { observabilityService } from "@/server/observability";
 import type { ServiceResult } from "@/server/services/service-result";
 
 export const apiOk = <T>(data: T, init?: ResponseInit) =>
@@ -7,6 +8,25 @@ export const apiOk = <T>(data: T, init?: ResponseInit) =>
 
 export const apiFromServiceResult = <T>(result: ServiceResult<T>) => {
   if (result.ok) return apiOk(result.data);
+
+  void observabilityService.recordLog({
+    context: "api",
+    level:
+      result.error.code === "INTERNAL_ERROR"
+        ? "error"
+        : result.error.code === "UNAUTHORIZED" ||
+            result.error.code === "FORBIDDEN" ||
+            result.error.code === "RATE_LIMITED"
+          ? "warn"
+          : "info",
+    message: result.error.message,
+    metadata: {
+      code: result.error.code,
+      details: result.error.details,
+    },
+    service: "platform-api",
+    source: "api",
+  });
 
   const statusByCode = {
     CONFLICT: 409,

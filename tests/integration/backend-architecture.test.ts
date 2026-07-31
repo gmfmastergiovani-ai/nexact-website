@@ -601,4 +601,61 @@ describe("backend architecture", () => {
     expect(docs).toContain("ABAC");
     expect(openApi).toContain("/api/admin/iam/role-permissions");
   });
+
+  it("keeps monitoring, observability and audit aligned with P15", () => {
+    const schema = readFileSync(join(process.cwd(), "prisma/schema.prisma"), {
+      encoding: "utf8",
+    });
+    const migration = readFileSync(
+      join(
+        process.cwd(),
+        "prisma/migrations/000008_observability_monitoring/migration.sql",
+      ),
+      { encoding: "utf8" },
+    );
+    const service = readFileSync(
+      join(process.cwd(), "src/server/observability/observability-service.ts"),
+      { encoding: "utf8" },
+    );
+    const health = readFileSync(
+      join(process.cwd(), "src/server/observability/health.ts"),
+      { encoding: "utf8" },
+    );
+    const http = readFileSync(join(process.cwd(), "src/server/api/http.ts"), {
+      encoding: "utf8",
+    });
+    const analyticsPage = readFileSync(
+      join(process.cwd(), "src/app/admin/analytics/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const logsRoute = readFileSync(
+      join(process.cwd(), "src/app/api/admin/observability/logs/route.ts"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(
+      join(process.cwd(), "docs/OBSERVABILITY-AUDIT.md"),
+      { encoding: "utf8" },
+    );
+    const openApi = readFileSync(
+      join(process.cwd(), "src/server/api/openapi.ts"),
+      { encoding: "utf8" },
+    );
+
+    expect(schema).toContain("model ObservabilityMetric");
+    expect(schema).toContain("model ObservabilityAlert");
+    expect(schema).toContain("requestId  String?");
+    expect(migration).toContain('CREATE TABLE "ObservabilityMetric"');
+    expect(migration).toContain('CREATE TABLE "ObservabilityAlert"');
+    expect(service).toContain("observabilityService");
+    expect(service).toContain("recordLog");
+    expect(service).toContain("recordAudit");
+    expect(service).toContain("recordMetric");
+    expect(service).toContain("createAlert");
+    expect(health).toContain("Observabilidade");
+    expect(http).toContain("observabilityService.recordLog");
+    expect(analyticsPage).toContain("Monitoramento");
+    expect(logsRoute).toContain("observabilityService.listLogs");
+    expect(docs).toContain("/api/admin/observability");
+    expect(openApi).toContain("/api/admin/observability/alerts");
+  });
 });

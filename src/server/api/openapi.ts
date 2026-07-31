@@ -778,6 +778,78 @@ export const platformOpenApiDocument = {
         tags: ["Admin IAM"],
       },
     },
+    "/api/admin/observability": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Painel central de saúde, métricas, logs, eventos e alertas.",
+        tags: ["Admin Observability"],
+      },
+    },
+    "/api/admin/observability/alerts": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista alertas operacionais.",
+        tags: ["Admin Observability"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Cria alerta operacional para tratamento futuro.",
+        tags: ["Admin Observability"],
+      },
+    },
+    "/api/admin/observability/audit": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista eventos permanentes de auditoria.",
+        tags: ["Admin Observability"],
+      },
+    },
+    "/api/admin/observability/logs": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista logs técnicos com serviço, severidade e request id.",
+        tags: ["Admin Observability"],
+      },
+    },
+    "/api/admin/observability/metrics": {
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Registra métrica operacional.",
+        tags: ["Admin Observability"],
+      },
+    },
     "/api/v1/nexact-id/login": {
       post: {
         responses: { "200": jsonResponse, "401": errorResponse },

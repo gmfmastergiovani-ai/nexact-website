@@ -161,6 +161,21 @@ export const centralApiModules: readonly PlatformApiModule[] = [
     owner: "NEXACT Admin",
     status: "operational",
   },
+  {
+    description:
+      "Monitoramento, logs, auditoria, métricas, saúde operacional e alertas.",
+    endpoints: [
+      "/api/health",
+      "/api/admin/observability",
+      "/api/admin/observability/logs",
+      "/api/admin/observability/audit",
+      "/api/admin/observability/metrics",
+      "/api/admin/observability/alerts",
+    ],
+    key: "observability",
+    owner: "Platform Core",
+    status: "operational",
+  },
 ] as const;
 
 export const parseApiListQuery = (request: NextRequest): ApiListQuery => {
