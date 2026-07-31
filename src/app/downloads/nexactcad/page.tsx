@@ -46,11 +46,18 @@ export default function NexactCadDownloadPage() {
         action={
           <div className="flex flex-col gap-3 sm:flex-row">
             <LinkButton
-              download={nexactCadDownload.fileName}
+              download={
+                nexactCadDownload.downloadAvailable
+                  ? nexactCadDownload.fileName
+                  : undefined
+              }
               href={nexactCadDownload.href}
               size="lg"
             >
-              Baixar para Windows <span aria-hidden="true">↓</span>
+              {nexactCadDownload.downloadAvailable
+                ? "Baixar para Windows"
+                : "Solicitar download"}{" "}
+              <span aria-hidden="true">↓</span>
             </LinkButton>
             <LinkButton href="/feedback-beta" size="lg" variant="outline">
               Enviar feedback

@@ -5,8 +5,7 @@ export type DownloadProduct = {
   version: string | null;
 };
 
-const bundledInstallerPath =
-  "/assets/downloads/nexactcad/nexactcad-beta-v0-1-0-build50-windows-x64.exe";
+const configuredInstallerUrl = process.env.NEXACTCAD_DOWNLOAD_URL?.trim();
 
 export const nexactCadDownload = {
   architecture: "x64",
@@ -28,7 +27,10 @@ export const nexactCadDownload = {
     },
   ],
   fileName: "nexactcad-beta-v0-1-0-build50-windows-x64.exe",
-  href: process.env.NEXACTCAD_DOWNLOAD_URL?.trim() || bundledInstallerPath,
+  downloadAvailable: Boolean(configuredInstallerUrl),
+  href:
+    configuredInstallerUrl ||
+    "mailto:contato@nexact.com.br?subject=Solicitar%20NexactCAD%20Beta",
   minimumRequirements: [
     "Windows 10 ou Windows 11",
     "Processador e sistema operacional de 64 bits",

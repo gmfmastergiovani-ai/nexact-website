@@ -35,8 +35,6 @@ describe("Página oficial do NexactCAD", () => {
   it("reutiliza a versão oficial definida pela Central de Downloads", () => {
     expect(nexactCadDownload.version).toBe("0.1.0 Beta");
     expect(nexactCadDownload.build).toBe("50");
-    expect(nexactCadDownload.href).toMatch(
-      /^(https?:\/\/|\/assets\/downloads\/nexactcad\/)/i,
-    );
+    expect(nexactCadDownload.href).toMatch(/^(https?:\/\/|mailto:)/i);
   });
 });

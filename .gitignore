@@ -38,3 +38,8 @@ next-env.d.ts
 
 # Vercel
 .vercel
+
+# Download artifacts are published through external storage/CDN, not Git.
+public/assets/downloads/**/*.exe
+public/assets/downloads/**/*.msi
+public/assets/downloads/**/*.zip
