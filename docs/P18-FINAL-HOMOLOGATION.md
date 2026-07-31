@@ -39,25 +39,25 @@ Não foram encontrados erros críticos conhecidos após as correções realizada
 
 ### Plataforma NEXACT Web/API/Admin
 
-| Validação | Resultado |
-|---|---|
-| `npm run lint` | Aprovado |
-| `npm run typecheck` | Aprovado |
-| `npm run db:validate` | Aprovado |
-| `npm run assets:validate` | Aprovado com avisos não críticos |
-| `npm run test` | Aprovado — 28 testes |
-| `npm run test:integration` | Aprovado — 28 testes |
-| `npm run build` | Aprovado — 125 páginas/rotas geradas |
+| Validação                  | Resultado                            |
+| -------------------------- | ------------------------------------ |
+| `npm run lint`             | Aprovado                             |
+| `npm run typecheck`        | Aprovado                             |
+| `npm run db:validate`      | Aprovado                             |
+| `npm run assets:validate`  | Aprovado com avisos não críticos     |
+| `npm run test`             | Aprovado — 28 testes                 |
+| `npm run test:integration` | Aprovado — 28 testes                 |
+| `npm run build`            | Aprovado — 125 páginas/rotas geradas |
 
 ### NexactCAD
 
-| Validação | Resultado |
-|---|---|
-| `npm run lint` | Aprovado |
-| `npm run typecheck` | Aprovado |
-| `npm run test` | Aprovado — 162 arquivos, 651 testes |
-| `npm run build` | Aprovado |
-| `npm run test:homologation` | Aprovado |
+| Validação                   | Resultado                           |
+| --------------------------- | ----------------------------------- |
+| `npm run lint`              | Aprovado                            |
+| `npm run typecheck`         | Aprovado                            |
+| `npm run test`              | Aprovado — 162 arquivos, 651 testes |
+| `npm run build`             | Aprovado                            |
+| `npm run test:homologation` | Aprovado                            |
 
 ## Checklist de produção
 

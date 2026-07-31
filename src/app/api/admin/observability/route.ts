@@ -18,7 +18,8 @@ export async function GET(request: NextRequest) {
 
   return apiFromServiceResult(
     await runNexactIdAction(
-      () => observabilityService.getDashboard() as Promise<ServiceResult<unknown>>,
+      () =>
+        observabilityService.getDashboard() as Promise<ServiceResult<unknown>>,
     ),
   );
 }

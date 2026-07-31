@@ -1,0 +1,59 @@
+name: Release Traceability
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versão semântica a registrar, exemplo: 1.2.3"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release-notes:
+    name: Release notes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "value=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate release notes
+        shell: bash
+        run: |
+          mkdir -p reports
+          {
+            echo "# NEXACT Platform v${{ steps.version.outputs.value }}"
+            echo
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Branch/Ref: $GITHUB_REF_NAME"
+            echo "- Generated at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "## Commits"
+            git log --oneline -20
+          } > reports/release-notes.md
+
+      - name: Upload release reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-traceability-${{ steps.version.outputs.value }}
+          path: reports/release-notes.md
+          retention-days: 90

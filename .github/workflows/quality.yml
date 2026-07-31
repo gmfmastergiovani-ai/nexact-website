@@ -1,0 +1,128 @@
+name: Quality Gate
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+      - homologation
+  push:
+    branches:
+      - main
+      - develop
+      - homologation
+      - "release/**"
+      - "hotfix/**"
+  workflow_dispatch:
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  platform-quality:
+    name: Plataforma NEXACT
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      NEXT_PUBLIC_APP_URL: https://nexact.com.br
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/nexact_ci
+      DIRECT_URL: postgresql://ci:ci@localhost:5432/nexact_ci
+      DATABASE_SHADOW_URL: postgresql://ci:ci@localhost:5432/nexact_shadow
+      PRISMA_LOG_LEVEL: warn
+      JWT_SECRET: ci-jwt-secret-minimum-32-characters
+      REFRESH_TOKEN_SECRET: ci-refresh-secret-minimum-32-characters
+      MAGIC_LINK_SECRET: ci-magic-link-secret-minimum-32-characters
+      NEXACT_ID_JWT_SECRET: ci-nexact-id-secret-minimum-32-characters
+      LICENSE_SIGNING_SECRET: ci-license-signing-secret-minimum-32-characters
+      TRANSACTIONAL_EMAIL_FROM: NEXACT CI <noreply@nexact.com.br>
+      TRANSACTIONAL_EMAIL_REPLY_TO: contato@nexact.com.br
+      STORAGE_PROVIDER: supabase-storage
+      LOG_LEVEL: warn
+      RATE_LIMIT_MAX: 120
+      RATE_LIMIT_WINDOW_SECONDS: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prisma validate
+        run: npm run db:validate
+
+      - name: Asset registry validate
+        run: npm run assets:validate
+
+      - name: Security scan
+        run: npm run security:scan
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Unit tests
+        run: npm run test -- --reporter=default --reporter=junit --outputFile=reports/vitest-unit.xml
+
+      - name: Integration tests
+        run: npm run test:integration -- --reporter=default --reporter=junit --outputFile=reports/vitest-integration.xml
+
+      - name: Build
+        run: npm run build
+
+      - name: Dependency audit
+        run: npm run security:audit
+
+      - name: Upload quality reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: platform-quality-reports
+          path: |
+            reports
+            .next
+          retention-days: 14
+
+  production-readiness:
+    name: Production readiness
+    runs-on: ubuntu-latest
+    needs: platform-quality
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify production metadata
+        shell: bash
+        run: |
+          grep -R "https://nexact.com.br" -n src app public docs package.json >/tmp/nexact-domain-check.txt
+          test -s /tmp/nexact-domain-check.txt
+          test -f docs/P18-FINAL-HOMOLOGATION.md
+          test -f docs/CI-CD.md
+
+      - name: Upload readiness evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-readiness
+          path: /tmp/nexact-domain-check.txt
+          retention-days: 30
