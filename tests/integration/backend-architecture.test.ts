@@ -398,4 +398,139 @@ describe("backend architecture", () => {
     expect(docs).toContain("NexactCAD");
     expect(openApi).toContain("/api/v1/downloads/history");
   });
+
+  it("keeps central user and organization management aligned with P12", () => {
+    const schema = readFileSync(join(process.cwd(), "prisma/schema.prisma"), {
+      encoding: "utf8",
+    });
+    const migration = readFileSync(
+      join(
+        process.cwd(),
+        "prisma/migrations/000005_identity_organizations/migration.sql",
+      ),
+      { encoding: "utf8" },
+    );
+    const service = readFileSync(
+      join(
+        process.cwd(),
+        "src/server/identity-management/identity-management-service.ts",
+      ),
+      { encoding: "utf8" },
+    );
+    const adminUsersRoute = readFileSync(
+      join(process.cwd(), "src/app/api/admin/users/route.ts"),
+      { encoding: "utf8" },
+    );
+    const adminOrganizationsRoute = readFileSync(
+      join(process.cwd(), "src/app/api/admin/organizations/route.ts"),
+      { encoding: "utf8" },
+    );
+    const usersPage = readFileSync(
+      join(process.cwd(), "src/app/admin/users/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const organizationsPage = readFileSync(
+      join(process.cwd(), "src/app/admin/organizations/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(
+      join(process.cwd(), "docs/IDENTITY-ORGANIZATIONS.md"),
+      { encoding: "utf8" },
+    );
+    const openApi = readFileSync(
+      join(process.cwd(), "src/server/api/openapi.ts"),
+      { encoding: "utf8" },
+    );
+
+    for (const model of [
+      "OrganizationTeam",
+      "OrganizationMember",
+      "OrganizationInvitation",
+    ]) {
+      expect(schema).toContain(`model ${model}`);
+      expect(migration).toContain(`CREATE TABLE "${model}"`);
+    }
+
+    expect(schema).toContain("enum OrganizationType");
+    expect(schema).toContain("enum OrganizationMemberRole");
+    expect(schema).toContain("enum InvitationStatus");
+    expect(service).toContain("identityManagementService");
+    expect(service).toContain("inviteMember");
+    expect(service).toContain("organization.invitation.accepted");
+    expect(adminUsersRoute).toContain("assertAdminUser");
+    expect(adminOrganizationsRoute).toContain("assertAdminWriteUser");
+    expect(usersPage).toContain("Identidade Central");
+    expect(organizationsPage).toContain("Governança Organizacional");
+    expect(docs).toContain("/api/admin/organizations/invitations");
+    expect(openApi).toContain("/api/admin/organizations/members/{id}");
+  });
+
+  it("keeps the central product, plan and license catalog aligned with P13", () => {
+    const schema = readFileSync(join(process.cwd(), "prisma/schema.prisma"), {
+      encoding: "utf8",
+    });
+    const migration = readFileSync(
+      join(
+        process.cwd(),
+        "prisma/migrations/000006_central_catalog/migration.sql",
+      ),
+      { encoding: "utf8" },
+    );
+    const service = readFileSync(
+      join(process.cwd(), "src/server/catalog/catalog-service.ts"),
+      { encoding: "utf8" },
+    );
+    const licensing = readFileSync(
+      join(process.cwd(), "src/server/licensing/licensing-service.ts"),
+      { encoding: "utf8" },
+    );
+    const productsRoute = readFileSync(
+      join(process.cwd(), "src/app/api/admin/products/route.ts"),
+      { encoding: "utf8" },
+    );
+    const plansRoute = readFileSync(
+      join(process.cwd(), "src/app/api/admin/plans/route.ts"),
+      { encoding: "utf8" },
+    );
+    const productsPage = readFileSync(
+      join(process.cwd(), "src/app/admin/products/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const plansPage = readFileSync(
+      join(process.cwd(), "src/app/admin/plans/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(join(process.cwd(), "docs/PRODUCT-CATALOG.md"), {
+      encoding: "utf8",
+    });
+    const openApi = readFileSync(
+      join(process.cwd(), "src/server/api/openapi.ts"),
+      { encoding: "utf8" },
+    );
+
+    for (const model of [
+      "ProductFeature",
+      "PlanFeature",
+      "PlanBenefit",
+      "CommercialPackage",
+      "PackageProduct",
+      "PackagePlan",
+    ]) {
+      expect(schema).toContain(`model ${model}`);
+      expect(migration).toContain(`CREATE TABLE "${model}"`);
+    }
+
+    expect(schema).toContain("enum CatalogItemKind");
+    expect(schema).toContain("enum PlanType");
+    expect(schema).toContain("enum PackageType");
+    expect(service).toContain("catalogService");
+    expect(service).toContain("resolvePlanFeatureKeys");
+    expect(licensing).toContain("catalogService.resolvePlanFeatureKeys");
+    expect(productsRoute).toContain("assertAdminWriteUser");
+    expect(plansRoute).toContain("createCatalogPlanSchema");
+    expect(productsPage).toContain("Catálogo Central");
+    expect(plansPage).toContain("Catálogo Comercial");
+    expect(docs).toContain("/api/admin/catalog/plan-features");
+    expect(openApi).toContain("/api/admin/catalog/packages");
+  });
 });

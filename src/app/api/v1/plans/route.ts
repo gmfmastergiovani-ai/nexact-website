@@ -4,31 +4,22 @@ import {
   parseApiListQuery,
   platformApiFromServiceResult,
   platformApiListMeta,
-  platformApiOk,
 } from "@/server/api/platform-api";
-import { isDatabaseConfigured, prisma } from "@/server/database/prisma";
-import { services } from "@/server/services/platform-services";
+import { catalogService } from "@/server/catalog";
+import type { ServiceResult } from "@/server/services/service-result";
 
 export async function GET(request: NextRequest) {
   const query = parseApiListQuery(request);
 
-  if (isDatabaseConfigured()) {
-    const plans = await prisma.plan.findMany({
-      take: query.limit,
-      skip: (query.page - 1) * query.limit,
-      orderBy: { name: "asc" },
-      where: { deletedAt: null },
-    });
-    const total = await prisma.plan.count({ where: { deletedAt: null } });
-
-    return platformApiOk(plans, {
-      meta: platformApiListMeta(query, total),
+  return platformApiFromServiceResult(
+    (await catalogService.listPlans({
+      order: query.order,
+      q: query.search ?? undefined,
+      sort: query.sort === "name" ? "name" : "priceCents",
+    })) as ServiceResult<unknown>,
+    {
+      meta: platformApiListMeta(query),
       request,
-    });
-  }
-
-  return platformApiFromServiceResult(await services.plans.list(), {
-    meta: platformApiListMeta(query),
-    request,
-  });
+    },
+  );
 }

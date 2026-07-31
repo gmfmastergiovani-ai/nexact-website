@@ -238,6 +238,171 @@ export const platformOpenApiDocument = {
         tags: ["feedback"],
       },
     },
+    "/api/v1/organizations": {
+      get: {
+        parameters: [
+          { in: "query", name: "q", schema: { type: "string" } },
+          { in: "query", name: "sort", schema: { type: "string" } },
+          { in: "query", name: "order", schema: { enum: ["asc", "desc"] } },
+        ],
+        responses: { "200": jsonResponse },
+        summary: "Lista organizações, empresas e workspaces.",
+        tags: ["organizations"],
+      },
+    },
+    "/api/v1/organizations/invitations/accept": {
+      post: {
+        requestBody: {
+          content: {
+            "application/json": {
+              schema: {
+                properties: { token: { type: "string" } },
+                required: ["token"],
+                type: "object",
+              },
+            },
+          },
+          required: true,
+        },
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "409": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Aceita convite de organização e vincula ao NEXACT ID.",
+        tags: ["organizations"],
+      },
+    },
+    "/api/v1/organizations/invitations/decline": {
+      post: {
+        requestBody: {
+          content: {
+            "application/json": {
+              schema: {
+                properties: { token: { type: "string" } },
+                required: ["token"],
+                type: "object",
+              },
+            },
+          },
+          required: true,
+        },
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "409": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Recusa convite de organização.",
+        tags: ["organizations"],
+      },
+    },
+    "/api/admin/users": {
+      get: {
+        parameters: [
+          { in: "query", name: "q", schema: { type: "string" } },
+          {
+            in: "query",
+            name: "status",
+            schema: {
+              enum: ["active", "inactive", "pending", "suspended", "archived"],
+            },
+          },
+          { in: "query", name: "organization", schema: { type: "string" } },
+        ],
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista usuários para governança administrativa.",
+        tags: ["Admin Identity"],
+      },
+    },
+    "/api/admin/organizations": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista organizações para governança administrativa.",
+        tags: ["Admin Identity"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Cria organização vinculada ao NEXACT ID.",
+        tags: ["Admin Identity"],
+      },
+    },
+    "/api/admin/organizations/teams": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista equipes organizacionais.",
+        tags: ["Admin Identity"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Cria equipe dentro de uma organização.",
+        tags: ["Admin Identity"],
+      },
+    },
+    "/api/admin/organizations/invitations": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista convites organizacionais.",
+        tags: ["Admin Identity"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Convida usuário para organização por e-mail.",
+        tags: ["Admin Identity"],
+      },
+    },
+    "/api/admin/organizations/members/{id}": {
+      patch: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Atualiza papel, equipe ou status de membro.",
+        tags: ["Admin Identity"],
+      },
+    },
     "/api/v1/licensing/validate": {
       post: {
         responses: {
@@ -248,6 +413,138 @@ export const platformOpenApiDocument = {
         security: [{ bearerAuth: [] }],
         summary: "Valida acesso/licença de um produto.",
         tags: ["Licensing"],
+      },
+    },
+    "/api/v1/plans": {
+      get: {
+        parameters: [
+          { in: "query", name: "q", schema: { type: "string" } },
+          {
+            in: "query",
+            name: "type",
+            schema: {
+              enum: [
+                "free",
+                "beta",
+                "trial",
+                "monthly",
+                "annual",
+                "lifetime",
+                "corporate",
+                "educational",
+                "custom",
+              ],
+            },
+          },
+        ],
+        responses: { "200": jsonResponse },
+        summary: "Lista planos comerciais do catálogo central.",
+        tags: ["Licensing"],
+      },
+    },
+    "/api/admin/products": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista produtos, serviços e módulos do catálogo central.",
+        tags: ["Admin Catalog"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Cria produto, serviço ou módulo no catálogo central.",
+        tags: ["Admin Catalog"],
+      },
+    },
+    "/api/admin/plans": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista planos, benefícios e recursos comerciais.",
+        tags: ["Admin Catalog"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Cria plano comercial no catálogo central.",
+        tags: ["Admin Catalog"],
+      },
+    },
+    "/api/admin/catalog/features": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista recursos funcionais dos produtos.",
+        tags: ["Admin Catalog"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Cria recurso funcional associado a um produto.",
+        tags: ["Admin Catalog"],
+      },
+    },
+    "/api/admin/catalog/packages": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista pacotes comerciais com múltiplos produtos.",
+        tags: ["Admin Catalog"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Cria pacote comercial com produtos e planos.",
+        tags: ["Admin Catalog"],
+      },
+    },
+    "/api/admin/catalog/plan-features": {
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Associa recurso de produto a um plano comercial.",
+        tags: ["Admin Catalog"],
       },
     },
     "/api/v1/updates/check": {

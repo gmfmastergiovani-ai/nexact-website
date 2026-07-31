@@ -1,6 +1,12 @@
-import { Prisma, type License, type LicenseStatus, type User } from "@prisma/client";
+import {
+  Prisma,
+  type License,
+  type LicenseStatus,
+  type User,
+} from "@prisma/client";
 
 import { prisma } from "@/server/database/prisma";
+import { catalogService } from "@/server/catalog";
 import { serviceError, serviceOk } from "@/server/services/service-result";
 
 import { signLicensePayload } from "./signing";
@@ -129,10 +135,7 @@ async function syncDevicesForLicense(licenseId: string, status: LicenseStatus) {
 
 async function expireIfNeeded(license: License) {
   const now = new Date();
-  if (
-    license.status !== "ACTIVE" &&
-    license.status !== "TRIAL"
-  ) {
+  if (license.status !== "ACTIVE" && license.status !== "TRIAL") {
     return license;
   }
 
@@ -183,15 +186,24 @@ export const licensingService = {
     const appId = await resolveAppId(input);
     const planId = await resolvePlanId(input);
     if (!appId || !planId) {
-      return serviceError("VALIDATION_ERROR", "Produto ou plano não encontrado.");
+      return serviceError(
+        "VALIDATION_ERROR",
+        "Produto ou plano não encontrado.",
+      );
     }
 
     const validFrom = input.validFrom ? new Date(input.validFrom) : new Date();
     const validUntil = input.validUntil ? new Date(input.validUntil) : null;
     const graceUntil =
-      validUntil && input.graceDays ? addDays(validUntil, input.graceDays) : null;
+      validUntil && input.graceDays
+        ? addDays(validUntil, input.graceDays)
+        : null;
     const status: LicenseStatus =
       input.type === "TRIAL" || input.type === "BETA" ? "TRIAL" : "ACTIVE";
+    const catalogFeatures =
+      input.features && input.features.length > 0
+        ? input.features
+        : await catalogService.resolvePlanFeatureKeys(planId, appId);
 
     const license = await prisma.license.create({
       data: {
@@ -199,7 +211,7 @@ export const licensingService = {
         appId,
         companyId: user.companyId,
         deviceLimit: input.deviceLimit,
-        features: input.features ?? [],
+        features: catalogFeatures,
         graceUntil,
         planId,
         seats: input.seats ?? 1,
@@ -288,7 +300,9 @@ export const licensingService = {
       take: 100,
       where: {
         ...(appId ? { appId } : {}),
-        ...(filters.email ? { user: { email: filters.email.toLowerCase() } } : {}),
+        ...(filters.email
+          ? { user: { email: filters.email.toLowerCase() } }
+          : {}),
         ...(filters.includeExpired
           ? {}
           : { status: { notIn: ["EXPIRED", "REVOKED"] } }),
@@ -434,12 +448,7 @@ export const licensingService = {
   async transition(
     licenseId: string,
     action:
-      | "downgrade"
-      | "reactivate"
-      | "renew"
-      | "revoke"
-      | "suspend"
-      | "upgrade",
+      "downgrade" | "reactivate" | "renew" | "revoke" | "suspend" | "upgrade",
     actor: Pick<User, "companyId" | "id">,
     input: {
       deviceLimit?: null | number;
@@ -454,7 +463,10 @@ export const licensingService = {
       where: {
         deletedAt: null,
         id: licenseId,
-        OR: [{ userId: actor.id }, { companyId: actor.companyId ?? "__none__" }],
+        OR: [
+          { userId: actor.id },
+          { companyId: actor.companyId ?? "__none__" },
+        ],
       },
     });
     if (!license) return serviceError("NOT_FOUND", "Licença não encontrada.");
@@ -477,10 +489,14 @@ export const licensingService = {
 
     const updated = await prisma.license.update({
       data: {
-        ...(input.deviceLimit !== undefined ? { deviceLimit: input.deviceLimit } : {}),
+        ...(input.deviceLimit !== undefined
+          ? { deviceLimit: input.deviceLimit }
+          : {}),
         ...(planId ? { planId } : {}),
         graceUntil:
-          validUntil && input.graceDays ? addDays(validUntil, input.graceDays) : undefined,
+          validUntil && input.graceDays
+            ? addDays(validUntil, input.graceDays)
+            : undefined,
         renewedAt: action === "renew" ? new Date() : undefined,
         revokedAt: action === "revoke" ? new Date() : undefined,
         status: nextStatus,

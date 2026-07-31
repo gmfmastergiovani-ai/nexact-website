@@ -40,6 +40,23 @@ As rotas de interface usam componentes reutilizáveis em `src/components/admin`.
 - `PATCH /api/admin/feedback/:id`
 - `GET /api/admin/feedback/:id/history`
 - `GET /api/admin/licenses`
+- `GET /api/admin/users`
+- `GET /api/admin/organizations`
+- `POST /api/admin/organizations`
+- `GET /api/admin/organizations/teams`
+- `POST /api/admin/organizations/teams`
+- `GET /api/admin/organizations/invitations`
+- `POST /api/admin/organizations/invitations`
+- `PATCH /api/admin/organizations/members/:id`
+- `GET /api/admin/products`
+- `POST /api/admin/products`
+- `GET /api/admin/plans`
+- `POST /api/admin/plans`
+- `GET /api/admin/catalog/features`
+- `POST /api/admin/catalog/features`
+- `GET /api/admin/catalog/packages`
+- `POST /api/admin/catalog/packages`
+- `POST /api/admin/catalog/plan-features`
 
 Todas as APIs administrativas exigem autenticação via NEXACT ID e validação administrativa server-side com `assertAdminUser`.
 
@@ -50,6 +67,18 @@ O módulo de feedback permite triagem por categoria, prioridade, status, canal, 
 ## Central de Downloads
 
 A página `/admin/downloads` apresenta a Central Oficial de Downloads com busca, filtros por produto/plataforma/canal/categoria/acesso, versões recomendadas, release notes, histórico por produto e endpoints de distribuição. A autorização de downloads protegidos é preparada por NEXACT ID e Sistema Central de Licenciamento.
+
+## Usuários e organizações
+
+As páginas `/admin/users` e `/admin/organizations` foram conectadas ao serviço `identityManagementService`.
+
+O módulo permite consultar contas NEXACT ID, organizações, equipes, membros e convites, preparando CRUD, suspensão, transferência de ownership, auditoria, licenciamento por organização e limites futuros de dispositivos por licença.
+
+## Catálogo central
+
+As páginas `/admin/products` e `/admin/plans` usam `catalogService` para exibir produtos, serviços, módulos, recursos, pacotes, planos, benefícios e vínculos com licenças.
+
+O catálogo é consumido por APIs administrativas e pelo Sistema Central de Licenciamento para resolver recursos disponíveis por plano/produto.
 
 ## Segurança
 

@@ -22,12 +22,62 @@ enum EntityStatus {
   ARCHIVED
 }
 
+enum OrganizationType {
+  INDIVIDUAL
+  COMPANY
+  OFFICE
+  INSTITUTION
+  CUSTOM
+}
+
+enum OrganizationMemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+  BILLING
+  VIEWER
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  CANCELED
+  EXPIRED
+}
+
+enum CatalogItemKind {
+  PRODUCT
+  SERVICE
+  MODULE
+}
+
+enum PlanType {
+  FREE
+  BETA
+  TRIAL
+  MONTHLY
+  ANNUAL
+  LIFETIME
+  CORPORATE
+  EDUCATIONAL
+  CUSTOM
+}
+
+enum PackageType {
+  BUNDLE
+  ECOSYSTEM
+  SERVICE
+  CUSTOM
+}
+
 enum AppStatus {
   AVAILABLE
   BETA
   COMING_SOON
   PREVIEW
   PLANNED
+  DISCONTINUED
 }
 
 enum Platform {
@@ -130,59 +180,145 @@ enum InstallerStatus {
 }
 
 model Company {
-  id            String                @id @default(cuid())
+  id            String                   @id @default(cuid())
   name          String
-  slug          String                @unique
+  slug          String                   @unique
   document      String?
   billingEmail  String?
-  status        EntityStatus          @default(ACTIVE)
-  createdAt     DateTime              @default(now())
-  updatedAt     DateTime              @updatedAt
+  type          OrganizationType         @default(COMPANY)
+  ownerId       String?
+  status        EntityStatus             @default(ACTIVE)
+  createdAt     DateTime                 @default(now())
+  updatedAt     DateTime                 @updatedAt
   deletedAt     DateTime?
+  owner         User?                    @relation("OrganizationOwner", fields: [ownerId], references: [id], onDelete: SetNull)
   users         User[]
+  members       OrganizationMember[]
+  teams         OrganizationTeam[]
+  invitations   OrganizationInvitation[]
   licenses      License[]
   subscriptions Subscription[]
   auditLogs     AuditLog[]
   settings      OrganizationSetting[]
 
   @@index([status])
+  @@index([type])
+  @@index([ownerId])
   @@index([deletedAt])
 }
 
 model User {
-  id             String          @id @default(cuid())
-  nexactId       String          @unique
-  supabaseAuthId String?         @unique
-  companyId      String?
-  email          String          @unique
-  passwordHash   String?
-  fullName       String
-  avatarUrl      String?
-  role           UserRole        @default(CLIENT)
-  status         EntityStatus    @default(ACTIVE)
-  emailVerified  Boolean         @default(false)
-  twoFactorReady Boolean         @default(false)
-  lastLoginAt    DateTime?
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
-  deletedAt      DateTime?
-  company        Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
-  identity       NexactIdentity?
-  authAccounts   AuthAccount[]
-  authTokens     AuthToken[]
-  profile        UserProfile?
-  preferences    UserPreference?
-  devices        UserDevice[]
-  sessions       UserSession[]
-  licenses       License[]
-  feedbacks      Feedback[]
-  notifications  Notification[]
-  auditLogs      AuditLog[]
+  id                          String                   @id @default(cuid())
+  nexactId                    String                   @unique
+  supabaseAuthId              String?                  @unique
+  companyId                   String?
+  email                       String                   @unique
+  passwordHash                String?
+  fullName                    String
+  avatarUrl                   String?
+  role                        UserRole                 @default(CLIENT)
+  status                      EntityStatus             @default(ACTIVE)
+  emailVerified               Boolean                  @default(false)
+  twoFactorReady              Boolean                  @default(false)
+  lastLoginAt                 DateTime?
+  createdAt                   DateTime                 @default(now())
+  updatedAt                   DateTime                 @updatedAt
+  deletedAt                   DateTime?
+  ownedOrganizations          Company[]                @relation("OrganizationOwner")
+  company                     Company?                 @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  identity                    NexactIdentity?
+  authAccounts                AuthAccount[]
+  authTokens                  AuthToken[]
+  profile                     UserProfile?
+  preferences                 UserPreference?
+  organizationMemberships     OrganizationMember[]
+  organizationInvitations     OrganizationInvitation[] @relation("InvitationRecipient")
+  sentOrganizationInvitations OrganizationInvitation[] @relation("InvitationSender")
+  devices                     UserDevice[]
+  sessions                    UserSession[]
+  licenses                    License[]
+  feedbacks                   Feedback[]
+  notifications               Notification[]
+  auditLogs                   AuditLog[]
+  organizationTeams           OrganizationTeam[]
 
   @@index([companyId])
   @@index([role])
   @@index([status])
   @@index([deletedAt])
+}
+
+model OrganizationTeam {
+  id          String               @id @default(cuid())
+  companyId   String
+  name        String
+  slug        String
+  description String?
+  ownerId     String?
+  status      EntityStatus         @default(ACTIVE)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  deletedAt   DateTime?
+  company     Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  owner       User?                @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  members     OrganizationMember[]
+
+  @@unique([companyId, slug])
+  @@index([companyId])
+  @@index([ownerId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model OrganizationMember {
+  id          String                 @id @default(cuid())
+  companyId   String
+  userId      String
+  teamId      String?
+  role        OrganizationMemberRole @default(MEMBER)
+  status      EntityStatus           @default(ACTIVE)
+  joinedAt    DateTime?
+  suspendedAt DateTime?
+  removedAt   DateTime?
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+  company     Company                @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user        User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  team        OrganizationTeam?      @relation(fields: [teamId], references: [id], onDelete: SetNull)
+
+  @@unique([companyId, userId])
+  @@index([companyId])
+  @@index([userId])
+  @@index([teamId])
+  @@index([role])
+  @@index([status])
+}
+
+model OrganizationInvitation {
+  id          String                 @id @default(cuid())
+  companyId   String
+  email       String
+  role        OrganizationMemberRole @default(MEMBER)
+  status      InvitationStatus       @default(PENDING)
+  token       String                 @unique
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  declinedAt  DateTime?
+  canceledAt  DateTime?
+  invitedById String?
+  userId      String?
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+  company     Company                @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  invitedBy   User?                  @relation("InvitationSender", fields: [invitedById], references: [id], onDelete: SetNull)
+  user        User?                  @relation("InvitationRecipient", fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([companyId])
+  @@index([email])
+  @@index([status])
+  @@index([expiresAt])
+  @@index([invitedById])
+  @@index([userId])
 }
 
 model NexactIdentity {
@@ -319,19 +455,23 @@ model UserSession {
 model App {
   id                 String                 @id @default(cuid())
   slug               String                 @unique
+  internalCode       String?                @unique
   name               String
   shortName          String
   description        String
   longDescription    String?
+  catalogKind        CatalogItemKind        @default(PRODUCT)
   category           String
   status             AppStatus              @default(COMING_SOON)
   version            String                 @default("0.0.0")
+  minimumVersion     String?
   iconAssetId        String?
   coverAssetId       String?
   supportedPlatforms Platform[]
   tags               String[]
   featured           Boolean                @default(false)
   order              Int                    @default(0)
+  metadata           Json?
   createdAt          DateTime               @default(now())
   updatedAt          DateTime               @updatedAt
   deletedAt          DateTime?
@@ -342,7 +482,10 @@ model App {
   devices            UserDevice[]
   feedbacks          Feedback[]
   documentation      DocumentationArticle[]
+  features           ProductFeature[]
+  packageItems       PackageProduct[]
 
+  @@index([catalogKind])
   @@index([category])
   @@index([status])
   @@index([featured])
@@ -352,21 +495,144 @@ model App {
 model Plan {
   id            String         @id @default(cuid())
   slug          String         @unique
+  internalCode  String?        @unique
   name          String
   description   String
+  type          PlanType       @default(CUSTOM)
   priceCents    Int?
   currency      String         @default("BRL")
   appLimit      Int?
+  deviceLimit   Int?
+  seats         Int?
+  trialDays     Int?
   features      String[]
+  limits        Json?
+  eligibility   Json?
+  renewalPolicy Json?
+  metadata      Json?
   status        EntityStatus   @default(ACTIVE)
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
   deletedAt     DateTime?
   licenses      License[]
   subscriptions Subscription[]
+  featureLinks  PlanFeature[]
+  benefits      PlanBenefit[]
+  packages      PackagePlan[]
 
+  @@index([type])
   @@index([status])
   @@index([deletedAt])
+}
+
+model ProductFeature {
+  id          String        @id @default(cuid())
+  appId       String
+  key         String
+  name        String
+  description String
+  module      String?
+  enabled     Boolean       @default(true)
+  exclusive   Boolean       @default(false)
+  metadata    Json?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+  app         App           @relation(fields: [appId], references: [id], onDelete: Cascade)
+  planLinks   PlanFeature[]
+
+  @@unique([appId, key])
+  @@index([appId])
+  @@index([module])
+  @@index([enabled])
+  @@index([deletedAt])
+}
+
+model PlanFeature {
+  id         String         @id @default(cuid())
+  planId     String
+  featureId  String
+  enabled    Boolean        @default(true)
+  limitValue String?
+  metadata   Json?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  plan       Plan           @relation(fields: [planId], references: [id], onDelete: Cascade)
+  feature    ProductFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
+
+  @@unique([planId, featureId])
+  @@index([planId])
+  @@index([featureId])
+  @@index([enabled])
+}
+
+model PlanBenefit {
+  id          String   @id @default(cuid())
+  planId      String
+  key         String
+  title       String
+  description String
+  priority    Int      @default(0)
+  enabled     Boolean  @default(true)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  plan        Plan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@unique([planId, key])
+  @@index([planId])
+  @@index([enabled])
+}
+
+model CommercialPackage {
+  id           String           @id @default(cuid())
+  slug         String           @unique
+  internalCode String?          @unique
+  name         String
+  description  String
+  type         PackageType      @default(BUNDLE)
+  status       EntityStatus     @default(ACTIVE)
+  order        Int              @default(0)
+  metadata     Json?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  deletedAt    DateTime?
+  products     PackageProduct[]
+  plans        PackagePlan[]
+
+  @@index([type])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model PackageProduct {
+  id        String            @id @default(cuid())
+  packageId String
+  appId     String
+  required  Boolean           @default(true)
+  quantity  Int               @default(1)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  package   CommercialPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  app       App               @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@unique([packageId, appId])
+  @@index([packageId])
+  @@index([appId])
+}
+
+model PackagePlan {
+  id        String            @id @default(cuid())
+  packageId String
+  planId    String
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  package   CommercialPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  plan      Plan              @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@unique([packageId, planId])
+  @@index([packageId])
+  @@index([planId])
 }
 
 model License {

@@ -25,10 +25,10 @@ PostgreSQL com Supabase como ambiente preferencial.
 
 | Domínio              | Entidades                                                                                            |
 | -------------------- | ---------------------------------------------------------------------------------------------------- |
-| Organizações         | `Company`, `OrganizationSetting`                                                                     |
+| Organizações         | `Company`, `OrganizationSetting`, `OrganizationMember`, `OrganizationTeam`, `OrganizationInvitation` |
 | Usuários / NEXACT ID | `User`, `NexactIdentity`, `AuthAccount`, `AuthToken`, `UserProfile`, `UserPreference`, `UserSession` |
-| Produtos             | `App`                                                                                                |
-| Licenciamento        | `Plan`, `License`, `LicenseHistory`, `Subscription`                                                  |
+| Produtos             | `App`, `ProductFeature`, `CommercialPackage`, `PackageProduct`                                       |
+| Licenciamento        | `Plan`, `PlanFeature`, `PlanBenefit`, `PackagePlan`, `License`, `LicenseHistory`, `Subscription`     |
 | Dispositivos         | `UserDevice`                                                                                         |
 | Downloads            | `Download`, `InstallerPackage`                                                                       |
 | Atualizações         | `ProductRelease`                                                                                     |
@@ -50,6 +50,8 @@ A modelagem inclui campos para:
 - Dispositivos: `UserDevice`
 - Auditoria: `AuditLog`
 - Configurações sensíveis: `OrganizationSetting.encrypted`
+- Convites organizacionais: `OrganizationInvitation.token`
+- Vínculos únicos por organização/usuário: `OrganizationMember`
 
 As regras reais de autenticação, criptografia e autorização serão implementadas em sprints específicas.
 
@@ -78,6 +80,12 @@ O seed cria:
 - Dispositivo demo vinculado ao NexactCAD.
 - Configurações globais e de organização.
 - Registro de auditoria do seed.
+
+## Catálogo central
+
+A partir da P13, `App` representa produtos, serviços e módulos comerciais. `Plan` representa a oferta comercial e `ProductFeature`/`PlanFeature` definem quais recursos ficam disponíveis por plano.
+
+Licenças podem receber recursos explicitamente ou herdar recursos do catálogo central no momento da criação.
 
 ## Execução
 

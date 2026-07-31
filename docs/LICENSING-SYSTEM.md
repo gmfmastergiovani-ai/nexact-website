@@ -20,6 +20,8 @@ servidor, nunca exclusivamente no cliente.
 O campo `License.type` é textual e extensível, permitindo novos tipos sem
 reestruturação do banco.
 
+A partir da P13, licenças podem herdar recursos do Catálogo Central. Quando `createAutomatic` recebe uma lista vazia de recursos, o serviço resolve os recursos configurados para o plano e produto em `ProductFeature`/`PlanFeature`.
+
 Tipos iniciais:
 
 - `FREE`

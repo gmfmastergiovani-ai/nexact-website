@@ -23,7 +23,9 @@ https://www.nexact.com.br/api/v1
 - Autenticação: `/api/v1/nexact-id/*`
 - Usuários: `/api/v1/users`
 - Organizações: `/api/v1/organizations`
+- Convites organizacionais: `/api/v1/organizations/invitations/accept`, `/api/v1/organizations/invitations/decline`
 - Produtos: `/api/v1/products`
+- Planos: `/api/v1/plans`
 - Licenciamento: `/api/v1/licensing/*`
 - Dispositivos: `/api/v1/devices`
 - Downloads: `/api/v1/downloads`
@@ -32,6 +34,9 @@ https://www.nexact.com.br/api/v1
 - Atualizações: `/api/v1/updates/check`
 - Feedback: `/api/v1/feedback`, `/api/v1/feedbacks`
 - Admin Feedback: `/api/admin/feedback`, `/api/admin/feedback/:id/history`
+- Admin Usuários: `/api/admin/users`
+- Admin Organizações: `/api/admin/organizations`, `/api/admin/organizations/teams`, `/api/admin/organizations/invitations`, `/api/admin/organizations/members/:id`
+- Admin Catálogo: `/api/admin/products`, `/api/admin/plans`, `/api/admin/catalog/features`, `/api/admin/catalog/packages`, `/api/admin/catalog/plan-features`
 - Configurações: `/api/v1/configurations`
 - Auditoria: `/api/v1/audit`
 
@@ -64,6 +69,25 @@ Esses endpoints centralizam instaladores, canais, plataformas, versões, release
 Produtos como NexactCAD devem enviar sugestões, bugs, dúvidas, elogios, arquivos preparados e diagnósticos exclusivamente por `POST /api/v1/feedbacks`.
 
 O NEXACT Admin consome a triagem por `GET /api/admin/feedback`, com autenticação via NEXACT ID, RBAC, pesquisa, filtros, status, prioridade, categoria e histórico auditável.
+
+## Usuários e organizações
+
+O gerenciamento central de identidade organizacional expõe consulta de usuários, organizações, equipes, membros e convites.
+
+Produtos do ecossistema devem usar:
+
+- `GET /api/v1/users` para consulta controlada de contas quando autorizado.
+- `GET /api/v1/organizations` para organizações/workspaces.
+- `POST /api/v1/organizations/invitations/accept` para aceite de convite.
+- `POST /api/v1/organizations/invitations/decline` para recusa de convite.
+
+O NEXACT Admin usa `/api/admin/users` e `/api/admin/organizations/*`, sempre com token NEXACT ID e validação server-side de perfil.
+
+## Catálogo central
+
+Produtos, serviços, módulos, planos, recursos, benefícios e pacotes são administrados pelo Catálogo Central.
+
+O licenciamento consome este catálogo para derivar recursos disponíveis por plano/produto, evitando regras comerciais hardcoded nos aplicativos.
 
 ## Envelope padrão de sucesso
 

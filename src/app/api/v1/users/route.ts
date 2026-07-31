@@ -9,51 +9,23 @@ import {
   platformApiOk,
 } from "@/server/api/platform-api";
 import { isDatabaseConfigured, prisma } from "@/server/database/prisma";
-import { services } from "@/server/services/platform-services";
+import { identityManagementService } from "@/server/identity-management";
+import type { ServiceResult } from "@/server/services/service-result";
 import { serviceError } from "@/server/services/service-result";
 import { registerSchema } from "@/server/validation/schemas";
 
 export async function GET(request: NextRequest) {
   const query = parseApiListQuery(request);
+  const result = await identityManagementService.listUsers({
+    order: query.order,
+    q: query.search ?? undefined,
+    sort:
+      query.sort === "email" || query.sort === "name"
+        ? query.sort
+        : "createdAt",
+  });
 
-  if (isDatabaseConfigured()) {
-    const users = await prisma.user.findMany({
-      take: query.limit,
-      skip: (query.page - 1) * query.limit,
-      orderBy: { createdAt: "desc" },
-      select: {
-        companyId: true,
-        createdAt: true,
-        email: true,
-        fullName: true,
-        id: true,
-        role: true,
-        status: true,
-        updatedAt: true,
-      },
-      where: {
-        deletedAt: null,
-        email: query.search
-          ? { contains: query.search, mode: "insensitive" }
-          : undefined,
-      },
-    });
-    const total = await prisma.user.count({
-      where: {
-        deletedAt: null,
-        email: query.search
-          ? { contains: query.search, mode: "insensitive" }
-          : undefined,
-      },
-    });
-
-    return platformApiOk(users, {
-      meta: platformApiListMeta(query, total),
-      request,
-    });
-  }
-
-  return platformApiFromServiceResult(await services.users.list(), {
+  return platformApiFromServiceResult(result as ServiceResult<unknown>, {
     meta: platformApiListMeta(query),
     request,
   });

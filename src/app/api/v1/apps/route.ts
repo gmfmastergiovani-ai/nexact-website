@@ -4,43 +4,22 @@ import {
   platformApiFromServiceResult,
   parseApiListQuery,
   platformApiListMeta,
-  platformApiOk,
 } from "@/server/api/platform-api";
-import { isDatabaseConfigured, prisma } from "@/server/database/prisma";
-import { services } from "@/server/services/platform-services";
+import { catalogService } from "@/server/catalog";
+import type { ServiceResult } from "@/server/services/service-result";
 
 export async function GET(request: NextRequest) {
   const query = parseApiListQuery(request);
 
-  if (isDatabaseConfigured()) {
-    const apps = await prisma.app.findMany({
-      take: query.limit,
-      skip: (query.page - 1) * query.limit,
-      orderBy: [{ order: "asc" }, { name: "asc" }],
-      where: {
-        deletedAt: null,
-        name: query.search
-          ? { contains: query.search, mode: "insensitive" }
-          : undefined,
-      },
-    });
-    const total = await prisma.app.count({
-      where: {
-        deletedAt: null,
-        name: query.search
-          ? { contains: query.search, mode: "insensitive" }
-          : undefined,
-      },
-    });
-
-    return platformApiOk(apps, {
-      meta: platformApiListMeta(query, total),
+  return platformApiFromServiceResult(
+    (await catalogService.listProducts({
+      order: query.order,
+      q: query.search ?? undefined,
+      sort: query.sort === "name" ? "name" : "order",
+    })) as ServiceResult<unknown>,
+    {
+      meta: platformApiListMeta(query),
       request,
-    });
-  }
-
-  return platformApiFromServiceResult(await services.apps.list(), {
-    meta: platformApiListMeta(query),
-    request,
-  });
+    },
+  );
 }
