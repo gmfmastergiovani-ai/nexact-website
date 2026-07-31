@@ -13,20 +13,26 @@ $requiredFiles = @(
     'docs/architecture/diagrams.md',
     'docs/architecture/admin-experience.md',
     'docs/architecture/ai-platform.md',
+    'docs/architecture/distribution-center.md',
     'docs/api/standards.md',
     'docs/data/model.md',
     'docs/security/security-architecture.md',
     'docs/operations/infrastructure.md',
     'docs/operations/observability.md',
+    'docs/operations/observability-platform.md',
     'docs/operations/deployment-guide.md',
     'docs/operations/development-guide.md',
     'docs/operations/runbooks.md',
     'docs/governance/technical-manual.md',
     'docs/governance/traceability.md',
+    'docs/governance/nex-plat-05-06-validation.md',
     'docs/product/roadmap.md',
     'docs/product/pmc-backlog.md',
     'specs/openapi.yaml',
-    'specs/platform.dbml'
+    'specs/platform.dbml',
+    'specs/distribution-manifest.schema.json',
+    'ops/otel-collector.example.yaml',
+    'ops/alerts/platform.rules.yaml'
 )
 
 foreach ($relativePath in $requiredFiles) {
@@ -57,8 +63,8 @@ $expectedStatus = [ordered]@{
     'NEX-PLAT-02' = 'Planejado'
     'NEX-PLAT-03' = 'Planejado'
     'NEX-PLAT-04' = 'Planejado'
-    'NEX-PLAT-05' = 'Planejado'
-    'NEX-PLAT-06' = 'Planejado'
+    'NEX-PLAT-05' = 'Preparado'
+    'NEX-PLAT-06' = 'Preparado'
     'NEX-PLAT-07' = 'Planejado'
 }
 
@@ -84,12 +90,58 @@ $dbml = Get-Content -LiteralPath (Join-Path $repoRoot 'specs/platform.dbml') -Ra
 $requiredTables = @(
     'users', 'profiles', 'devices', 'sessions', 'licenses', 'products', 'versions',
     'downloads', 'partners', 'campaigns', 'contents', 'recommendations', 'notifications',
-    'feedbacks', 'audit_logs', 'statistics', 'configurations', 'future_modules'
+    'feedbacks', 'audit_logs', 'statistics', 'configurations', 'future_modules',
+    'artifacts', 'release_notes', 'compatibility_rules', 'monitoring_targets', 'alert_rules', 'alert_events'
 )
 foreach ($table in $requiredTables) {
     if ($dbml -notmatch "(?m)^Table\s+$([regex]::Escape($table))\s+\{") {
         $errors.Add("DBML required table missing: $table")
     }
+}
+
+$requiredPaths = @(
+    '/distribution/releases:',
+    '/distribution/channels:',
+    '/distribution/releases/{release_id}/notes:',
+    '/distribution/releases/{release_id}/compatibility:',
+    '/distribution/artifacts/{artifact_id}/download:',
+    '/admin/distribution/releases:',
+    '/admin/distribution/releases/{release_id}/artifact-uploads:',
+    '/admin/distribution/downloads:',
+    '/observability/health:',
+    '/observability/logs:',
+    '/observability/metrics:',
+    '/observability/traces/{trace_id}:',
+    '/observability/alerts:'
+)
+foreach ($apiPath in $requiredPaths) {
+    if (-not $openApi.Contains($apiPath)) {
+        $errors.Add("OpenAPI required path missing: $apiPath")
+    }
+}
+
+$operationIds = [regex]::Matches($openApi, '(?m)^\s+operationId:\s+(?<id>\S+)\s*$') | ForEach-Object { $_.Groups['id'].Value }
+$duplicateOperationIds = $operationIds | Group-Object | Where-Object { $_.Count -gt 1 }
+foreach ($duplicate in $duplicateOperationIds) {
+    $errors.Add("OpenAPI duplicate operationId: $($duplicate.Name)")
+}
+
+$schemaNames = [regex]::Matches($openApi, '(?m)^    (?<name>[A-Za-z][A-Za-z0-9]+):\s*$') | ForEach-Object { $_.Groups['name'].Value }
+$schemaRefs = [regex]::Matches($openApi, "#/components/schemas/(?<name>[A-Za-z][A-Za-z0-9]+)") | ForEach-Object { $_.Groups['name'].Value } | Sort-Object -Unique
+foreach ($schemaRef in $schemaRefs) {
+    if ($schemaNames -notcontains $schemaRef) {
+        $errors.Add("OpenAPI unresolved schema reference: $schemaRef")
+    }
+}
+
+try {
+    $manifestSchema = Get-Content -LiteralPath (Join-Path $repoRoot 'specs/distribution-manifest.schema.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($manifestSchema.title -ne 'NEXACT Distribution Manifest v1') {
+        $errors.Add('Distribution manifest title/version mismatch')
+    }
+}
+catch {
+    $errors.Add("Distribution manifest is not valid JSON: $($_.Exception.Message)")
 }
 
 if ($errors.Count -gt 0) {

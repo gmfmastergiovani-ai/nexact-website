@@ -15,11 +15,16 @@ Este repositório começa por contratos e decisões deliberadamente independente
 7. [Roadmap executivo](docs/product/roadmap.md)
 8. [Backlog oficial do PMC](docs/product/pmc-backlog.md)
 9. [Rastreabilidade dos requisitos](docs/governance/traceability.md)
+10. [Distribution Center](docs/architecture/distribution-center.md)
+11. [Plataforma de Observabilidade](docs/operations/observability-platform.md)
 
 ## Artefatos executáveis
 
 - `specs/openapi.yaml`: contrato REST mínimo e convenções reutilizáveis.
 - `specs/platform.dbml`: modelo lógico inicial do banco.
+- `specs/distribution-manifest.schema.json`: manifesto verificável de release/artefatos.
+- `ops/otel-collector.example.yaml`: pipeline OTLP de referência com redaction.
+- `ops/alerts/platform.rules.yaml`: regras iniciais de burn rate e backlog de filas.
 - `scripts/validate-architecture.ps1`: valida links locais, sincronismo do roadmap/backlog e presença dos artefatos obrigatórios.
 
 ## Validação
@@ -31,4 +36,3 @@ pwsh -NoProfile -File scripts/validate-architecture.ps1
 ## Estado
 
 NEX-PLAT-01: arquitetura consolidada. Nenhum ambiente cloud ou aplicação de produção é criado nesta sprint.
-

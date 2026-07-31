@@ -42,27 +42,28 @@ Atualizado em 2026-07-31. Estados dos épicos devem corresponder ao Roadmap Exec
 - ações críticas, justificativa e auditoria append-only;
 - ScrollableContainer, acessibilidade e matriz de DPI/resolução.
 
-## NEX-PLAT-05 — Planejado
+## NEX-PLAT-05 — Preparado
 
-- storage imutável e pipeline de scan;
-- catálogo de versões/canais/artefatos;
-- SHA-256, assinatura e verificação;
-- release notes e CDN;
-- telemetria de downloads minimizada.
+- especificado: fronteiras, workflow, canais e política de publicação imutável;
+- especificado: modelo de releases, artefatos, notas, compatibilidade e downloads;
+- especificado: contratos REST e JSON Schema do manifesto;
+- especificado: controles de SHA-256, assinatura KMS, links temporários e CDN;
+- pendente de 02–04: serviço, banco/migrações, storage/scan, assinatura real e Admin;
+- pendente de 02–04: testes funcionais, segurança, responsividade e deploy.
 
-## NEX-PLAT-06 — Planejado
+## NEX-PLAT-06 — Preparado
+
+- especificado: arquitetura OpenTelemetry para logs, métricas e traces;
+- especificado: Health Center, severidades, SLO/burn rate e políticas de alerta;
+- especificado: contratos REST protegidos e modelo do plano de controle;
+- preparado: collector e regras iniciais de alerta versionados;
+- pendente de 02–05: backends, instrumentação, dashboards e notification/on-call;
+- pendente de 02–05: testes de falha, tracing ponta a ponta, responsividade e deploy.
+
+## NEX-PLAT-07 — Planejado
 
 - manifesto de elegibilidade;
 - updates completos e incrementais;
 - verificação antes/depois da instalação;
 - rollout gradual, kill switch e rollback;
 - compatibilidade e versões mínimas.
-
-## NEX-PLAT-07 — Planejado
-
-- SLOs/error budgets calibrados;
-- dashboards, tracing, alertas e status page;
-- runbooks e exercícios de incidente;
-- restauração/DR testados;
-- capacity tests, cost budgets e hardening operacional.
-

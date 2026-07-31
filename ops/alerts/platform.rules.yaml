@@ -1,0 +1,31 @@
+groups:
+  - name: nexact-platform-slo
+    rules:
+      - alert: NexactCriticalApiFastBurn
+        expr: nexact:slo_error_budget_burn_rate:5m > 14.4 and nexact:slo_error_budget_burn_rate:1h > 14.4
+        for: 2m
+        labels:
+          severity: critical
+          owner: platform
+        annotations:
+          summary: Critical API error budget is burning rapidly
+          runbook: docs/operations/runbooks.md
+      - alert: NexactApiSlowBurn
+        expr: nexact:slo_error_budget_burn_rate:30m > 6 and nexact:slo_error_budget_burn_rate:6h > 6
+        for: 15m
+        labels:
+          severity: warning
+          owner: platform
+        annotations:
+          summary: API error budget is burning above the sustainable rate
+          runbook: docs/operations/runbooks.md
+      - alert: NexactWorkerQueueBacklog
+        expr: max_over_time(nexact_worker_oldest_message_age_seconds[10m]) > 300
+        for: 10m
+        labels:
+          severity: error
+          owner: platform
+        annotations:
+          summary: A worker queue has an old unprocessed message
+          runbook: docs/operations/runbooks.md
+

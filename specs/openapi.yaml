@@ -3,20 +3,35 @@ info:
   title: NEXACT Platform API
   version: 0.1.0
   description: Baseline contract from NEX-PLAT-01; operations are implemented in later sprints.
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
 servers:
   - url: https://api.example.invalid/v1
     description: Placeholder; real domains are defined by environment provisioning.
 tags:
   - name: System
+    description: Process and dependency health endpoints.
   - name: Authentication
+    description: Registration, session creation, rotation, and revocation.
   - name: Users
+    description: Current-user profile and lifecycle operations.
   - name: Products
+    description: NEXACT product catalog.
   - name: Feedback
+    description: Product feedback intake.
+  - name: Distribution
+    description: Release discovery, compatibility, notes, and downloads.
+  - name: DistributionAdmin
+    description: Protected publication and distribution operations.
+  - name: Observability
+    description: Protected operational health, logs, metrics, traces, and alerts.
 paths:
   /health:
     get:
       tags: [System]
       operationId: getHealth
+      summary: Check process health
       security: []
       responses:
         '200':
@@ -24,10 +39,13 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Health'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
   /auth/register:
     post:
       tags: [Authentication]
       operationId: register
+      summary: Register a NEXACT account
       security: []
       requestBody:
         required: true
@@ -41,6 +59,7 @@ paths:
     post:
       tags: [Authentication]
       operationId: login
+      summary: Create an authenticated session
       security: []
       requestBody:
         required: true
@@ -59,6 +78,7 @@ paths:
     post:
       tags: [Authentication]
       operationId: refreshToken
+      summary: Rotate a refresh token
       security: []
       requestBody:
         required: true
@@ -80,6 +100,7 @@ paths:
     post:
       tags: [Authentication]
       operationId: logout
+      summary: Revoke the current session
       responses:
         '204': {description: Session revoked or already absent.}
         '401': {$ref: '#/components/responses/Problem'}
@@ -87,6 +108,7 @@ paths:
     get:
       tags: [Users]
       operationId: getCurrentUser
+      summary: Get the current user
       responses:
         '200':
           description: Current user.
@@ -98,6 +120,7 @@ paths:
     get:
       tags: [Products]
       operationId: listProducts
+      summary: List visible products
       parameters:
         - {$ref: '#/components/parameters/Limit'}
         - {$ref: '#/components/parameters/Cursor'}
@@ -114,10 +137,12 @@ paths:
                       data:
                         type: array
                         items: {$ref: '#/components/schemas/Product'}
+        '401': {$ref: '#/components/responses/Problem'}
   /feedbacks:
     post:
       tags: [Feedback]
       operationId: createFeedback
+      summary: Submit product feedback
       parameters:
         - {$ref: '#/components/parameters/IdempotencyKey'}
       requestBody:
@@ -128,6 +153,247 @@ paths:
       responses:
         '202': {description: Feedback accepted for processing.}
         '422': {$ref: '#/components/responses/Problem'}
+  /distribution/releases:
+    get:
+      tags: [Distribution]
+      operationId: resolveDistributionRelease
+      summary: Resolve the best eligible release
+      parameters:
+        - {name: product, in: query, required: true, schema: {type: string}}
+        - {name: channel, in: query, schema: {$ref: '#/components/schemas/ReleaseChannel'}}
+        - {name: os, in: query, schema: {type: string}}
+        - {name: architecture, in: query, schema: {type: string}}
+        - {name: current_version, in: query, schema: {type: string}}
+        - {name: locale, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Best eligible release and its verified artifacts.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DistributionRelease'}
+        '404': {$ref: '#/components/responses/Problem'}
+  /distribution/channels:
+    get:
+      tags: [Distribution]
+      operationId: listDistributionChannels
+      summary: List visible distribution channels
+      parameters:
+        - {name: product, in: query, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Channels visible to the current subject.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: {$ref: '#/components/schemas/ReleaseChannel'}
+        '400': {$ref: '#/components/responses/Problem'}
+  /distribution/releases/{release_id}/notes:
+    get:
+      tags: [Distribution]
+      operationId: getReleaseNotes
+      summary: Get localized release notes
+      parameters:
+        - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: locale, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Sanitized Markdown release notes.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ReleaseNotes'}
+        '404': {$ref: '#/components/responses/Problem'}
+  /distribution/releases/{release_id}/compatibility:
+    get:
+      tags: [Distribution]
+      operationId: getReleaseCompatibility
+      summary: Get release compatibility rules
+      parameters:
+        - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: Compatibility rules for the visible release.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: {$ref: '#/components/schemas/CompatibilityRule'}
+        '404': {$ref: '#/components/responses/Problem'}
+  /distribution/artifacts/{artifact_id}/download:
+    post:
+      tags: [Distribution]
+      operationId: createArtifactDownload
+      summary: Create a temporary artifact download
+      parameters:
+        - {name: artifact_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      responses:
+        '200':
+          description: Short-lived download grant.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DownloadGrant'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/Problem'}
+  /admin/distribution/releases:
+    post:
+      tags: [DistributionAdmin]
+      operationId: createDistributionRelease
+      summary: Create a draft distribution release
+      parameters:
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CreateReleaseRequest'}
+      responses:
+        '201':
+          description: Draft release created.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DistributionRelease'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /admin/distribution/releases/{release_id}/artifact-uploads:
+    post:
+      tags: [DistributionAdmin]
+      operationId: createArtifactUpload
+      summary: Create a quarantine upload grant
+      parameters:
+        - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CreateArtifactUploadRequest'}
+      responses:
+        '201':
+          description: Short-lived direct-to-quarantine upload grant.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UploadGrant'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /admin/distribution/releases/{release_id}/publish:
+    post:
+      tags: [DistributionAdmin]
+      operationId: publishDistributionRelease
+      summary: Publish a validated release
+      parameters:
+        - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason]
+              properties:
+                reason: {type: string, minLength: 10, maxLength: 1000}
+      responses:
+        '200':
+          description: Release published.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DistributionRelease'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /admin/distribution/downloads:
+    get:
+      tags: [DistributionAdmin]
+      operationId: listDistributionDownloads
+      summary: List bounded download records
+      parameters:
+        - {name: product_id, in: query, schema: {type: string, format: uuid}}
+        - {name: version_id, in: query, schema: {type: string, format: uuid}}
+        - {name: result, in: query, schema: {type: string}}
+        - {name: from, in: query, required: true, schema: {type: string, format: date-time}}
+        - {name: to, in: query, required: true, schema: {type: string, format: date-time}}
+        - {$ref: '#/components/parameters/Limit'}
+        - {$ref: '#/components/parameters/Cursor'}
+      responses:
+        '200': {description: Bounded download audit/analytics page.}
+        '403': {$ref: '#/components/responses/Problem'}
+  /observability/health:
+    get:
+      tags: [Observability]
+      operationId: listServiceHealth
+      summary: List service health states
+      parameters:
+        - {name: environment, in: query, schema: {type: string}}
+        - {$ref: '#/components/parameters/Limit'}
+        - {$ref: '#/components/parameters/Cursor'}
+      responses:
+        '200':
+          description: Authorized service health page.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/HealthPage'}
+        '403': {$ref: '#/components/responses/Problem'}
+  /observability/logs:
+    get:
+      tags: [Observability]
+      operationId: queryLogs
+      summary: Query redacted operational logs
+      parameters:
+        - {name: service, in: query, required: true, schema: {type: string}}
+        - {name: from, in: query, required: true, schema: {type: string, format: date-time}}
+        - {name: to, in: query, required: true, schema: {type: string, format: date-time}}
+        - {$ref: '#/components/parameters/Limit'}
+        - {$ref: '#/components/parameters/Cursor'}
+      responses:
+        '200': {description: 'Redacted, bounded log page.'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /observability/metrics:
+    get:
+      tags: [Observability]
+      operationId: queryMetrics
+      summary: Query bounded metric series
+      parameters:
+        - {name: metric, in: query, required: true, schema: {type: string}}
+        - {name: from, in: query, required: true, schema: {type: string, format: date-time}}
+        - {name: to, in: query, required: true, schema: {type: string, format: date-time}}
+      responses:
+        '200': {description: Bounded metric series.}
+        '403': {$ref: '#/components/responses/Problem'}
+  /observability/traces/{trace_id}:
+    get:
+      tags: [Observability]
+      operationId: getTrace
+      summary: Get a redacted distributed trace
+      parameters:
+        - {name: trace_id, in: path, required: true, schema: {type: string, pattern: '^[a-f0-9]{32}$'}}
+      responses:
+        '200': {description: Redacted trace and spans.}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+  /observability/alerts:
+    get:
+      tags: [Observability]
+      operationId: listAlerts
+      summary: List operational alerts
+      parameters:
+        - {name: status, in: query, schema: {type: string}}
+        - {name: severity, in: query, schema: {type: string, enum: [info, warning, error, critical]}}
+        - {$ref: '#/components/parameters/Limit'}
+        - {$ref: '#/components/parameters/Cursor'}
+      responses:
+        '200': {description: Authorized alert page.}
+        '403': {$ref: '#/components/responses/Problem'}
 components:
   securitySchemes:
     bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
@@ -217,6 +483,108 @@ components:
         version: {type: string, maxLength: 50}
         category: {type: string, enum: [bug, improvement, question, praise]}
         message: {type: string, minLength: 1, maxLength: 10000}
+    ReleaseChannel:
+      type: string
+      enum: [stable, preview, beta, enterprise, internal, canary]
+    CreateReleaseRequest:
+      type: object
+      additionalProperties: false
+      required: [product_id, version, channel]
+      properties:
+        product_id: {type: string, format: uuid}
+        version: {type: string, minLength: 1, maxLength: 50}
+        channel: {$ref: '#/components/schemas/ReleaseChannel'}
+        minimum_version: {type: [string, 'null'], maxLength: 50}
+        maximum_version: {type: [string, 'null'], maxLength: 50}
+        rollout_percentage: {type: number, minimum: 0, maximum: 100, default: 100}
+    DistributionRelease:
+      type: object
+      required: [id, product_id, version, channel, status, artifacts]
+      properties:
+        id: {type: string, format: uuid}
+        product_id: {type: string, format: uuid}
+        version: {type: string}
+        channel: {$ref: '#/components/schemas/ReleaseChannel'}
+        status: {type: string, enum: [draft, validating, ready, published, paused, superseded, withdrawn]}
+        published_at: {type: [string, 'null'], format: date-time}
+        artifacts:
+          type: array
+          items: {$ref: '#/components/schemas/DistributionArtifact'}
+    DistributionArtifact:
+      type: object
+      required: [id, kind, os, architecture, size_bytes, sha256, signature_algorithm, signature_key_id]
+      properties:
+        id: {type: string, format: uuid}
+        kind: {type: string}
+        os: {type: string}
+        architecture: {type: string}
+        size_bytes: {type: integer, minimum: 1}
+        sha256: {type: string, pattern: '^[a-f0-9]{64}$'}
+        signature_algorithm: {type: string}
+        signature_key_id: {type: string}
+    DownloadGrant:
+      type: object
+      required: [url, expires_at, artifact]
+      properties:
+        url: {type: string, format: uri}
+        expires_at: {type: string, format: date-time}
+        artifact: {$ref: '#/components/schemas/DistributionArtifact'}
+    ReleaseNotes:
+      type: object
+      required: [release_id, locale, title, markdown]
+      properties:
+        release_id: {type: string, format: uuid}
+        locale: {type: string}
+        title: {type: string}
+        summary: {type: [string, 'null']}
+        markdown: {type: string}
+    CompatibilityRule:
+      type: object
+      required: [os, architecture]
+      properties:
+        os: {type: string}
+        architecture: {type: string}
+        os_version_min: {type: [string, 'null']}
+        os_version_max: {type: [string, 'null']}
+        api_version: {type: [string, 'null']}
+        database_version: {type: [string, 'null']}
+    CreateArtifactUploadRequest:
+      type: object
+      additionalProperties: false
+      required: [file_name, kind, os, architecture, size_bytes]
+      properties:
+        file_name: {type: string, minLength: 1, maxLength: 255}
+        kind: {type: string}
+        os: {type: string}
+        architecture: {type: string}
+        locale: {type: [string, 'null']}
+        size_bytes: {type: integer, minimum: 1}
+    UploadGrant:
+      type: object
+      required: [upload_id, url, expires_at, required_headers]
+      properties:
+        upload_id: {type: string, format: uuid}
+        url: {type: string, format: uri}
+        expires_at: {type: string, format: date-time}
+        required_headers: {type: object, additionalProperties: {type: string}}
+    HealthPage:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+            required: [service, environment, status, checked_at]
+            properties:
+              service: {type: string}
+              environment: {type: string}
+              status: {type: string, enum: [healthy, degraded, unhealthy, maintenance, unknown]}
+              checked_at: {type: string, format: date-time}
+        meta:
+          type: object
+          properties:
+            next_cursor: {type: [string, 'null']}
     Page:
       type: object
       required: [data, meta]
@@ -240,4 +608,3 @@ components:
         errors: {type: array, items: {type: object}}
 security:
   - bearerAuth: []
-

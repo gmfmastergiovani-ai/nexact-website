@@ -26,6 +26,8 @@ O modelo lógico oficial está em [`specs/platform.dbml`](../../specs/platform.d
 | Operations | audit_logs, statistics, configurations | Audit/Analytics/Admin |
 | Extensibility | future_modules | Platform Governance |
 
+NEX-PLAT-05 acrescenta `artifacts`, `release_notes` e `compatibility_rules` ao agregado Distribution. NEX-PLAT-06 acrescenta `monitoring_targets`, `alert_rules` e `alert_events` ao plano de controle operacional. Telemetria de alto volume (logs, métricas e spans) não reside no PostgreSQL transacional; usa backends especializados com retenção própria.
+
 ## Migrações
 
 1. Migrações são imutáveis depois de aplicadas em ambiente compartilhado.
@@ -38,4 +40,3 @@ O modelo lógico oficial está em [`specs/platform.dbml`](../../specs/platform.d
 ## Particionamento e retenção
 
 `audit_logs`, `statistics` e `downloads` são candidatos a particionamento temporal. Particionar só após medição, preservando índices por período/produto. Políticas de retenção devem ser aprovadas por Segurança/Privacidade antes do go-live; nenhuma duração é presumida como obrigação legal.
-

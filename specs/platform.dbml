@@ -5,7 +5,7 @@ Project nexact_platform {
 
 Enum lifecycle_status { pending active suspended blocked deleted }
 Enum license_status { pending active suspended expired revoked }
-Enum release_channel { stable preview beta }
+Enum release_channel { stable preview beta enterprise internal canary }
 
 Table users {
   id uuid [pk]
@@ -98,25 +98,71 @@ Table versions {
   channel release_channel [not null]
   status varchar(30) [not null]
   minimum_version varchar(50)
-  release_notes_uri text
-  artifact_uri text
-  artifact_sha256 char(64)
-  signature_uri text
+  maximum_version varchar(50)
+  rollout_percentage decimal [not null, default: 100]
   published_at timestamptz
+  withdrawn_at timestamptz
+  created_by uuid
   created_at timestamptz [not null]
+  updated_at timestamptz [not null]
   indexes { (product_id, channel, version) [unique] (product_id, published_at) }
+}
+
+Table artifacts {
+  id uuid [pk]
+  version_id uuid [not null, ref: > versions.id]
+  kind varchar(30) [not null]
+  platform varchar(50) [not null]
+  architecture varchar(30) [not null]
+  locale varchar(35)
+  storage_key text [not null, unique]
+  size_bytes bigint [not null]
+  sha256 char(64) [not null]
+  signature_algorithm varchar(50) [not null]
+  signature_key_id varchar(150) [not null]
+  signature_value text [not null]
+  scan_status varchar(30) [not null]
+  status varchar(30) [not null]
+  created_at timestamptz [not null]
+  indexes { (version_id, platform, architecture) sha256 }
+}
+
+Table release_notes {
+  id uuid [pk]
+  version_id uuid [not null, ref: > versions.id]
+  locale varchar(35) [not null]
+  title varchar(250) [not null]
+  summary text
+  markdown text [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  indexes { (version_id, locale) [unique] }
+}
+
+Table compatibility_rules {
+  id uuid [pk]
+  version_id uuid [not null, ref: > versions.id]
+  platform varchar(50) [not null]
+  architecture varchar(30) [not null]
+  os_version_min varchar(50)
+  os_version_max varchar(50)
+  api_version varchar(50)
+  database_version varchar(50)
+  created_at timestamptz [not null]
+  indexes { (version_id, platform, architecture) }
 }
 
 Table downloads {
   id uuid [pk]
   version_id uuid [not null, ref: > versions.id]
+  artifact_id uuid [not null, ref: > artifacts.id]
   user_id uuid [ref: > users.id]
   device_id uuid [ref: > devices.id]
   platform varchar(50)
   architecture varchar(30)
   result varchar(30) [not null]
   occurred_at timestamptz [not null]
-  indexes { (version_id, occurred_at) occurred_at }
+  indexes { (version_id, occurred_at) (artifact_id, occurred_at) occurred_at }
 }
 
 Table partners {
@@ -240,3 +286,44 @@ Table future_modules {
   created_at timestamptz [not null]
 }
 
+Table monitoring_targets {
+  id uuid [pk]
+  service_key varchar(120) [not null]
+  environment varchar(30) [not null]
+  owner varchar(120) [not null]
+  criticality varchar(30) [not null]
+  health_endpoint text
+  interval_seconds int [not null]
+  timeout_seconds int [not null]
+  enabled boolean [not null, default: true]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  indexes { (service_key, environment) [unique] }
+}
+
+Table alert_rules {
+  id uuid [pk]
+  key varchar(150) [not null, unique]
+  environment varchar(30) [not null]
+  severity varchar(20) [not null]
+  owner varchar(120) [not null]
+  expression text [not null]
+  runbook_uri text [not null]
+  enabled boolean [not null, default: true]
+  version int [not null, default: 1]
+  updated_by uuid
+  updated_at timestamptz [not null]
+}
+
+Table alert_events {
+  id uuid [pk]
+  alert_rule_id uuid [not null, ref: > alert_rules.id]
+  fingerprint varchar(200) [not null]
+  status varchar(30) [not null]
+  starts_at timestamptz [not null]
+  ends_at timestamptz
+  acknowledged_by uuid
+  acknowledged_at timestamptz
+  context jsonb [not null, default: '{}']
+  indexes { (status, starts_at) (alert_rule_id, starts_at) }
+}
