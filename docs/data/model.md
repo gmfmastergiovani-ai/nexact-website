@@ -1,0 +1,41 @@
+# Modelo de dados inicial
+
+O modelo lógico oficial está em [`specs/platform.dbml`](../../specs/platform.dbml). Ele é intencionalmente independente do ORM; NEX-PLAT-02 escolherá e registrará a ferramenta de migração sem mudar as fronteiras aqui definidas.
+
+## Convenções
+
+- Identificadores: UUID/UUIDv7 gerados pela aplicação; nunca e-mail ou dado mutável.
+- Datas: UTC com timezone; apresentação converte para o locale do usuário.
+- Exclusão: `deleted_at` somente quando obrigação de retenção permitir; dados pessoais são anonimizados conforme política.
+- Concorrência: `version` ou `updated_at` para optimistic locking em agregados mutáveis.
+- Integridade: chaves estrangeiras no mesmo módulo; referências entre módulos são IDs opacos e verificadas pela API dona.
+- Dados flexíveis: JSON apenas para preferências/metadados evolutivos, nunca para ocultar relações centrais.
+- Auditoria: append-only, acesso restrito e retenção separada.
+- Segredos: refresh tokens, tokens de recuperação e API keys são armazenados apenas como hash.
+
+## Agregados e propriedade
+
+| Agregado | Tabelas | Módulo proprietário |
+|---|---|---|
+| Identity | users, profiles, sessions, devices | NEXACT ID |
+| Catalog/Entitlement | products, licenses | License/Product |
+| Distribution | versions, downloads | Distribution Center |
+| Partners | partners, campaigns | NEXACT Partners |
+| Content | contents, recommendations | Content/Recommendation |
+| Engagement | notifications, feedbacks | Notification/Feedback |
+| Operations | audit_logs, statistics, configurations | Audit/Analytics/Admin |
+| Extensibility | future_modules | Platform Governance |
+
+## Migrações
+
+1. Migrações são imutáveis depois de aplicadas em ambiente compartilhado.
+2. Toda mudança é revisada junto ao código e testada do zero e sobre um snapshot compatível.
+3. Produção usa **expand/migrate/contract**: adicionar estrutura compatível, migrar dados em lote e só depois remover o legado.
+4. Deploy não executa alterações destrutivas sem backup, estimativa de lock, plano de rollback e aprovação.
+5. Uma tabela `schema_migrations` registra ID, checksum, executor e horário.
+6. CI rejeita drift entre modelo, migrações e banco efêmero.
+
+## Particionamento e retenção
+
+`audit_logs`, `statistics` e `downloads` são candidatos a particionamento temporal. Particionar só após medição, preservando índices por período/produto. Políticas de retenção devem ser aprovadas por Segurança/Privacidade antes do go-live; nenhuma duração é presumida como obrigação legal.
+

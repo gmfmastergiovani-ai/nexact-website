@@ -1,0 +1,242 @@
+Project nexact_platform {
+  database_type: 'PostgreSQL'
+  Note: 'NEX-PLAT-01 logical baseline; implementation migrations start in NEX-PLAT-02.'
+}
+
+Enum lifecycle_status { pending active suspended blocked deleted }
+Enum license_status { pending active suspended expired revoked }
+Enum release_channel { stable preview beta }
+
+Table users {
+  id uuid [pk]
+  email_normalized varchar(320) [not null, unique]
+  password_hash text [not null]
+  status lifecycle_status [not null]
+  email_verified_at timestamptz
+  locale varchar(35) [not null, default: 'pt-BR']
+  country_code char(2)
+  terms_version varchar(50)
+  terms_accepted_at timestamptz
+  privacy_version varchar(50)
+  privacy_accepted_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  deleted_at timestamptz
+  indexes { status created_at }
+}
+
+Table profiles {
+  user_id uuid [pk, ref: - users.id]
+  given_name varchar(100)
+  family_name varchar(100)
+  display_name varchar(150)
+  theme varchar(30)
+  preferences jsonb [not null, default: '{}']
+  updated_at timestamptz [not null]
+}
+
+Table devices {
+  id uuid [pk]
+  user_id uuid [not null, ref: > users.id]
+  name varchar(150) [not null]
+  platform varchar(50) [not null]
+  app_version varchar(50)
+  fingerprint_hash text
+  status lifecycle_status [not null]
+  activated_at timestamptz [not null]
+  last_seen_at timestamptz
+  revoked_at timestamptz
+  indexes { (user_id, status) last_seen_at }
+}
+
+Table sessions {
+  id uuid [pk]
+  user_id uuid [not null, ref: > users.id]
+  device_id uuid [ref: > devices.id]
+  refresh_token_hash text [not null, unique]
+  token_family_id uuid [not null]
+  ip_hash text
+  user_agent varchar(500)
+  created_at timestamptz [not null]
+  last_seen_at timestamptz
+  expires_at timestamptz [not null]
+  revoked_at timestamptz
+  revoke_reason varchar(100)
+  indexes { (user_id, expires_at) token_family_id }
+}
+
+Table products {
+  id uuid [pk]
+  key varchar(80) [not null, unique]
+  public_name varchar(150) [not null]
+  status lifecycle_status [not null]
+  minimum_supported_version varchar(50)
+  metadata jsonb [not null, default: '{}']
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table licenses {
+  id uuid [pk]
+  user_id uuid [not null, ref: > users.id]
+  product_id uuid [not null, ref: > products.id]
+  plan_key varchar(80) [not null]
+  status license_status [not null]
+  max_devices int [not null, default: 1]
+  starts_at timestamptz [not null]
+  expires_at timestamptz
+  metadata jsonb [not null, default: '{}']
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  indexes { (user_id, product_id, status) expires_at }
+}
+
+Table versions {
+  id uuid [pk]
+  product_id uuid [not null, ref: > products.id]
+  version varchar(50) [not null]
+  channel release_channel [not null]
+  status varchar(30) [not null]
+  minimum_version varchar(50)
+  release_notes_uri text
+  artifact_uri text
+  artifact_sha256 char(64)
+  signature_uri text
+  published_at timestamptz
+  created_at timestamptz [not null]
+  indexes { (product_id, channel, version) [unique] (product_id, published_at) }
+}
+
+Table downloads {
+  id uuid [pk]
+  version_id uuid [not null, ref: > versions.id]
+  user_id uuid [ref: > users.id]
+  device_id uuid [ref: > devices.id]
+  platform varchar(50)
+  architecture varchar(30)
+  result varchar(30) [not null]
+  occurred_at timestamptz [not null]
+  indexes { (version_id, occurred_at) occurred_at }
+}
+
+Table partners {
+  id uuid [pk]
+  name varchar(200) [not null]
+  status lifecycle_status [not null]
+  metadata jsonb [not null, default: '{}']
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table campaigns {
+  id uuid [pk]
+  partner_id uuid [ref: > partners.id]
+  name varchar(200) [not null]
+  status varchar(30) [not null]
+  starts_at timestamptz
+  ends_at timestamptz
+  targeting jsonb [not null, default: '{}']
+  created_at timestamptz [not null]
+}
+
+Table contents {
+  id uuid [pk]
+  partner_id uuid [ref: > partners.id]
+  content_type varchar(50) [not null]
+  locale varchar(35) [not null]
+  status varchar(30) [not null]
+  title varchar(250) [not null]
+  body_uri text
+  published_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table recommendations {
+  id uuid [pk]
+  user_id uuid [ref: > users.id]
+  product_id uuid [ref: > products.id]
+  content_id uuid [ref: > contents.id]
+  campaign_id uuid [ref: > campaigns.id]
+  reason_code varchar(80) [not null]
+  algorithm_version varchar(80) [not null]
+  served_at timestamptz [not null]
+  indexes { (user_id, served_at) }
+}
+
+Table notifications {
+  id uuid [pk]
+  user_id uuid [not null, ref: > users.id]
+  channel varchar(30) [not null]
+  template_key varchar(100) [not null]
+  status varchar(30) [not null]
+  idempotency_key varchar(150) [not null, unique]
+  scheduled_at timestamptz
+  sent_at timestamptz
+  created_at timestamptz [not null]
+}
+
+Table feedbacks {
+  id uuid [pk]
+  user_id uuid [ref: > users.id]
+  product_id uuid [not null, ref: > products.id]
+  version_id uuid [ref: > versions.id]
+  category varchar(30) [not null]
+  priority varchar(20)
+  status varchar(30) [not null]
+  message text [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  indexes { (product_id, status, created_at) }
+}
+
+Table audit_logs {
+  id uuid [pk]
+  actor_id uuid
+  action varchar(120) [not null]
+  resource_type varchar(100) [not null]
+  resource_id uuid
+  correlation_id uuid [not null]
+  outcome varchar(30) [not null]
+  reason text
+  before_state jsonb
+  after_state jsonb
+  source_ip_hash text
+  occurred_at timestamptz [not null]
+  indexes { occurred_at (actor_id, occurred_at) (resource_type, resource_id, occurred_at) }
+}
+
+Table statistics {
+  id uuid [pk]
+  metric_key varchar(120) [not null]
+  product_id uuid [ref: > products.id]
+  period_start timestamptz [not null]
+  period_end timestamptz [not null]
+  dimensions jsonb [not null, default: '{}']
+  value decimal [not null]
+  indexes { (metric_key, period_start, period_end) }
+}
+
+Table configurations {
+  id uuid [pk]
+  scope varchar(30) [not null]
+  scope_id uuid
+  key varchar(150) [not null]
+  value jsonb [not null]
+  is_sensitive boolean [not null, default: false]
+  version int [not null, default: 1]
+  updated_by uuid
+  updated_at timestamptz [not null]
+  indexes { (scope, scope_id, key) [unique] }
+}
+
+Table future_modules {
+  id uuid [pk]
+  key varchar(100) [not null, unique]
+  name varchar(150) [not null]
+  status varchar(30) [not null]
+  contract_version varchar(30)
+  metadata jsonb [not null, default: '{}']
+  created_at timestamptz [not null]
+}
+
