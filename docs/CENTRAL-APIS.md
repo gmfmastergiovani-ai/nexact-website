@@ -39,6 +39,7 @@ https://www.nexact.com.br/api/v1
 - Admin Catálogo: `/api/admin/products`, `/api/admin/plans`, `/api/admin/catalog/features`, `/api/admin/catalog/packages`, `/api/admin/catalog/plan-features`
 - Admin IAM/RBAC: `/api/admin/iam/roles`, `/api/admin/iam/permissions`, `/api/admin/iam/assignments`, `/api/admin/iam/role-permissions`, `/api/admin/iam/bootstrap`
 - Admin Observabilidade: `/api/admin/observability`, `/api/admin/observability/logs`, `/api/admin/observability/audit`, `/api/admin/observability/metrics`, `/api/admin/observability/alerts`
+- Portal do Desenvolvedor: `/api/v1/developer-portal`
 - Configurações: `/api/v1/configurations`
 - Auditoria: `/api/v1/audit`
 
@@ -166,6 +167,12 @@ O monitoramento administrativo é exposto por:
 - `POST /api/admin/observability/alerts`
 
 Esses endpoints centralizam logs, auditoria, métricas, saúde dos serviços e alertas operacionais.
+
+## Portal do Desenvolvedor
+
+O endpoint `GET /api/v1/developer-portal` expõe a documentação técnica oficial em formato consumível por futuras automações.
+
+Ele retorna referência de APIs, guias de integração, arquitetura, versões, changelog e índice de pesquisa.
 
 ## IAM/RBAC central
 

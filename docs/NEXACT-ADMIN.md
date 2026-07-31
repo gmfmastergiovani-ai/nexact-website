@@ -99,6 +99,12 @@ APIs:
 
 Documentação complementar: `docs/OBSERVABILITY-AUDIT.md`.
 
+## Portal do Desenvolvedor
+
+O NEXACT Admin e a equipe técnica passam a utilizar `/desenvolvedores` como fonte oficial da documentação técnica da plataforma.
+
+O portal reúne APIs, guias, arquitetura, versionamento e histórico de alterações. A versão consumível por automações está disponível em `GET /api/v1/developer-portal`.
+
 ## Usuários e organizações
 
 As páginas `/admin/users` e `/admin/organizations` foram conectadas ao serviço `identityManagementService`.

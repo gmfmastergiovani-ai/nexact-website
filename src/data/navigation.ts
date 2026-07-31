@@ -14,6 +14,7 @@ export const mainNavigation: readonly NavigationItem[] = [
   { href: "/solucoes", label: "Soluções" },
   { href: "/feedback-beta", label: "Feedback Beta" },
   { href: "/blog", label: "Blog" },
+  { href: "/desenvolvedores", label: "Desenvolvedores" },
   { href: "/sobre", label: "Sobre" },
   { href: "/contato", label: "Contato" },
 ] as const;
@@ -39,6 +40,8 @@ export const footerNavigation: readonly NavigationGroup[] = [
     label: "Recursos",
     items: [
       { href: "/blog", label: "Blog" },
+      { href: "/desenvolvedores", label: "Desenvolvedores" },
+      { href: "/desenvolvedores/api", label: "Documentação das APIs" },
       { href: "/design-system", label: "Design System" },
       { href: "/login", label: "Acessar plataforma" },
     ],

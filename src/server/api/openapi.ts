@@ -92,6 +92,21 @@ export const platformOpenApiDocument = {
         tags: ["Devices"],
       },
     },
+    "/api/v1/developer-portal": {
+      get: {
+        parameters: [
+          {
+            in: "query",
+            name: "q",
+            schema: { type: "string" },
+          },
+        ],
+        responses: { "200": jsonResponse },
+        summary:
+          "Retorna índice do Portal do Desenvolvedor, documentação de APIs, guias, arquitetura e versões.",
+        tags: ["Documentation"],
+      },
+    },
     "/api/v1/distribution": {
       get: {
         parameters: [

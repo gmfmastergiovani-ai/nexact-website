@@ -15,6 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contato",
     "/privacidade",
     "/termos",
+    "/desenvolvedores",
+    "/desenvolvedores/api",
+    "/desenvolvedores/guias",
+    "/desenvolvedores/arquitetura",
   ];
   return [
     ...routes.map((route) => ({

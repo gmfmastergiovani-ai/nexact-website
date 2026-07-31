@@ -658,4 +658,52 @@ describe("backend architecture", () => {
     expect(docs).toContain("/api/admin/observability");
     expect(openApi).toContain("/api/admin/observability/alerts");
   });
+
+  it("keeps the developer portal and technical documentation aligned with P16", () => {
+    const portalData = readFileSync(
+      join(process.cwd(), "src/data/developer-portal.ts"),
+      { encoding: "utf8" },
+    );
+    const portalPage = readFileSync(
+      join(process.cwd(), "src/app/desenvolvedores/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const apiPage = readFileSync(
+      join(process.cwd(), "src/app/desenvolvedores/api/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const guidesPage = readFileSync(
+      join(process.cwd(), "src/app/desenvolvedores/guias/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const architecturePage = readFileSync(
+      join(process.cwd(), "src/app/desenvolvedores/arquitetura/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const portalRoute = readFileSync(
+      join(process.cwd(), "src/app/api/v1/developer-portal/route.ts"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(join(process.cwd(), "docs/DEVELOPER-PORTAL.md"), {
+      encoding: "utf8",
+    });
+    const openApi = readFileSync(
+      join(process.cwd(), "src/server/api/openapi.ts"),
+      { encoding: "utf8" },
+    );
+
+    expect(portalData).toContain("developerApiEndpoints");
+    expect(portalData).toContain("searchDeveloperContent");
+    expect(portalData).toContain("/api/v1/nexact-id/login");
+    expect(portalData).toContain("/api/v1/licensing/validate");
+    expect(portalData).toContain("developerDocVersions");
+    expect(portalPage).toContain("Portal do Desenvolvedor");
+    expect(apiPage).toContain("Documentação das APIs");
+    expect(guidesPage).toContain("Guias técnicos");
+    expect(architecturePage).toContain("Arquitetura da plataforma");
+    expect(portalRoute).toContain("developerApiEndpoints");
+    expect(docs).toContain("/desenvolvedores/api");
+    expect(docs).toContain("Versionamento");
+    expect(openApi).toContain("/api/v1/developer-portal");
+  });
 });

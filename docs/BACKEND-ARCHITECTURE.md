@@ -33,6 +33,13 @@ e APIs protegidas.
 
 Documentação complementar: `docs/OBSERVABILITY-AUDIT.md`.
 
+## Atualização P16 — Portal do Desenvolvedor
+
+O Portal do Desenvolvedor foi implantado como fonte oficial de documentação
+técnica, reunindo APIs, guias, arquitetura, versionamento, changelog e pesquisa.
+
+Documentação complementar: `docs/DEVELOPER-PORTAL.md`.
+
 Esta documentação descreve a infraestrutura técnica preparada para a Plataforma NEXACT. A Sprint cria contratos, camadas e endpoints mock sem alterar páginas existentes e sem conectar banco, autenticação ou pagamentos reais.
 
 ## Objetivo
@@ -78,6 +85,7 @@ src/server/
 - IAM/RBAC com perfis, papéis, permissões, escopos, herança e políticas.
 - Auditoria
 - Observabilidade com logs, métricas, alertas e diagnóstico operacional.
+- Portal do Desenvolvedor com documentação técnica, API reference e guias.
 - Logs
 - IA
 - Configurações

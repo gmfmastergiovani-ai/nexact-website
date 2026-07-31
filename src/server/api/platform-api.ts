@@ -176,6 +176,20 @@ export const centralApiModules: readonly PlatformApiModule[] = [
     owner: "Platform Core",
     status: "operational",
   },
+  {
+    description:
+      "Portal do Desenvolvedor, documentação técnica, guias, arquitetura, versionamento e referência de APIs.",
+    endpoints: [
+      "/desenvolvedores",
+      "/desenvolvedores/api",
+      "/desenvolvedores/guias",
+      "/desenvolvedores/arquitetura",
+      "/api/v1/developer-portal",
+    ],
+    key: "developer-portal",
+    owner: "Platform Core",
+    status: "operational",
+  },
 ] as const;
 
 export const parseApiListQuery = (request: NextRequest): ApiListQuery => {
