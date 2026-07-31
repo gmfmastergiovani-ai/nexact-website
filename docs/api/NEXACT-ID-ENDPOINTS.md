@@ -14,20 +14,20 @@ http://localhost:3000/api/v1/nexact-id
 
 ## Endpoints
 
-| Método | Endpoint | Autenticação | Finalidade |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/nexact-id` | Pública | Status e capacidades |
-| `POST` | `/api/v1/nexact-id/register` | Pública | Cadastro |
-| `POST` | `/api/v1/nexact-id/login` | Pública | Login |
-| `POST` | `/api/v1/nexact-id/logout` | Opcional | Logout por sessão/token |
-| `POST` | `/api/v1/nexact-id/password/forgot` | Pública | Solicitar recuperação |
-| `POST` | `/api/v1/nexact-id/password/reset` | Pública | Redefinir senha |
-| `POST` | `/api/v1/nexact-id/password/change` | Bearer Token | Alterar senha |
-| `GET` | `/api/v1/nexact-id/email/verify?token=<token>` | Pública | Verificar e-mail por link |
-| `POST` | `/api/v1/nexact-id/email/verify` | Pública | Verificar e-mail |
-| `POST` | `/api/v1/nexact-id/session/refresh` | Refresh Token | Renovar sessão |
-| `GET` | `/api/v1/nexact-id/sessions` | Bearer Token | Listar sessões |
-| `DELETE` | `/api/v1/nexact-id/sessions?sessionId=<id>` | Bearer Token | Encerrar sessão |
+| Método   | Endpoint                                       | Autenticação  | Finalidade                |
+| -------- | ---------------------------------------------- | ------------- | ------------------------- |
+| `GET`    | `/api/v1/nexact-id`                            | Pública       | Status e capacidades      |
+| `POST`   | `/api/v1/nexact-id/register`                   | Pública       | Cadastro                  |
+| `POST`   | `/api/v1/nexact-id/login`                      | Pública       | Login                     |
+| `POST`   | `/api/v1/nexact-id/logout`                     | Opcional      | Logout por sessão/token   |
+| `POST`   | `/api/v1/nexact-id/password/forgot`            | Pública       | Solicitar recuperação     |
+| `POST`   | `/api/v1/nexact-id/password/reset`             | Pública       | Redefinir senha           |
+| `POST`   | `/api/v1/nexact-id/password/change`            | Bearer Token  | Alterar senha             |
+| `GET`    | `/api/v1/nexact-id/email/verify?token=<token>` | Pública       | Verificar e-mail por link |
+| `POST`   | `/api/v1/nexact-id/email/verify`               | Pública       | Verificar e-mail          |
+| `POST`   | `/api/v1/nexact-id/session/refresh`            | Refresh Token | Renovar sessão            |
+| `GET`    | `/api/v1/nexact-id/sessions`                   | Bearer Token  | Listar sessões            |
+| `DELETE` | `/api/v1/nexact-id/sessions?sessionId=<id>`    | Bearer Token  | Encerrar sessão           |
 
 ## Headers
 

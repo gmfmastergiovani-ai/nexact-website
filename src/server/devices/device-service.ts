@@ -213,7 +213,9 @@ export const deviceService = {
       take: 100,
       where: {
         ...(appId ? { appId } : {}),
-        ...(filters.email ? { user: { email: filters.email.toLowerCase() } } : {}),
+        ...(filters.email
+          ? { user: { email: filters.email.toLowerCase() } }
+          : {}),
         ...(filters.includeRemoved ? {} : { deletedAt: null }),
         ...(filters.status ? { activationStatus: filters.status } : {}),
         ...(filters.userId ? { userId: filters.userId } : {}),
@@ -252,7 +254,8 @@ export const deviceService = {
     const existing = await prisma.userDevice.findFirst({
       where: { deletedAt: null, id: deviceId, userId: user.id },
     });
-    if (!existing) return serviceError("NOT_FOUND", "Dispositivo não encontrado.");
+    if (!existing)
+      return serviceError("NOT_FOUND", "Dispositivo não encontrado.");
 
     const device = await prisma.userDevice.update({
       data: {
@@ -288,7 +291,8 @@ export const deviceService = {
     const existing = await prisma.userDevice.findFirst({
       where: { deletedAt: null, id: deviceId, userId: user.id },
     });
-    if (!existing) return serviceError("NOT_FOUND", "Dispositivo não encontrado.");
+    if (!existing)
+      return serviceError("NOT_FOUND", "Dispositivo não encontrado.");
 
     const now = new Date();
     const device = await prisma.userDevice.update({
@@ -330,7 +334,8 @@ export const deviceService = {
     const existing = await prisma.userDevice.findFirst({
       where: { deletedAt: null, id: deviceId, userId: user.id },
     });
-    if (!existing) return serviceError("NOT_FOUND", "Dispositivo não encontrado.");
+    if (!existing)
+      return serviceError("NOT_FOUND", "Dispositivo não encontrado.");
 
     const now = new Date();
     const device = await prisma.userDevice.update({

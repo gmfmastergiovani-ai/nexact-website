@@ -37,6 +37,7 @@ https://www.nexact.com.br/api/v1
 - Admin Usuários: `/api/admin/users`
 - Admin Organizações: `/api/admin/organizations`, `/api/admin/organizations/teams`, `/api/admin/organizations/invitations`, `/api/admin/organizations/members/:id`
 - Admin Catálogo: `/api/admin/products`, `/api/admin/plans`, `/api/admin/catalog/features`, `/api/admin/catalog/packages`, `/api/admin/catalog/plan-features`
+- Admin IAM/RBAC: `/api/admin/iam/roles`, `/api/admin/iam/permissions`, `/api/admin/iam/assignments`, `/api/admin/iam/role-permissions`, `/api/admin/iam/bootstrap`
 - Configurações: `/api/v1/configurations`
 - Auditoria: `/api/v1/audit`
 
@@ -151,6 +152,27 @@ As APIs centrais foram preparadas com:
 - erros padronizados.
 
 APIs administrativas em `/api/admin/*` exigem token e perfil administrativo.
+
+## IAM/RBAC central
+
+Autorização administrativa é resolvida pelo módulo IAM/RBAC. Novas APIs devem validar permissões server-side usando permissões granulares e não apenas nomes de papéis.
+
+Fluxo recomendado:
+
+1. validar sessão NEXACT ID;
+2. consultar permissão pelo IAM;
+3. aplicar escopo quando necessário;
+4. registrar eventos sensíveis em auditoria.
+
+Endpoints administrativos:
+
+- `GET /api/admin/iam/roles`
+- `POST /api/admin/iam/roles`
+- `POST /api/admin/iam/roles/:id/duplicate`
+- `GET /api/admin/iam/permissions`
+- `POST /api/admin/iam/assignments`
+- `POST /api/admin/iam/role-permissions`
+- `POST /api/admin/iam/bootstrap`
 
 ## Integrações
 

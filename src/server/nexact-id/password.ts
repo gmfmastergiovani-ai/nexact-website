@@ -1,4 +1,8 @@
-import { randomBytes, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
+import {
+  randomBytes,
+  scrypt as scryptCallback,
+  timingSafeEqual,
+} from "node:crypto";
 import { promisify } from "node:util";
 
 const scrypt = promisify(scryptCallback);
@@ -19,11 +23,19 @@ export async function hashPassword(password: string) {
   ].join("$");
 }
 
-export async function verifyPassword(password: string, passwordHash?: string | null) {
+export async function verifyPassword(
+  password: string,
+  passwordHash?: string | null,
+) {
   if (!passwordHash) return false;
 
   const [algorithm, version, salt, storedHash] = passwordHash.split("$");
-  if (algorithm !== PASSWORD_ALGORITHM || version !== PASSWORD_VERSION || !salt || !storedHash) {
+  if (
+    algorithm !== PASSWORD_ALGORITHM ||
+    version !== PASSWORD_VERSION ||
+    !salt ||
+    !storedHash
+  ) {
     return false;
   }
 

@@ -15,7 +15,10 @@ export async function POST(request: NextRequest) {
 
   return nexactIdResponse(
     await runNexactIdAction(() =>
-      nexactIdService.refresh(parsed.data.refreshToken, nexactIdContext(request)),
+      nexactIdService.refresh(
+        parsed.data.refreshToken,
+        nexactIdContext(request),
+      ),
     ),
   );
 }

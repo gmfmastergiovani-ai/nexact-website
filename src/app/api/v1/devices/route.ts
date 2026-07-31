@@ -1,7 +1,11 @@
 import type { NextRequest } from "next/server";
 
 import { isDatabaseConfigured } from "@/server/database/prisma";
-import { deviceListQuerySchema, deviceService, registerDeviceSchema } from "@/server/devices";
+import {
+  deviceListQuerySchema,
+  deviceService,
+  registerDeviceSchema,
+} from "@/server/devices";
 import {
   nexactIdContext,
   nexactIdResponse,
@@ -24,7 +28,9 @@ export async function GET(request: NextRequest) {
   const user = await requireNexactIdUser(request);
   if (!user.ok) return nexactIdResponse(user);
 
-  const params = Object.fromEntries(new URL(request.url).searchParams.entries());
+  const params = Object.fromEntries(
+    new URL(request.url).searchParams.entries(),
+  );
   const parsed = deviceListQuerySchema.safeParse(params);
   if (!parsed.success) {
     return nexactIdResponse(

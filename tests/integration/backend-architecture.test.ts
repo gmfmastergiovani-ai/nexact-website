@@ -533,4 +533,72 @@ describe("backend architecture", () => {
     expect(docs).toContain("/api/admin/catalog/plan-features");
     expect(openApi).toContain("/api/admin/catalog/packages");
   });
+
+  it("keeps the IAM/RBAC system aligned with P14", () => {
+    const schema = readFileSync(join(process.cwd(), "prisma/schema.prisma"), {
+      encoding: "utf8",
+    });
+    const migration = readFileSync(
+      join(process.cwd(), "prisma/migrations/000007_iam_rbac/migration.sql"),
+      { encoding: "utf8" },
+    );
+    const service = readFileSync(
+      join(process.cwd(), "src/server/iam/iam-service.ts"),
+      { encoding: "utf8" },
+    );
+    const policy = readFileSync(
+      join(process.cwd(), "src/server/iam/iam-policy.ts"),
+      { encoding: "utf8" },
+    );
+    const adminAuth = readFileSync(
+      join(process.cwd(), "src/server/admin/admin-auth.ts"),
+      { encoding: "utf8" },
+    );
+    const rolesRoute = readFileSync(
+      join(process.cwd(), "src/app/api/admin/iam/roles/route.ts"),
+      { encoding: "utf8" },
+    );
+    const assignmentsRoute = readFileSync(
+      join(process.cwd(), "src/app/api/admin/iam/assignments/route.ts"),
+      { encoding: "utf8" },
+    );
+    const rolesPage = readFileSync(
+      join(process.cwd(), "src/app/admin/roles/page.tsx"),
+      { encoding: "utf8" },
+    );
+    const docs = readFileSync(join(process.cwd(), "docs/IAM-RBAC.md"), {
+      encoding: "utf8",
+    });
+    const openApi = readFileSync(
+      join(process.cwd(), "src/server/api/openapi.ts"),
+      { encoding: "utf8" },
+    );
+
+    for (const model of [
+      "IamPermission",
+      "IamRole",
+      "IamRolePermission",
+      "IamRoleAssignment",
+      "IamPolicy",
+    ]) {
+      expect(schema).toContain(`model ${model}`);
+      expect(migration).toContain(`CREATE TABLE "${model}"`);
+    }
+
+    expect(schema).toContain("enum PermissionEffect");
+    expect(schema).toContain("enum PermissionScope");
+    expect(schema).toContain("enum PermissionAction");
+    expect(service).toContain("iamService");
+    expect(service).toContain("ensureSystemCatalog");
+    expect(service).toContain("iam.access.denied");
+    expect(policy).toContain("iam:administer");
+    expect(policy).toContain("prismaUserRoleToIamRole");
+    expect(adminAuth).toContain("hasIamPermission");
+    expect(rolesRoute).toContain("assertAdminWriteUser");
+    expect(assignmentsRoute).toContain("assignIamRoleSchema");
+    expect(rolesPage).toContain("IAM/RBAC");
+    expect(docs).toContain("/api/admin/iam/roles");
+    expect(docs).toContain("ABAC");
+    expect(openApi).toContain("/api/admin/iam/role-permissions");
+  });
 });

@@ -16,6 +16,15 @@ status de licença.
 
 Documentação complementar: `docs/LICENSING-SYSTEM.md`.
 
+## Atualização P14 — IAM/RBAC Central
+
+O sistema central de perfis, papéis e permissões foi implantado com modelos
+Prisma, serviço de autorização, APIs administrativas, página `/admin/roles`,
+herança, escopos, políticas preparadas para ABAC e auditoria de decisões
+críticas.
+
+Documentação complementar: `docs/IAM-RBAC.md`.
+
 Esta documentação descreve a infraestrutura técnica preparada para a Plataforma NEXACT. A Sprint cria contratos, camadas e endpoints mock sem alterar páginas existentes e sem conectar banco, autenticação ou pagamentos reais.
 
 ## Objetivo
@@ -58,6 +67,7 @@ src/server/
 - Documentação
 - Notificações
 - Autenticação
+- IAM/RBAC com perfis, papéis, permissões, escopos, herança e políticas.
 - Auditoria
 - Logs
 - IA

@@ -34,7 +34,8 @@ const normalizeEmail = (email: string) => email.trim().toLowerCase();
 const createNexactPublicId = () => `nxt_${randomUUID()}`;
 
 const shouldExposeTransactionalToken = () =>
-  process.env.NODE_ENV !== "production" || !transactionalEmailService.isConfigured();
+  process.env.NODE_ENV !== "production" ||
+  !transactionalEmailService.isConfigured();
 
 const maskAuthResponse = async (
   input: {
@@ -137,14 +138,24 @@ export const nexactIdService = {
     >
   > {
     const email = normalizeEmail(input.email);
-    const rateLimit = checkRateLimit(`nexact-id:register:${context.ipAddress ?? email}`, 12, 60);
+    const rateLimit = checkRateLimit(
+      `nexact-id:register:${context.ipAddress ?? email}`,
+      12,
+      60,
+    );
     if (!rateLimit.allowed) {
-      return serviceError("RATE_LIMITED", "Muitas tentativas de cadastro. Tente novamente em instantes.");
+      return serviceError(
+        "RATE_LIMITED",
+        "Muitas tentativas de cadastro. Tente novamente em instantes.",
+      );
     }
 
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
-      return serviceError("CONFLICT", "Já existe uma conta NEXACT ID para este e-mail.");
+      return serviceError(
+        "CONFLICT",
+        "Já existe uma conta NEXACT ID para este e-mail.",
+      );
     }
 
     const passwordHash = await hashPassword(input.password);
@@ -286,13 +297,23 @@ export const nexactIdService = {
     context: NexactIdClientContext,
   ): Promise<ServiceResult<NexactIdAuthResponse>> {
     const email = normalizeEmail(input.email);
-    const rateLimit = checkRateLimit(`nexact-id:login:${context.ipAddress ?? email}`, 8, 60);
+    const rateLimit = checkRateLimit(
+      `nexact-id:login:${context.ipAddress ?? email}`,
+      8,
+      60,
+    );
     if (!rateLimit.allowed) {
-      return serviceError("RATE_LIMITED", "Muitas tentativas de login. Aguarde e tente novamente.");
+      return serviceError(
+        "RATE_LIMITED",
+        "Muitas tentativas de login. Aguarde e tente novamente.",
+      );
     }
 
     const user = await prisma.user.findUnique({ where: { email } });
-    const validPassword = await verifyPassword(input.password, user?.passwordHash);
+    const validPassword = await verifyPassword(
+      input.password,
+      user?.passwordHash,
+    );
     if (!user || !validPassword || user.deletedAt || user.status !== "ACTIVE") {
       return serviceError("UNAUTHORIZED", "E-mail ou senha inválidos.");
     }
@@ -352,7 +373,11 @@ export const nexactIdService = {
     context: NexactIdClientContext,
   ): Promise<ServiceResult<NexactIdAuthResponse>> {
     const payload = verifyJwt(refreshToken, "refresh");
-    if (!payload) return serviceError("UNAUTHORIZED", "Refresh token inválido ou expirado.");
+    if (!payload)
+      return serviceError(
+        "UNAUTHORIZED",
+        "Refresh token inválido ou expirado.",
+      );
 
     const storedToken = await prisma.authToken.findUnique({
       where: { tokenHash: hashToken(refreshToken) },
@@ -405,13 +430,19 @@ export const nexactIdService = {
     }
 
     if (!targetSessionId) {
-      return serviceError("VALIDATION_ERROR", "Informe a sessão ou refresh token para logout.");
+      return serviceError(
+        "VALIDATION_ERROR",
+        "Informe a sessão ou refresh token para logout.",
+      );
     }
 
     const session = await prisma.userSession.findUnique({
       where: { id: targetSessionId },
     });
-    if (!session || (authenticatedUserId && session.userId !== authenticatedUserId)) {
+    if (
+      !session ||
+      (authenticatedUserId && session.userId !== authenticatedUserId)
+    ) {
       return serviceError("NOT_FOUND", "Sessão não encontrada.");
     }
 
@@ -430,9 +461,7 @@ export const nexactIdService = {
     return serviceOk({ revoked: targetSessionId });
   },
 
-  async requestPasswordReset(
-    emailInput: string,
-  ): Promise<
+  async requestPasswordReset(emailInput: string): Promise<
     ServiceResult<{
       emailDelivery: {
         error?: string;
@@ -496,7 +525,9 @@ export const nexactIdService = {
 
   async resetPassword(input: { newPassword: string; token: string }) {
     const tokenHash = hashToken(input.token);
-    const storedToken = await prisma.authToken.findUnique({ where: { tokenHash } });
+    const storedToken = await prisma.authToken.findUnique({
+      where: { tokenHash },
+    });
     if (
       !storedToken ||
       storedToken.purpose !== "PASSWORD_RESET" ||
@@ -505,7 +536,10 @@ export const nexactIdService = {
       storedToken.expiresAt < new Date() ||
       !storedToken.userId
     ) {
-      return serviceError("UNAUTHORIZED", "Token de redefinição inválido ou expirado.");
+      return serviceError(
+        "UNAUTHORIZED",
+        "Token de redefinição inválido ou expirado.",
+      );
     }
 
     await prisma.$transaction([
@@ -530,8 +564,13 @@ export const nexactIdService = {
     input: { currentPassword: string; newPassword: string },
     authenticatedUserId: string,
   ) {
-    const user = await prisma.user.findUnique({ where: { id: authenticatedUserId } });
-    const validPassword = await verifyPassword(input.currentPassword, user?.passwordHash);
+    const user = await prisma.user.findUnique({
+      where: { id: authenticatedUserId },
+    });
+    const validPassword = await verifyPassword(
+      input.currentPassword,
+      user?.passwordHash,
+    );
     if (!user || !validPassword) {
       return serviceError("UNAUTHORIZED", "Senha atual inválida.");
     }
@@ -546,7 +585,9 @@ export const nexactIdService = {
 
   async verifyEmail(token: string) {
     const tokenHash = hashToken(token);
-    const storedToken = await prisma.authToken.findUnique({ where: { tokenHash } });
+    const storedToken = await prisma.authToken.findUnique({
+      where: { tokenHash },
+    });
     if (
       !storedToken ||
       storedToken.purpose !== "EMAIL_CONFIRMATION" ||
@@ -555,7 +596,10 @@ export const nexactIdService = {
       storedToken.expiresAt < new Date() ||
       !storedToken.userId
     ) {
-      return serviceError("UNAUTHORIZED", "Token de verificação inválido ou expirado.");
+      return serviceError(
+        "UNAUTHORIZED",
+        "Token de verificação inválido ou expirado.",
+      );
     }
 
     await prisma.$transaction([
@@ -572,7 +616,9 @@ export const nexactIdService = {
     return serviceOk({ emailVerified: true });
   },
 
-  async listSessions(userId: string): Promise<ServiceResult<NexactIdSessionSummary[]>> {
+  async listSessions(
+    userId: string,
+  ): Promise<ServiceResult<NexactIdSessionSummary[]>> {
     const sessions = await prisma.userSession.findMany({
       orderBy: { createdAt: "desc" },
       where: { userId },
@@ -592,7 +638,11 @@ export const nexactIdService = {
 
   async getAuthenticatedUser(accessToken: string) {
     const payload = verifyJwt(accessToken, "access");
-    if (!payload) return serviceError("UNAUTHORIZED", "Token de acesso inválido ou expirado.");
+    if (!payload)
+      return serviceError(
+        "UNAUTHORIZED",
+        "Token de acesso inválido ou expirado.",
+      );
 
     const session = await prisma.userSession.findUnique({
       include: { user: true },

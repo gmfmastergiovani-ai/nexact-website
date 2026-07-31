@@ -71,6 +71,33 @@ enum PackageType {
   CUSTOM
 }
 
+enum PermissionEffect {
+  ALLOW
+  DENY
+}
+
+enum PermissionScope {
+  PLATFORM
+  ORGANIZATION
+  TEAM
+  PRODUCT
+  PROJECT
+  RESOURCE
+}
+
+enum PermissionAction {
+  VIEW
+  CREATE
+  EDIT
+  DELETE
+  PUBLISH
+  APPROVE
+  EXPORT
+  IMPORT
+  ADMINISTER
+  CONFIGURE
+}
+
 enum AppStatus {
   AVAILABLE
   BETA
@@ -241,6 +268,8 @@ model User {
   notifications               Notification[]
   auditLogs                   AuditLog[]
   organizationTeams           OrganizationTeam[]
+  iamRoleAssignments          IamRoleAssignment[]
+  iamPolicyAssignments        IamPolicyAssignment[]
 
   @@index([companyId])
   @@index([role])
@@ -633,6 +662,157 @@ model PackagePlan {
   @@unique([packageId, planId])
   @@index([packageId])
   @@index([planId])
+}
+
+model IamPermission {
+  id          String              @id @default(cuid())
+  key         String              @unique
+  module      String
+  action      PermissionAction
+  scope       PermissionScope     @default(PLATFORM)
+  description String
+  status      EntityStatus        @default(ACTIVE)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  deletedAt   DateTime?
+  roleLinks   IamRolePermission[]
+  policies    IamPolicyRule[]
+
+  @@index([module])
+  @@index([action])
+  @@index([scope])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model IamRole {
+  id              String               @id @default(cuid())
+  slug            String               @unique
+  name            String
+  description     String
+  system          Boolean              @default(false)
+  status          EntityStatus         @default(ACTIVE)
+  priority        Int                  @default(0)
+  metadata        Json?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  deletedAt       DateTime?
+  permissions     IamRolePermission[]
+  assignments     IamRoleAssignment[]
+  parentRelations IamRoleInheritance[] @relation("IamRoleParent")
+  childRelations  IamRoleInheritance[] @relation("IamRoleChild")
+
+  @@index([status])
+  @@index([system])
+  @@index([deletedAt])
+}
+
+model IamRolePermission {
+  id           String           @id @default(cuid())
+  roleId       String
+  permissionId String
+  effect       PermissionEffect @default(ALLOW)
+  conditions   Json?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  role         IamRole          @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   IamPermission    @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([roleId])
+  @@index([permissionId])
+  @@index([effect])
+}
+
+model IamRoleInheritance {
+  id        String   @id @default(cuid())
+  parentId  String
+  childId   String
+  createdAt DateTime @default(now())
+  parent    IamRole  @relation("IamRoleParent", fields: [parentId], references: [id], onDelete: Cascade)
+  child     IamRole  @relation("IamRoleChild", fields: [childId], references: [id], onDelete: Cascade)
+
+  @@unique([parentId, childId])
+  @@index([parentId])
+  @@index([childId])
+}
+
+model IamRoleAssignment {
+  id           String          @id @default(cuid())
+  roleId       String
+  userId       String
+  scope        PermissionScope @default(PLATFORM)
+  scopeId      String?
+  startsAt     DateTime?
+  expiresAt    DateTime?
+  status       EntityStatus    @default(ACTIVE)
+  assignedById String?
+  metadata     Json?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  role         IamRole         @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, userId, scope, scopeId])
+  @@index([roleId])
+  @@index([userId])
+  @@index([scope, scopeId])
+  @@index([status])
+  @@index([expiresAt])
+}
+
+model IamPolicy {
+  id          String                @id @default(cuid())
+  slug        String                @unique
+  name        String
+  description String
+  status      EntityStatus          @default(ACTIVE)
+  conditions  Json?
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  deletedAt   DateTime?
+  rules       IamPolicyRule[]
+  assignments IamPolicyAssignment[]
+
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model IamPolicyRule {
+  id           String           @id @default(cuid())
+  policyId     String
+  permissionId String
+  effect       PermissionEffect @default(ALLOW)
+  conditions   Json?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  policy       IamPolicy        @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  permission   IamPermission    @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@index([policyId])
+  @@index([permissionId])
+  @@index([effect])
+}
+
+model IamPolicyAssignment {
+  id           String          @id @default(cuid())
+  policyId     String
+  userId       String?
+  roleId       String?
+  scope        PermissionScope @default(PLATFORM)
+  scopeId      String?
+  status       EntityStatus    @default(ACTIVE)
+  assignedById String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  policy       IamPolicy       @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  user         User?           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([policyId])
+  @@index([userId])
+  @@index([roleId])
+  @@index([scope, scopeId])
+  @@index([status])
 }
 
 model License {

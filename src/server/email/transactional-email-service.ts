@@ -56,9 +56,11 @@ export const transactionalEmailService = {
       method: "POST",
     });
 
-    const payload = (await response.json().catch(() => null)) as
-      | { id?: string; message?: string; name?: string }
-      | null;
+    const payload = (await response.json().catch(() => null)) as {
+      id?: string;
+      message?: string;
+      name?: string;
+    } | null;
 
     if (!response.ok) {
       throw new Error(
@@ -75,7 +77,9 @@ export const transactionalEmailService = {
     };
   },
 
-  async sendSafely(input: TransactionalEmailInput): Promise<EmailDeliveryResult> {
+  async sendSafely(
+    input: TransactionalEmailInput,
+  ): Promise<EmailDeliveryResult> {
     try {
       return await this.send(input);
     } catch (error) {

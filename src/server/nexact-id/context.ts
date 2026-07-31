@@ -2,7 +2,9 @@ import type { NextRequest } from "next/server";
 
 import type { NexactIdClientContext } from "./types";
 
-export function getNexactIdClientContext(request: NextRequest): NexactIdClientContext {
+export function getNexactIdClientContext(
+  request: NextRequest,
+): NexactIdClientContext {
   return {
     ipAddress:
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??

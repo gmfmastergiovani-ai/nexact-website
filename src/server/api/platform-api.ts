@@ -147,6 +147,20 @@ export const centralApiModules: readonly PlatformApiModule[] = [
     owner: "NEXACT Admin",
     status: "prepared",
   },
+  {
+    description:
+      "IAM/RBAC central com papéis, permissões, escopos, herança, políticas e auditoria.",
+    endpoints: [
+      "/api/admin/iam/roles",
+      "/api/admin/iam/permissions",
+      "/api/admin/iam/assignments",
+      "/api/admin/iam/role-permissions",
+      "/api/admin/iam/bootstrap",
+    ],
+    key: "iam",
+    owner: "NEXACT Admin",
+    status: "operational",
+  },
 ] as const;
 
 export const parseApiListQuery = (request: NextRequest): ApiListQuery => {

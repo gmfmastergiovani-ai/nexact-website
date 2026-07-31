@@ -7,6 +7,7 @@ O NEXACT Admin é o painel administrativo oficial da Plataforma NEXACT. Ele cent
 - Dashboard executivo
 - Usuários
 - Organizações
+- Perfis e permissões
 - Produtos
 - Licenças
 - Dispositivos
@@ -21,6 +22,7 @@ O NEXACT Admin é o painel administrativo oficial da Plataforma NEXACT. Ele cent
 - `/admin/dashboard`
 - `/admin/users`
 - `/admin/organizations`
+- `/admin/roles`
 - `/admin/products`
 - `/admin/licenses`
 - `/admin/devices`
@@ -57,8 +59,22 @@ As rotas de interface usam componentes reutilizáveis em `src/components/admin`.
 - `GET /api/admin/catalog/packages`
 - `POST /api/admin/catalog/packages`
 - `POST /api/admin/catalog/plan-features`
+- `GET /api/admin/iam/roles`
+- `POST /api/admin/iam/roles`
+- `GET /api/admin/iam/permissions`
+- `POST /api/admin/iam/assignments`
+- `POST /api/admin/iam/role-permissions`
+- `POST /api/admin/iam/bootstrap`
 
 Todas as APIs administrativas exigem autenticação via NEXACT ID e validação administrativa server-side com `assertAdminUser`.
+
+## IAM/RBAC
+
+O módulo `/admin/roles` usa `iamService` para operar o sistema central de papéis, permissões, escopos, heranças e políticas. O catálogo oficial inclui papéis como `admin`, `support`, `developer`, `manager`, `moderator`, `finance`, `beta-tester`, `user` e `guest`.
+
+As decisões administrativas agora utilizam permissões granulares como `iam:administer`, `users:administer`, `organizations:administer`, `products:administer`, `licenses:administer`, `downloads:administer`, `releases:administer`, `analytics:view` e `audit:view`.
+
+Documentação complementar: `docs/IAM-RBAC.md`.
 
 ## Painel Central de Feedback
 
@@ -85,7 +101,7 @@ O catálogo é consumido por APIs administrativas e pelo Sistema Central de Lice
 O painel foi preparado com:
 
 - proteção de APIs administrativas;
-- RBAC para papéis administrativos;
+- IAM/RBAC central para papéis administrativos, escopos, herança e políticas;
 - validação server-side;
 - estrutura de auditoria;
 - separação entre interface administrativa e serviços de backend;

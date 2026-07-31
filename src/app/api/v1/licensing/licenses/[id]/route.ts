@@ -40,7 +40,16 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       | "upgrade"
       | null) ?? "renew";
 
-  if (!["downgrade", "reactivate", "renew", "revoke", "suspend", "upgrade"].includes(action)) {
+  if (
+    ![
+      "downgrade",
+      "reactivate",
+      "renew",
+      "revoke",
+      "suspend",
+      "upgrade",
+    ].includes(action)
+  ) {
     return nexactIdResponse(
       serviceError("VALIDATION_ERROR", "Ação de licença inválida."),
     );

@@ -24,7 +24,10 @@ export async function DELETE(request: NextRequest) {
   const sessionId = new URL(request.url).searchParams.get("sessionId");
   if (!sessionId) {
     return nexactIdResponse(
-      serviceError("VALIDATION_ERROR", "Informe o sessionId para encerrar a sessão."),
+      serviceError(
+        "VALIDATION_ERROR",
+        "Informe o sessionId para encerrar a sessão.",
+      ),
     );
   }
 

@@ -5,7 +5,9 @@ const getLicenseSecret = () =>
   process.env.NEXACT_ID_JWT_SECRET ??
   (process.env.NODE_ENV === "production"
     ? (() => {
-        throw new Error("LICENSE_SIGNING_SECRET ou NEXACT_ID_JWT_SECRET não configurado.");
+        throw new Error(
+          "LICENSE_SIGNING_SECRET ou NEXACT_ID_JWT_SECRET não configurado.",
+        );
       })()
     : "nexact-license-development-secret-change-me");
 
@@ -17,7 +19,10 @@ export function stableStringify(value: unknown): string {
   if (value && typeof value === "object") {
     return `{${Object.entries(value as Record<string, unknown>)
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([key, nestedValue]) => `${JSON.stringify(key)}:${stableStringify(nestedValue)}`)
+      .map(
+        ([key, nestedValue]) =>
+          `${JSON.stringify(key)}:${stableStringify(nestedValue)}`,
+      )
       .join(",")}}`;
   }
 

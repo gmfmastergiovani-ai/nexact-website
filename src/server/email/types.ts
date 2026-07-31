@@ -1,6 +1,5 @@
 export type TransactionalEmailTemplate =
-  | "nexact-id-email-verification"
-  | "nexact-id-password-reset";
+  "nexact-id-email-verification" | "nexact-id-password-reset";
 
 export type TransactionalEmailInput = {
   html: string;

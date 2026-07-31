@@ -24,8 +24,11 @@ export async function GET(request: NextRequest) {
     architecture: queryValue(request, query.filters, "architecture"),
     category: queryValue(request, query.filters, "category"),
     channel: queryValue(request, query.filters, "channel"),
-    includeUnavailable:
-      queryValue(request, query.filters, "includeUnavailable"),
+    includeUnavailable: queryValue(
+      request,
+      query.filters,
+      "includeUnavailable",
+    ),
     order: query.order,
     platform: queryValue(request, query.filters, "platform"),
     product: queryValue(request, query.filters, "product"),

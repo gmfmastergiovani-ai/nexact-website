@@ -50,7 +50,9 @@ export async function POST(request: NextRequest) {
     }
 
     return apiFromServiceResult(
-      await runNexactIdAction(() => nexactIdService.register(parsed.data, context)),
+      await runNexactIdAction(() =>
+        nexactIdService.register(parsed.data, context),
+      ),
     );
   }
 
@@ -71,7 +73,9 @@ export async function POST(request: NextRequest) {
 
   const parsed = nexactIdLoginSchema.safeParse(body.data);
   if (!parsed.success) {
-    return nexactIdResponse(serviceError("VALIDATION_ERROR", "Login inválido."));
+    return nexactIdResponse(
+      serviceError("VALIDATION_ERROR", "Login inválido."),
+    );
   }
 
   return apiFromServiceResult(

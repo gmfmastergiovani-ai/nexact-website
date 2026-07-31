@@ -30,6 +30,8 @@ export async function POST(request: NextRequest) {
   if (!parsed.ok) return nexactIdResponse(parsed);
 
   return nexactIdResponse(
-    await runNexactIdAction(() => nexactIdService.verifyEmail(parsed.data.token)),
+    await runNexactIdAction(() =>
+      nexactIdService.verifyEmail(parsed.data.token),
+    ),
   );
 }

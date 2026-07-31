@@ -61,7 +61,9 @@ export function createJwt(input: {
 }) {
   const issuedAt = Math.floor(Date.now() / 1000);
   const ttl =
-    input.type === "access" ? ACCESS_TOKEN_TTL_SECONDS : REFRESH_TOKEN_TTL_SECONDS;
+    input.type === "access"
+      ? ACCESS_TOKEN_TTL_SECONDS
+      : REFRESH_TOKEN_TTL_SECONDS;
 
   const header = {
     alg: "HS256",
@@ -106,7 +108,9 @@ export function verifyJwt(token: string, expectedType?: NexactIdTokenType) {
   if (signature !== expectedSignature) return null;
 
   try {
-    const payload = JSON.parse(base64UrlDecode(encodedPayload)) as NexactIdJwtPayload;
+    const payload = JSON.parse(
+      base64UrlDecode(encodedPayload),
+    ) as NexactIdJwtPayload;
     const now = Math.floor(Date.now() / 1000);
 
     if (payload.exp <= now) return null;

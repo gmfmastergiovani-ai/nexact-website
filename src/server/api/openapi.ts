@@ -691,6 +691,93 @@ export const platformOpenApiDocument = {
         tags: ["Admin Feedback"],
       },
     },
+    "/api/admin/iam/roles": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista papéis, heranças e contadores do IAM/RBAC.",
+        tags: ["Admin IAM"],
+      },
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Cria papel customizado com permissões e heranças.",
+        tags: ["Admin IAM"],
+      },
+    },
+    "/api/admin/iam/permissions": {
+      get: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Lista permissões oficiais por módulo, ação e escopo.",
+        tags: ["Admin IAM"],
+      },
+    },
+    "/api/admin/iam/assignments": {
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Atribui papel a usuário com escopo e validade opcionais.",
+        tags: ["Admin IAM"],
+      },
+    },
+    "/api/admin/iam/role-permissions": {
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Associa permissão a papel com efeito allow ou deny.",
+        tags: ["Admin IAM"],
+      },
+    },
+    "/api/admin/iam/bootstrap": {
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Sincroniza catálogo oficial de papéis e permissões.",
+        tags: ["Admin IAM"],
+      },
+    },
+    "/api/admin/iam/roles/{id}/duplicate": {
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+          "404": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary: "Clona papel existente para evolução segura.",
+        tags: ["Admin IAM"],
+      },
+    },
     "/api/v1/nexact-id/login": {
       post: {
         responses: { "200": jsonResponse, "401": errorResponse },

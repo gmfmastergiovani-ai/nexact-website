@@ -30,9 +30,7 @@ export const deviceListQuerySchema = z.object({
   appId: z.string().min(1).optional(),
   appSlug: z.string().min(1).max(120).optional(),
   includeRemoved: z.coerce.boolean().optional(),
-  status: z
-    .enum(["PENDING", "ACTIVE", "REVOKED", "EXPIRED"])
-    .optional(),
+  status: z.enum(["PENDING", "ACTIVE", "REVOKED", "EXPIRED"]).optional(),
 });
 
 export const adminDeviceListQuerySchema = deviceListQuerySchema.extend({

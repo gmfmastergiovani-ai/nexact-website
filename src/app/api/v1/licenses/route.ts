@@ -27,7 +27,9 @@ export async function GET(request: NextRequest) {
   const user = await requireNexactIdUser(request);
   if (!user.ok) return nexactIdResponse(user);
 
-  const params = Object.fromEntries(new URL(request.url).searchParams.entries());
+  const params = Object.fromEntries(
+    new URL(request.url).searchParams.entries(),
+  );
   const parsed = licenseListQuerySchema.safeParse(params);
   if (!parsed.success) {
     return nexactIdResponse(

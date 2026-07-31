@@ -39,7 +39,10 @@ export function createEmailVerificationTemplate(input: {
   fullName: string;
   token: string;
 }) {
-  const verificationUrl = safeUrl("/api/v1/nexact-id/email/verify", input.token);
+  const verificationUrl = safeUrl(
+    "/api/v1/nexact-id/email/verify",
+    input.token,
+  );
 
   return {
     html: shell(`
