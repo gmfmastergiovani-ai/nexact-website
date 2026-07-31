@@ -24,7 +24,7 @@ describe("Central pública de Downloads", () => {
   it("publica o instalador Beta íntegro com tamanho e checksum documentados", async () => {
     const installer = await stat(installerPath);
 
-    expect(installer.size).toBe(104_057_084);
+    expect(installer.size).toBe(104_057_022);
     await expect(sha256(installerPath)).resolves.toBe(nexactCadDownload.sha256);
   });
 
@@ -39,7 +39,7 @@ describe("Central pública de Downloads", () => {
 
   it("expõe somente o NexactCAD como download disponível nesta versão", () => {
     const available = downloadProducts.filter(
-      (product) => product.status === "Beta",
+      (product) => product.status === "🟢 Teste Beta",
     );
 
     expect(available).toHaveLength(1);

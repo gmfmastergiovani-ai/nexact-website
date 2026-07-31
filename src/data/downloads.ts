@@ -1,7 +1,7 @@
 export type DownloadProduct = {
   description: string;
   name: string;
-  status: "Beta" | "Em preparação";
+  status: "🟢 Teste Beta" | "Em preparação";
   version: string | null;
 };
 
@@ -38,10 +38,10 @@ export const nexactCadDownload = {
   ],
   platform: "Windows 10 e 11",
   publishedAt: "31 de julho de 2026",
-  sha256: "5256EBEFF6AB3C3E79D6100C29C1A77BD6A06D69FBB62169E3CECD1707C3A829",
+  sha256: "F900C90498140C8898B948DCEFCCA0499EDAEAC1AF7CA23D4C3BECCCCB0D5A5D",
   signatureNotice:
     "O Build 50 ainda não possui assinatura digital. O Windows poderá exibir um aviso de reputação; prossiga somente quando o arquivo vier deste portal e o SHA-256 conferir.",
-  size: "99,2 MiB",
+  size: "99,24 MiB",
   version: "0.1.0 Beta",
 } as const;
 
@@ -50,7 +50,7 @@ export const downloadProducts: readonly DownloadProduct[] = [
     description:
       "Software desktop de desenho técnico 2D, disponível para testes no canal oficial Beta.",
     name: "NexactCAD",
-    status: "Beta",
+    status: "🟢 Teste Beta",
     version: nexactCadDownload.version,
   },
   {
