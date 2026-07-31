@@ -538,6 +538,7 @@ model App {
   packageItems       PackageProduct[]
   featureFlags       FeatureFlag[]
   remoteConfigurations RemoteConfiguration[]
+  syncRecords          SyncRecord[]
 
   @@index([catalogKind])
   @@index([category])
@@ -612,6 +613,45 @@ model ConfigurationChange {
   @@index([featureFlagId, createdAt])
   @@index([remoteConfigurationId, createdAt])
   @@index([actorId])
+}
+
+model SyncRecord {
+  id         String    @id @default(cuid())
+  appId      String
+  scopeKey   String
+  collection String
+  recordId   String
+  payload    Json
+  version    Int       @default(1)
+  checksum   String
+  updatedBy  String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
+  app        App       @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@unique([appId, scopeKey, collection, recordId])
+  @@index([appId, scopeKey, updatedAt])
+  @@index([collection, updatedAt])
+  @@index([deletedAt])
+}
+
+model SyncOperation {
+  id               String   @id @default(cuid())
+  clientMutationId String   @unique
+  appId            String
+  scopeKey         String
+  collection       String
+  recordId         String
+  baseVersion      Int
+  resultVersion    Int?
+  status           String
+  conflict         Json?
+  createdAt        DateTime @default(now())
+  completedAt      DateTime?
+
+  @@index([appId, scopeKey, createdAt])
+  @@index([status])
 }
 
 model Plan {

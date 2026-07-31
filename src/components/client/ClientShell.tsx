@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { LineIcon } from "@/components/marketing/LineIcon";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
+import { SyncStatusIndicator } from "@/components/client/SyncStatusIndicator";
 import { clientNavigation, clientProfile } from "@/data/client-portal";
 
 type ClientShellProps = {
@@ -56,6 +57,7 @@ export function ClientShell({ children }: ClientShellProps) {
               futura.
             </p>
           </div>
+          <SyncStatusIndicator />
         </aside>
         <section className="relative overflow-hidden bg-slate-50 text-content-primary">
           <div
