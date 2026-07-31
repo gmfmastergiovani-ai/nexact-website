@@ -114,6 +114,10 @@
 - [x] NXT-SCREENSHOT-000001 — agenda-facil-screenshot-01.webp
 - [x] NXT-SCREENSHOT-000002 — rotina-facil-screenshot-01.webp
 - [x] NXT-SCREENSHOT-000003 — checklist-facil-screenshot-01.webp
+- [x] NXT-SCREENSHOT-000004 — nexactcad-workspace.png
+- [x] NXT-SCREENSHOT-000005 — nexactcad-drawing-tools.jpg
+- [x] NXT-SCREENSHOT-000006 — nexactcad-object-snap.png
+- [x] NXT-SCREENSHOT-000007 — nexactcad-export-workflow.jpg
 
 ## Mockup
 
@@ -149,3 +153,7 @@
 ## Download
 
 - [x] NXT-DOWNLOAD-000001 — nexactcad-beta-v0-1-0-build50-windows-x64.exe
+
+## AppIcon
+
+- [x] NXT-APPICON-000001 — nexactcad-logo.png

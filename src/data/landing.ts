@@ -8,7 +8,7 @@ export const landingContent = {
       href: "/downloads/nexactcad",
       label: "Download do NexactCAD",
     },
-    secondaryAction: { href: "#nexactcad", label: "Conhecer o NexactCAD" },
+    secondaryAction: { href: "/nexactcad", label: "Conhecer o NexactCAD" },
   },
   differentiators: [
     {
@@ -51,7 +51,7 @@ export const landingContent = {
   products: [
     {
       accent: "blue",
-      href: "#nexactcad",
+      href: "/nexactcad",
       icon: "ruler",
       title: "NexactCAD",
       description:

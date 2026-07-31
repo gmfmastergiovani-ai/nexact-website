@@ -100,3 +100,8 @@ Fonte local: `/public/assets/asset-registry.json`.
 | NXT-DOCUMENT-000011     | brand-pack-design-system-visual-patterns.png  | Document     | published | /assets/documents/brand-pack/brand-pack-design-system-visual-patterns.png   |
 | NXT-DOCUMENT-000012     | brand-pack-advanced-components.png            | Document     | published | /assets/documents/brand-pack/brand-pack-advanced-components.png             |
 | NXT-DOWNLOAD-000001     | nexactcad-beta-v0-1-0-build50-windows-x64.exe | Download     | published | /assets/downloads/nexactcad/nexactcad-beta-v0-1-0-build50-windows-x64.exe   |
+| NXT-APPICON-000001      | nexactcad-logo.png                            | AppIcon      | published | /assets/apps/nexactcad/icons/nexactcad-logo.png                             |
+| NXT-SCREENSHOT-000004   | nexactcad-workspace.png                       | Screenshot   | published | /assets/apps/nexactcad/screenshots/nexactcad-workspace.png                  |
+| NXT-SCREENSHOT-000005   | nexactcad-drawing-tools.jpg                   | Screenshot   | published | /assets/apps/nexactcad/screenshots/nexactcad-drawing-tools.jpg              |
+| NXT-SCREENSHOT-000006   | nexactcad-object-snap.png                     | Screenshot   | published | /assets/apps/nexactcad/screenshots/nexactcad-object-snap.png                |
+| NXT-SCREENSHOT-000007   | nexactcad-export-workflow.jpg                 | Screenshot   | published | /assets/apps/nexactcad/screenshots/nexactcad-export-workflow.jpg            |

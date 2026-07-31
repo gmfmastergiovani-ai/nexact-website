@@ -17,6 +17,7 @@ Ela atende inicialmente o NexactCAD e reutiliza a infraestrutura de distribuiç�
 
 - Central pública: `/downloads`
 - NexactCAD Beta: `/downloads/nexactcad`
+- Página oficial do produto: `/nexactcad`
 - Admin: `/admin/downloads`
 - API pública: `GET /api/v1/downloads`
 - Versão recomendada: `GET /api/v1/downloads/latest`
@@ -106,3 +107,5 @@ Nesta etapa, as estatísticas são preparadas a partir de eventos de auditoria:
 A experiência pública v1.0 destaca o NexactCAD `0.1.0 Beta`, Build 50, para Windows 10/11 x64. O instalador Setup é distribuído em `/assets/downloads/nexactcad/` e seu caminho fica centralizado em `src/data/downloads.ts`, podendo ser substituído por `NEXACTCAD_DOWNLOAD_URL` sem alterar as páginas.
 
 A página informa data, tamanho, requisitos, histórico, SHA-256 e o estado pendente da assinatura digital. Os demais produtos aparecem como estrutura preparada, sem botões que simulem downloads inexistentes.
+
+A apresentação institucional do produto permanece separada em `/nexactcad`. Seus botões de instalação sempre encaminham primeiro para esta Central, preservando requisitos, alertas e verificação de integridade em um único ponto.

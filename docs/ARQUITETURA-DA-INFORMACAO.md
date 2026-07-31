@@ -16,6 +16,9 @@
 ```text
 /
 ├── /produtos
+├── /nexactcad
+├── /downloads
+│   └── /downloads/nexactcad
 ├── /solucoes
 ├── /feedback-beta
 ├── /blog
@@ -36,7 +39,7 @@
 
 ### Header
 
-Home, Produtos, Soluções, Feedback Beta, Blog, Sobre, Contato e CTA “Começar agora”.
+Home, Produtos, Downloads, Feedback Beta, Blog, Desenvolvedores, Sobre, Contato e CTA “Começar agora”.
 
 ### Footer
 
@@ -44,4 +47,4 @@ Empresa, Produtos, Recursos, Suporte e Legal, além de contato, redes futuras, v
 
 ## Crescimento futuro
 
-Páginas individuais de produto entrarão sob `/produtos/[slug]`; páginas por segmento ou caso de uso sob `/solucoes/[slug]`; categorias editoriais sob `/blog/categoria/[slug]`. Qualquer nova rota deve possuir intenção, proprietário, metadados, breadcrumb e política de indexação definidos.
+As páginas de catálogo seguem em `/produtos/[slug]`; o NexactCAD possui uma rota oficial dedicada em `/nexactcad` e distribuição em `/downloads/nexactcad`. Páginas por segmento ou caso de uso entram sob `/solucoes/[slug]`; categorias editoriais sob `/blog/categoria/[slug]`. Qualquer nova rota deve possuir intenção, proprietário, metadados, breadcrumb e política de indexação definidos.

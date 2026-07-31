@@ -10,7 +10,7 @@ A Homepage da Plataforma NEXACT prioriza o lançamento do NexactCAD Beta e mant�
 - CTAs repetidos no hero, bloco Beta, encerramento, cabeçalho e rodapé.
 - Metadados, Open Graph, favicons e canonical mantidos no domínio oficial `https://nexact.com.br`.
 
-Com a Central pública publicada, os CTAs de download usam `/downloads/nexactcad`; a apresentação permanece em `/#nexactcad` até a publicação da página oficial do produto, e o feedback utiliza `/feedback-beta`.
+Com a Central e a página oficial publicadas, os CTAs de download usam `/downloads/nexactcad`, a apresentação usa `/nexactcad` e o feedback utiliza `/feedback-beta`.
 
 ## Validação esperada
 
