@@ -9,6 +9,7 @@ import { LinkButton } from "@/components/ui/LinkButton";
 import { Paragraph } from "@/components/ui/Paragraph";
 import { Section } from "@/components/ui/Section";
 import { downloadProducts, nexactCadDownload } from "@/data/downloads";
+import { getNexactCadPublicDownloadStats } from "@/server/downloads/public-download-stats";
 
 const description =
   "Central oficial de Downloads da NEXACT: baixe o NexactCAD Beta para Windows e acompanhe versões e requisitos.";
@@ -25,7 +26,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DownloadsPage() {
+export default async function DownloadsPage() {
+  const nexactCadStats = await getNexactCadPublicDownloadStats();
+
   return (
     <>
       <PageSchema
@@ -67,7 +70,20 @@ export default function DownloadsPage() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {downloadProducts.map((product) => (
-              <DownloadProductCard key={product.name} product={product} />
+              <DownloadProductCard
+                currentDownloadCount={
+                  product.name === "NexactCAD"
+                    ? nexactCadStats.totalDownloads
+                    : undefined
+                }
+                historyHref={
+                  product.name === "NexactCAD"
+                    ? nexactCadDownload.downloadHistoryHref
+                    : undefined
+                }
+                key={product.name}
+                product={product}
+              />
             ))}
           </div>
         </PageContainer>

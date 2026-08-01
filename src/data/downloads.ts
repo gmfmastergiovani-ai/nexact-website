@@ -13,6 +13,14 @@ export const nexactCadDownload = {
   betaNotice:
     "Esta é uma versão Beta destinada a testes. Salve cópias de segurança dos seus arquivos e envie qualquer comportamento inesperado pelo canal oficial de feedback.",
   build: "54",
+  downloadHistoryHref: "/downloads/nexactcad#historico-downloads",
+  downloadStats: {
+    fallbackTotal: 0,
+    githubOwner: "gmfmastergiovani-ai",
+    githubRepo: "nexact-releases",
+    installerExtensions: [".exe", ".msi"],
+    tag: "nexactcad-v0.1.0-beta-build54",
+  },
   changelog: [
     {
       date: "1 de agosto de 2026",
