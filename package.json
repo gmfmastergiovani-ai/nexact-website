@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "postinstall": "prisma generate",
-    "prebuild": "prisma generate",
+    "prebuild": "node scripts/vercel-prebuild.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
