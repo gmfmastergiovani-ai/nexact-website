@@ -5,9 +5,8 @@ export type DownloadProduct = {
   version: string | null;
 };
 
-const configuredInstallerUrl = process.env.NEXACTCAD_DOWNLOAD_URL?.trim();
 const officialInstallerUrl =
-  "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.1.0-beta-build50/NexactCAD-Beta-Setup-0.1.0-build50-x64.exe";
+  "/downloads/nexactcad/windows";
 
 export const nexactCadDownload = {
   architecture: "x64",
@@ -30,7 +29,7 @@ export const nexactCadDownload = {
   ],
   fileName: "nexactcad-beta-v0-1-0-build50-windows-x64.exe",
   downloadAvailable: true,
-  href: configuredInstallerUrl || officialInstallerUrl,
+  href: officialInstallerUrl,
   minimumRequirements: [
     "Windows 10 ou Windows 11",
     "Processador e sistema operacional de 64 bits",
