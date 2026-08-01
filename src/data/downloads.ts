@@ -12,8 +12,14 @@ export const nexactCadDownload = {
   architecture: "x64",
   betaNotice:
     "Esta é uma versão Beta destinada a testes. Salve cópias de segurança dos seus arquivos e envie qualquer comportamento inesperado pelo canal oficial de feedback.",
-  build: "50",
+  build: "54",
   changelog: [
+    {
+      date: "1 de agosto de 2026",
+      summary:
+        "Pacote Beta oficial para Windows x64 com correções de rolagem da tela inicial, painel lateral de Propriedades/Layers e seções recolhíveis no inspetor.",
+      version: "0.1.0 Beta · Build 54",
+    },
     {
       date: "31 de julho de 2026",
       summary:
@@ -27,7 +33,7 @@ export const nexactCadDownload = {
       version: "0.1.0 Preview · Build 49",
     },
   ],
-  fileName: "nexactcad-beta-v0-1-0-build50-windows-x64.exe",
+  fileName: "NexactCAD-Beta-Setup-0.1.0-build54-x64.exe",
   downloadAvailable: true,
   href: officialInstallerUrl,
   minimumRequirements: [
@@ -38,10 +44,10 @@ export const nexactCadDownload = {
     "500 MB livres para instalação e dados locais",
   ],
   platform: "Windows 10 e 11",
-  publishedAt: "31 de julho de 2026",
-  sha256: "F900C90498140C8898B948DCEFCCA0499EDAEAC1AF7CA23D4C3BECCCCB0D5A5D",
+  publishedAt: "1 de agosto de 2026",
+  sha256: "53904CFB82AF4E431D0D591328F6827090A99EE932F0BA32562CEF62B583789F",
   signatureNotice:
-    "O Build 50 ainda não possui assinatura digital. O Windows poderá exibir um aviso de reputação; prossiga somente quando o arquivo vier deste portal e o SHA-256 conferir.",
+    "O Build 54 ainda pode exibir aviso de reputação do Windows dependendo do ambiente. Prossiga somente quando o arquivo vier deste portal e o SHA-256 conferir.",
   size: "99,24 MiB",
   version: "0.1.0 Beta",
 } as const;

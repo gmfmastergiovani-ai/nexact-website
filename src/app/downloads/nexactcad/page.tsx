@@ -69,7 +69,7 @@ export default function NexactCadDownloadPage() {
           { label: "NexactCAD" },
         ]}
         description="A versão oficial para participantes do Beta, distribuída diretamente pela Plataforma NEXACT."
-        eyebrow="Beta · Build 50"
+        eyebrow={`Beta · Build ${nexactCadDownload.build}`}
         title="Download do NexactCAD"
       />
 
