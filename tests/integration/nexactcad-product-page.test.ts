@@ -33,8 +33,8 @@ describe("Página oficial do NexactCAD", () => {
   });
 
   it("reutiliza a versão oficial definida pela Central de Downloads", () => {
-    expect(nexactCadDownload.version).toBe("0.1.0 Beta");
-    expect(nexactCadDownload.build).toBe("54");
+    expect(nexactCadDownload.version).toBe("0.2.0 Beta");
+    expect(nexactCadDownload.build).toBe("61");
     expect(nexactCadDownload.href).toBe("/downloads/nexactcad/windows");
   });
 });

@@ -109,7 +109,11 @@ describe("cache local seguro", () => {
     });
     storage.values.set(
       "nexact:session",
-      raw.replace(/ciphertext":"./, 'ciphertext":"x'),
+      raw.replace(
+        /ciphertext":"(.)/,
+        (_match, firstCharacter: string) =>
+          `ciphertext":"${firstCharacter === "A" ? "B" : "A"}`,
+      ),
     );
     expect(await cache.get("session")).toBeNull();
   });

@@ -115,7 +115,7 @@ jobs:
       - name: Verify production metadata
         shell: bash
         run: |
-          grep -R "https://nexact.com.br" -n src app public docs package.json >/tmp/nexact-domain-check.txt
+          grep -R "https://nexact.com.br" -n src public docs package.json >/tmp/nexact-domain-check.txt
           test -s /tmp/nexact-domain-check.txt
           test -f docs/P18-FINAL-HOMOLOGATION.md
           test -f docs/CI-CD.md

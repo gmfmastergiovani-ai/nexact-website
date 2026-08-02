@@ -6,10 +6,10 @@ Artefatos públicos aprovados para distribuição pela Central de Downloads da P
 
 - Produto: NexactCAD
 - Canal: Beta
-- Versão: 0.1.0
+- Versão: 0.2.0 Beta · Build 61
 - Build: 54
 - Plataforma: Windows 10/11 x64
-- Arquivo: `NexactCAD-Beta-Setup-0.1.0-build54-x64.exe`
+- Arquivo: `NexactCAD-Beta-Setup-0.2.0-build61-x64.exe`
 - Tamanho: 104.058.254 bytes (99,24 MiB)
 - SHA-256: `53904CFB82AF4E431D0D591328F6827090A99EE932F0BA32562CEF62B583789F`
 

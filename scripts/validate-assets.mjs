@@ -152,6 +152,9 @@ const ids = new Set();
 const filenames = new Map();
 
 for (const record of records) {
+  const isRoutedDownload =
+    record.category === "Download" && record.path?.startsWith("/downloads/");
+
   for (const field of requiredFields) {
     if (!(field in record))
       report(
@@ -173,12 +176,23 @@ for (const record of records) {
       "error",
       `Formato não permitido em ${record.asset_id}: ${record.extension}`,
     );
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+$/.test(record.filename))
-    report("error", `Nome inválido: ${record.filename}`);
-  if (!record.path?.startsWith("/assets/"))
+  const validFilename = isRoutedDownload
+    ? /^[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*\.[A-Za-z0-9]+$/.test(record.filename)
+    : /^[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+$/.test(record.filename);
+  if (!validFilename) report("error", `Nome inválido: ${record.filename}`);
+  if (!record.path?.startsWith("/assets/") && !isRoutedDownload)
     report(
       "error",
       `Caminho público inválido em ${record.asset_id}: ${record.path}`,
+    );
+  if (
+    isRoutedDownload &&
+    ["approved", "published"].includes(record.status) &&
+    (record.checksum !== "SHA-256" || !/^[A-Fa-f0-9]{64}$/.test(record.hash))
+  )
+    report(
+      "error",
+      `Download publicado sem SHA-256 válido: ${record.asset_id}.`,
     );
   if (/[A-Za-z]:\\/.test(JSON.stringify(record)))
     report("error", `Caminho absoluto detectado em ${record.asset_id}.`);
@@ -201,6 +215,7 @@ for (const record of records) {
   if (fs.existsSync(filePath) && fs.statSync(filePath).size === 0)
     report("error", `Arquivo vazio: ${record.path}`);
   if (
+    !isRoutedDownload &&
     !fs.existsSync(filePath) &&
     ["approved", "published"].includes(record.status)
   )

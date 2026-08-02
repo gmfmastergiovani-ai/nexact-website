@@ -5,23 +5,28 @@ export type DownloadProduct = {
   version: string | null;
 };
 
-const officialInstallerUrl =
-  "/downloads/nexactcad/windows";
+const officialInstallerUrl = "/downloads/nexactcad/windows";
 
 export const nexactCadDownload = {
   architecture: "x64",
   betaNotice:
     "Esta é uma versão Beta destinada a testes. Salve cópias de segurança dos seus arquivos e envie qualquer comportamento inesperado pelo canal oficial de feedback.",
-  build: "54",
+  build: "61",
   downloadHistoryHref: "/downloads/nexactcad#historico-downloads",
   downloadStats: {
     fallbackTotal: 0,
     githubOwner: "gmfmastergiovani-ai",
     githubRepo: "nexact-releases",
     installerExtensions: [".exe", ".msi"],
-    tag: "nexactcad-v0.1.0-beta-build54",
+    tag: "nexactcad-v0.2.0-beta-build61",
   },
   changelog: [
+    {
+      date: "2 de agosto de 2026",
+      summary:
+        "Beta 0.2.0 consolidada após as Sprints de estabilidade, desempenho, UX, responsividade, compatibilidade e auditoria. Distribuição manual sem assinatura digital nesta etapa.",
+      version: "0.2.0 Beta · Build 61",
+    },
     {
       date: "1 de agosto de 2026",
       summary:
@@ -41,7 +46,7 @@ export const nexactCadDownload = {
       version: "0.1.0 Preview · Build 49",
     },
   ],
-  fileName: "NexactCAD-Beta-Setup-0.1.0-build54-x64.exe",
+  fileName: "NexactCAD-Beta-Setup-0.2.0-build61-x64.exe",
   downloadAvailable: true,
   href: officialInstallerUrl,
   minimumRequirements: [
@@ -52,12 +57,12 @@ export const nexactCadDownload = {
     "500 MB livres para instalação e dados locais",
   ],
   platform: "Windows 10 e 11",
-  publishedAt: "1 de agosto de 2026",
-  sha256: "53904CFB82AF4E431D0D591328F6827090A99EE932F0BA32562CEF62B583789F",
+  publishedAt: "2 de agosto de 2026",
+  sha256: "E0BC70F86B7A6F7EB3B24138174B6180DD394DC459600E2081866D2156475101",
   signatureNotice:
-    "O Build 54 ainda pode exibir aviso de reputação do Windows dependendo do ambiente. Prossiga somente quando o arquivo vier deste portal e o SHA-256 conferir.",
-  size: "99,24 MiB",
-  version: "0.1.0 Beta",
+    "Este Build 61 é distribuído sem assinatura digital por decisão comercial desta etapa. O Windows pode exibir um alerta do SmartScreen. Baixe somente deste portal, confira o SHA-256 e prossiga apenas se aceitar essa condição. A atualização automática permanece desativada.",
+  size: "98,30 MiB",
+  version: "0.2.0 Beta",
 } as const;
 
 export const downloadProducts: readonly DownloadProduct[] = [

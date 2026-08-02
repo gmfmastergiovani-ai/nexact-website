@@ -149,7 +149,7 @@ export const mockApps: readonly NexactApp[] = [
     slug: "nexactcad",
     supportedPlatforms: ["windows"],
     tags: ["nexactcad", "desktop", "licenciamento", "configuracao-remota"],
-    version: "0.1.0",
+    version: "0.2.0",
   },
 ];
 

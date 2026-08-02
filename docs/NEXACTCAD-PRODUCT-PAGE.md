@@ -8,7 +8,7 @@ A rota pública `/nexactcad` é a referência institucional do NexactCAD na Plat
 - Apresentação, público-alvo, diferenciais e filosofia de evolução.
 - Recursos atuais organizados em desenho 2D, edição, precisão e arquivos.
 - Galeria com quatro evidências reais do aplicativo desktop.
-- Bloco da versão `0.1.0 Beta`, Build 54, integrado a `/downloads/nexactcad`.
+- Bloco da versão `0.2.0 Beta`, Build 61, integrado a `/downloads/nexactcad`.
 - Changelog, FAQ, acesso à Central de Feedback e links institucionais.
 - Metadados próprios, Open Graph, canonical e dados estruturados `SoftwareApplication`.
 

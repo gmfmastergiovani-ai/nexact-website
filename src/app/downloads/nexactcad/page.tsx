@@ -16,7 +16,7 @@ import {
 } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Baixe o instalador oficial do NexactCAD 0.1 Beta para Windows x64 e consulte requisitos, checksum e histórico de versões.";
+  "Baixe o instalador oficial do NexactCAD 0.2 Beta para Windows x64 e consulte requisitos, checksum e histórico de versões.";
 
 export const metadata: Metadata = {
   title: "Download do NexactCAD Beta",

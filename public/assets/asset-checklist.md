@@ -152,7 +152,7 @@
 
 ## Download
 
-- [x] NXT-DOWNLOAD-000001 — NexactCAD-Beta-Setup-0.1.0-build54-x64.exe
+- [x] NXT-DOWNLOAD-000001 — NexactCAD-Beta-Setup-0.2.0-build61-x64.exe
 
 ## AppIcon
 
