@@ -47,6 +47,7 @@ jobs:
       LOG_LEVEL: warn
       RATE_LIMIT_MAX: 120
       RATE_LIMIT_WINDOW_SECONDS: 60
+      NEXACT_SKIP_DB_MIGRATIONS: "1"
 
     steps:
       - name: Checkout

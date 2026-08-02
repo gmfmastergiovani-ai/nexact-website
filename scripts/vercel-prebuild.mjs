@@ -27,10 +27,15 @@ const runPrisma = (args) => {
 
 runPrisma(["generate"]);
 
-if (process.env.DATABASE_URL?.trim()) {
+const skipDatabaseMigrations =
+  process.env.NEXACT_SKIP_DB_MIGRATIONS?.trim() === "1";
+
+if (process.env.DATABASE_URL?.trim() && !skipDatabaseMigrations) {
   runPrisma(["migrate", "deploy"]);
 } else {
   console.info(
-    "[prebuild] DATABASE_URL ausente; migrations de produção ignoradas.",
+    skipDatabaseMigrations
+      ? "[prebuild] migrations ignoradas explicitamente neste ambiente."
+      : "[prebuild] DATABASE_URL ausente; migrations de produção ignoradas.",
   );
 }
