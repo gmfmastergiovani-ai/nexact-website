@@ -169,8 +169,9 @@ export default function NexactCadPage() {
           </p>
           <Heading className="mt-3">O que já está no Beta</Heading>
           <Paragraph className="mt-4 max-w-3xl">
-            A lista abaixo descreve somente capacidades presentes no Build {nexactCadDownload.build}.
-            Recursos ainda não entregues não são apresentados como disponíveis.
+            A lista abaixo descreve somente capacidades presentes no Build{" "}
+            {nexactCadDownload.build}. Recursos ainda não entregues não são
+            apresentados como disponíveis.
           </Paragraph>
           <div className="mt-9 grid gap-5 md:grid-cols-2">
             {nexactCadProduct.featureGroups.map((group, index) => (

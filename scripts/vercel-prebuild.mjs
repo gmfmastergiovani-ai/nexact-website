@@ -30,5 +30,7 @@ runPrisma(["generate"]);
 if (process.env.DATABASE_URL?.trim()) {
   runPrisma(["migrate", "deploy"]);
 } else {
-  console.info("[prebuild] DATABASE_URL ausente; migrations de produção ignoradas.");
+  console.info(
+    "[prebuild] DATABASE_URL ausente; migrations de produção ignoradas.",
+  );
 }

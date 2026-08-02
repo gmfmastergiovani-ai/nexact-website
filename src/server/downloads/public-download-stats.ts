@@ -64,7 +64,8 @@ export async function getNexactCadPublicDownloadStats(): Promise<PublicDownloadV
     const installerAssets = assets
       .map((asset): PublicDownloadAssetStats | null => {
         const candidate = asset as GitHubReleaseAsset;
-        const fileName = typeof candidate.name === "string" ? candidate.name : "";
+        const fileName =
+          typeof candidate.name === "string" ? candidate.name : "";
         if (!fileName || !isInstallerAsset(fileName)) return null;
 
         return {
