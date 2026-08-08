@@ -5,7 +5,7 @@ Atualizado em 2026-08-08. Os IDs e estados abaixo são a chave de sincronismo co
 | ID | Entrega | Estado | Gate de saída |
 |---|---|---|---|
 | NEX-PLAT-01 | Arquitetura Geral | Concluído | decisões, contratos, dados, segurança, operação e governança validados |
-| NEX-PLAT-02 | Plataforma Cloud | Planejado | backend/banco/APIs/ambientes operacionais e testados |
+| NEX-PLAT-02 | Plataforma Cloud | Em execução | runtime, migração e CI criados; saída exige serviços gerenciados, ambientes, testes integrados e operação |
 | NEX-PLAT-03 | NEXACT ID | Planejado | identidade, sessões, dispositivos e licenciamento funcionais |
 | NEX-PLAT-04 | NEXACT Admin | Planejado | painel real, RBAC backend, auditoria e QA responsivo |
 | NEX-PLAT-05 | Distribution Center | Preparado | contratos concluídos; execução aguarda Cloud, ID e Admin |

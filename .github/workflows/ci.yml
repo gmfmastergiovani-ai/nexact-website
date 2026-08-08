@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: nexact_test
+          POSTGRES_USER: nexact
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nexact -d nexact_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://nexact:ci-only-password@localhost:5432/nexact_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.16.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --prod --audit-level high
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm smoke
+      - run: pnpm db:migrate
+      - run: pnpm --package=@redocly/cli@2.46.0 dlx redocly lint specs/openapi.yaml
+      - run: pnpm --package=@dbml/cli@9.1.1 dlx dbml2sql specs/platform.dbml --postgres -o compiled-schema.sql
+      - shell: pwsh
+        run: ./scripts/validate-security.ps1
+      - shell: pwsh
+        run: ./scripts/validate-architecture.ps1

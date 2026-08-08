@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: NEXACT Platform API
-  version: 0.1.0
-  description: Baseline contract from NEX-PLAT-01; operations are implemented in later sprints.
+  version: 0.2.0
+  description: Contract-first API. NEX-PLAT-02 implements health, auth, current user, products, and feedback; later modules remain contractual until their owning sprint.
   license:
     name: Proprietary
     identifier: LicenseRef-Proprietary
@@ -45,6 +45,33 @@ paths:
               schema: {$ref: '#/components/schemas/Health'}
         '400': {$ref: '#/components/responses/Problem'}
         '503': {$ref: '#/components/responses/Problem'}
+  /health/live:
+    get:
+      tags: [System]
+      operationId: getLiveness
+      summary: Check whether the API process is alive
+      security: []
+      responses:
+        '200':
+          description: Process is alive.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Health'}
+        '400': {$ref: '#/components/responses/Problem'}
+  /health/ready:
+    get:
+      tags: [System]
+      operationId: getReadiness
+      summary: Check whether the API and PostgreSQL are ready
+      security: []
+      responses:
+        '200':
+          description: API dependencies are ready.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Health'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
   /auth/register:
     post:
       tags: [Authentication]
@@ -58,6 +85,7 @@ paths:
             schema: {$ref: '#/components/schemas/RegisterRequest'}
       responses:
         '201': {$ref: '#/components/responses/UserCreated'}
+        '409': {$ref: '#/components/responses/Problem'}
         '422': {$ref: '#/components/responses/Problem'}
   /auth/login:
     post:

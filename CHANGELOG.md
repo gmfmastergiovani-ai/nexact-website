@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-08-08 — NEX-PLAT-02 (fundação executável)
+
+- Stack Node.js/TypeScript/NestJS/Fastify/PostgreSQL registrada nas ADR-008 e ADR-009.
+- API modular com configuração fail-fast, RFC 9457, rate limiting e headers seguros.
+- Cadastro, login, refresh rotation, logout, usuário atual, produtos, feedback e health/readiness implementados.
+- Argon2id com pepper, JWT EdDSA e refresh tokens opacos armazenados apenas por hash.
+- Migração PostgreSQL inicial, runner com checksum/advisory lock, Docker/Compose e CI adicionados.
+- Testes unitários de configuração, tokens e senhas adicionados.
+- Dependências de produção auditadas e `find-my-way` fixado em 9.7.0 para eliminar GHSA-c96f-x56v-gq3h.
+
 Todas as alterações relevantes da Plataforma NEXACT serão registradas aqui.
 
 ## [Unreleased]

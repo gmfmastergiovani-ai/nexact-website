@@ -1,8 +1,31 @@
 # Guia de desenvolvimento
 
-## Estrutura alvo da NEX-PLAT-02
+## Runtime da NEX-PLAT-02
 
-Cada módulo contém `domain`, `application`, `infrastructure` e `interface`, além de testes. Controllers validam transporte e chamam casos de uso; não contêm regra de negócio. Repositories são portas do domínio e adaptadores de persistência ficam na infraestrutura.
+O runtime usa Node.js 24, TypeScript 5.9, NestJS 11 com Fastify 5.10 e PostgreSQL 17. A decisão e os limites de evolução estão na ADR-008. Módulos não importam controllers ou persistência de outros módulos; infraestrutura realmente compartilhada fica em `src/config`, `src/database` e `src/common`.
+
+## Primeira execução
+
+```powershell
+pnpm install
+pnpm env:init
+docker compose up -d postgres
+pnpm db:migrate
+pnpm start:dev
+```
+
+A API responde em `http://localhost:3000/v1`. `GET /v1/health` mede liveness e `GET /v1/health/ready` inclui PostgreSQL. O comando `env:init` nunca sobrescreve `.env` e gera Ed25519/pepper apenas para desenvolvimento local.
+
+## Gates locais
+
+```powershell
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+& .\scripts\validate-security.ps1
+& .\scripts\validate-architecture.ps1
+```
 
 ## Fluxo
 
@@ -25,4 +48,3 @@ Cada módulo contém `domain`, `application`, `infrastructure` e `interface`, al
 ## Decisões
 
 Crie ADR para escolha difícil de reverter, transversal ou que afete contratos. ADR aceito não é reescrito para esconder mudança: uma nova ADR substitui a anterior.
-

@@ -5,15 +5,18 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $errors = [System.Collections.Generic.List[string]]::new()
 
+$excludedDirectoryPattern = '[\\/](?:\.git|node_modules|dist|coverage|\.pnpm-store)[\\/]'
 $files = Get-ChildItem -LiteralPath $repoRoot -Recurse -File | Where-Object {
-    $_.FullName -notlike "$repoRoot\.git\*"
+    $_.FullName -notmatch $excludedDirectoryPattern
 }
 
 $forbiddenNames = @('.env', '.env.production', '.env.staging')
 $forbiddenExtensions = @('.pem', '.key', '.pfx', '.p12')
+$trackedPaths = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+git -C $repoRoot ls-files | ForEach-Object { [void]$trackedPaths.Add(($_ -replace '/', '\')) }
 foreach ($file in $files) {
-    if ($forbiddenNames -contains $file.Name -or $forbiddenExtensions -contains $file.Extension.ToLowerInvariant()) {
-        $relative = $file.FullName.Substring($repoRoot.Length).TrimStart('\')
+    $relative = $file.FullName.Substring($repoRoot.Length).TrimStart('\')
+    if ($trackedPaths.Contains($relative) -and ($forbiddenNames -contains $file.Name -or $forbiddenExtensions -contains $file.Extension.ToLowerInvariant())) {
         $errors.Add("Potential secret file tracked in workspace: $relative")
     }
 }

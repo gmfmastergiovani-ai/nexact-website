@@ -5,7 +5,7 @@ Escopo: NEX-PLAT-01 a NEX-PLAT-07
 
 ## A. Resumo executivo
 
-**APROVADA COM RESSALVAS.** A arquitetura documental está consolidada, os contratos estruturados são coerentes e as inconsistências internas relevantes encontradas foram corrigidas. A plataforma não está operacional: NEX-PLAT-02–04 permanecem planejadas e 05–07 preparados, sem runtime, banco, cloud ou integrações implantadas.
+**APROVADA COM RESSALVAS.** A arquitetura documental está consolidada e a NEX-PLAT-02 passou a ter uma fundação executável local. Ainda não existe ambiente cloud implantado: a Sprint 02 está em execução, 03–04 permanecem planejadas e 05–07 preparados.
 
 ## B. Melhorias realizadas
 
@@ -43,7 +43,7 @@ Todos os problemas internos listados na seção C foram corrigidos. Não foi enc
 
 ## E. Pendências restantes
 
-- Selecionar stack/runtime e provedor cloud por ADR na NEX-PLAT-02.
+- Provisionar o provedor cloud e serviços gerenciados; a stack/runtime já foi resolvida pela ADR-008.
 - Definir comparadores para produtos que não possam usar SemVer.
 - Aprovar por produto a tolerância offline de atualização obrigatória e a capacidade de rollback instalado.
 - Implementar e testar integralmente NEX-PLAT-02–07; documentação não equivale a runtime.
@@ -58,10 +58,10 @@ A matriz classificada está em [dependências externas](external-dependencies.md
 
 | Validação | Resultado | Observação |
 |---|---|---|
-| Lint de código | NÃO APLICÁVEL | Não existe projeto de aplicação/package manager no repositório |
-| Typecheck | NÃO APLICÁVEL | Nenhuma base TypeScript ou equivalente implementada |
-| Build | NÃO APLICÁVEL | Entrega arquitetural sem artefato executável |
-| Testes de runtime | NÃO APLICÁVEL | Não existe runtime; gates funcionais continuam explícitos |
+| Lint de código | APROVADO | ESLint com regras TypeScript type-aware |
+| Typecheck | APROVADO | TypeScript estrito, sem emissão |
+| Build | APROVADO | Build NestJS local |
+| Testes de runtime | PARCIAL | Testes unitários aprovados; integração PostgreSQL/containers depende de Docker disponível |
 | OpenAPI | APROVADO | Redocly recommended: 0 erros, 0 warnings |
 | JSON Schemas | APROVADO | JSON parse + AJV Draft 2020; formatos reconhecidos como annotations sem plugin |
 | DBML | APROVADO | `dbml2sql --postgres` gerou SQL válido (14.139 bytes) |
@@ -78,7 +78,7 @@ Observação transparente: a tentativa de carregar `ajv-formats` no executor tem
 | Componente | Estado arquitetural | Estado operacional | Pendências |
 |---|---|---|---|
 | NEX-PLAT-01 | Consolidado | Não aplicável como serviço | evolução contínua de ADRs/contratos |
-| NEX-PLAT-02 | Planejado | Não operacional | stack, cloud, banco, APIs e ambientes |
+| NEX-PLAT-02 | Em execução | Operacional apenas como build local | cloud, serviços gerenciados, integração PostgreSQL e ambientes |
 | NEX-PLAT-03 | Planejado | Não operacional | identidade, sessão, MFA, dispositivos e licenças |
 | NEX-PLAT-04 | Planejado | Não operacional | Admin, RBAC, auditoria e UI responsiva |
 | NEX-PLAT-05 | Preparado | Não operacional | storage, KMS, CDN, serviços e testes |
@@ -87,7 +87,7 @@ Observação transparente: a tentativa de carregar `ajv-formats` no executor tem
 
 ## I. Git
 
-- Branch: `codex/nex-plat-01`.
+- Branch: `codex/nex-plat-02-runtime`.
 - Commit: o commit que contém este relatório é informado no handoff final para evitar referência hash autorreferencial.
 - Push: bloqueado enquanto não houver remote oficial.
 - Working tree: deve estar limpo após o commit de hardening.
@@ -107,10 +107,10 @@ Para reproduzir as validações formais, execute Redocly sobre `specs/openapi.ya
 
 ## Decisões pendentes
 
-1. Stack/provedor cloud e serviços gerenciados: resolver na NEX-PLAT-02 por ADR e prova de conceito.
+1. Provedor cloud e serviços gerenciados: selecionar sem contrariar a portabilidade da ADR-008.
 2. Esquemas de versão não SemVer: aprovar por produto, mantendo comparador server-side explícito.
 3. Rollback instalado/tolerância offline: aprovar por produto conforme plataforma e risco de dados.
-4. Tenancy: decidir single-user, organização/workspace e estratégia de isolamento antes de NEX-PLAT-02/03.
+4. Tenancy: baseline individual definida na ADR-009; organização/workspace deve ser decidida antes de recursos compartilhados da NEX-PLAT-03.
 
 ## Veredito
 

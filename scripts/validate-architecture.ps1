@@ -19,6 +19,8 @@ $requiredFiles = @(
     'docs/architecture/distribution-center.md',
     'docs/architecture/update-center.md',
     'docs/architecture/adrs/ADR-007-update-distribution-ownership.md',
+    'docs/architecture/adrs/ADR-008-runtime-stack.md',
+    'docs/architecture/adrs/ADR-009-tenancy-baseline.md',
     'docs/api/standards.md',
     'docs/data/model.md',
     'docs/security/security-architecture.md',
@@ -40,6 +42,10 @@ $requiredFiles = @(
     'specs/distribution-manifest.schema.json',
     'specs/update-check-response.schema.json',
     'scripts/validate-security.ps1',
+    'package.json',
+    'Dockerfile',
+    'compose.yaml',
+    'db/migrations/0001_initial.sql',
     'ops/otel-collector.example.yaml',
     'ops/alerts/platform.rules.yaml'
 )
@@ -50,7 +56,10 @@ foreach ($relativePath in $requiredFiles) {
     }
 }
 
-$markdownFiles = Get-ChildItem -LiteralPath $repoRoot -Recurse -File -Filter '*.md'
+$excludedDirectoryPattern = '[\\/](?:\.git|node_modules|dist|coverage|\.pnpm-store)[\\/]'
+$markdownFiles = Get-ChildItem -LiteralPath $repoRoot -Recurse -File -Filter '*.md' | Where-Object {
+    $_.FullName -notmatch $excludedDirectoryPattern
+}
 $linkPattern = [regex]'\[[^\]]+\]\((?!https?://|mailto:|#)(?<target>[^)#]+)(?:#[^)]+)?\)'
 
 foreach ($file in $markdownFiles) {
@@ -69,7 +78,7 @@ $roadmap = Get-Content -LiteralPath (Join-Path $repoRoot 'docs/product/roadmap.m
 $backlog = Get-Content -LiteralPath (Join-Path $repoRoot 'docs/product/pmc-backlog.md') -Raw -Encoding UTF8
 $expectedStatus = [ordered]@{
     'NEX-PLAT-01' = 'Conclu.do'
-    'NEX-PLAT-02' = 'Planejado'
+    'NEX-PLAT-02' = 'Em execu..o'
     'NEX-PLAT-03' = 'Planejado'
     'NEX-PLAT-04' = 'Planejado'
     'NEX-PLAT-05' = 'Preparado'

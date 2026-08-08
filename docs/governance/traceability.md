@@ -7,7 +7,7 @@
 | Módulos definidos | `architecture/service-catalog.md` | Atendido |
 | Serviços compartilhados | `architecture/service-catalog.md` | Atendido |
 | Banco modelado | `data/model.md`, `specs/platform.dbml` | Atendido |
-| Migrações preparadas | política expand/migrate/contract em `data/model.md` | Atendido na arquitetura; execução em 02 |
+| Migrações preparadas | política em `data/model.md` e `db/migrations/0001_initial.sql` | Primeira migração executável em 02 |
 | APIs padronizadas | `api/standards.md`, `specs/openapi.yaml` | Atendido |
 | GraphQL/WebSockets preparados | `api/standards.md` | Atendido |
 | Segurança | `security/security-architecture.md`, ADR-004 | Atendido |
@@ -19,6 +19,18 @@
 | Guia de desenvolvimento | `operations/development-guide.md` | Atendido |
 | Roadmap e PMC sincronizados | `product/roadmap.md`, `product/pmc-backlog.md` | Atendido |
 | Validação automatizada | `scripts/validate-architecture.ps1` | Atendido |
+
+## NEX-PLAT-02 — Fundação executável
+
+| Critério | Evidência | Estado |
+|---|---|---|
+| Stack/runtime | ADR-008, `package.json` | Implementado localmente |
+| Tenancy inicial | ADR-009 | Decidido para contas individuais |
+| API modular | `src/`, `specs/openapi.yaml` | Recorte fundamental implementado |
+| PostgreSQL/migrações | `db/migrations`, runner com checksum/lock | Implementado; integração aguarda runtime PostgreSQL local/cloud |
+| Segurança de identidade | Argon2id, JWT EdDSA, refresh hash/rotation | Baseline implementada; evolução em 03 |
+| Container e CI | `Dockerfile`, `compose.yaml`, workflow CI | Configurados; execução Docker/cloud pendente |
+| Qualidade | lint, typecheck, testes, build e validadores | Aprovado localmente |
 
 ## NEX-PLAT-05 — Distribution Center
 

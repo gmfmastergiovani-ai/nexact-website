@@ -1,6 +1,10 @@
 # Guia de implantação
 
-Este é o contrato de implantação para NEX-PLAT-02; não há ambiente provisionado no NEX-PLAT-01.
+Este é o contrato de implantação da NEX-PLAT-02. Existe uma imagem provider-neutral e CI, mas nenhum ambiente remoto foi provisionado.
+
+## Artefato atual
+
+`Dockerfile` produz uma imagem não-root baseada em Node.js 24. `compose.yaml` sobe API e PostgreSQL para desenvolvimento; a senha nele é exclusivamente local. Em ambiente real, injete todos os segredos por secrets manager e execute `node dist/database/migrate.js` como job único antes de promover a API.
 
 ## Pré-requisitos
 
@@ -32,4 +36,3 @@ Reverter tráfego para a imagem anterior e desativar flag problemática. Migraç
 - política de retenção/privacidade aprovada;
 - rollback ensaiado;
 - status page e comunicação preparadas.
-

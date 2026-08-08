@@ -12,14 +12,17 @@ Atualizado em 2026-08-08. Estados dos épicos devem corresponder ao Roadmap Exec
 - NEX-PLAT-01.6 — definir infraestrutura, DevOps, observabilidade e recuperação — Concluído
 - NEX-PLAT-01.7 — sincronizar documentação, roadmap, backlog e validações — Concluído
 
-## NEX-PLAT-02 — Planejado
+## NEX-PLAT-02 — Em execução
 
-- selecionar stack por ADR com prova de conceito;
-- estruturar monorepo/módulos e testes arquiteturais;
-- provisionar Development, Testing, Staging e Production por IaC;
-- implementar banco/migrações, outbox, cache, fila e object storage;
-- implementar APIs fundamentais e OpenAPI completo;
-- criar CI/CD, secrets, backup/restore e smoke tests;
+- selecionar stack por ADR e criar fundação executável — Concluído;
+- estruturar workspace modular, lint, typecheck, build e testes — Concluído;
+- gerar migração PostgreSQL inicial com checksum e lock — Concluído;
+- implementar health/readiness e APIs mínimas de auth, usuário, catálogo e feedback — Concluído;
+- preparar container não-root, Compose local e CI — Concluído;
+- provisionar Development, Testing, Staging e Production por IaC — Pendente;
+- implementar outbox, cache, fila e object storage — Pendente;
+- concluir APIs fundamentais e testes integrados/contratuais — Pendente;
+- configurar secrets manager, backup/restore, assinatura, publicação e smoke remoto — Pendente;
 - medir baseline de desempenho e segurança.
 
 ## NEX-PLAT-03 — Planejado

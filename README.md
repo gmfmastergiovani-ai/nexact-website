@@ -1,8 +1,8 @@
 # Plataforma NEXACT
 
-Baseline arquitetural oficial do ecossistema NEXACT, criada pela sprint **NEX-PLAT-01**.
+Arquitetura oficial e fundação executável da Plataforma NEXACT. A baseline foi criada na **NEX-PLAT-01** e o runtime começou na **NEX-PLAT-02**.
 
-Este repositório começa por contratos e decisões deliberadamente independentes de tecnologia. A implementação do backend, identidade e painel administrativo pertence, respectivamente, às sprints NEX-PLAT-02, NEX-PLAT-03 e NEX-PLAT-04.
+O backend atual entrega a infraestrutura comum e o recorte mínimo de cadastro, sessão, usuário, catálogo, feedback e health. MFA, dispositivos, licenciamento e o painel administrativo continuam nas sprints NEX-PLAT-03 e NEX-PLAT-04.
 
 ## Leitura recomendada
 
@@ -21,6 +21,9 @@ Este repositório começa por contratos e decisões deliberadamente independente
 
 ## Artefatos executáveis
 
+- `src/`: API modular NestJS/Fastify em TypeScript.
+- `db/migrations/0001_initial.sql`: migração PostgreSQL reproduzível a partir do DBML.
+- `compose.yaml` e `Dockerfile`: ambiente local e imagem provider-neutral.
 - `specs/openapi.yaml`: contrato REST mínimo e convenções reutilizáveis.
 - `specs/platform.dbml`: modelo lógico inicial do banco.
 - `specs/distribution-manifest.schema.json`: manifesto verificável de release/artefatos.
@@ -32,12 +35,13 @@ Este repositório começa por contratos e decisões deliberadamente independente
 ## Validação
 
 ```powershell
-pnpm --package=@redocly/cli dlx redocly lint specs/openapi.yaml
-pnpm --package=@dbml/cli dlx dbml2sql specs/platform.dbml --postgres
-& .\scripts\validate-security.ps1
-& .\scripts\validate-architecture.ps1
+pnpm install
+pnpm env:init
+docker compose up -d postgres
+pnpm db:migrate
+pnpm validate
 ```
 
 ## Estado
 
-NEX-PLAT-01: arquitetura consolidada. Nenhum ambiente cloud ou aplicação de produção é criado nesta sprint.
+NEX-PLAT-01 está concluída. NEX-PLAT-02 está em execução: o runtime local existe, mas cloud, cache, fila, storage, backup/restore e deploy ainda não foram provisionados.

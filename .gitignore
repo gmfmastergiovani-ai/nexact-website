@@ -10,6 +10,7 @@ node_modules/
 dist/
 build/
 coverage/
+*.tsbuildinfo
 
 # Editors and operating systems
 .idea/
@@ -20,4 +21,4 @@ Thumbs.db
 # Runtime
 *.log
 tmp/
-
+.pnpm-store/
