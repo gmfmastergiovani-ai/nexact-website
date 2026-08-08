@@ -18,7 +18,7 @@ Zero trust entre edge, aplicações, workers e operadores. Cada requisição é 
 
 RBAC granular com atributos de contexto (produto, ambiente, propriedade, criticidade). A decisão recebe sujeito, permissão, recurso e contexto. Negação é padrão. Papéis iniciais do Admin são composições de permissões, não condicionais hardcoded.
 
-Exemplos: `users.read`, `users.suspend`, `licenses.revoke`, `releases.publish`, `audit.read`, `settings.production.write`. Alterações críticas exigem autenticação recente, justificativa, confirmação reforçada e, futuramente, MFA/dupla aprovação conforme risco.
+Exemplos: `users.read`, `users.suspend`, `licenses.revoke`, `updates.release.publish`, `audit.read`, `settings.production.write`. Alterações críticas exigem autenticação recente, justificativa, confirmação reforçada e, futuramente, MFA/dupla aprovação conforme risco.
 
 ## Proteções
 
@@ -58,4 +58,3 @@ Auditoria é append-only, inclui ator, ação, alvo, resultado, motivo, correla�
 | Abuso de IA | políticas, isolamento de ferramentas, quotas, filtros e auditoria |
 
 Threat modeling detalhado (DFD + STRIDE) é gate obrigatório de cada módulo antes da implementação externa.
-

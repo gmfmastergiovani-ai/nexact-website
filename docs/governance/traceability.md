@@ -25,7 +25,7 @@
 | Critério | Evidência | Estado |
 |---|---|---|
 | Componentes, canais e workflow | `architecture/distribution-center.md` | Preparado |
-| Modelo de releases/artefatos | `data/model.md`, `specs/platform.dbml` | Preparado |
+| Modelo de artefatos/downloads | `data/model.md`, `specs/platform.dbml` | Preparado |
 | APIs | `specs/openapi.yaml` | Preparado; sem runtime |
 | Manifesto, hash e assinatura | `specs/distribution-manifest.schema.json` | Preparado; sem KMS/storage |
 | Download/CDN | arquitetura e contrato de grant temporário | Preparado; sem infraestrutura |
@@ -43,6 +43,28 @@
 | Dashboard responsivo | especificação de UX | Pendente de NEX-PLAT-04 |
 | Centralização/testes/deploy | requer serviços implantados | Bloqueado por NEX-PLAT-02–05 |
 
+## NEX-PLAT-07 — Update Center
+
+| Critério | Evidência | Estado |
+|---|---|---|
+| Domínio, SemVer, canais e estados | `architecture/update-center.md`, ADR-007 | Preparado |
+| `checkForUpdate` e APIs administrativas | `specs/openapi.yaml` | Preparado; sem runtime |
+| Políticas, rollout e versão mínima | `specs/platform.dbml` | Preparado; sem migrações |
+| Resposta estruturada | `specs/update-check-response.schema.json` | Preparado |
+| Distribution × Update | ADR-007, diagramas e IDs opacos | Consolidado |
+| ID, Admin, Audit e Observabilidade | `architecture/update-center.md` | Preparado; integrações não implantadas |
+| Testes/deploy | requer NEX-PLAT-02–06 operacionais | Bloqueado por dependências |
+
+## NEX-PLAT-H01 — Hardening
+
+| Área | Evidência | Estado |
+|---|---|---|
+| Fronteiras e ownership | ADR-007 e catálogo | Consolidado |
+| API ↔ dados ↔ arquitetura | OpenAPI, DBML, schemas e validador | Consolidado |
+| Segurança e segredos | `scripts/validate-security.ps1` e arquitetura de segurança | Consolidado |
+| Estados e dependências externas | `governance/hardening-report.md` | Consolidado com ressalvas |
+| Roadmap e PMC | documentos de produto + validação automática | Sincronizado |
+
 ## Limites conscientes
 
-NEX-PLAT-01 não afirma que backend, banco, cloud, autenticação, Admin ou deploy estejam operacionais. NEX-PLAT-05/06 também não são marcadas como concluídas apenas por seus contratos: os gates funcionais dependem das sprints anteriores. Não há publicação remota sem remote/deployment target configurado. Registrar limites evita falsos positivos de conclusão.
+NEX-PLAT-01 não afirma que backend, banco, cloud, autenticação, Admin ou deploy estejam operacionais. NEX-PLAT-05/06/07 também não são marcadas como operacionais apenas por seus contratos: os gates funcionais dependem das sprints anteriores e de infraestrutura externa. Não há publicação remota sem remote/deployment target configurado. Registrar limites evita falsos positivos de conclusão.

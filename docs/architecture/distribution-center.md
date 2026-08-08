@@ -6,73 +6,53 @@ Contrato e desenho prontos para implementação. O serviço funcional depende da
 
 ## Fronteira
 
-O Distribution Center é dono de releases, canais, artefatos, notas, regras de compatibilidade e registro de downloads. File Service é dono dos objetos físicos e da quarentena; Authorization decide quem publica; Audit preserva ações; Analytics recebe eventos minimizados. Update Center consome releases publicados, mas não escreve dados de distribuição.
+O Distribution Center é dono dos artefatos físicos, quarentena, hash, assinatura, manifesto, storage/CDN, grants e registro de downloads. File Service fornece o adaptador de objetos; Authorization decide quem opera; Audit preserva ações; Analytics recebe eventos minimizados. O Update Center é dono de releases, versões, canais, políticas, notas, compatibilidade e rollout, conforme [ADR-007](adrs/ADR-007-update-distribution-ownership.md).
 
 ## Componentes
 
 | Componente | Responsabilidade |
 |---|---|
-| DistributionManager | consulta pública/autenticada e resolução de download |
-| VersionManager | SemVer/versão nativa, unicidade e ordenação |
+| DistributionManager | resolução física de artefato e grants de download |
+| ManifestManager | manifesto físico e vínculo opaco com a release |
 | ArtifactManager | upload em quarentena, metadados, plataformas e arquitetura |
-| ReleaseManager | workflow, publicação atômica e rollback de visibilidade |
-| ReleaseNotesManager | Markdown sanitizado e conteúdo localizado |
 | DownloadManager | links temporários, telemetria e proteção contra abuso |
 | IntegrityManager | SHA-256, assinatura, verificação e provenance |
-| ChannelManager | stable, preview, beta, enterprise, internal e canary |
 
-## Estado de release
+## Estado do artefato
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Draft
-    Draft --> Validating: solicitar validação
-    Validating --> Draft: falha corrigível
+    [*] --> Quarantined
+    Quarantined --> Validating: upload concluído
+    Validating --> Quarantined: falha corrigível
     Validating --> Ready: scan, hash e assinatura válidos
-    Ready --> Published: publicação autorizada
-    Published --> Paused: interromper distribuição
-    Paused --> Published: retomar
-    Published --> Superseded: nova release recomendada
-    Draft --> Withdrawn: descartar
-    Ready --> Withdrawn: retirar
-    Published --> Withdrawn: incidente crítico
+    Ready --> Available: release publicada pelo Update Center
+    Available --> Blocked: release pausada ou retirada
+    Blocked --> Available: release retomada
 ```
 
-Publicação nunca sobrescreve artefato. Correção gera novo artefato/release. `Withdrawn` bloqueia novos links, preserva auditoria e não apaga evidência. Rollback altera a versão recomendada/canal; não altera binários já baixados.
+Artefato nunca é sobrescrito. Correção gera um novo artefato. Bloqueio impede novos grants, preserva auditoria e não apaga evidência. O Update Center controla disponibilidade da release; o Distribution apenas aplica a decisão.
 
 ## Pipeline de publicação
 
-1. Criar release em `draft` e registrar produto/canal/versão.
+1. Receber `update_release_id` opaco de uma release em preparação.
 2. Iniciar upload multipart por URL limitada, direto ao storage de quarentena.
 3. Validar tamanho, MIME real, extensão, malware e política do tipo de artefato.
 4. Calcular SHA-256 do conteúdo armazenado; gerar SBOM/provenance quando aplicável.
 5. Assinar digest/manifesto com chave em KMS/HSM; o serviço não exporta private key.
-6. Validar compatibilidade e presença de release notes.
-7. Aprovação separada para stable/enterprise; autenticação recente e justificativa.
-8. Publicar transação + outbox; invalidar CDN somente nos apontadores mutáveis.
+6. Informar readiness do artefato ao Update Center por API/evento idempotente.
+7. Após publicação autorizada da release, habilitar grants e invalidar apenas apontadores CDN mutáveis.
 
 ## Resolução inteligente
 
-Entrada explícita tem precedência sobre detecção: `product`, `channel`, `os`, `architecture`, `locale`, versão atual e entitlement. User-Agent é apenas sugestão e nunca autoriza acesso. A resolução:
+O Update Center envia `update_release_id`, plataforma, arquitetura e locale já elegíveis. O Distribution:
 
-1. filtra releases publicadas no canal permitido;
-2. aplica entitlement e rollout determinístico por sujeito/dispositivo;
-3. elimina incompatíveis por SO, arquitetura e faixa de versão;
-4. escolhe a maior versão elegível pela política do produto;
-5. retorna manifesto, hash, assinatura e link temporário de curta duração.
+1. confirma que a release está disponível pela interface pública;
+2. seleciona o artefato pronto para plataforma/arquitetura/locale;
+3. valida entitlement quando o download não é público;
+4. retorna manifesto, hash, assinatura e link temporário de curta duração.
 
-Sem candidato, retorna motivo estável (`NO_COMPATIBLE_RELEASE`, `CHANNEL_NOT_ALLOWED`, `UPDATE_NOT_REQUIRED`) sem vazar artefatos privados.
-
-## Canais
-
-| Canal | Público | Aprovação | Uso |
-|---|---:|---|---|
-| stable | conforme produto | dupla | disponibilidade geral |
-| preview | autenticado | simples | validação antecipada |
-| beta | autenticado/opt-in | simples | testes públicos controlados |
-| enterprise | entitlement | dupla | políticas contratuais |
-| internal | equipe | dupla | builds internos |
-| canary | allowlist/coorte | automatizada + kill switch | rollout progressivo |
+Sem candidato, retorna motivo estável (`ARTIFACT_NOT_READY`, `ARTIFACT_NOT_FOUND`, `DOWNLOAD_NOT_ALLOWED`) sem vazar objetos privados.
 
 ## Integridade e assinatura
 
@@ -88,9 +68,8 @@ SHA-256 é obrigatório e extensível por `algorithm`. Assinaturas usam chave as
 
 ## Eventos
 
-`distribution.release.published.v1`, `distribution.release.withdrawn.v1`, `distribution.download.requested.v1`, `distribution.download.completed.v1`, `distribution.download.failed.v1` e `distribution.signature.failed.v1`. Eventos de download são idempotentes e minimizados.
+`distribution.artifact.ready.v1`, `distribution.artifact.blocked.v1`, `distribution.download.requested.v1`, `distribution.download.completed.v1`, `distribution.download.failed.v1` e `distribution.signature.failed.v1`. Eventos de download são idempotentes e minimizados.
 
 ## Critérios funcionais bloqueados
 
-Upload, hash real, assinatura KMS, download CDN, APIs em execução e preview administrativo só podem ser validados após NEX-PLAT-02–04. A matriz de testes deve cobrir o workflow, replay/idempotência, autorização, assinatura inválida, rollout, acessibilidade e resoluções/DPI.
-
+Upload, hash real, assinatura KMS, download CDN, APIs em execução e preview administrativo só podem ser validados após NEX-PLAT-02–04. A matriz de testes deve cobrir workflow de artefato, replay/idempotência, autorização, assinatura inválida, bloqueio por release, acessibilidade e resoluções/DPI.

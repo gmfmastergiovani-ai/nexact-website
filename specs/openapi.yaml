@@ -24,6 +24,10 @@ tags:
     description: Release discovery, compatibility, notes, and downloads.
   - name: DistributionAdmin
     description: Protected publication and distribution operations.
+  - name: Updates
+    description: Update eligibility, release metadata, channels, and compatibility.
+  - name: UpdatesAdmin
+    description: Protected release, rollout, and update-policy operations.
   - name: Observability
     description: Protected operational health, logs, metrics, traces, and alerts.
 paths:
@@ -153,32 +157,33 @@ paths:
       responses:
         '202': {description: Feedback accepted for processing.}
         '422': {$ref: '#/components/responses/Problem'}
-  /distribution/releases:
-    get:
-      tags: [Distribution]
-      operationId: resolveDistributionRelease
-      summary: Resolve the best eligible release
-      parameters:
-        - {name: product, in: query, required: true, schema: {type: string}}
-        - {name: channel, in: query, schema: {$ref: '#/components/schemas/ReleaseChannel'}}
-        - {name: os, in: query, schema: {type: string}}
-        - {name: architecture, in: query, schema: {type: string}}
-        - {name: current_version, in: query, schema: {type: string}}
-        - {name: locale, in: query, schema: {type: string}}
+  /updates/check:
+    post:
+      tags: [Updates]
+      operationId: checkForUpdate
+      summary: Evaluate update eligibility
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/UpdateCheckRequest'}
       responses:
         '200':
-          description: Best eligible release and its verified artifacts.
+          description: Update decision, policy, and optional eligible release.
           content:
             application/json:
-              schema: {$ref: '#/components/schemas/DistributionRelease'}
-        '404': {$ref: '#/components/responses/Problem'}
-  /distribution/channels:
+              schema: {$ref: '#/components/schemas/UpdateCheckResponse'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/Problem'}
+  /updates/channels:
     get:
-      tags: [Distribution]
-      operationId: listDistributionChannels
-      summary: List visible distribution channels
+      tags: [Updates]
+      operationId: listUpdateChannels
+      summary: List visible update channels
       parameters:
-        - {name: product, in: query, required: true, schema: {type: string}}
+        - {name: product_id, in: query, required: true, schema: {type: string, format: uuid}}
       responses:
         '200':
           description: Channels visible to the current subject.
@@ -192,11 +197,25 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/ReleaseChannel'}
         '400': {$ref: '#/components/responses/Problem'}
-  /distribution/releases/{release_id}/notes:
+  /updates/releases/{release_id}:
     get:
-      tags: [Distribution]
-      operationId: getReleaseNotes
-      summary: Get localized release notes
+      tags: [Updates]
+      operationId: getUpdateRelease
+      summary: Get update release metadata
+      parameters:
+        - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: Visible update release metadata.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UpdateRelease'}
+        '404': {$ref: '#/components/responses/Problem'}
+  /updates/releases/{release_id}/notes:
+    get:
+      tags: [Updates]
+      operationId: getUpdateReleaseNotes
+      summary: Get localized update release notes
       parameters:
         - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
         - {name: locale, in: query, schema: {type: string}}
@@ -207,16 +226,16 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/ReleaseNotes'}
         '404': {$ref: '#/components/responses/Problem'}
-  /distribution/releases/{release_id}/compatibility:
+  /updates/releases/{release_id}/compatibility:
     get:
-      tags: [Distribution]
-      operationId: getReleaseCompatibility
-      summary: Get release compatibility rules
+      tags: [Updates]
+      operationId: getUpdateReleaseCompatibility
+      summary: Get update release compatibility rules
       parameters:
         - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
       responses:
         '200':
-          description: Compatibility rules for the visible release.
+          description: Compatibility rules for the visible update release.
           content:
             application/json:
               schema:
@@ -244,33 +263,45 @@ paths:
         '403': {$ref: '#/components/responses/Problem'}
         '404': {$ref: '#/components/responses/Problem'}
         '429': {$ref: '#/components/responses/Problem'}
-  /admin/distribution/releases:
+  /admin/updates/releases:
+    get:
+      tags: [UpdatesAdmin]
+      operationId: listAdminUpdateReleases
+      summary: List update releases for administration
+      parameters:
+        - {name: product_id, in: query, schema: {type: string, format: uuid}}
+        - {name: channel, in: query, schema: {$ref: '#/components/schemas/ReleaseChannel'}}
+        - {name: status, in: query, schema: {$ref: '#/components/schemas/UpdateReleaseStatus'}}
+        - {$ref: '#/components/parameters/Limit'}
+        - {$ref: '#/components/parameters/Cursor'}
+      responses:
+        '200': {description: Bounded update release page.}
+        '403': {$ref: '#/components/responses/Problem'}
     post:
-      tags: [DistributionAdmin]
-      operationId: createDistributionRelease
-      summary: Create a draft distribution release
+      tags: [UpdatesAdmin]
+      operationId: createUpdateRelease
+      summary: Create a draft update release
       parameters:
         - {$ref: '#/components/parameters/IdempotencyKey'}
       requestBody:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/CreateReleaseRequest'}
+            schema: {$ref: '#/components/schemas/CreateUpdateReleaseRequest'}
       responses:
         '201':
           description: Draft release created.
           content:
             application/json:
-              schema: {$ref: '#/components/schemas/DistributionRelease'}
+              schema: {$ref: '#/components/schemas/UpdateRelease'}
         '409': {$ref: '#/components/responses/Problem'}
         '422': {$ref: '#/components/responses/Problem'}
-  /admin/distribution/releases/{release_id}/artifact-uploads:
+  /admin/distribution/artifact-uploads:
     post:
       tags: [DistributionAdmin]
       operationId: createArtifactUpload
       summary: Create a quarantine upload grant
       parameters:
-        - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
         - {$ref: '#/components/parameters/IdempotencyKey'}
       requestBody:
         required: true
@@ -285,11 +316,11 @@ paths:
               schema: {$ref: '#/components/schemas/UploadGrant'}
         '409': {$ref: '#/components/responses/Problem'}
         '422': {$ref: '#/components/responses/Problem'}
-  /admin/distribution/releases/{release_id}/publish:
+  /admin/updates/releases/{release_id}/publish:
     post:
-      tags: [DistributionAdmin]
-      operationId: publishDistributionRelease
-      summary: Publish a validated release
+      tags: [UpdatesAdmin]
+      operationId: publishUpdateRelease
+      summary: Publish a ready update release
       parameters:
         - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
         - {$ref: '#/components/parameters/IdempotencyKey'}
@@ -297,18 +328,118 @@ paths:
         required: true
         content:
           application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [reason]
-              properties:
-                reason: {type: string, minLength: 10, maxLength: 1000}
+            schema: {$ref: '#/components/schemas/AdminReasonRequest'}
       responses:
         '200':
           description: Release published.
           content:
             application/json:
-              schema: {$ref: '#/components/schemas/DistributionRelease'}
+              schema: {$ref: '#/components/schemas/UpdateRelease'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /admin/updates/releases/{release_id}/pause:
+    post:
+      tags: [UpdatesAdmin]
+      operationId: pauseUpdateRelease
+      summary: Pause an update release
+      parameters:
+        - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AdminReasonRequest'}
+      responses:
+        '200':
+          description: Release paused for new checks.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UpdateRelease'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /admin/updates/releases/{release_id}/resume:
+    post:
+      tags: [UpdatesAdmin]
+      operationId: resumeUpdateRelease
+      summary: Resume a paused update release
+      parameters:
+        - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AdminReasonRequest'}
+      responses:
+        '200':
+          description: Release resumed.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UpdateRelease'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /admin/updates/releases/{release_id}/withdraw:
+    post:
+      tags: [UpdatesAdmin]
+      operationId: withdrawUpdateRelease
+      summary: Withdraw an update release
+      parameters:
+        - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AdminReasonRequest'}
+      responses:
+        '200':
+          description: Release withdrawn and blocked from new checks.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UpdateRelease'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /admin/updates/releases/{release_id}/rollout:
+    patch:
+      tags: [UpdatesAdmin]
+      operationId: updateReleaseRollout
+      summary: Change deterministic release rollout
+      parameters:
+        - {name: release_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/UpdateRolloutRequest'}
+      responses:
+        '200':
+          description: Rollout updated and audited.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UpdateRelease'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /admin/updates/policies/{product_id}:
+    put:
+      tags: [UpdatesAdmin]
+      operationId: upsertUpdatePolicy
+      summary: Set minimum supported version and update policy
+      parameters:
+        - {name: product_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/UpdatePolicyRequest'}
+      responses:
+        '200':
+          description: Effective update policy.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UpdatePolicy'}
         '409': {$ref: '#/components/responses/Problem'}
         '422': {$ref: '#/components/responses/Problem'}
   /admin/distribution/downloads:
@@ -318,7 +449,7 @@ paths:
       summary: List bounded download records
       parameters:
         - {name: product_id, in: query, schema: {type: string, format: uuid}}
-        - {name: version_id, in: query, schema: {type: string, format: uuid}}
+        - {name: update_release_id, in: query, schema: {type: string, format: uuid}}
         - {name: result, in: query, schema: {type: string}}
         - {name: from, in: query, required: true, schema: {type: string, format: date-time}}
         - {name: to, in: query, required: true, schema: {type: string, format: date-time}}
@@ -485,34 +616,154 @@ components:
         message: {type: string, minLength: 1, maxLength: 10000}
     ReleaseChannel:
       type: string
-      enum: [stable, preview, beta, enterprise, internal, canary]
-    CreateReleaseRequest:
+      enum: [stable, preview, beta, alpha, enterprise, internal, canary]
+    UpdatePolicyType:
+      type: string
+      enum: [optional, recommended, required]
+    UpdateReleaseStatus:
+      type: string
+      enum: [draft, ready, published, paused, superseded, withdrawn]
+    SemanticVersion:
+      type: string
+      pattern: '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$'
+    UpdateCheckRequest:
       type: object
       additionalProperties: false
-      required: [product_id, version, channel]
+      required: [product_id, current_version, platform, architecture]
       properties:
         product_id: {type: string, format: uuid}
-        version: {type: string, minLength: 1, maxLength: 50}
+        current_version: {$ref: '#/components/schemas/SemanticVersion'}
+        platform: {type: string, minLength: 1, maxLength: 50}
+        architecture: {type: string, minLength: 1, maxLength: 30}
         channel: {$ref: '#/components/schemas/ReleaseChannel'}
-        minimum_version: {type: [string, 'null'], maxLength: 50}
-        maximum_version: {type: [string, 'null'], maxLength: 50}
-        rollout_percentage: {type: number, minimum: 0, maximum: 100, default: 100}
-    DistributionRelease:
+        installation_id: {type: [string, 'null'], format: uuid}
+        device_id: {type: [string, 'null'], format: uuid}
+        tenant_id: {type: [string, 'null'], format: uuid}
+        locale: {type: [string, 'null'], maxLength: 35}
+    UpdateCheckResponse:
       type: object
-      required: [id, product_id, version, channel, status, artifacts]
+      required: [schema_version, check_id, checked_at, product_id, current_version, decision, eligible, policy, release]
+      properties:
+        schema_version: {type: string, const: '1'}
+        check_id: {type: string, format: uuid}
+        checked_at: {type: string, format: date-time}
+        product_id: {type: string, format: uuid}
+        current_version: {$ref: '#/components/schemas/SemanticVersion'}
+        decision: {type: string, enum: [up_to_date, update_available, update_required, unsupported, not_eligible]}
+        eligible: {type: boolean}
+        rollout_bucket: {type: [integer, 'null'], minimum: 0, maximum: 9999}
+        policy: {$ref: '#/components/schemas/UpdatePolicy'}
+        release:
+          oneOf:
+            - {type: 'null'}
+            - {$ref: '#/components/schemas/UpdateCheckRelease'}
+    UpdateCheckRelease:
+      type: object
+      additionalProperties: false
+      required: [release_id, version, channel, update_type, published_at, release_notes, artifact]
+      properties:
+        release_id: {type: string, format: uuid}
+        version: {$ref: '#/components/schemas/SemanticVersion'}
+        channel: {$ref: '#/components/schemas/ReleaseChannel'}
+        update_type: {$ref: '#/components/schemas/UpdatePolicyType'}
+        published_at: {type: string, format: date-time}
+        release_notes: {type: string, maxLength: 50000}
+        artifact: {$ref: '#/components/schemas/UpdateCheckArtifact'}
+    UpdateCheckArtifact:
+      type: object
+      additionalProperties: false
+      required: [artifact_id, size_bytes, sha256, signature_algorithm, signature_key_id, signature_value, download_url, expires_at]
+      properties:
+        artifact_id: {type: string, format: uuid}
+        kind: {type: string}
+        os: {type: string}
+        architecture: {type: string}
+        size_bytes: {type: integer, minimum: 1}
+        sha256: {type: string, pattern: '^[a-f0-9]{64}$'}
+        signature_algorithm: {type: string}
+        signature_key_id: {type: string}
+        signature_value: {type: string, minLength: 1}
+        download_url: {type: string, format: uri, pattern: '^https://'}
+        expires_at: {type: string, format: date-time}
+    CreateUpdateReleaseRequest:
+      type: object
+      additionalProperties: false
+      required: [product_id, version, channel, update_type, rollout_seed]
+      properties:
+        product_id: {type: string, format: uuid}
+        version: {$ref: '#/components/schemas/SemanticVersion'}
+        build_number: {type: [string, 'null'], maxLength: 50}
+        build_id: {type: [string, 'null'], maxLength: 100}
+        commit_sha: {type: [string, 'null'], pattern: '^[a-f0-9]{40}$'}
+        channel: {$ref: '#/components/schemas/ReleaseChannel'}
+        update_type: {$ref: '#/components/schemas/UpdatePolicyType'}
+        rollout_percentage: {type: number, minimum: 0, maximum: 100, default: 0}
+        rollout_seed: {type: string, minLength: 16, maxLength: 100}
+        available_from: {type: [string, 'null'], format: date-time}
+    UpdateRelease:
+      type: object
+      required: [id, product_id, version, channel, status, update_type, rollout_percentage, artifacts_ready]
       properties:
         id: {type: string, format: uuid}
         product_id: {type: string, format: uuid}
-        version: {type: string}
+        version: {$ref: '#/components/schemas/SemanticVersion'}
+        build_number: {type: [string, 'null']}
         channel: {$ref: '#/components/schemas/ReleaseChannel'}
-        status: {type: string, enum: [draft, validating, ready, published, paused, superseded, withdrawn]}
+        status: {$ref: '#/components/schemas/UpdateReleaseStatus'}
+        update_type: {$ref: '#/components/schemas/UpdatePolicyType'}
+        rollout_percentage: {type: number, minimum: 0, maximum: 100}
+        artifacts_ready: {type: boolean}
         published_at: {type: [string, 'null'], format: date-time}
-        artifacts:
-          type: array
-          items: {$ref: '#/components/schemas/DistributionArtifact'}
+        release_notes: {type: [string, 'null'], maxLength: 50000}
+        artifact:
+          oneOf:
+            - {type: 'null'}
+            - {$ref: '#/components/schemas/DistributionArtifact'}
+    UpdatePolicy:
+      type: object
+      required: [type, channel, platform, architecture, minimum_supported_version, downgrade_allowed]
+      properties:
+        type: {$ref: '#/components/schemas/UpdatePolicyType'}
+        channel: {$ref: '#/components/schemas/ReleaseChannel'}
+        platform: {type: string}
+        architecture: {type: string}
+        minimum_supported_version:
+          oneOf:
+            - {type: 'null'}
+            - {$ref: '#/components/schemas/SemanticVersion'}
+        downgrade_allowed: {type: boolean, const: false}
+        reason_code: {type: [string, 'null'], maxLength: 100}
+    UpdatePolicyRequest:
+      type: object
+      additionalProperties: false
+      required: [type, channel, platform, architecture, reason]
+      properties:
+        type: {$ref: '#/components/schemas/UpdatePolicyType'}
+        channel: {$ref: '#/components/schemas/ReleaseChannel'}
+        platform: {type: string, minLength: 1, maxLength: 50}
+        architecture: {type: string, minLength: 1, maxLength: 30}
+        minimum_supported_version:
+          oneOf:
+            - {type: 'null'}
+            - {$ref: '#/components/schemas/SemanticVersion'}
+        reason: {type: string, minLength: 10, maxLength: 1000}
+    UpdateRolloutRequest:
+      type: object
+      additionalProperties: false
+      required: [rollout_percentage, reason]
+      properties:
+        rollout_percentage: {type: number, minimum: 0, maximum: 100}
+        rollout_seed: {type: string, minLength: 16, maxLength: 100}
+        reason: {type: string, minLength: 10, maxLength: 1000}
+    AdminReasonRequest:
+      type: object
+      additionalProperties: false
+      required: [reason]
+      properties:
+        reason: {type: string, minLength: 10, maxLength: 1000}
     DistributionArtifact:
       type: object
-      required: [id, kind, os, architecture, size_bytes, sha256, signature_algorithm, signature_key_id]
+      required: [id, kind, os, architecture, size_bytes, sha256, signature_algorithm, signature_key_id, signature_value]
       properties:
         id: {type: string, format: uuid}
         kind: {type: string}
@@ -522,11 +773,12 @@ components:
         sha256: {type: string, pattern: '^[a-f0-9]{64}$'}
         signature_algorithm: {type: string}
         signature_key_id: {type: string}
+        signature_value: {type: string, minLength: 1}
     DownloadGrant:
       type: object
       required: [url, expires_at, artifact]
       properties:
-        url: {type: string, format: uri}
+        url: {type: string, format: uri, pattern: '^https://'}
         expires_at: {type: string, format: date-time}
         artifact: {$ref: '#/components/schemas/DistributionArtifact'}
     ReleaseNotes:
@@ -551,8 +803,9 @@ components:
     CreateArtifactUploadRequest:
       type: object
       additionalProperties: false
-      required: [file_name, kind, os, architecture, size_bytes]
+      required: [update_release_id, file_name, kind, os, architecture, size_bytes]
       properties:
+        update_release_id: {type: string, format: uuid}
         file_name: {type: string, minLength: 1, maxLength: 255}
         kind: {type: string}
         os: {type: string}
@@ -564,7 +817,7 @@ components:
       required: [upload_id, url, expires_at, required_headers]
       properties:
         upload_id: {type: string, format: uuid}
-        url: {type: string, format: uri}
+        url: {type: string, format: uri, pattern: '^https://'}
         expires_at: {type: string, format: date-time}
         required_headers: {type: object, additionalProperties: {type: string}}
     HealthPage:

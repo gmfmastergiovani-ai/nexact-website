@@ -3,9 +3,46 @@ Project nexact_platform {
   Note: 'NEX-PLAT-01 logical baseline; implementation migrations start in NEX-PLAT-02.'
 }
 
-Enum lifecycle_status { pending active suspended blocked deleted }
-Enum license_status { pending active suspended expired revoked }
-Enum release_channel { stable preview beta enterprise internal canary }
+Enum lifecycle_status {
+  pending
+  active
+  suspended
+  blocked
+  deleted
+}
+
+Enum license_status {
+  pending
+  active
+  suspended
+  expired
+  revoked
+}
+
+Enum release_channel {
+  stable
+  preview
+  beta
+  alpha
+  enterprise
+  internal
+  canary
+}
+
+Enum update_policy_type {
+  optional
+  recommended
+  required
+}
+
+Enum update_release_status {
+  draft
+  ready
+  published
+  paused
+  superseded
+  withdrawn
+}
 
 Table users {
   id uuid [pk]
@@ -22,7 +59,10 @@ Table users {
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
   deleted_at timestamptz
-  indexes { status created_at }
+  indexes {
+    status
+    created_at
+  }
 }
 
 Table profiles {
@@ -46,7 +86,10 @@ Table devices {
   activated_at timestamptz [not null]
   last_seen_at timestamptz
   revoked_at timestamptz
-  indexes { (user_id, status) last_seen_at }
+  indexes {
+    (user_id, status)
+    last_seen_at
+  }
 }
 
 Table sessions {
@@ -62,7 +105,10 @@ Table sessions {
   expires_at timestamptz [not null]
   revoked_at timestamptz
   revoke_reason varchar(100)
-  indexes { (user_id, expires_at) token_family_id }
+  indexes {
+    (user_id, expires_at)
+    token_family_id
+  }
 }
 
 Table products {
@@ -70,7 +116,6 @@ Table products {
   key varchar(80) [not null, unique]
   public_name varchar(150) [not null]
   status lifecycle_status [not null]
-  minimum_supported_version varchar(50)
   metadata jsonb [not null, default: '{}']
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
@@ -78,8 +123,8 @@ Table products {
 
 Table licenses {
   id uuid [pk]
-  user_id uuid [not null, ref: > users.id]
-  product_id uuid [not null, ref: > products.id]
+  user_id uuid [not null, note: 'Opaque reference owned by Identity']
+  product_id uuid [not null, note: 'Opaque reference owned by Product Catalog']
   plan_key varchar(80) [not null]
   status license_status [not null]
   max_devices int [not null, default: 1]
@@ -88,29 +133,57 @@ Table licenses {
   metadata jsonb [not null, default: '{}']
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
-  indexes { (user_id, product_id, status) expires_at }
+  indexes {
+    (user_id, product_id, status)
+    expires_at
+  }
 }
 
-Table versions {
+Table update_releases {
   id uuid [pk]
-  product_id uuid [not null, ref: > products.id]
-  version varchar(50) [not null]
+  product_id uuid [not null, note: 'Opaque reference owned by Product Catalog']
+  semantic_version varchar(50) [not null]
+  build_number varchar(50) [not null, default: '0']
+  build_id varchar(100)
+  commit_sha char(40)
   channel release_channel [not null]
-  status varchar(30) [not null]
-  minimum_version varchar(50)
-  maximum_version varchar(50)
-  rollout_percentage decimal [not null, default: 100]
+  status update_release_status [not null]
+  update_type update_policy_type [not null, default: 'optional']
+  rollout_percentage decimal [not null, default: 0]
+  rollout_seed varchar(100) [not null]
+  available_from timestamptz
   published_at timestamptz
+  paused_at timestamptz
   withdrawn_at timestamptz
   created_by uuid
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
-  indexes { (product_id, channel, version) [unique] (product_id, published_at) }
+  indexes {
+    (product_id, channel, semantic_version, build_number) [unique]
+    (product_id, published_at)
+  }
+}
+
+Table update_policies {
+  id uuid [pk]
+  product_id uuid [not null, note: 'Opaque reference owned by Product Catalog']
+  channel release_channel [not null]
+  platform varchar(50) [not null]
+  architecture varchar(30) [not null]
+  minimum_supported_version varchar(50)
+  policy_type update_policy_type [not null, default: 'optional']
+  enabled boolean [not null, default: true]
+  updated_by uuid
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  indexes {
+    (product_id, channel, platform, architecture) [unique]
+  }
 }
 
 Table artifacts {
   id uuid [pk]
-  version_id uuid [not null, ref: > versions.id]
+  update_release_id uuid [not null, note: 'Opaque reference owned by Update Center']
   kind varchar(30) [not null]
   platform varchar(50) [not null]
   architecture varchar(30) [not null]
@@ -124,24 +197,29 @@ Table artifacts {
   scan_status varchar(30) [not null]
   status varchar(30) [not null]
   created_at timestamptz [not null]
-  indexes { (version_id, platform, architecture) sha256 }
+  indexes {
+    (update_release_id, platform, architecture)
+    sha256
+  }
 }
 
-Table release_notes {
+Table update_release_notes {
   id uuid [pk]
-  version_id uuid [not null, ref: > versions.id]
+  update_release_id uuid [not null, ref: > update_releases.id]
   locale varchar(35) [not null]
   title varchar(250) [not null]
   summary text
   markdown text [not null]
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
-  indexes { (version_id, locale) [unique] }
+  indexes {
+    (update_release_id, locale) [unique]
+  }
 }
 
-Table compatibility_rules {
+Table update_compatibility_rules {
   id uuid [pk]
-  version_id uuid [not null, ref: > versions.id]
+  update_release_id uuid [not null, ref: > update_releases.id]
   platform varchar(50) [not null]
   architecture varchar(30) [not null]
   os_version_min varchar(50)
@@ -149,20 +227,26 @@ Table compatibility_rules {
   api_version varchar(50)
   database_version varchar(50)
   created_at timestamptz [not null]
-  indexes { (version_id, platform, architecture) }
+  indexes {
+    (update_release_id, platform, architecture)
+  }
 }
 
 Table downloads {
   id uuid [pk]
-  version_id uuid [not null, ref: > versions.id]
+  update_release_id uuid [not null, note: 'Opaque reference owned by Update Center']
   artifact_id uuid [not null, ref: > artifacts.id]
-  user_id uuid [ref: > users.id]
-  device_id uuid [ref: > devices.id]
+  user_id uuid [note: 'Opaque reference owned by Identity']
+  device_id uuid [note: 'Opaque reference owned by Identity']
   platform varchar(50)
   architecture varchar(30)
   result varchar(30) [not null]
   occurred_at timestamptz [not null]
-  indexes { (version_id, occurred_at) (artifact_id, occurred_at) occurred_at }
+  indexes {
+    (update_release_id, occurred_at)
+    (artifact_id, occurred_at)
+    occurred_at
+  }
 }
 
 Table partners {
@@ -187,7 +271,7 @@ Table campaigns {
 
 Table contents {
   id uuid [pk]
-  partner_id uuid [ref: > partners.id]
+  partner_id uuid [note: 'Opaque reference owned by Partners']
   content_type varchar(50) [not null]
   locale varchar(35) [not null]
   status varchar(30) [not null]
@@ -200,19 +284,21 @@ Table contents {
 
 Table recommendations {
   id uuid [pk]
-  user_id uuid [ref: > users.id]
-  product_id uuid [ref: > products.id]
-  content_id uuid [ref: > contents.id]
-  campaign_id uuid [ref: > campaigns.id]
+  user_id uuid [note: 'Opaque reference owned by Identity']
+  product_id uuid [note: 'Opaque reference owned by Product Catalog']
+  content_id uuid [note: 'Opaque reference owned by Content']
+  campaign_id uuid [note: 'Opaque reference owned by Partners']
   reason_code varchar(80) [not null]
   algorithm_version varchar(80) [not null]
   served_at timestamptz [not null]
-  indexes { (user_id, served_at) }
+  indexes {
+    (user_id, served_at)
+  }
 }
 
 Table notifications {
   id uuid [pk]
-  user_id uuid [not null, ref: > users.id]
+  user_id uuid [not null, note: 'Opaque reference owned by Identity']
   channel varchar(30) [not null]
   template_key varchar(100) [not null]
   status varchar(30) [not null]
@@ -224,16 +310,18 @@ Table notifications {
 
 Table feedbacks {
   id uuid [pk]
-  user_id uuid [ref: > users.id]
-  product_id uuid [not null, ref: > products.id]
-  version_id uuid [ref: > versions.id]
+  user_id uuid [note: 'Opaque reference owned by Identity']
+  product_id uuid [not null, note: 'Opaque reference owned by Product Catalog']
+  update_release_id uuid [note: 'Opaque reference owned by Update Center']
   category varchar(30) [not null]
   priority varchar(20)
   status varchar(30) [not null]
   message text [not null]
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
-  indexes { (product_id, status, created_at) }
+  indexes {
+    (product_id, status, created_at)
+  }
 }
 
 Table audit_logs {
@@ -249,18 +337,24 @@ Table audit_logs {
   after_state jsonb
   source_ip_hash text
   occurred_at timestamptz [not null]
-  indexes { occurred_at (actor_id, occurred_at) (resource_type, resource_id, occurred_at) }
+  indexes {
+    occurred_at
+    (actor_id, occurred_at)
+    (resource_type, resource_id, occurred_at)
+  }
 }
 
 Table statistics {
   id uuid [pk]
   metric_key varchar(120) [not null]
-  product_id uuid [ref: > products.id]
+  product_id uuid [note: 'Opaque reference owned by Product Catalog']
   period_start timestamptz [not null]
   period_end timestamptz [not null]
   dimensions jsonb [not null, default: '{}']
   value decimal [not null]
-  indexes { (metric_key, period_start, period_end) }
+  indexes {
+    (metric_key, period_start, period_end)
+  }
 }
 
 Table configurations {
@@ -273,7 +367,9 @@ Table configurations {
   version int [not null, default: 1]
   updated_by uuid
   updated_at timestamptz [not null]
-  indexes { (scope, scope_id, key) [unique] }
+  indexes {
+    (scope, scope_id, key) [unique]
+  }
 }
 
 Table future_modules {
@@ -298,7 +394,9 @@ Table monitoring_targets {
   enabled boolean [not null, default: true]
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
-  indexes { (service_key, environment) [unique] }
+  indexes {
+    (service_key, environment) [unique]
+  }
 }
 
 Table alert_rules {
@@ -325,5 +423,8 @@ Table alert_events {
   acknowledged_by uuid
   acknowledged_at timestamptz
   context jsonb [not null, default: '{}']
-  indexes { (status, starts_at) (alert_rule_id, starts_at) }
+  indexes {
+    (status, starts_at)
+    (alert_rule_id, starts_at)
+  }
 }

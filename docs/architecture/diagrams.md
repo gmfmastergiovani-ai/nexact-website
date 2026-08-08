@@ -49,16 +49,16 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant O as Operador
+    participant UC as Update Center
     participant DC as Distribution
     participant FS as File Service
-    participant UC as Update Center
     participant A as Audit
-    O->>DC: cria release em rascunho
-    DC->>FS: valida artefato, hash e assinatura
+    O->>UC: cria release em rascunho
+    UC->>DC: solicita vínculo de artefato
+    DC->>FS: valida arquivo, hash e assinatura
     FS-->>DC: artefato pronto
-    O->>DC: publica no canal
-    DC-->>UC: release.published.v1
-    UC->>UC: gera manifesto e regras de elegibilidade
-    DC-->>A: evento auditável
+    DC-->>UC: distribution.artifact.ready.v1
+    O->>UC: publica release e rollout
+    UC-->>DC: update.release.published.v1
+    UC-->>A: ação e estado auditáveis
 ```
-

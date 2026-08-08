@@ -1,0 +1,11 @@
+apis:
+  nexact@v1:
+    root: ./specs/openapi.yaml
+
+extends:
+  - recommended
+
+rules:
+  no-unused-components: error
+  security-defined: error
+  operation-4xx-response: error

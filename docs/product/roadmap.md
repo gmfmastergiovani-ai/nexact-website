@@ -1,6 +1,6 @@
 # Roadmap Executivo — Plataforma NEXACT
 
-Atualizado em 2026-07-31. Os IDs e estados abaixo são a chave de sincronismo com o Backlog Oficial do PMC.
+Atualizado em 2026-08-08. Os IDs e estados abaixo são a chave de sincronismo com o Backlog Oficial do PMC.
 
 | ID | Entrega | Estado | Gate de saída |
 |---|---|---|---|
@@ -10,11 +10,12 @@ Atualizado em 2026-07-31. Os IDs e estados abaixo são a chave de sincronismo co
 | NEX-PLAT-04 | NEXACT Admin | Planejado | painel real, RBAC backend, auditoria e QA responsivo |
 | NEX-PLAT-05 | Distribution Center | Preparado | contratos concluídos; execução aguarda Cloud, ID e Admin |
 | NEX-PLAT-06 | Observabilidade e Operação | Preparado | convenções/configuração concluídas; execução aguarda workloads implantados |
-| NEX-PLAT-07 | Update Center | Planejado | update incremental/completo, integridade e rollback |
+| NEX-PLAT-07 | Update Center | Preparado | decisão, políticas, rollout, contratos e integração consolidados; execução aguarda 02–06 |
+| NEX-PLAT-H01 | Consolidação / Hardening | Concluído | contratos 01–07 auditados, divergências internas corrigidas e dependências externas registradas |
 
 ## Horizonte posterior
 
-NEXACT Partners/Marketplace, AI Platform, monetização/billing, APIs públicas e expansão regional entram por discovery e ADRs, após dados reais de uso e requisitos regulatórios. A extração de microsserviços não é um marco de marketing: depende dos sinais descritos em `architecture/overview.md`.
+NEX-PLAT-01 a 07 encerram o escopo funcional arquitetural desta etapa. NEXACT Partners/Marketplace, AI Platform, monetização/billing, APIs públicas e expansão regional só entram após análise do hardening e novo planejamento. A extração de microsserviços depende dos sinais descritos em `architecture/overview.md`.
 
 ## Dependências
 
@@ -30,4 +31,5 @@ flowchart LR
     P05 --> P06
     P05 --> P07["07 Update"]
     P06 --> P07
+    P07 --> H01["H01 Hardening"]
 ```

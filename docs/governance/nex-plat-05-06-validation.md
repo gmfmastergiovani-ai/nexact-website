@@ -19,9 +19,9 @@ Este plano distingue validação de contrato, disponível agora, de validação 
 2. Upload direto à quarentena; rejeitar extensão/MIME/tamanho/scan incompatíveis.
 3. Conferir SHA-256 calculado contra bytes armazenados e detectar corrupção.
 4. Assinar em KMS/HSM e verificar com trust root do cliente; rejeitar key/signature inválida.
-5. Resolver SO, arquitetura, locale, canal, entitlement, compatibilidade e rollout determinístico.
+5. Receber `update_release_id` elegível e resolver o artefato por SO, arquitetura e locale.
 6. Expirar link, aplicar rate limit e impedir origem direta fora da CDN.
-7. Sanitizar Markdown, registrar publicação/retirada/rollback e preservar auditoria.
+7. Bloquear grants após pausa/retirada do Update Center e preservar auditoria.
 8. Validar 1366×768 a 2560×1440, DPI 100–200%, teclado e scroll no Admin.
 
 ## Gate funcional da Observabilidade
@@ -42,4 +42,3 @@ pwsh -NoProfile -File scripts/validate-architecture.ps1
 ```
 
 Testes funcionais não devem ser marcados como aprovados antes de existirem serviço, banco, storage, KMS/CDN, backends de telemetria e Admin integrados.
-

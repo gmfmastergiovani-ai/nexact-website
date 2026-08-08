@@ -1,6 +1,6 @@
 # Backlog Oficial do PMC — Plataforma NEXACT
 
-Atualizado em 2026-07-31. Estados dos épicos devem corresponder ao Roadmap Executivo.
+Atualizado em 2026-08-08. Estados dos épicos devem corresponder ao Roadmap Executivo.
 
 ## NEX-PLAT-01 — Concluído
 
@@ -38,15 +38,15 @@ Atualizado em 2026-07-31. Estados dos épicos devem corresponder ao Roadmap Exec
 - papéis como bundles de permissões granulares;
 - dashboard agregado com frescura de dados;
 - usuários, produtos, licenças, dispositivos, sessões e feedbacks;
-- versões/downloads e integração futura com Distribution;
+- update releases/downloads e integração com Update/Distribution;
 - ações críticas, justificativa e auditoria append-only;
 - ScrollableContainer, acessibilidade e matriz de DPI/resolução.
 
 ## NEX-PLAT-05 — Preparado
 
-- especificado: fronteiras, workflow, canais e política de publicação imutável;
-- especificado: modelo de releases, artefatos, notas, compatibilidade e downloads;
-- especificado: contratos REST e JSON Schema do manifesto;
+- especificado: fronteiras, workflow de artefato e publicação física imutável;
+- especificado: modelo de artefatos, manifesto físico e downloads;
+- especificado: contratos REST de upload/download e JSON Schema do manifesto;
 - especificado: controles de SHA-256, assinatura KMS, links temporários e CDN;
 - pendente de 02–04: serviço, banco/migrações, storage/scan, assinatura real e Admin;
 - pendente de 02–04: testes funcionais, segurança, responsividade e deploy.
@@ -60,10 +60,20 @@ Atualizado em 2026-07-31. Estados dos épicos devem corresponder ao Roadmap Exec
 - pendente de 02–05: backends, instrumentação, dashboards e notification/on-call;
 - pendente de 02–05: testes de falha, tracing ponta a ponta, responsividade e deploy.
 
-## NEX-PLAT-07 — Planejado
+## NEX-PLAT-07 — Preparado
 
-- manifesto de elegibilidade;
-- updates completos e incrementais;
-- verificação antes/depois da instalação;
-- rollout gradual, kill switch e rollback;
-- compatibilidade e versões mínimas.
+- especificado: domínio, SemVer, canais e estados de release;
+- especificado: `checkForUpdate`, políticas optional/recommended/required e versão mínima;
+- especificado: rollout determinístico, pausa, retirada e proteção contra downgrade;
+- especificado: integração sem duplicação com Distribution, ID, Admin, Audit e Observabilidade;
+- preparado: OpenAPI, DBML e JSON Schema da resposta de update;
+- pendente de 02–06: serviço, migrações, clientes, integrações, testes funcionais e deploy.
+
+## NEX-PLAT-H01 — Concluído
+
+- auditadas fronteiras, OpenAPI, DBML, schemas, segurança, RBAC, auditoria e observabilidade;
+- consolidado ownership Distribution × Update pela ADR-007;
+- sincronizados roadmap, PMC, rastreabilidade, manifestos e documentação;
+- fortalecidos validadores arquitetural e de segurança;
+- registradas dependências externas e estados arquitetural/operacional;
+- vedada expansão automática para NEX-PLAT-08.

@@ -19,14 +19,17 @@ O modelo lógico oficial está em [`specs/platform.dbml`](../../specs/platform.d
 |---|---|---|
 | Identity | users, profiles, sessions, devices | NEXACT ID |
 | Catalog/Entitlement | products, licenses | License/Product |
-| Distribution | versions, downloads | Distribution Center |
+| Update | update_releases, update_policies, update_release_notes, update_compatibility_rules | Update Center |
+| Distribution | artifacts, downloads | Distribution Center |
 | Partners | partners, campaigns | NEXACT Partners |
 | Content | contents, recommendations | Content/Recommendation |
 | Engagement | notifications, feedbacks | Notification/Feedback |
 | Operations | audit_logs, statistics, configurations | Audit/Analytics/Admin |
 | Extensibility | future_modules | Platform Governance |
 
-NEX-PLAT-05 acrescenta `artifacts`, `release_notes` e `compatibility_rules` ao agregado Distribution. NEX-PLAT-06 acrescenta `monitoring_targets`, `alert_rules` e `alert_events` ao plano de controle operacional. Telemetria de alto volume (logs, métricas e spans) não reside no PostgreSQL transacional; usa backends especializados com retenção própria.
+NEX-PLAT-05 acrescenta `artifacts` e `downloads` ao agregado Distribution. NEX-PLAT-06 acrescenta `monitoring_targets`, `alert_rules` e `alert_events` ao plano de controle operacional. NEX-PLAT-07 acrescenta `update_releases`, `update_policies`, `update_release_notes` e `update_compatibility_rules`. Telemetria de alto volume (logs, métricas e spans) não reside no PostgreSQL transacional; usa backends especializados com retenção própria.
+
+Referências entre Update e Distribution (`update_release_id`) são IDs opacos sem foreign key, preservando ownership modular. Integridade entre módulos é reconciliada por API/evento; FKs permanecem apenas dentro do módulo proprietário.
 
 ## Migrações
 

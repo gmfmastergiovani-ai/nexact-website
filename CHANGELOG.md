@@ -6,7 +6,10 @@ Todas as alterações relevantes da Plataforma NEXACT serão registradas aqui.
 
 ### Added
 
-- Contrato arquitetural NEX-PLAT-05 para Distribution Center, incluindo workflow, canais, segurança e resolução inteligente.
+- NEX-PLAT-07 — arquitetura, OpenAPI, DBML e schema do NEXACT Update Center.
+- ADR-007 consolidando ownership entre Update Center e Distribution Center.
+- NEX-PLAT-H01 — relatório e validações de consolidação/hardening da plataforma 01–07.
+- Contrato arquitetural NEX-PLAT-05 para Distribution Center, incluindo artefatos, manifesto físico, segurança e distribuição.
 - JSON Schema do manifesto de distribuição e extensões OpenAPI/DBML para releases e artefatos.
 - Contrato arquitetural NEX-PLAT-06 para observabilidade com OpenTelemetry, health, SLOs, alertas e diagnóstico.
 - Collector OTLP e regras de alerta de referência.
@@ -14,6 +17,8 @@ Todas as alterações relevantes da Plataforma NEXACT serão registradas aqui.
 
 ### Changed
 
+- Releases, canais, políticas, notas e compatibilidade foram realocados do Distribution Center para o Update Center antes de qualquer runtime público.
+- Manifesto de distribuição passou a usar `update_release_id` opaco e deixou de carregar decisão de rollout/política.
 - Roadmap Executivo, Backlog PMC, modelo de dados e rastreabilidade sincronizados com a revisão de numeração.
 
 ## [0.1.0] — 2026-07-31
