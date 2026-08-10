@@ -13,6 +13,7 @@ function config(): RuntimeConfig {
     DATABASE_URL: 'postgresql://user:password@localhost:5432/test',
     JWT_ISSUER: 'https://id.test.nexact.example',
     JWT_AUDIENCE: 'nexact-api',
+    JWT_KEY_ID: 'test-ed25519-1',
     JWT_PRIVATE_KEY_BASE64: privateKey
       .export({ format: 'der', type: 'pkcs8' })
       .toString('base64'),
@@ -22,6 +23,10 @@ function config(): RuntimeConfig {
     PASSWORD_PEPPER: 'p'.repeat(32),
     ACCESS_TOKEN_TTL_SECONDS: 900,
     REFRESH_TOKEN_TTL_SECONDS: 2_592_000,
+    LOGIN_MAX_ATTEMPTS: 5,
+    LOGIN_WINDOW_SECONDS: 900,
+    LOGIN_BLOCK_SECONDS: 900,
+    IDEMPOTENCY_TTL_SECONDS: 86_400,
   };
 }
 

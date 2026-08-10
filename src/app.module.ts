@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from './auth/auth.module';
+import { AuditModule } from './audit/audit.module';
 import { RuntimeConfigModule } from './config/runtime-config.module';
 import { DatabaseModule } from './database/database.module';
 import { FeedbackModule } from './feedback/feedback.module';
@@ -11,6 +12,7 @@ import { UsersModule } from './users/users.module';
   imports: [
     RuntimeConfigModule,
     DatabaseModule,
+    AuditModule,
     AuthModule,
     UsersModule,
     ProductsModule,

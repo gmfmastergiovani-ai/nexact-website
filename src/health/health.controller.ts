@@ -18,10 +18,15 @@ export class HealthController {
   @Get('ready')
   async ready(): Promise<{ status: 'ok'; timestamp: string }> {
     try {
-      await this.database.ping();
+      await this.database.assertReady();
       return this.health();
     } catch {
       throw new ServiceUnavailableException('Database is unavailable');
     }
+  }
+
+  @Get('startup')
+  startup(): Promise<{ status: 'ok'; timestamp: string }> {
+    return this.ready();
   }
 }

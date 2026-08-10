@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-08-10 — Correções NEX-PLAT-02
+
+- Smoke local passou a aguardar startup por deadline e relatar saída prematura do processo.
+- Smoke PostgreSQL completo adicionado ao CI para jornadas REST e autenticação.
+- Auditoria persistente adicionada a cadastro, login, refresh e logout.
+- JWT passou a exigir `kid` esperado e Base64URL canônico em header, payload e assinatura.
+- Login recebeu verificação Argon2 de custo equivalente para contas inexistentes e bloqueio distribuído por HMAC do identificador.
+- Feedback passou a aplicar idempotência atômica, detectar conflito de payload e persistir a versão do cliente.
+- Readiness/startup agora exigem a última migração conhecida, não apenas uma conexão aberta.
+- OpenAPI, DBML, validadores e documentação foram sincronizados com as correções.
+
 ## 2026-08-08 — NEX-PLAT-02 (fundação executável)
 
 - Stack Node.js/TypeScript/NestJS/Fastify/PostgreSQL registrada nas ADR-008 e ADR-009.

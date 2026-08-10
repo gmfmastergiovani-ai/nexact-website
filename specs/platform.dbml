@@ -111,6 +111,31 @@ Table sessions {
   }
 }
 
+Table auth_login_attempts {
+  subject_hash char(64) [pk, note: 'HMAC of normalized login identifier; raw email is never stored']
+  attempts int [not null]
+  window_started_at timestamptz [not null]
+  blocked_until timestamptz
+  updated_at timestamptz [not null]
+  indexes {
+    blocked_until
+  }
+}
+
+Table idempotency_records {
+  scope varchar(120) [not null]
+  key varchar(150) [not null]
+  request_hash char(64) [not null]
+  response_status int [not null]
+  response_body jsonb [not null]
+  created_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  indexes {
+    (scope, key) [pk]
+    expires_at
+  }
+}
+
 Table products {
   id uuid [pk]
   key varchar(80) [not null, unique]
@@ -317,6 +342,7 @@ Table feedbacks {
   priority varchar(20)
   status varchar(30) [not null]
   message text [not null]
+  client_version varchar(50)
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
   indexes {

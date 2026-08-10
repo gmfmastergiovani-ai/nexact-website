@@ -14,4 +14,11 @@ describe('PasswordService', () => {
     await expect(service.verify(digest, 'a strong passphrase')).resolves.toBe(true);
     await expect(service.verify(digest, 'wrong passphrase')).resolves.toBe(false);
   });
+
+  it('performs a dummy verification for an unknown account', async () => {
+    const service = new PasswordService(config);
+    await expect(
+      service.verifyForLogin(undefined, 'unknown account password'),
+    ).resolves.toBe(false);
+  });
 });

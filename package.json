@@ -47,6 +47,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "smoke": "node scripts/smoke-local.mjs",
+    "smoke:database": "node scripts/smoke-database.mjs",
     "env:init": "node scripts/generate-dev-env.mjs",
     "db:migrate": "tsx src/database/migrate.ts",
     "validate:architecture": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate-architecture.ps1",

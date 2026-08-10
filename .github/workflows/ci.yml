@@ -44,6 +44,7 @@ jobs:
       - run: pnpm build
       - run: pnpm smoke
       - run: pnpm db:migrate
+      - run: pnpm smoke:database
       - run: pnpm --package=@redocly/cli@2.46.0 dlx redocly lint specs/openapi.yaml
       - run: pnpm --package=@dbml/cli@9.1.1 dlx dbml2sql specs/platform.dbml --postgres -o compiled-schema.sql
       - shell: pwsh

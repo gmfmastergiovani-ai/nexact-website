@@ -14,6 +14,7 @@ const child = spawn(process.execPath, ['dist/main.js'], {
     DATABASE_URL: 'postgresql://nexact:unavailable@127.0.0.1:1/nexact_test',
     JWT_ISSUER: 'https://id.test.nexact.example',
     JWT_AUDIENCE: 'nexact-api',
+    JWT_KEY_ID: 'smoke-ed25519-1',
     JWT_PRIVATE_KEY_BASE64: privateKey
       .export({ format: 'der', type: 'pkcs8' })
       .toString('base64'),
@@ -27,16 +28,25 @@ const child = spawn(process.execPath, ['dist/main.js'], {
 
 child.stdout.on('data', (chunk) => (output += chunk.toString()));
 child.stderr.on('data', (chunk) => (output += chunk.toString()));
+let childExit;
+child.once('exit', (code, signal) => {
+  childExit = { code, signal };
+});
 
 try {
   let response;
-  for (let attempt = 0; attempt < 30; attempt += 1) {
+  const deadline = Date.now() + 20_000;
+  while (Date.now() < deadline) {
+    if (childExit) {
+      throw new Error(
+        `API exited before becoming healthy (${JSON.stringify(childExit)}).\n${output}`,
+      );
+    }
     try {
       response = await fetch(`http://127.0.0.1:${port}/v1/health`);
       if (response.ok) break;
-    } catch {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-    }
+    } catch {}
+    await new Promise((resolve) => setTimeout(resolve, 250));
   }
   if (!response?.ok) throw new Error(`API did not become healthy.\n${output}`);
   const body = await response.json();

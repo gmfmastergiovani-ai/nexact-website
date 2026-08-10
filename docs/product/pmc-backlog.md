@@ -1,6 +1,6 @@
 # Backlog Oficial do PMC — Plataforma NEXACT
 
-Atualizado em 2026-08-08. Estados dos épicos devem corresponder ao Roadmap Executivo.
+Atualizado em 2026-08-10. Estados dos épicos devem corresponder ao Roadmap Executivo.
 
 ## NEX-PLAT-01 — Concluído
 
@@ -19,9 +19,12 @@ Atualizado em 2026-08-08. Estados dos épicos devem corresponder ao Roadmap Exec
 - gerar migração PostgreSQL inicial com checksum e lock — Concluído;
 - implementar health/readiness e APIs mínimas de auth, usuário, catálogo e feedback — Concluído;
 - preparar container não-root, Compose local e CI — Concluído;
+- implementar auditoria de autenticação, bloqueio distribuído e mitigação de timing — Concluído;
+- implementar idempotência transacional de feedback e readiness por versão do schema — Concluído;
+- versionar smoke PostgreSQL de cadastro, login, refresh, logout e APIs REST — Concluído; execução local aguarda PostgreSQL/Docker;
 - provisionar Development, Testing, Staging e Production por IaC — Pendente;
 - implementar outbox, cache, fila e object storage — Pendente;
-- concluir APIs fundamentais e testes integrados/contratuais — Pendente;
+- concluir serviços compartilhados restantes e executar testes integrados/contratuais em ambiente provisionado — Pendente;
 - configurar secrets manager, backup/restore, assinatura, publicação e smoke remoto — Pendente;
 - medir baseline de desempenho e segurança.
 

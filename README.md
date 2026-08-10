@@ -22,7 +22,7 @@ O backend atual entrega a infraestrutura comum e o recorte mínimo de cadastro, 
 ## Artefatos executáveis
 
 - `src/`: API modular NestJS/Fastify em TypeScript.
-- `db/migrations/0001_initial.sql`: migração PostgreSQL reproduzível a partir do DBML.
+- `db/migrations/`: migrações PostgreSQL imutáveis, checksumadas e aplicadas em ordem.
 - `compose.yaml` e `Dockerfile`: ambiente local e imagem provider-neutral.
 - `specs/openapi.yaml`: contrato REST mínimo e convenções reutilizáveis.
 - `specs/platform.dbml`: modelo lógico inicial do banco.
@@ -41,6 +41,8 @@ docker compose up -d postgres
 pnpm db:migrate
 pnpm validate
 ```
+
+O CI também executa `pnpm smoke:database` contra PostgreSQL real, cobrindo readiness, cadastro, conflito de cadastro, login, refresh/replay, usuário atual, produtos, feedback idempotente, bloqueio de força bruta e logout.
 
 ## Estado
 

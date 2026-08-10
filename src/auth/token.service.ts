@@ -41,7 +41,11 @@ export class TokenService {
 
   issueAccessToken(userId: string, sessionId: string): string {
     const now = Math.floor(Date.now() / 1_000);
-    const header = this.encode({ alg: 'EdDSA', typ: 'JWT' });
+    const header = this.encode({
+      alg: 'EdDSA',
+      kid: this.config.JWT_KEY_ID,
+      typ: 'JWT',
+    });
     const payload = this.encode({
       aud: this.config.JWT_AUDIENCE,
       exp: now + this.config.ACCESS_TOKEN_TTL_SECONDS,
@@ -63,19 +67,22 @@ export class TokenService {
     }
 
     try {
-      const header = JSON.parse(Buffer.from(parts[0], 'base64url').toString()) as {
+      const header = JSON.parse(this.decode(parts[0]).toString()) as {
         alg?: string;
+        kid?: string;
         typ?: string;
       };
-      const claims = JSON.parse(Buffer.from(parts[1], 'base64url').toString()) as AccessClaims;
+      const claims = JSON.parse(this.decode(parts[1]).toString()) as AccessClaims;
+      const signature = this.decode(parts[2]);
       const valid =
         header.alg === 'EdDSA' &&
+        header.kid === this.config.JWT_KEY_ID &&
         header.typ === 'JWT' &&
         verify(
           null,
           Buffer.from(`${parts[0]}.${parts[1]}`),
           this.publicKey,
-          Buffer.from(parts[2], 'base64url'),
+          signature,
         );
       const now = Math.floor(Date.now() / 1_000);
       if (
@@ -106,5 +113,13 @@ export class TokenService {
 
   private encode(value: object): string {
     return Buffer.from(JSON.stringify(value)).toString('base64url');
+  }
+
+  private decode(value: string): Buffer {
+    const decoded = Buffer.from(value, 'base64url');
+    if (decoded.toString('base64url') !== value) {
+      throw new Error('Non-canonical base64url');
+    }
+    return decoded;
   }
 }

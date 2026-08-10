@@ -50,6 +50,53 @@ export class AuthRepository {
       .then((result) => result.rows[0]);
   }
 
+  async isLoginBlocked(subjectHash: string): Promise<boolean> {
+    const result = await this.database.query(
+      `SELECT 1 FROM auth_login_attempts
+        WHERE subject_hash = $1 AND blocked_until > NOW()`,
+      [subjectHash],
+    );
+    return result.rowCount === 1;
+  }
+
+  async recordLoginFailure(
+    subjectHash: string,
+    windowSeconds: number,
+    maxAttempts: number,
+    blockSeconds: number,
+  ): Promise<void> {
+    await this.database.query(
+      `INSERT INTO auth_login_attempts
+        (subject_hash, attempts, window_started_at, blocked_until, updated_at)
+       VALUES ($1, 1, NOW(), NULL, NOW())
+       ON CONFLICT (subject_hash) DO UPDATE SET
+         attempts = CASE
+           WHEN auth_login_attempts.window_started_at <= NOW() - ($2 * INTERVAL '1 second') THEN 1
+           ELSE auth_login_attempts.attempts + 1
+         END,
+         window_started_at = CASE
+           WHEN auth_login_attempts.window_started_at <= NOW() - ($2 * INTERVAL '1 second') THEN NOW()
+           ELSE auth_login_attempts.window_started_at
+         END,
+         blocked_until = CASE
+           WHEN (CASE
+             WHEN auth_login_attempts.window_started_at <= NOW() - ($2 * INTERVAL '1 second') THEN 1
+             ELSE auth_login_attempts.attempts + 1
+           END) >= $3 THEN NOW() + ($4 * INTERVAL '1 second')
+           ELSE auth_login_attempts.blocked_until
+         END,
+         updated_at = NOW()`,
+      [subjectHash, windowSeconds, maxAttempts, blockSeconds],
+    );
+  }
+
+  async clearLoginFailures(subjectHash: string): Promise<void> {
+    await this.database.query(
+      'DELETE FROM auth_login_attempts WHERE subject_hash = $1',
+      [subjectHash],
+    );
+  }
+
   async createUser(
     id: string,
     input: RegisterInput,

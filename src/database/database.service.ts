@@ -1,6 +1,7 @@
 import { Inject, Injectable, OnApplicationShutdown } from '@nestjs/common';
 import { Pool, type PoolClient, type QueryResult, type QueryResultRow } from 'pg';
 import { RUNTIME_CONFIG, type RuntimeConfig } from '../config/runtime-config';
+import { DATABASE_SCHEMA_VERSION } from './schema-version';
 
 @Injectable()
 export class DatabaseService implements OnApplicationShutdown {
@@ -40,6 +41,15 @@ export class DatabaseService implements OnApplicationShutdown {
 
   async ping(): Promise<void> {
     await this.pool.query('SELECT 1');
+  }
+
+  async assertReady(): Promise<void> {
+    const result = await this.pool.query<{ version: string }>(
+      'SELECT version FROM schema_migrations ORDER BY version DESC LIMIT 1',
+    );
+    if (result.rows[0]?.version !== DATABASE_SCHEMA_VERSION) {
+      throw new Error('Database schema is not at the required version');
+    }
   }
 
   async onApplicationShutdown(): Promise<void> {

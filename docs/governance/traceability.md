@@ -27,10 +27,10 @@
 | Stack/runtime | ADR-008, `package.json` | Implementado localmente |
 | Tenancy inicial | ADR-009 | Decidido para contas individuais |
 | API modular | `src/`, `specs/openapi.yaml` | Recorte fundamental implementado |
-| PostgreSQL/migrações | `db/migrations`, runner com checksum/lock | Implementado; integração aguarda runtime PostgreSQL local/cloud |
-| Segurança de identidade | Argon2id, JWT EdDSA, refresh hash/rotation | Baseline implementada; evolução em 03 |
+| PostgreSQL/migrações | `db/migrations`, runner com checksum/lock | Implementado; smoke real versionado, execução local aguarda PostgreSQL/Docker |
+| Segurança de identidade | Argon2id, mitigação temporal, bloqueio HMAC, JWT EdDSA, refresh hash/rotation, auditoria | Baseline implementada; evolução em 03 |
 | Container e CI | `Dockerfile`, `compose.yaml`, workflow CI | Configurados; execução Docker/cloud pendente |
-| Qualidade | lint, typecheck, testes, build e validadores | Aprovado localmente |
+| Qualidade | lint, typecheck, testes, build, smoke local e smoke PostgreSQL no CI | Gates locais aprovados; gate PostgreSQL aguarda executor compatível |
 
 ## NEX-PLAT-05 — Distribution Center
 

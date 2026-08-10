@@ -11,7 +11,14 @@ const options: HashOptions = {
 
 @Injectable()
 export class PasswordService {
-  constructor(@Inject(RUNTIME_CONFIG) private readonly config: RuntimeConfig) {}
+  private readonly dummyHash: Promise<string>;
+
+  constructor(@Inject(RUNTIME_CONFIG) private readonly config: RuntimeConfig) {
+    this.dummyHash = hash(
+      `nexact-dummy-password-${config.PASSWORD_PEPPER}`,
+      options,
+    );
+  }
 
   hash(password: string): Promise<string> {
     return hash(password + this.config.PASSWORD_PEPPER, options);
@@ -19,5 +26,14 @@ export class PasswordService {
 
   verify(hashValue: string, password: string): Promise<boolean> {
     return verify(hashValue, password + this.config.PASSWORD_PEPPER, options);
+  }
+
+  async verifyForLogin(
+    hashValue: string | undefined,
+    password: string,
+  ): Promise<boolean> {
+    const digest = hashValue ?? (await this.dummyHash);
+    const valid = await this.verify(digest, password);
+    return hashValue !== undefined && valid;
   }
 }

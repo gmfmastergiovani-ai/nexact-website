@@ -22,6 +22,8 @@ Exemplos: `users.read`, `users.suspend`, `licenses.revoke`, `updates.release.pub
 
 ## Proteções
 
+Na baseline executável, login usa rate limit global no gateway e bloqueio distribuído por HMAC do identificador normalizado. Contas inexistentes percorrem Argon2id equivalente para reduzir enumeração temporal. Os parâmetros são configuráveis por ambiente; calibragem e controles multidimensionais por IP/dispositivo continuam gate de go-live.
+
 - TLS moderno em trânsito e criptografia gerenciada em repouso.
 - WAF, quotas, rate limiting e detecção de credential stuffing; CAPTCHA só como controle adaptativo.
 - Validação allowlist, queries parametrizadas, encoding de saída, CSP e CSRF em autenticação baseada em cookie.

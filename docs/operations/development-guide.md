@@ -23,9 +23,12 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
+pnpm smoke
 & .\scripts\validate-security.ps1
 & .\scripts\validate-architecture.ps1
 ```
+
+Com PostgreSQL migrado e `DATABASE_URL` definido, `pnpm smoke:database` valida a jornada integrada. O CI executa esse gate usando um banco efêmero real.
 
 ## Fluxo
 

@@ -17,7 +17,7 @@ Este é o contrato de implantação da NEX-PLAT-02. Existe uma imagem provider-n
 
 1. Gerar infraestrutura por código e revisar plano.
 2. Criar segredos por canal seguro e registrar rotação, nunca valor.
-3. Aplicar migrações compatíveis e verificar checksum.
+3. Aplicar migrações compatíveis, verificar checksum e confirmar `/v1/health/startup`; readiness rejeita schema atrasado.
 4. Promover imagem assinada já testada em Staging.
 5. Executar readiness, smoke de health/auth e consultas essenciais.
 6. Observar SLO/error budget no período de estabilização.

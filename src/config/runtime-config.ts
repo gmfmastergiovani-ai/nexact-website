@@ -11,6 +11,7 @@ const schema = z
     DATABASE_URL: z.string().url().startsWith('postgresql://'),
     JWT_ISSUER: z.string().url(),
     JWT_AUDIENCE: z.string().min(1),
+    JWT_KEY_ID: z.string().min(1).max(128),
     JWT_PRIVATE_KEY_BASE64: z.string().min(1),
     JWT_PUBLIC_KEY_BASE64: z.string().min(1),
     PASSWORD_PEPPER: z.string().min(32),
@@ -21,6 +22,15 @@ const schema = z
       .min(3_600)
       .max(31_536_000)
       .default(2_592_000),
+    LOGIN_MAX_ATTEMPTS: z.coerce.number().int().min(3).max(20).default(5),
+    LOGIN_WINDOW_SECONDS: z.coerce.number().int().min(60).max(86_400).default(900),
+    LOGIN_BLOCK_SECONDS: z.coerce.number().int().min(60).max(86_400).default(900),
+    IDEMPOTENCY_TTL_SECONDS: z.coerce
+      .number()
+      .int()
+      .min(3_600)
+      .max(604_800)
+      .default(86_400),
     PRODUCTION_CONFIRMATION: z.string().optional(),
   })
   .superRefine((value, context) => {

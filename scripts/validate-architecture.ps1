@@ -35,6 +35,7 @@ $requiredFiles = @(
     'docs/governance/nex-plat-05-06-validation.md',
     'docs/governance/external-dependencies.md',
     'docs/governance/hardening-report.md',
+    'docs/governance/nex-plat-02-corrections.md',
     'docs/product/roadmap.md',
     'docs/product/pmc-backlog.md',
     'specs/openapi.yaml',
@@ -46,6 +47,9 @@ $requiredFiles = @(
     'Dockerfile',
     'compose.yaml',
     'db/migrations/0001_initial.sql',
+    'db/migrations/0002_login_attempts.sql',
+    'db/migrations/0003_idempotency.sql',
+    'db/migrations/0004_feedback_client_version.sql',
     'ops/otel-collector.example.yaml',
     'ops/alerts/platform.rules.yaml'
 )
@@ -135,7 +139,7 @@ foreach ($block in $tableBlocks) {
 }
 
 $requiredTables = @(
-    'users', 'profiles', 'devices', 'sessions', 'licenses', 'products',
+    'users', 'profiles', 'devices', 'sessions', 'auth_login_attempts', 'idempotency_records', 'licenses', 'products',
     'downloads', 'partners', 'campaigns', 'contents', 'recommendations', 'notifications',
     'feedbacks', 'audit_logs', 'statistics', 'configurations', 'future_modules',
     'artifacts', 'update_releases', 'update_policies', 'update_release_notes',

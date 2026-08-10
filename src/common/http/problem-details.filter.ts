@@ -3,6 +3,7 @@ import {
   Catch,
   HttpException,
   HttpStatus,
+  Logger,
   type ExceptionFilter,
 } from '@nestjs/common';
 import type { FastifyReply, FastifyRequest } from 'fastify';
@@ -11,6 +12,8 @@ import { ZodError } from 'zod';
 
 @Catch()
 export class ProblemDetailsFilter implements ExceptionFilter {
+  private readonly logger = new Logger(ProblemDetailsFilter.name);
+
   catch(exception: unknown, host: ArgumentsHost): void {
     const context = host.switchToHttp();
     const request = context.getRequest<FastifyRequest>();
@@ -38,6 +41,17 @@ export class ProblemDetailsFilter implements ExceptionFilter {
       const body = exception.getResponse();
       detail = typeof body === 'string' ? body : exception.message;
       code = `http_${status}`;
+    }
+
+    if (Number(status) >= 500) {
+      this.logger.error({
+        code,
+        error:
+          exception instanceof Error ? exception.message : 'Unknown exception',
+        method: request.method,
+        requestId,
+        url: request.url,
+      });
     }
 
     void response.status(status).type('application/problem+json').send({

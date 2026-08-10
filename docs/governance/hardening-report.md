@@ -48,11 +48,11 @@ Todos os problemas internos listados na seção C foram corrigidos. Não foi enc
 - Aprovar por produto a tolerância offline de atualização obrigatória e a capacidade de rollback instalado.
 - Implementar e testar integralmente NEX-PLAT-02–07; documentação não equivale a runtime.
 - Calibrar SLOs, retenção, sampling, rate limits e parâmetros criptográficos com ambientes reais.
-- Definir o modelo de tenancy/organizações/workspaces antes das migrações; a arquitetura prevê contexto, mas não presume cardinalidade ou isolamento físico.
+- Definir organizações/workspaces antes de recursos compartilhados; a baseline individual atual está decidida na ADR-009.
 
 ## F. Dependências externas
 
-A matriz classificada está em [dependências externas](external-dependencies.md). Os bloqueios centrais são backend, PostgreSQL, ID/RBAC, Admin, object storage, KMS/HSM, CDN, backends OpenTelemetry, secrets manager, CI/CD, remote Git e hosting.
+A matriz classificada está em [dependências externas](external-dependencies.md). Os bloqueios centrais restantes são execução PostgreSQL/containers, ID/RBAC completo, Admin, object storage, KMS/HSM, CDN, backends OpenTelemetry, secrets manager, registry/promoção, remote Git e hosting.
 
 ## G. Validações
 
@@ -61,10 +61,10 @@ A matriz classificada está em [dependências externas](external-dependencies.md
 | Lint de código | APROVADO | ESLint com regras TypeScript type-aware |
 | Typecheck | APROVADO | TypeScript estrito, sem emissão |
 | Build | APROVADO | Build NestJS local |
-| Testes de runtime | PARCIAL | Testes unitários aprovados; integração PostgreSQL/containers depende de Docker disponível |
+| Testes de runtime | PARCIAL | 10 testes e smoke local aprovados; smoke PostgreSQL versionado depende de PostgreSQL/Docker disponível |
 | OpenAPI | APROVADO | Redocly recommended: 0 erros, 0 warnings |
 | JSON Schemas | APROVADO | JSON parse + AJV Draft 2020; formatos reconhecidos como annotations sem plugin |
-| DBML | APROVADO | `dbml2sql --postgres` gerou SQL válido (14.139 bytes) |
+| DBML | APROVADO | `dbml2sql --postgres` gera SQL válido |
 | Arquitetura | APROVADO | Validador verifica artefatos, links, estados, paths, refs, tabelas e ownership |
 | Segurança | APROVADO | Varredura de arquivos e padrões de segredo de alta confiança |
 | Documentação | APROVADO | Links e artefatos obrigatórios verificados |

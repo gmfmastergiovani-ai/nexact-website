@@ -9,6 +9,7 @@ const validEnvironment = {
   DATABASE_URL: 'postgresql://user:password@localhost:5432/nexact_test',
   JWT_ISSUER: 'https://id.test.nexact.example',
   JWT_AUDIENCE: 'nexact-api',
+  JWT_KEY_ID: 'test-ed25519-1',
   JWT_PRIVATE_KEY_BASE64: 'private-key-placeholder',
   JWT_PUBLIC_KEY_BASE64: 'public-key-placeholder',
   PASSWORD_PEPPER: 'a'.repeat(32),

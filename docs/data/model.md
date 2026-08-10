@@ -1,6 +1,6 @@
 # Modelo de dados inicial
 
-O modelo lógico oficial está em [`specs/platform.dbml`](../../specs/platform.dbml). Ele é intencionalmente independente do ORM; NEX-PLAT-02 escolherá e registrará a ferramenta de migração sem mudar as fronteiras aqui definidas.
+O modelo lógico oficial está em [`specs/platform.dbml`](../../specs/platform.dbml). Ele é independente de ORM; a NEX-PLAT-02 adotou SQL explícito, runner transacional, checksum e advisory lock conforme ADR-008.
 
 ## Convenções
 
@@ -17,7 +17,7 @@ O modelo lógico oficial está em [`specs/platform.dbml`](../../specs/platform.d
 
 | Agregado | Tabelas | Módulo proprietário |
 |---|---|---|
-| Identity | users, profiles, sessions, devices | NEXACT ID |
+| Identity | users, profiles, sessions, devices, auth_login_attempts | NEXACT ID |
 | Catalog/Entitlement | products, licenses | License/Product |
 | Update | update_releases, update_policies, update_release_notes, update_compatibility_rules | Update Center |
 | Distribution | artifacts, downloads | Distribution Center |
@@ -25,6 +25,7 @@ O modelo lógico oficial está em [`specs/platform.dbml`](../../specs/platform.d
 | Content | contents, recommendations | Content/Recommendation |
 | Engagement | notifications, feedbacks | Notification/Feedback |
 | Operations | audit_logs, statistics, configurations | Audit/Analytics/Admin |
+| Request control | idempotency_records | Platform Infrastructure |
 | Extensibility | future_modules | Platform Governance |
 
 NEX-PLAT-05 acrescenta `artifacts` e `downloads` ao agregado Distribution. NEX-PLAT-06 acrescenta `monitoring_targets`, `alert_rules` e `alert_events` ao plano de controle operacional. NEX-PLAT-07 acrescenta `update_releases`, `update_policies`, `update_release_notes` e `update_compatibility_rules`. Telemetria de alto volume (logs, métricas e spans) não reside no PostgreSQL transacional; usa backends especializados com retenção própria.
@@ -37,7 +38,7 @@ Referências entre Update e Distribution (`update_release_id`) são IDs opacos s
 2. Toda mudança é revisada junto ao código e testada do zero e sobre um snapshot compatível.
 3. Produção usa **expand/migrate/contract**: adicionar estrutura compatível, migrar dados em lote e só depois remover o legado.
 4. Deploy não executa alterações destrutivas sem backup, estimativa de lock, plano de rollback e aprovação.
-5. Uma tabela `schema_migrations` registra ID, checksum, executor e horário.
+5. Uma tabela `schema_migrations` registra versão, checksum e horário de aplicação.
 6. CI rejeita drift entre modelo, migrações e banco efêmero.
 
 ## Particionamento e retenção
