@@ -8,7 +8,7 @@ import {
   marketingCenterCtas,
   marketingCenterFaqs,
   marketingCenterJourney,
-  nmcApplicationUrl,
+  nmcAccessPath,
 } from "@/data/marketing-center";
 
 const root = process.cwd();
@@ -30,27 +30,28 @@ describe("NMC-CP03 — página pública do Marketing Center", () => {
     expect(page).toContain("<PageSchema");
   });
 
-  it("mantém o CTA externo no destino oficial sem transportar token", async () => {
-    const page = await source("src/app/marketing-center/page.tsx");
+  it("mantém o CTA em uma rota institucional sem expor a origem técnica", async () => {
+    const [page, route] = await Promise.all([
+      source("src/app/marketing-center/page.tsx"),
+      source("src/app/marketing-center/acessar/route.ts"),
+    ]);
 
-    expect(nmcApplicationUrl).toBe(
-      "https://nexact-marketing-center.giovani-mf.chatgpt.site/",
-    );
-    const destination = new URL(nmcApplicationUrl);
-    expect(destination.protocol).toBe("https:");
-    expect(destination.pathname).toBe("/");
-    expect(destination.search).toBe("");
-    expect(destination.hash).toBe("");
-    expect(nmcApplicationUrl).not.toContain("=chatgpt.com");
+    expect(nmcAccessPath).toBe("/marketing-center/acessar");
+    expect(page).not.toContain("chatgpt.site");
+    expect(page).not.toContain("=chatgpt.com");
+    expect(route).toContain("process.env.NMC_APPLICATION_URL");
+    expect(route).toContain('destination.protocol !== "https:"');
+    expect(route).toContain('new URL("/contato", request.url)');
+    expect(route).toContain("NextResponse.redirect(destination, 307)");
     expect(page).toContain('rel="noopener noreferrer"');
     expect(page).toContain('target="_blank"');
-    expect(nmcApplicationUrl).not.toMatch(/[?&#](token|key|secret)=/i);
+    expect(nmcAccessPath).not.toMatch(/[?&#](token|key|secret)=/i);
   });
 
   it("classifica e valida todos os CTAs da página", () => {
     expect(marketingCenterCtas).toEqual({
       internal: "#proposta",
-      application: "https://nexact-marketing-center.giovani-mf.chatgpt.site/",
+      application: "/marketing-center/acessar",
       contact: "/contato",
     });
     expect(marketingCenterCtas.internal).toMatch(/^#[a-z-]+$/);

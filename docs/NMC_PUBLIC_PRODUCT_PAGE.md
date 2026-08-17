@@ -18,7 +18,8 @@ A página explica a proposta do NMC para empresas, equipes, profissionais e oper
 ## CTAs e isolamento
 
 - `Conheça o NMC` navega para o conteúdo da própria página.
-- `Acessar NMC` abre `https://nexact-marketing-center.giovani-mf.chatgpt.site/` em nova aba, com `noopener noreferrer`.
+- `Acessar NMC` abre a rota institucional `/marketing-center/acessar` em nova aba, com `noopener noreferrer`, antes do encaminhamento controlado à aplicação privada.
+- O destino privado é mantido apenas na configuração de runtime `NMC_APPLICATION_URL`; se estiver ausente ou inválido, a rota falha fechada para o contato institucional.
 - `Falar com a NEXACT` reutiliza a rota institucional `/contato`; não foi criado formulário novo.
 - Os três destinos são mantidos em um registro único: navegação interna, aplicação e contato institucional.
 - A página não transfere tokens, não concede acesso e não altera a autenticação da Commercial Preview.

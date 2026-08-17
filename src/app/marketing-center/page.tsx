@@ -17,7 +17,6 @@ import {
   marketingCenterFaqs,
   marketingCenterJourney,
   marketingCenterCtas,
-  nmcApplicationUrl,
 } from "@/data/marketing-center";
 
 const description =
@@ -58,7 +57,7 @@ function AccessNmcLink({ className = "" }: { className?: string }) {
   return (
     <a
       className={`${externalCtaClasses} ${className}`}
-      href={nmcApplicationUrl}
+      href={marketingCenterCtas.application}
       rel="noopener noreferrer"
       target="_blank"
     >

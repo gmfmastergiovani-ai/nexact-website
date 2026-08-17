@@ -1,11 +1,8 @@
-const nmcApplicationOrigin =
-  "https://nexact-marketing-center.giovani-mf.chatgpt.site";
-
-export const nmcApplicationUrl = new URL("/", nmcApplicationOrigin).toString();
+export const nmcAccessPath = "/marketing-center/acessar";
 
 export const marketingCenterCtas = {
   internal: "#proposta",
-  application: nmcApplicationUrl,
+  application: nmcAccessPath,
   contact: "/contato",
 } as const;
 
