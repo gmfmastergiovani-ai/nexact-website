@@ -20,6 +20,13 @@ Página institucional do NEXACT Marketing Center implementada no projeto respons
 
 O Gate CP03 será fechado após build, testes, deployment terminal e smoke na URL oficial. O Gate de lançamento público do SaaS permanece `BLOCKED`, sem alteração.
 
+## Revisão CP03-R1
+
+- CTA da aplicação consolidado na origem oficial HTTPS, sem query, fragment ou intermediário;
+- CTAs classificados em navegação interna, aplicação e contato institucional;
+- página passou a explicar as operações internas demonstráveis e os efeitos externos bloqueados;
+- identidade, layout, ausência de signup/checkout/pricing e Gate público foram preservados.
+
 ## Limitações preservadas
 
 - acesso à aplicação somente para usuários autorizados;

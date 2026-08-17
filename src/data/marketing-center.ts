@@ -1,5 +1,31 @@
-export const nmcApplicationUrl =
-  "https://nexact-marketing-center.giovani-mf.chatgpt.site/";
+const nmcApplicationOrigin =
+  "https://nexact-marketing-center.giovani-mf.chatgpt.site";
+
+export const nmcApplicationUrl = new URL("/", nmcApplicationOrigin).toString();
+
+export const marketingCenterCtas = {
+  internal: "#proposta",
+  application: nmcApplicationUrl,
+  contact: "/contato",
+} as const;
+
+export const commercialPreviewCapabilities = [
+  {
+    title: "Explore e configure",
+    description:
+      "Navegue por Marca, Biblioteca, conteúdo, Campaigns, Calendário e Plano e Uso com dados sintéticos.",
+  },
+  {
+    title: "Crie e edite",
+    description:
+      "Salve rascunhos de conteúdo, campanhas, funis, automações, respostas e cenários dentro da organização de Preview.",
+  },
+  {
+    title: "Simule com segurança",
+    description:
+      "Execute DRY_RUN, analise métricas e investigue Findings e Evidence sem provocar efeitos externos.",
+  },
+] as const;
 
 export const marketingCenterCapabilities = [
   {

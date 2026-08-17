@@ -11,10 +11,12 @@ import { Paragraph } from "@/components/ui/Paragraph";
 import { Section } from "@/components/ui/Section";
 import {
   campaignWorkspaceItems,
+  commercialPreviewCapabilities,
   fragmentedTools,
   marketingCenterCapabilities,
   marketingCenterFaqs,
   marketingCenterJourney,
+  marketingCenterCtas,
   nmcApplicationUrl,
 } from "@/data/marketing-center";
 
@@ -118,7 +120,7 @@ export default function MarketingCenterPage() {
                 com contexto compartilhado e governança.
               </Paragraph>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <LinkButton href="#proposta" size="lg">
+                <LinkButton href={marketingCenterCtas.internal} size="lg">
                   Conheça o NMC <span aria-hidden="true">↓</span>
                 </LinkButton>
                 <AccessNmcLink />
@@ -519,9 +521,32 @@ export default function MarketingCenterPage() {
               ambiente controlado. O acesso continua sujeito à autenticação e
               autorização da aplicação.
             </Paragraph>
+            <div className="mt-8 grid gap-3 text-left sm:grid-cols-3">
+              {commercialPreviewCapabilities.map((capability) => (
+                <article
+                  className="rounded-xl border border-white/10 bg-white/[0.04] p-5"
+                  key={capability.title}
+                >
+                  <h3 className="font-semibold text-white">
+                    {capability.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                    {capability.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+            <p className="mx-auto mt-6 max-w-3xl rounded-xl border border-amber-300/20 bg-amber-300/[0.06] px-5 py-4 text-sm leading-relaxed text-amber-100">
+              Publicações, envios, moderação, cobrança e outros efeitos externos
+              permanecem desabilitados na Commercial Preview.
+            </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <AccessNmcLink />
-              <LinkButton href="/contato" size="lg" variant="outline">
+              <LinkButton
+                href={marketingCenterCtas.contact}
+                size="lg"
+                variant="outline"
+              >
                 Falar com a NEXACT
               </LinkButton>
             </div>

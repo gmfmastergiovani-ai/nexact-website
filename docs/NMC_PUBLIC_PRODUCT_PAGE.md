@@ -20,7 +20,13 @@ A página explica a proposta do NMC para empresas, equipes, profissionais e oper
 - `Conheça o NMC` navega para o conteúdo da própria página.
 - `Acessar NMC` abre `https://nexact-marketing-center.giovani-mf.chatgpt.site/` em nova aba, com `noopener noreferrer`.
 - `Falar com a NEXACT` reutiliza a rota institucional `/contato`; não foi criado formulário novo.
+- Os três destinos são mantidos em um registro único: navegação interna, aplicação e contato institucional.
 - A página não transfere tokens, não concede acesso e não altera a autenticação da Commercial Preview.
+- A URL da aplicação é normalizada para a raiz HTTPS, sem query string, fragment ou redirect intermediário.
+
+## Commercial Preview navegável
+
+A página diferencia exploração interna de efeitos externos. Usuários autorizados podem navegar, criar e editar rascunhos e executar simulações governadas no tenant sintético. Publicação externa, envio, moderação, cobrança e checkout permanecem bloqueados.
 
 ## SEO
 

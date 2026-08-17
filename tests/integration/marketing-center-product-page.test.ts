@@ -3,7 +3,9 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  commercialPreviewCapabilities,
   marketingCenterCapabilities,
+  marketingCenterCtas,
   marketingCenterFaqs,
   marketingCenterJourney,
   nmcApplicationUrl,
@@ -34,9 +36,38 @@ describe("NMC-CP03 — página pública do Marketing Center", () => {
     expect(nmcApplicationUrl).toBe(
       "https://nexact-marketing-center.giovani-mf.chatgpt.site/",
     );
+    const destination = new URL(nmcApplicationUrl);
+    expect(destination.protocol).toBe("https:");
+    expect(destination.pathname).toBe("/");
+    expect(destination.search).toBe("");
+    expect(destination.hash).toBe("");
+    expect(nmcApplicationUrl).not.toContain("=chatgpt.com");
     expect(page).toContain('rel="noopener noreferrer"');
     expect(page).toContain('target="_blank"');
     expect(nmcApplicationUrl).not.toMatch(/[?&#](token|key|secret)=/i);
+  });
+
+  it("classifica e valida todos os CTAs da página", () => {
+    expect(marketingCenterCtas).toEqual({
+      internal: "#proposta",
+      application: "https://nexact-marketing-center.giovani-mf.chatgpt.site/",
+      contact: "/contato",
+    });
+    expect(marketingCenterCtas.internal).toMatch(/^#[a-z-]+$/);
+    expect(marketingCenterCtas.contact).toMatch(/^\/[a-z-]+$/);
+  });
+
+  it("explica a experiência navegável e os efeitos externos bloqueados", async () => {
+    const page = await source("src/app/marketing-center/page.tsx");
+
+    expect(commercialPreviewCapabilities).toHaveLength(3);
+    expect(commercialPreviewCapabilities.map((item) => item.title)).toEqual([
+      "Explore e configure",
+      "Crie e edite",
+      "Simule com segurança",
+    ]);
+    expect(page).toContain("commercialPreviewCapabilities.map");
+    expect(page).toContain("efeitos externos");
   });
 
   it("explica as capacidades sem oferta pública ou pricing definitivo", async () => {
