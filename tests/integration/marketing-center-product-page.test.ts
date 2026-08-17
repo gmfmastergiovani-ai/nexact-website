@@ -92,4 +92,11 @@ describe("NMC-CP03 — página pública do Marketing Center", () => {
     );
     expect(page).not.toContain("dangerouslySetInnerHTML");
   });
+
+  it("mantém migrations fora do build da Vercel", async () => {
+    const prebuild = await source("scripts/vercel-prebuild.mjs");
+
+    expect(prebuild).toContain('process.env.VERCEL?.trim() === "1"');
+    expect(prebuild).toContain('runPrisma(["migrate", "deploy"])');
+  });
 });
