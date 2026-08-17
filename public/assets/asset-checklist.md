@@ -91,6 +91,7 @@
 - [x] NXT-SOCIAL-000003 — og-products.jpg
 - [x] NXT-SOCIAL-000004 — og-about.jpg
 - [x] NXT-SOCIAL-000005 — og-feedback.jpg
+- [x] NXT-SOCIAL-000011 — og-marketing-center.png
 
 ## Social
 

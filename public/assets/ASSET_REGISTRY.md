@@ -67,6 +67,7 @@ Fonte local: `/public/assets/asset-registry.json`.
 | NXT-SOCIAL-000008       | facebook-cover.jpg                           | Social       | published | /assets/social/facebook/facebook-cover.jpg                                  |
 | NXT-SOCIAL-000009       | github-avatar.png                            | Social       | published | /assets/social/github/github-avatar.png                                     |
 | NXT-SOCIAL-000010       | social-profile-avatar.png                    | Social       | published | /assets/social/instagram/social-profile-avatar.png                          |
+| NXT-SOCIAL-000011       | og-marketing-center.png                      | OpenGraph    | published | /assets/social/opengraph/og-marketing-center.png                            |
 | NXT-APP-000001          | agenda-facil-icon.png                        | App          | published | /assets/apps/agenda-facil/icons/agenda-facil-icon.png                       |
 | NXT-APP-000002          | agenda-facil-cover.webp                      | App          | published | /assets/apps/agenda-facil/mockups/agenda-facil-cover.webp                   |
 | NXT-SCREENSHOT-000001   | agenda-facil-screenshot-01.webp              | Screenshot   | published | /assets/apps/agenda-facil/screenshots/agenda-facil-screenshot-01.webp       |

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/downloads",
     "/downloads/nexactcad",
     "/nexactcad",
+    "/marketing-center",
     "/solucoes",
     "/blog",
     "/feedback-beta",

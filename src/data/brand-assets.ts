@@ -42,6 +42,7 @@ export const brandAssetIds = {
     products: "NXT-SOCIAL-000003",
     about: "NXT-SOCIAL-000004",
     feedback: "NXT-SOCIAL-000005",
+    marketingCenter: "NXT-SOCIAL-000011",
   },
   pwa: {
     icon192: "NXT-PWA-000001",

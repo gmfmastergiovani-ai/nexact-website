@@ -32,6 +32,7 @@ export const footerNavigation: readonly NavigationGroup[] = [
     label: "Produtos",
     items: [
       { href: "/produtos", label: "Todos os produtos" },
+      { href: "/marketing-center", label: "Marketing Center" },
       { href: "/nexactcad", label: "NexactCAD Beta" },
       { href: "/downloads", label: "Downloads" },
       { href: "/solucoes", label: "Soluções" },
