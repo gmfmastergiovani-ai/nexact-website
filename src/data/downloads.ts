@@ -11,54 +11,60 @@ export const nexactCadDownload = {
   architecture: "x64",
   artifacts: [
     {
-      fileName: "NexactCAD-Beta-Setup-0.3.0-build62-x64.exe",
+      fileName: "NexactCAD-Beta-Setup-0.3.0-build63-x64.exe",
       href: "/downloads/nexactcad/windows",
       label: "Setup EXE",
       recommended: true,
       sha256:
-        "B65BAEFBB3C8FE441059A946DD3D77320F6828FA6C4203C495B301652B164BA2",
+        "BF1463C2B08749EE48C3968024077195C28F9D07587F5A5BC1C0142E15BDA783",
       size: "99,27 MiB",
     },
     {
-      fileName: "NexactCAD-Beta-Setup-0.3.0-build62-x64.msi",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.3.0-beta-build62/NexactCAD-Beta-Setup-0.3.0-build62-x64.msi",
+      fileName: "NexactCAD-Beta-Setup-0.3.0-build63-x64.msi",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.3.0-beta-build63/NexactCAD-Beta-Setup-0.3.0-build63-x64.msi",
       label: "Setup MSI",
       recommended: false,
       sha256:
-        "E33C91D8906E6710C304573DB4E39FB41B909745CF04912CE0C39E82116B2697",
-      size: "111,71 MiB",
+        "EFDE3F0D4090B55A26D62FE89F61381B1F4F0C027155427458B926895B409F44",
+      size: "111,70 MiB",
     },
     {
-      fileName: "NexactCAD-Beta-Portable-0.3.0-build62-x64.exe",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.3.0-beta-build62/NexactCAD-Beta-Portable-0.3.0-build62-x64.exe",
+      fileName: "NexactCAD-Beta-Portable-0.3.0-build63-x64.exe",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.3.0-beta-build63/NexactCAD-Beta-Portable-0.3.0-build63-x64.exe",
       label: "Portable EXE",
       recommended: false,
       sha256:
-        "2993711D98898D68285A33EDCE35927A7ED836F26FD7AF0C26C93ECF45721B26",
+        "0700FA3FE43CFAA2B4EDDD1343C430EECFA0F1FB4B4EEFB0269349442DA685B1",
       size: "98,92 MiB",
     },
     {
-      fileName: "NexactCAD-Beta-Portable-0.3.0-build62-x64.zip",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.3.0-beta-build62/NexactCAD-Beta-Portable-0.3.0-build62-x64.zip",
+      fileName: "NexactCAD-Beta-Portable-0.3.0-build63-x64.zip",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.3.0-beta-build63/NexactCAD-Beta-Portable-0.3.0-build63-x64.zip",
       label: "Portable ZIP",
       recommended: false,
       sha256:
-        "4922DA233C90EF308871048CE3633C98A43A52909FAC94C02FABDD732B79688C",
+        "5DD85F11AB48393BFDFB3915B2730A4500EB63F04913AD233F918A2E815FA10F",
       size: "98,73 MiB",
     },
   ],
   betaNotice:
     "Esta é uma versão Beta destinada a testes. Salve cópias de segurança dos seus arquivos e envie qualquer comportamento inesperado pelo canal oficial de feedback.",
-  build: "62",
+  build: "63",
   downloadHistoryHref: "/downloads/nexactcad#historico-downloads",
   downloadStats: {
     fallbackTotal: 0,
     githubOwner: "gmfmastergiovani-ai",
     githubRepo: "nexact-releases",
     installerExtensions: [".exe", ".msi", ".zip"],
-    tag: "nexactcad-v0.3.0-beta-build62",
+    tag: "nexactcad-v0.3.0-beta-build63",
   },
   changelog: [
+    {
+      date: "25 de agosto de 2026",
+      summary:
+        "Corretivo da associação DNX e política transitória segura de atualização manual para a Beta sem Authenticode.",
+      version: "0.3.0 Beta · Build 63",
+    },
     {
       date: "25 de agosto de 2026",
       summary:
@@ -90,7 +96,7 @@ export const nexactCadDownload = {
       version: "0.1.0 Preview · Build 49",
     },
   ],
-  fileName: "NexactCAD-Beta-Setup-0.3.0-build62-x64.exe",
+  fileName: "NexactCAD-Beta-Setup-0.3.0-build63-x64.exe",
   downloadAvailable: true,
   href: officialInstallerUrl,
   minimumRequirements: [
@@ -102,9 +108,9 @@ export const nexactCadDownload = {
   ],
   platform: "Windows 10 e 11",
   publishedAt: "25 de agosto de 2026",
-  sha256: "B65BAEFBB3C8FE441059A946DD3D77320F6828FA6C4203C495B301652B164BA2",
+  sha256: "BF1463C2B08749EE48C3968024077195C28F9D07587F5A5BC1C0142E15BDA783",
   signatureNotice:
-    "Este Build 62 é distribuído sem assinatura digital conforme a política temporária desta Beta. O Windows pode exibir um alerta do SmartScreen. Baixe somente deste portal, confira o SHA-256 e prossiga apenas se aceitar essa condição. O atualizador integrado permanece desativado para pacotes sem Authenticode válido.",
+    "Este Build 63 é distribuído sem assinatura digital conforme a política temporária desta Beta. O Windows pode exibir um alerta do SmartScreen. O Update Center informa a versão e abre somente este download oficial; a instalação permanece manual.",
   size: "99,27 MiB",
   version: "0.3.0 Beta",
 } as const;

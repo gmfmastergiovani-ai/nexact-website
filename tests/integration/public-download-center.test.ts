@@ -7,10 +7,10 @@ describe("Central pública de Downloads", () => {
   it("publica metadados oficiais do Beta sem versionar binários grandes", () => {
     expect(nexactCadDownload.size).toBe("99,27 MiB");
     expect(nexactCadDownload.sha256).toBe(
-      "B65BAEFBB3C8FE441059A946DD3D77320F6828FA6C4203C495B301652B164BA2",
+      "BF1463C2B08749EE48C3968024077195C28F9D07587F5A5BC1C0142E15BDA783",
     );
     expect(nexactCadDownload.fileName).toBe(
-      "NexactCAD-Beta-Setup-0.3.0-build62-x64.exe",
+      "NexactCAD-Beta-Setup-0.3.0-build63-x64.exe",
     );
     expect(nexactCadDownload.artifacts).toHaveLength(4);
   });
@@ -22,7 +22,7 @@ describe("Central pública de Downloads", () => {
 
   it("prepara contador público e histórico de downloads por versão", () => {
     expect(nexactCadDownload.downloadStats.tag).toBe(
-      "nexactcad-v0.3.0-beta-build62",
+      "nexactcad-v0.3.0-beta-build63",
     );
     expect(nexactCadDownload.downloadStats.installerExtensions).toEqual([
       ".exe",
