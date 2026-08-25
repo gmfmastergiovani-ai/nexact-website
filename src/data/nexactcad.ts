@@ -29,7 +29,7 @@ export const nexactCadProduct = {
     {
       title: "Arquivos e saída",
       description:
-        "Formato DNX, salvamento automático, recuperação, AUDIT, PURGE, importação e exportação DXF, PDF e imagens raster.",
+        "Formato DNX, Nexact Converter DNX ⇄ DXF, Compatibility Bridge DWG assistido, AUDIT, PURGE e exportação PDF e raster.",
     },
   ],
   gallery: [

@@ -5,13 +5,14 @@ import { formatDownloadCount } from "@/server/downloads/public-download-stats";
 
 describe("Central pública de Downloads", () => {
   it("publica metadados oficiais do Beta sem versionar binários grandes", () => {
-    expect(nexactCadDownload.size).toBe("98,30 MiB");
+    expect(nexactCadDownload.size).toBe("99,27 MiB");
     expect(nexactCadDownload.sha256).toBe(
-      "E0BC70F86B7A6F7EB3B24138174B6180DD394DC459600E2081866D2156475101",
+      "B65BAEFBB3C8FE441059A946DD3D77320F6828FA6C4203C495B301652B164BA2",
     );
     expect(nexactCadDownload.fileName).toBe(
-      "NexactCAD-Beta-Setup-0.2.0-build61-x64.exe",
+      "NexactCAD-Beta-Setup-0.3.0-build62-x64.exe",
     );
+    expect(nexactCadDownload.artifacts).toHaveLength(4);
   });
 
   it("mantém o endereço oficial centralizado e substituível por ambiente", () => {
@@ -21,11 +22,12 @@ describe("Central pública de Downloads", () => {
 
   it("prepara contador público e histórico de downloads por versão", () => {
     expect(nexactCadDownload.downloadStats.tag).toBe(
-      "nexactcad-v0.2.0-beta-build61",
+      "nexactcad-v0.3.0-beta-build62",
     );
     expect(nexactCadDownload.downloadStats.installerExtensions).toEqual([
       ".exe",
       ".msi",
+      ".zip",
     ]);
     expect(nexactCadDownload.downloadHistoryHref).toBe(
       "/downloads/nexactcad#historico-downloads",

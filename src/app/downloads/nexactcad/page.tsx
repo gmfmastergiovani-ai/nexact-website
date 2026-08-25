@@ -16,7 +16,7 @@ import {
 } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Baixe o instalador oficial do NexactCAD 0.2 Beta para Windows x64 e consulte requisitos, checksum e histórico de versões.";
+  "Baixe o NexactCAD 0.3 Beta Build 62 para Windows x64 e consulte formatos, requisitos, checksums e histórico de versões.";
 
 export const metadata: Metadata = {
   title: "Download do NexactCAD Beta",
@@ -173,6 +173,108 @@ export default async function NexactCadDownloadPage() {
               </Card>
             ))}
           </div>
+        </PageContainer>
+      </Section>
+
+      <Section id="formatos" spacing="spacious">
+        <PageContainer>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-700">
+            Pacote oficial
+          </p>
+          <Heading className="mt-3">Escolha o formato de distribuição</Heading>
+          <Paragraph className="mt-4 max-w-3xl">
+            Todos os arquivos abaixo pertencem à mesma Beta 0.3.0 Build 62.
+            Confira o SHA-256 correspondente após o download.
+          </Paragraph>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {nexactCadDownload.artifacts.map((artifact) => (
+              <Card className="p-6" key={artifact.fileName}>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <Heading as="h3" size="sm">
+                      {artifact.label}
+                    </Heading>
+                    <Paragraph className="mt-2" size="sm">
+                      {artifact.size}
+                      {artifact.recommended ? " · recomendado" : ""}
+                    </Paragraph>
+                  </div>
+                  {artifact.recommended ? <Badge>Recomendado</Badge> : null}
+                </div>
+                <code className="mt-4 block break-all rounded-lg bg-slate-100 p-3 text-xs leading-relaxed text-content-secondary">
+                  {artifact.sha256}
+                </code>
+                <LinkButton
+                  className="mt-5 w-full"
+                  download={artifact.fileName}
+                  href={artifact.href}
+                  variant={artifact.recommended ? "primary" : "outline"}
+                >
+                  Baixar {artifact.label}
+                </LinkButton>
+              </Card>
+            ))}
+          </div>
+        </PageContainer>
+      </Section>
+
+      <Section className="bg-white" id="compatibilidade" spacing="spacious">
+        <PageContainer>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-700">
+            Matriz pública
+          </p>
+          <Heading className="mt-3">Compatibilidade de arquivos</Heading>
+          <div className="mt-8 overflow-x-auto">
+            <table className="min-w-full text-left text-sm">
+              <thead className="text-xs uppercase tracking-[0.14em] text-content-muted">
+                <tr>
+                  {["Formato", "Abrir", "Salvar", "Estado"].map((heading) => (
+                    <th
+                      className="border-b border-slate-200 px-3 py-3"
+                      key={heading}
+                    >
+                      {heading}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="text-content-secondary">
+                {[
+                  ["DNX", "Sim", "Sim", "Nativo"],
+                  [
+                    "DXF",
+                    "Sim",
+                    "Sim",
+                    "Compatibilidade certificada no perfil suportado",
+                  ],
+                  [
+                    "DWG",
+                    "Assistido",
+                    "Assistido",
+                    "Compatibility Bridge Beta",
+                  ],
+                ].map((row) => (
+                  <tr key={row[0]}>
+                    {row.map((value) => (
+                      <td
+                        className="border-b border-slate-100 px-3 py-4"
+                        key={value}
+                      >
+                        {value}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <LinkButton
+            className="mt-6"
+            href="/compatibilidade/dwg"
+            variant="outline"
+          >
+            Entender o fluxo DWG assistido
+          </LinkButton>
         </PageContainer>
       </Section>
 
