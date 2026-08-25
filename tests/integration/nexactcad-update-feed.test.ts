@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { GET } from "@/app/api/v1/updates/[channel]/route";
 
 describe("Feed público de atualização do NexactCAD", () => {
-  it("publica o Build 63 somente para entrega manual enquanto não há Authenticode", async () => {
+  it("publica o Build 64 somente para entrega manual enquanto não há Authenticode", async () => {
     const response = await GET(
       new Request("https://www.nexact.com.br/api/v1/updates/beta"),
       {
@@ -21,18 +21,18 @@ describe("Feed público de atualização do NexactCAD", () => {
       channel: "beta",
       releases: [
         {
-          releaseId: "0.3.0-beta.63",
+          releaseId: "0.3.0-beta.64",
           version: "0.3.0",
-          build: "63",
+          build: "64",
           channel: "beta",
           artifact: {
             platform: "windows-x64",
-            fileName: "NexactCAD-Beta-Setup-0.3.0-build63-x64.exe",
+            fileName: "NexactCAD-Beta-Setup-0.3.0-build64-x64.exe",
             downloadUrl:
               "https://www.nexact.com.br/downloads/nexactcad/windows",
-            bytes: 104087747,
+            bytes: 104089581,
             sha256:
-              "bf1463c2b08749ee48c3968024077195c28f9d07587f5a5bc1c0142e15bda783",
+              "6b2037795b4d9ba5616eee933de2769a704b6dcc7eb08b38df0b5779ea6fb3cd",
             deliveryMode: "manual",
             signed: false,
             authenticodePolicy: "deferred-by-policy",

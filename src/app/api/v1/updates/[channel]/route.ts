@@ -17,21 +17,20 @@ export async function GET(_request: Request, context: RouteContext) {
   }
 
   const betaRelease = {
-    releaseId: "0.3.0-beta.63",
+    releaseId: "0.3.0-beta.64",
     version: "0.3.0",
-    build: "63",
+    build: "64",
     channel: "beta",
     publishedAt: "2026-08-25T12:00:00.000Z",
     summary:
-      "Correção da associação DNX e atualização manual segura para a Beta sem assinatura digital.",
+      "HOTFIX 0.3.0-H01 para o relatório DXF, preservando a atualização manual segura da Beta sem assinatura digital.",
     critical: false,
     notes: {
       improvements: [
-        "O Update Center agora informa novas versões Beta e abre exclusivamente a página oficial de download.",
+        "O relatório DXF agora é responsivo, rolável e consolida avisos repetidos antes dos detalhes técnicos.",
       ],
       fixes: [
-        "A associação .dnx foi corrigida para instalação por usuário, abertura por duplo clique e remoção segura na desinstalação.",
-        "Pacotes sem Authenticode não podem ser baixados ou executados pelo fluxo integrado.",
+        "Cabeçalho e rodapé do relatório DXF permanecem acessíveis, com fechamento por X, Escape ou botão Fechar e restauração do foco.",
       ],
       knownIssues: [
         "O Windows pode exibir o SmartScreen enquanto a Beta for distribuída sem certificado Authenticode.",
@@ -42,11 +41,11 @@ export async function GET(_request: Request, context: RouteContext) {
     },
     artifact: {
       platform: "windows-x64",
-      fileName: "NexactCAD-Beta-Setup-0.3.0-build63-x64.exe",
+      fileName: "NexactCAD-Beta-Setup-0.3.0-build64-x64.exe",
       downloadUrl: "https://www.nexact.com.br/downloads/nexactcad/windows",
-      bytes: 104087747,
+      bytes: 104089581,
       sha256:
-        "bf1463c2b08749ee48c3968024077195c28f9d07587f5a5bc1c0142e15bda783",
+        "6b2037795b4d9ba5616eee933de2769a704b6dcc7eb08b38df0b5779ea6fb3cd",
       signatureSubject: "NEXACT",
       deliveryMode: "manual",
       signed: false,
