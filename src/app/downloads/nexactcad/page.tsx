@@ -16,7 +16,7 @@ import {
 } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Baixe o NexactCAD 0.3 Beta Build 63 para Windows x64 e consulte formatos, requisitos, checksums e histórico de versões.";
+  "Baixe o NexactCAD 0.3 Beta Build 64 para Windows x64 e consulte formatos, requisitos, checksums e histórico de versões.";
 
 export const metadata: Metadata = {
   title: "Download do NexactCAD Beta",
@@ -183,7 +183,7 @@ export default async function NexactCadDownloadPage() {
           </p>
           <Heading className="mt-3">Escolha o formato de distribuição</Heading>
           <Paragraph className="mt-4 max-w-3xl">
-            Todos os arquivos abaixo pertencem à mesma Beta 0.3.0 Build 63.
+            Todos os arquivos abaixo pertencem à mesma Beta 0.3.0 Build 64.
             Confira o SHA-256 correspondente após o download.
           </Paragraph>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
