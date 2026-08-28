@@ -13,7 +13,7 @@ import { LinkButton } from "@/components/ui/LinkButton";
 import { Paragraph } from "@/components/ui/Paragraph";
 import { Section } from "@/components/ui/Section";
 import { nexactCadDownload } from "@/data/downloads";
-import { nexactCadProduct } from "@/data/nexactcad";
+import { nexactCadPaidEarlyAccess, nexactCadProduct } from "@/data/nexactcad";
 
 const description =
   "Conheça o NexactCAD, software CAD 2D da NEXACT para Windows, explore os recursos disponíveis e baixe o Early Access oficial.";
@@ -158,6 +158,73 @@ export default function NexactCadPage() {
                   </li>
                 ))}
               </ul>
+            </Card>
+          </div>
+        </PageContainer>
+      </Section>
+
+      <Section className="bg-white" id="pro-early-access" spacing="spacious">
+        <PageContainer>
+          <Badge>Oferta inicial · ativação manual controlada</Badge>
+          <Heading className="mt-4">NexCAD PRO Early Access</Heading>
+          <Paragraph className="mt-4 max-w-3xl" size="lg">
+            A jornada paga está sendo preparada com conferência humana do
+            pagamento e ativação segura na conta NEXACT. Não há checkout
+            automático nem trial nesta fase.
+          </Paragraph>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {nexactCadPaidEarlyAccess.offers.map((offer) => (
+              <Card className="p-7" key={offer.id}>
+                <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-700">
+                  {offer.label}
+                </p>
+                <p className="mt-3 text-3xl font-bold text-content-primary">
+                  {offer.price}
+                </p>
+                <Paragraph className="mt-1">{offer.period}</Paragraph>
+              </Card>
+            ))}
+          </div>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <Card className="p-7">
+              <Heading as="h3" size="sm">
+                Capacidades PRO-01 a PRO-10
+              </Heading>
+              <ul className="mt-5 grid gap-3 text-sm text-content-secondary sm:grid-cols-2">
+                {nexactCadPaidEarlyAccess.capabilities.map((capability) => (
+                  <li className="flex gap-3" key={capability}>
+                    <span aria-hidden="true" className="text-success-700">
+                      ✓
+                    </span>
+                    {capability}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+            <Card className="p-7" variant="primary">
+              <Heading as="h3" size="sm">
+                Antes de solicitar
+              </Heading>
+              <ul className="mt-5 space-y-3 text-sm text-content-secondary">
+                {nexactCadPaidEarlyAccess.disclosures.map((disclosure) => (
+                  <li className="flex gap-3" key={disclosure}>
+                    <span aria-hidden="true" className="text-brand-700">
+                      •
+                    </span>
+                    {disclosure}
+                  </li>
+                ))}
+              </ul>
+              <LinkButton
+                className="mt-7 w-full"
+                href={nexactCadPaidEarlyAccess.cta.href}
+              >
+                {nexactCadPaidEarlyAccess.cta.label}
+              </LinkButton>
+              <p className="mt-3 text-xs text-content-muted">
+                Solicitação comercial controlada. Nenhuma cobrança é feita por
+                este botão.
+              </p>
             </Card>
           </div>
         </PageContainer>

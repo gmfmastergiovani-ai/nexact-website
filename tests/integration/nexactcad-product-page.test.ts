@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { nexactCadDownload } from "@/data/downloads";
-import { nexactCadProduct } from "@/data/nexactcad";
+import { nexactCadPaidEarlyAccess, nexactCadProduct } from "@/data/nexactcad";
 
 describe("Página oficial do NexactCAD", () => {
   it("publica uma galeria completa usando evidências reais existentes", async () => {
@@ -36,5 +36,15 @@ describe("Página oficial do NexactCAD", () => {
     expect(nexactCadDownload.version).toBe("0.4.0 Pro Early Access");
     expect(nexactCadDownload.build).toBe("67");
     expect(nexactCadDownload.href).toBe("/downloads/nexactcad/windows");
+  });
+
+  it("publica a oferta paga sem simular checkout nem alterar o download atual", () => {
+    expect(nexactCadPaidEarlyAccess.offers).toMatchObject([
+      { label: "Mensal", price: "R$ 49,90", period: "por mês" },
+      { label: "Anual", price: "R$ 499,00", period: "por ano" },
+    ]);
+    expect(nexactCadPaidEarlyAccess.cta.href).toMatch(/^mailto:/);
+    expect(nexactCadPaidEarlyAccess.capabilities).toHaveLength(8);
+    expect(nexactCadDownload.build).toBe("67");
   });
 });

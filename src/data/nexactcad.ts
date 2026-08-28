@@ -80,12 +80,12 @@ export const nexactCadProduct = {
     {
       question: "O software é gratuito?",
       answer:
-        "O Early Access 0.4 pode ser baixado sem custo para avaliação. Condições comerciais futuras serão comunicadas oficialmente pela NEXACT.",
+        "O Build 67 continua disponível sem custo para avaliação. A ativação paga do PRO Early Access será feita por solicitação comercial controlada quando a operação for liberada.",
     },
     {
-      question: "Existe versão Premium?",
+      question: "Como funciona o PRO Early Access pago?",
       answer:
-        "Ainda não há um plano Premium anunciado. A prioridade atual é validar a experiência e a estabilidade do Early Access.",
+        "A oferta inicial prevê mensalidade de R$ 49,90 ou anuidade de R$ 499,00, sem trial. Enquanto não há checkout automático, a solicitação e a ativação são conferidas manualmente pela NEXACT.",
     },
     {
       question: "Como enviar sugestões?",
@@ -97,5 +97,45 @@ export const nexactCadProduct = {
       answer:
         "Baixe o instalador oficial pela Central de Downloads, confira os requisitos e envie suas experiências pelo canal de feedback.",
     },
+  ],
+} as const;
+
+export const nexactCadPaidEarlyAccess = {
+  name: "NexCAD PRO Early Access",
+  status: "commercial-activation-pending" as const,
+  cta: {
+    href: "mailto:contato@nexact.com.br?subject=Quero%20assinar%20o%20NexCAD%20PRO%20Early%20Access",
+    label: "Quero assinar o PRO Early Access",
+  },
+  offers: [
+    {
+      id: "NEXCAD_PRO_EARLY_ACCESS_MONTHLY_V1",
+      label: "Mensal",
+      price: "R$ 49,90",
+      period: "por mês",
+    },
+    {
+      id: "NEXCAD_PRO_EARLY_ACCESS_ANNUAL_V1",
+      label: "Anual",
+      price: "R$ 499,00",
+      period: "por ano",
+    },
+  ],
+  capabilities: [
+    "Hachuras profissionais",
+    "TEXT e MTEXT",
+    "Blocos e atributos",
+    "Cotas e estilos de cota",
+    "Leaders e multileaders",
+    "Properties profissional",
+    "Paper Space, layouts e viewports",
+    "Plotagem profissional",
+  ],
+  disclosures: [
+    "Early Access para Windows Desktop x64",
+    "Software ainda sem assinatura digital; o Windows pode exibir SmartScreen",
+    "Atualizações manuais e controladas nesta fase",
+    "Cancelamento preserva o acesso até o fim do período pago; refund confirmado revoga o entitlement sem apagar o trabalho",
+    "Suporte pelo canal oficial contato@nexact.com.br",
   ],
 } as const;
