@@ -20,7 +20,7 @@ describe("Página oficial do NexactCAD", () => {
     );
   });
 
-  it("descreve somente grupos funcionais existentes no Beta", () => {
+  it("descreve somente grupos funcionais existentes no Early Access", () => {
     expect(nexactCadProduct.featureGroups.map((group) => group.title)).toEqual([
       "Desenho 2D",
       "Edição e organização",
@@ -33,8 +33,8 @@ describe("Página oficial do NexactCAD", () => {
   });
 
   it("reutiliza a versão oficial definida pela Central de Downloads", () => {
-    expect(nexactCadDownload.version).toBe("0.3.0 Beta");
-    expect(nexactCadDownload.build).toBe("64");
+    expect(nexactCadDownload.version).toBe("0.4.0 Pro Early Access");
+    expect(nexactCadDownload.build).toBe("67");
     expect(nexactCadDownload.href).toBe("/downloads/nexactcad/windows");
   });
 });

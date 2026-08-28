@@ -4,13 +4,13 @@ import { downloadProducts, nexactCadDownload } from "@/data/downloads";
 import { formatDownloadCount } from "@/server/downloads/public-download-stats";
 
 describe("Central pública de Downloads", () => {
-  it("publica metadados oficiais do Beta sem versionar binários grandes", () => {
-    expect(nexactCadDownload.size).toBe("99,27 MiB");
+  it("publica metadados oficiais do Early Access sem versionar binários grandes", () => {
+    expect(nexactCadDownload.size).toBe("99,45 MiB");
     expect(nexactCadDownload.sha256).toBe(
-      "6B2037795B4D9BA5616EEE933DE2769A704B6DCC7EB08B38DF0B5779EA6FB3CD",
+      "11FD6E50B8529A07676004F80332ED442A66CBFF350CE5277D7067FB2F6B167E",
     );
     expect(nexactCadDownload.fileName).toBe(
-      "NexactCAD-Beta-Setup-0.3.0-build64-x64.exe",
+      "NexactCAD-Pro-Early-Access-Setup-0.4.0-build67-x64.exe",
     );
     expect(nexactCadDownload.artifacts).toHaveLength(4);
   });
@@ -22,7 +22,7 @@ describe("Central pública de Downloads", () => {
 
   it("prepara contador público e histórico de downloads por versão", () => {
     expect(nexactCadDownload.downloadStats.tag).toBe(
-      "nexactcad-v0.3.0-beta-build64",
+      "nexactcad-v0.4.0-early-access-build67",
     );
     expect(nexactCadDownload.downloadStats.installerExtensions).toEqual([
       ".exe",
@@ -37,7 +37,7 @@ describe("Central pública de Downloads", () => {
 
   it("expõe somente o NexactCAD como download disponível nesta versão", () => {
     const available = downloadProducts.filter(
-      (product) => product.status === "🟢 Teste Beta",
+      (product) => product.status === "🟣 Early Access",
     );
 
     expect(available).toHaveLength(1);

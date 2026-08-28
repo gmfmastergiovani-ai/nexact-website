@@ -12,7 +12,7 @@ import { downloadProducts, nexactCadDownload } from "@/data/downloads";
 import { getNexactCadPublicDownloadStats } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Central oficial de Downloads da NEXACT: baixe o NexactCAD Beta para Windows e acompanhe versões e requisitos.";
+  "Central oficial de Downloads da NEXACT: baixe o NexactCAD Pro Early Access para Windows e acompanhe versões e requisitos.";
 
 export const metadata: Metadata = {
   title: "Central de Downloads",
@@ -40,7 +40,7 @@ export default async function DownloadsPage() {
       <PageHero
         action={
           <LinkButton href="/downloads/nexactcad" size="lg">
-            Baixar NexactCAD Beta <span aria-hidden="true">→</span>
+            Baixar NexactCAD Early Access <span aria-hidden="true">→</span>
           </LinkButton>
         }
         breadcrumbs={[{ label: "Downloads" }]}
@@ -60,7 +60,7 @@ export default async function DownloadsPage() {
                 Localize seu produto em segundos.
               </Heading>
               <Paragraph className="mt-3 max-w-2xl">
-                O NexactCAD recebe destaque no lançamento Beta. Os demais cards
+                O NexactCAD recebe destaque no Early Access. Os demais cards
                 reservam a estrutura visual para futuras distribuições.
               </Paragraph>
             </div>

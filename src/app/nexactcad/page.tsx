@@ -16,14 +16,14 @@ import { nexactCadDownload } from "@/data/downloads";
 import { nexactCadProduct } from "@/data/nexactcad";
 
 const description =
-  "Conheça o NexactCAD, software CAD 2D da NEXACT para Windows, explore os recursos disponíveis e baixe a versão Beta oficial.";
+  "Conheça o NexactCAD, software CAD 2D da NEXACT para Windows, explore os recursos disponíveis e baixe o Early Access oficial.";
 
 export const metadata: Metadata = {
-  title: "NexactCAD — CAD 2D profissional em Beta",
+  title: "NexactCAD Pro — CAD 2D profissional em Early Access",
   description,
   alternates: { canonical: "/nexactcad" },
   openGraph: {
-    title: "NexactCAD Beta — CAD 2D profissional",
+    title: "NexactCAD Pro Early Access — CAD 2D profissional",
     description,
     type: "website",
     url: "/nexactcad",
@@ -53,7 +53,7 @@ const productSchema = {
     "@type": "Offer",
     price: "0",
     priceCurrency: "BRL",
-    description: "Beta disponível sem custo para avaliação.",
+    description: "Early Access disponível sem custo para avaliação.",
   },
 };
 
@@ -89,7 +89,7 @@ export default function NexactCadPage() {
         }
         breadcrumbs={[{ label: "NexactCAD" }]}
         description="Uma base CAD 2D autoral para desenhar, editar e compartilhar projetos técnicos com precisão e uma experiência objetiva."
-        eyebrow="NexactCAD · Beta"
+        eyebrow="NexactCAD Pro · Early Access"
         illustration={
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-navy-950">
             <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
@@ -132,8 +132,9 @@ export default function NexactCadPage() {
               <Heading className="mt-3">Desenho técnico sem excesso</Heading>
               <Paragraph className="mt-5" size="lg">
                 O NexactCAD é um aplicativo desktop para criar e editar desenhos
-                técnicos 2D. O Beta reúne as bases de desenho, precisão,
-                organização e intercâmbio já disponíveis para validação pública.
+                técnicos 2D. O Early Access reúne desenho, precisão,
+                organização, sistemas profissionais e intercâmbio disponíveis
+                para avaliação pública controlada.
               </Paragraph>
               <Paragraph className="mt-4">
                 <strong className="text-content-primary">Para quem:</strong>{" "}
@@ -167,7 +168,7 @@ export default function NexactCadPage() {
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-700">
             Recursos disponíveis
           </p>
-          <Heading className="mt-3">O que já está no Beta</Heading>
+          <Heading className="mt-3">O que já está no Early Access</Heading>
           <Paragraph className="mt-4 max-w-3xl">
             A lista abaixo descreve somente capacidades presentes no Build{" "}
             {nexactCadDownload.build}. Recursos ainda não entregues não são
@@ -196,7 +197,8 @@ export default function NexactCadPage() {
           </p>
           <Heading className="mt-3">Conheça a interface</Heading>
           <Paragraph className="mt-4 max-w-3xl">
-            Registros do aplicativo desktop usados na homologação do Beta.
+            Registros do aplicativo desktop usados na homologação do Early
+            Access.
           </Paragraph>
           <div className="mt-9 grid gap-6 lg:grid-cols-2">
             {nexactCadProduct.gallery.map((item) => (
@@ -236,7 +238,7 @@ export default function NexactCadPage() {
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div>
               <Badge className="border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
-                Beta · Build {nexactCadDownload.build}
+                Early Access · Build {nexactCadDownload.build}
               </Badge>
               <Heading className="mt-5 text-white">
                 Pronto para experimentar?

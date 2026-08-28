@@ -6,7 +6,7 @@ export const nexactCadProduct = {
     "Interface autoral focada em fluidez e leitura do desenho",
     "Comandos familiares para uma curva de aprendizado objetiva",
     "Formato DNX com salvamento automático e recuperação local",
-    "Evolução transparente, orientada pelo uso no programa Beta",
+    "Evolução transparente, orientada pelo uso no Early Access",
   ],
   philosophy:
     "Construir uma base CAD confiável em ciclos curtos: entregar o que já funciona, medir o uso real e aprimorar precisão, estabilidade e interoperabilidade com a comunidade.",
@@ -75,17 +75,17 @@ export const nexactCadProduct = {
     {
       question: "Quem pode utilizar?",
       answer:
-        "O Beta é indicado a profissionais, estudantes e equipes que trabalham com desenho técnico e aceitam testar uma versão em evolução.",
+        "O Early Access é indicado a profissionais, estudantes e equipes que trabalham com desenho técnico e aceitam avaliar uma versão em evolução.",
     },
     {
       question: "O software é gratuito?",
       answer:
-        "A versão Beta pode ser baixada sem custo para avaliação. Condições comerciais futuras serão comunicadas oficialmente pela NEXACT.",
+        "O Early Access 0.4 pode ser baixado sem custo para avaliação. Condições comerciais futuras serão comunicadas oficialmente pela NEXACT.",
     },
     {
       question: "Existe versão Premium?",
       answer:
-        "Ainda não há um plano Premium anunciado. A prioridade atual é validar a experiência e a estabilidade do Beta.",
+        "Ainda não há um plano Premium anunciado. A prioridade atual é validar a experiência e a estabilidade do Early Access.",
     },
     {
       question: "Como enviar sugestões?",
@@ -93,7 +93,7 @@ export const nexactCadProduct = {
         "Use a Central de Feedback da NEXACT e inclua o máximo de contexto possível sobre seu fluxo, resultado esperado e comportamento observado.",
     },
     {
-      question: "Como participar do Beta?",
+      question: "Como participar do Early Access?",
       answer:
         "Baixe o instalador oficial pela Central de Downloads, confira os requisitos e envie suas experiências pelo canal de feedback.",
     },
