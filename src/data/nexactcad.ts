@@ -80,7 +80,7 @@ export const nexactCadProduct = {
     {
       question: "O software é gratuito?",
       answer:
-        "O Build 67 continua disponível sem custo para avaliação. A ativação paga do PRO Early Access será feita por solicitação comercial controlada quando a operação for liberada.",
+        "O Build 70 integra o PRO Early Access pago. A contratação começa por solicitação comercial controlada; nenhuma cobrança é feita pelo site e a primeira cobrança real aguarda a confirmação cadastral da entidade transitória.",
     },
     {
       question: "Como funciona o PRO Early Access pago?",
@@ -102,7 +102,7 @@ export const nexactCadProduct = {
 
 export const nexactCadPaidEarlyAccess = {
   name: "NexCAD PRO Early Access",
-  status: "commercial-activation-pending" as const,
+  status: "published-manual-activation" as const,
   cta: {
     href: "mailto:contato@nexact.com.br?subject=Quero%20assinar%20o%20NexCAD%20PRO%20Early%20Access",
     label: "Quero assinar o PRO Early Access",

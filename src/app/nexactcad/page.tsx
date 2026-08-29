@@ -49,12 +49,14 @@ const productSchema = {
   downloadUrl: "https://nexact.com.br/downloads/nexactcad",
   image:
     "https://nexact.com.br/assets/apps/nexactcad/screenshots/nexactcad-drawing-tools.jpg",
-  offers: {
+  offers: nexactCadPaidEarlyAccess.offers.map((offer) => ({
     "@type": "Offer",
-    price: "0",
+    name: `NexactCAD PRO Early Access — ${offer.label}`,
+    price: offer.id.endsWith("MONTHLY_V1") ? "49.90" : "499.00",
     priceCurrency: "BRL",
-    description: "Early Access disponível sem custo para avaliação.",
-  },
+    availability: "https://schema.org/PreOrder",
+    url: "https://nexact.com.br/nexactcad#pro-early-access",
+  })),
 };
 
 const releaseFacts = [
@@ -134,7 +136,7 @@ export default function NexactCadPage() {
                 O NexactCAD é um aplicativo desktop para criar e editar desenhos
                 técnicos 2D. O Early Access reúne desenho, precisão,
                 organização, sistemas profissionais e intercâmbio disponíveis
-                para avaliação pública controlada.
+                para uso profissional controlado.
               </Paragraph>
               <Paragraph className="mt-4">
                 <strong className="text-content-primary">Para quem:</strong>{" "}
@@ -168,9 +170,10 @@ export default function NexactCadPage() {
           <Badge>Oferta inicial · ativação manual controlada</Badge>
           <Heading className="mt-4">NexCAD PRO Early Access</Heading>
           <Paragraph className="mt-4 max-w-3xl" size="lg">
-            A jornada paga está sendo preparada com conferência humana do
-            pagamento e ativação segura na conta NEXACT. Não há checkout
-            automático nem trial nesta fase.
+            A jornada paga opera por solicitação comercial assistida, com
+            conferência humana do pagamento e ativação segura na conta NEXACT.
+            Não há checkout automático nem trial nesta fase; a cobrança real
+            aguarda confirmação cadastral da entidade transitória.
           </Paragraph>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {nexactCadPaidEarlyAccess.offers.map((offer) => (
