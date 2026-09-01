@@ -16,7 +16,7 @@ import {
 } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Baixe o NexactCAD Pro Early Access 0.4 Build 70 para Windows x64 e consulte formatos, requisitos, checksums e histórico de versões.";
+  "Baixe o NexactCAD Pro Early Access 0.4 Build 71 para Windows x64 e consulte formatos, requisitos, checksums e histórico de versões.";
 
 export const metadata: Metadata = {
   title: "Download do NexactCAD Pro Early Access",
@@ -184,7 +184,7 @@ export default async function NexactCadDownloadPage() {
           <Heading className="mt-3">Escolha o formato de distribuição</Heading>
           <Paragraph className="mt-4 max-w-3xl">
             Todos os arquivos abaixo pertencem ao mesmo Early Access 0.4 Build
-            70. Confira o SHA-256 correspondente após o download.
+            71. Confira o SHA-256 correspondente após o download.
           </Paragraph>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {nexactCadDownload.artifacts.map((artifact) => (

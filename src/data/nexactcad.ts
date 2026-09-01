@@ -80,7 +80,7 @@ export const nexactCadProduct = {
     {
       question: "O software é gratuito?",
       answer:
-        "O Build 70 integra o PRO Early Access pago. A contratação começa por solicitação comercial controlada; nenhuma cobrança é feita pelo site e a primeira cobrança real aguarda a confirmação cadastral da entidade transitória.",
+        "O Build 71 integra o PRO Early Access pago. A contratação começa por solicitação comercial controlada; nenhuma cobrança é feita pelo site e a primeira cobrança real aguarda a confirmação cadastral da entidade transitória.",
     },
     {
       question: "Como funciona o PRO Early Access pago?",

@@ -11,54 +11,60 @@ export const nexactCadDownload = {
   architecture: "x64",
   artifacts: [
     {
-      fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build70-x64.exe",
+      fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build71-x64.exe",
       href: "/downloads/nexactcad/windows",
       label: "Setup EXE",
       recommended: true,
       sha256:
-        "D660D420AB052F7DE45B9FE1D96FE3A59B01BC008C69500578107B6B46EADBA0",
-      size: "99,46 MiB",
+        "1A28ABB871099D6A70FF73DCDA6C3F1FD54E9C6D57D89A53CFC1DCD8EA9042B5",
+      size: "99,63 MiB",
     },
     {
-      fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build70-x64.msi",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build70/NexactCAD-Pro-Early-Access-Setup-0.4.0-build70-x64.msi",
+      fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build71-x64.msi",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build71/NexactCAD-Pro-Early-Access-Setup-0.4.0-build71-x64.msi",
       label: "Setup MSI",
       recommended: false,
       sha256:
-        "29E90C8EAAEF19CECE52FB226AE48591748FE23CDE121AA778E14BE8E6FEFA8F",
-      size: "111,87 MiB",
+        "2D95AF16AA7927BA5FF6BAE5039665B21F158A7CD69329E28737EC9CF9699F93",
+      size: "111,94 MiB",
     },
     {
-      fileName: "NexactCAD-Pro-Early-Access-Portable-0.4.0-build70-x64.exe",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build70/NexactCAD-Pro-Early-Access-Portable-0.4.0-build70-x64.exe",
+      fileName: "NexactCAD-Pro-Early-Access-Portable-0.4.0-build71-x64.exe",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build71/NexactCAD-Pro-Early-Access-Portable-0.4.0-build71-x64.exe",
       label: "Portable EXE",
       recommended: false,
       sha256:
-        "F541CB627084C6AC9934792C69523D6F22478DA258F00939EB2D7EAC07FBCA8B",
-      size: "99,11 MiB",
+        "D5A51619E7CF1CA7A9E3C618480D93EAB20E2FE9E6FF830B19F6C14713120104",
+      size: "99,29 MiB",
     },
     {
-      fileName: "NexactCAD-Pro-Early-Access-Portable-0.4.0-build70-x64.zip",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build70/NexactCAD-Pro-Early-Access-Portable-0.4.0-build70-x64.zip",
+      fileName: "NexactCAD-Pro-Early-Access-Portable-0.4.0-build71-x64.zip",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build71/NexactCAD-Pro-Early-Access-Portable-0.4.0-build71-x64.zip",
       label: "Portable ZIP",
       recommended: false,
       sha256:
-        "0B751DE3082B7047A3BB5734B4FDA40E12588A6661A92A90A8BAE4F56B4BF778",
-      size: "98,92 MiB",
+        "CF5B01372C6645912A7E6CE502B4C7D33C7D601094053DE056304C93D34802F7",
+      size: "99,10 MiB",
     },
   ],
   betaNotice:
     "Esta é uma versão Early Access destinada a avaliação profissional. Pode conter limitações, não é uma versão final e exige cópias de segurança dos seus arquivos.",
-  build: "70",
+  build: "71",
   downloadHistoryHref: "/downloads/nexactcad#historico-downloads",
   downloadStats: {
     fallbackTotal: 0,
     githubOwner: "gmfmastergiovani-ai",
     githubRepo: "nexact-releases",
     installerExtensions: [".exe", ".msi", ".zip"],
-    tag: "nexactcad-v0.4.0-early-access-build70",
+    tag: "nexactcad-v0.4.0-early-access-build71",
   },
   changelog: [
+    {
+      date: "31 de agosto de 2026",
+      summary:
+        "Fase 04 Pro Expansion: render e Viewports estabilizados, edição avançada, polilinhas, arrays, consultas, XREF, Tables, Fields, produtividade e interoperabilidade ampliada.",
+      version: "0.4.0 Pro Early Access · Build 71",
+    },
     {
       date: "29 de agosto de 2026",
       summary:
@@ -114,7 +120,7 @@ export const nexactCadDownload = {
       version: "0.1.0 Preview · Build 49",
     },
   ],
-  fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build70-x64.exe",
+  fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build71-x64.exe",
   downloadAvailable: true,
   href: officialInstallerUrl,
   minimumRequirements: [
@@ -125,11 +131,11 @@ export const nexactCadDownload = {
     "500 MB livres para instalação e dados locais",
   ],
   platform: "Windows 10 e 11",
-  publishedAt: "29 de agosto de 2026",
-  sha256: "D660D420AB052F7DE45B9FE1D96FE3A59B01BC008C69500578107B6B46EADBA0",
+  publishedAt: "31 de agosto de 2026",
+  sha256: "1A28ABB871099D6A70FF73DCDA6C3F1FD54E9C6D57D89A53CFC1DCD8EA9042B5",
   signatureNotice:
-    "Este Build 70 é distribuído sem assinatura digital conforme a política transitória do PRO Early Access 0.4.x. O Windows pode exibir SmartScreen. Confira o SHA-256; a instalação é manual e o feed Early Access permanece desabilitado.",
-  size: "99,46 MiB",
+    "Este Build 71 é distribuído sem assinatura digital conforme a política transitória do PRO Early Access 0.4.x. O Windows pode exibir SmartScreen. Confira o SHA-256; a instalação é manual e o feed Early Access permanece desabilitado.",
+  size: "99,63 MiB",
   version: "0.4.0 Pro Early Access",
 } as const;
 
