@@ -43,6 +43,7 @@ export type LicenseSummary = {
   status: LicenseStatus;
   suspendedAt: null | string;
   type: string;
+  updatedAt: string;
   userId: null | string;
   validFrom: string;
   validUntil: null | string;

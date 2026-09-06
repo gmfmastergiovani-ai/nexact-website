@@ -66,6 +66,7 @@ const serializeLicense = (
     planId: license.planId,
     status: license.status,
     type: license.type,
+    updatedAt: license.updatedAt.toISOString(),
     userId: license.userId,
     validFrom: license.validFrom.toISOString(),
     validUntil: license.validUntil?.toISOString() ?? null,
@@ -87,6 +88,7 @@ const serializeLicense = (
     status: license.status,
     suspendedAt: license.suspendedAt?.toISOString() ?? null,
     type: license.type,
+    updatedAt: license.updatedAt.toISOString(),
     userId: license.userId,
     validFrom: license.validFrom.toISOString(),
     validUntil: license.validUntil?.toISOString() ?? null,
@@ -249,6 +251,58 @@ export const licensingService = {
     });
 
     return serviceOk(serializeLicense(license));
+  },
+
+  async setFeatures(
+    licenseId: string,
+    features: string[],
+    actor: Pick<User, "id">,
+    reason: string,
+  ) {
+    const license = await prisma.license.findFirst({
+      include: licenseInclude,
+      where: { deletedAt: null, id: licenseId },
+    });
+    if (!license) return serviceError("NOT_FOUND", "Licença não encontrada.");
+    const normalized = Array.from(new Set(features)).sort();
+    const updated = await prisma.license.update({
+      data: { features: normalized },
+      include: licenseInclude,
+      where: { id: license.id },
+    });
+    await appendHistory({
+      action: "license.entitlement_features_updated",
+      actorId: actor.id,
+      licenseId: license.id,
+      metadata: {
+        architectureAfter: normalized.filter((item) =>
+          item.startsWith("architecture."),
+        ).length,
+        architectureBefore: license.features.filter((item) =>
+          item.startsWith("architecture."),
+        ).length,
+        featuresAfter: normalized.length,
+        featuresBefore: license.features.length,
+      },
+      notes: reason,
+      statusFrom: license.status,
+      statusTo: updated.status,
+    });
+    await prisma.auditLog.create({
+      data: {
+        action: "license.entitlement_features_updated",
+        actorId: actor.id,
+        companyId: license.companyId,
+        entityId: license.id,
+        entityType: "License",
+        metadata: toJsonInput({
+          architectureCapabilities: normalized.filter((item) =>
+            item.startsWith("architecture."),
+          ).length,
+        }),
+      },
+    });
+    return serviceOk(serializeLicense(updated));
   },
 
   async listForUser(

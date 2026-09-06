@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 
 import { isDatabaseConfigured } from "@/server/database/prisma";
 import {
-  createLicenseSchema,
+  createSelfServiceLicenseSchema,
   licenseListQuerySchema,
   licensingService,
 } from "@/server/licensing";
@@ -59,7 +59,10 @@ export async function POST(request: NextRequest) {
   const user = await requireNexactIdUser(request);
   if (!user.ok) return nexactIdResponse(user);
 
-  const parsed = await parseNexactIdBody(request, createLicenseSchema);
+  const parsed = await parseNexactIdBody(
+    request,
+    createSelfServiceLicenseSchema,
+  );
   if (!parsed.ok) return nexactIdResponse(parsed);
 
   return nexactIdResponse(

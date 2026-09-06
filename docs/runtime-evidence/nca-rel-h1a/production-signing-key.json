@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "Ed25519",
+  "createdAt": "2026-09-06T02:24:20.731Z",
+  "environment": "production",
+  "project": "nexact-platform-xhz7",
+  "keyId": "sha256:8b88270ed0b4cc3be0272f85c90458679eb0e95d3f018244ea7e1c07c2100282",
+  "publicFingerprint": "sha256:8b88270ed0b4cc3be0272f85c90458679eb0e95d3f018244ea7e1c07c2100282",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEALjgSTvVoPHkM1ogn1Ea6DAdPW5MCjr6MF/64igHeQ1w=\n-----END PUBLIC KEY-----\n",
+  "secretStore": {
+    "provider": "Vercel Environment Variables",
+    "privateKeyName": "NEXACT_ENTITLEMENT_PRIVATE_KEY_BASE64",
+    "keyIdName": "NEXACT_ENTITLEMENT_KEY_ID",
+    "privateValueRecorded": false
+  }
+}
