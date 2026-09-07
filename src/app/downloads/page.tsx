@@ -12,7 +12,7 @@ import { downloadProducts, nexactCadDownload } from "@/data/downloads";
 import { getNexactCadPublicDownloadStats } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Central oficial de Downloads da NEXACT: baixe o NexactCAD Pro Early Access para Windows e acompanhe versões e requisitos.";
+  "Central oficial de Downloads da NEXACT: baixe o NexactCAD com Architecture Early Access para Windows e acompanhe versões e requisitos.";
 
 export const metadata: Metadata = {
   title: "Central de Downloads",

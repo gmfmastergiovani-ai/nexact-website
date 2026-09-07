@@ -19,11 +19,11 @@ const description =
   "Conheça o NexactCAD, software CAD 2D da NEXACT para Windows, explore os recursos disponíveis e baixe o Early Access oficial.";
 
 export const metadata: Metadata = {
-  title: "NexactCAD Pro — CAD 2D profissional em Early Access",
+  title: "NexactCAD — Architecture Early Access",
   description,
   alternates: { canonical: "/nexactcad" },
   openGraph: {
-    title: "NexactCAD Pro Early Access — CAD 2D profissional",
+    title: "NexactCAD Architecture Early Access — CAD 2D profissional",
     description,
     type: "website",
     url: "/nexactcad",
@@ -91,7 +91,7 @@ export default function NexactCadPage() {
         }
         breadcrumbs={[{ label: "NexactCAD" }]}
         description="Uma base CAD 2D autoral para desenhar, editar e compartilhar projetos técnicos com precisão e uma experiência objetiva."
-        eyebrow="NexactCAD Pro · Early Access"
+        eyebrow="NexactCAD · Architecture Early Access"
         illustration={
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-navy-950">
             <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
@@ -135,8 +135,8 @@ export default function NexactCadPage() {
               <Paragraph className="mt-5" size="lg">
                 O NexactCAD é um aplicativo desktop para criar e editar desenhos
                 técnicos 2D. O Early Access reúne desenho, precisão,
-                organização, sistemas profissionais e intercâmbio disponíveis
-                para uso profissional controlado.
+                organização, sistemas profissionais, Architecture Early Access e
+                intercâmbio disponíveis conforme o entitlement da conta.
               </Paragraph>
               <Paragraph className="mt-4">
                 <strong className="text-content-primary">Para quem:</strong>{" "}

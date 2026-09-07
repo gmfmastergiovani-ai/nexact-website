@@ -16,14 +16,14 @@ import {
 } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Baixe o NexactCAD Pro Early Access 0.4 Build 71 para Windows x64 e consulte formatos, requisitos, checksums e histórico de versões.";
+  "Baixe o NexactCAD 0.4 Build 72 com Architecture Early Access para Windows x64 e consulte requisitos, checksum e histórico de versões.";
 
 export const metadata: Metadata = {
-  title: "Download do NexactCAD Pro Early Access",
+  title: "Download do NexactCAD Architecture Early Access",
   description,
   alternates: { canonical: "/downloads/nexactcad" },
   openGraph: {
-    title: "Download do NexactCAD Pro Early Access — NEXACT",
+    title: "Download do NexactCAD Architecture Early Access — NEXACT",
     description,
     type: "website",
     url: "/downloads/nexactcad",
@@ -45,7 +45,7 @@ export default async function NexactCadDownloadPage() {
     <>
       <PageSchema
         description={description}
-        name="Download do NexactCAD Pro Early Access"
+        name="Download do NexactCAD Architecture Early Access"
         path="/downloads/nexactcad"
       />
       <PageHero
@@ -87,8 +87,8 @@ export default async function NexactCadDownloadPage() {
           { href: "/downloads", label: "Downloads" },
           { label: "NexactCAD" },
         ]}
-        description="A versão oficial Early Access, distribuída pela Central NEXACT para avaliação profissional controlada."
-        eyebrow={`Early Access · Build ${nexactCadDownload.build}`}
+        description="Architecture Early Access integrado ao NexactCAD Desktop, preservando os modos Free e PRO."
+        eyebrow={`Architecture Early Access · Build ${nexactCadDownload.build}`}
         title="Download do NexactCAD"
       />
 
@@ -110,7 +110,7 @@ export default async function NexactCadDownloadPage() {
               </div>
 
               <Card className="mt-6 border-brand-200 bg-brand-50 p-6">
-                <Badge>Early Access</Badge>
+                <Badge>Architecture Early Access</Badge>
                 <Heading as="h2" className="mt-4" size="sm">
                   Antes de instalar
                 </Heading>
@@ -183,8 +183,8 @@ export default async function NexactCadDownloadPage() {
           </p>
           <Heading className="mt-3">Escolha o formato de distribuição</Heading>
           <Paragraph className="mt-4 max-w-3xl">
-            Todos os arquivos abaixo pertencem ao mesmo Early Access 0.4 Build
-            71. Confira o SHA-256 correspondente após o download.
+            O instalador abaixo pertence ao NexactCAD 0.4 Build{" "}
+            {nexactCadDownload.build}. Confira o SHA-256 após o download.
           </Paragraph>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {nexactCadDownload.artifacts.map((artifact) => (

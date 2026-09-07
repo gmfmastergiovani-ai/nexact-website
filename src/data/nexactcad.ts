@@ -31,6 +31,11 @@ export const nexactCadProduct = {
       description:
         "Formato DNX, Nexact Converter DNX ⇄ DXF, Compatibility Bridge DWG assistido, AUDIT, PURGE e exportação PDF e raster.",
     },
+    {
+      title: "Architecture Early Access",
+      description:
+        "Walls, Doors, Windows, Rooms, Columns, Floors, Ceilings, Stairs, Ramps, Roofs, Sections, Elevations, Schedules, Styles e Templates com documentação associativa.",
+    },
   ],
   gallery: [
     {
@@ -80,7 +85,7 @@ export const nexactCadProduct = {
     {
       question: "O software é gratuito?",
       answer:
-        "O Build 71 integra o PRO Early Access pago. A contratação começa por solicitação comercial controlada; nenhuma cobrança é feita pelo site e a primeira cobrança real aguarda a confirmação cadastral da entidade transitória.",
+        "O Build 72 preserva o modo Free, o PRO Early Access e integra o Architecture Early Access. Os recursos comerciais dependem do entitlement correspondente.",
     },
     {
       question: "Como funciona o PRO Early Access pago?",

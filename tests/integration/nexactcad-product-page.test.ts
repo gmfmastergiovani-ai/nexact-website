@@ -26,6 +26,7 @@ describe("Página oficial do NexactCAD", () => {
       "Edição e organização",
       "Precisão",
       "Arquivos e saída",
+      "Architecture Early Access",
     ]);
     expect(JSON.stringify(nexactCadProduct.featureGroups)).not.toMatch(
       /\bBIM\b|Premium|em breve/i,
@@ -33,18 +34,18 @@ describe("Página oficial do NexactCAD", () => {
   });
 
   it("reutiliza a versão oficial definida pela Central de Downloads", () => {
-    expect(nexactCadDownload.version).toBe("0.4.0 Pro Early Access");
-    expect(nexactCadDownload.build).toBe("71");
+    expect(nexactCadDownload.version).toBe("0.4.0 Architecture Early Access");
+    expect(nexactCadDownload.build).toBe("72");
     expect(nexactCadDownload.href).toBe("/downloads/nexactcad/windows");
   });
 
-  it("publica a oferta paga sem simular checkout e promove o Build 71", () => {
+  it("preserva a oferta PRO existente e promove o Build 72", () => {
     expect(nexactCadPaidEarlyAccess.offers).toMatchObject([
       { label: "Mensal", price: "R$ 49,90", period: "por mês" },
       { label: "Anual", price: "R$ 499,00", period: "por ano" },
     ]);
     expect(nexactCadPaidEarlyAccess.cta.href).toMatch(/^mailto:/);
     expect(nexactCadPaidEarlyAccess.capabilities).toHaveLength(8);
-    expect(nexactCadDownload.build).toBe("71");
+    expect(nexactCadDownload.build).toBe("72");
   });
 });

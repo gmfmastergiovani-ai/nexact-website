@@ -5,14 +5,14 @@ import { formatDownloadCount } from "@/server/downloads/public-download-stats";
 
 describe("Central pública de Downloads", () => {
   it("publica metadados oficiais do Early Access sem versionar binários grandes", () => {
-    expect(nexactCadDownload.size).toBe("99,63 MiB");
+    expect(nexactCadDownload.size).toBe("99,42 MiB");
     expect(nexactCadDownload.sha256).toBe(
-      "1A28ABB871099D6A70FF73DCDA6C3F1FD54E9C6D57D89A53CFC1DCD8EA9042B5",
+      "8BB9C68930A2CE21A89147EFA459CC91C66A929EDE495141BAADFB7D3A430FD4",
     );
     expect(nexactCadDownload.fileName).toBe(
-      "NexactCAD-Pro-Early-Access-Setup-0.4.0-build71-x64.exe",
+      "NexactCAD-Setup-0.4.0-Build72-x64.exe",
     );
-    expect(nexactCadDownload.artifacts).toHaveLength(4);
+    expect(nexactCadDownload.artifacts).toHaveLength(1);
   });
 
   it("mantém o endereço oficial centralizado e substituível por ambiente", () => {
@@ -22,12 +22,10 @@ describe("Central pública de Downloads", () => {
 
   it("prepara contador público e histórico de downloads por versão", () => {
     expect(nexactCadDownload.downloadStats.tag).toBe(
-      "nexactcad-v0.4.0-early-access-build71",
+      "nexactcad-v0.4.0-early-access-build72",
     );
     expect(nexactCadDownload.downloadStats.installerExtensions).toEqual([
       ".exe",
-      ".msi",
-      ".zip",
     ]);
     expect(nexactCadDownload.downloadHistoryHref).toBe(
       "/downloads/nexactcad#historico-downloads",

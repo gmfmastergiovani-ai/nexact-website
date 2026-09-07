@@ -4,7 +4,13 @@ type RouteContext = {
   params: Promise<{ channel: string }>;
 };
 
-const supportedChannels = new Set(["preview", "beta", "stable", "enterprise"]);
+const supportedChannels = new Set([
+  "preview",
+  "beta",
+  "early-access",
+  "stable",
+  "enterprise",
+]);
 
 export async function GET(_request: Request, context: RouteContext) {
   const { channel } = await context.params;
@@ -53,15 +59,60 @@ export async function GET(_request: Request, context: RouteContext) {
     },
   } as const;
 
+  const earlyAccessRelease = {
+    releaseId: "0.4.0-early-access.72",
+    version: "0.4.0",
+    build: "72",
+    channel: "early-access",
+    publishedAt: "2026-09-07T14:45:48.000Z",
+    summary:
+      "NexactCAD Architecture integrado ao Desktop como Early Access, preservando os modos Free e PRO.",
+    critical: false,
+    notes: {
+      improvements: [
+        "Modelagem Architecture 2D paramétrica com Walls, Doors, Windows, Rooms, Columns, Floors, Ceilings, Stairs, Ramps e Roofs.",
+        "Documentação associativa com Sections, Elevations, Schedules, Styles e Templates.",
+      ],
+      fixes: [
+        "Preservação semântica DNX e interoperabilidade DXF/PDF validadas no package público.",
+      ],
+      knownIssues: [
+        "Esta versão ainda não possui assinatura digital Authenticode; faça o download exclusivamente pelo site oficial NEXACT.",
+      ],
+      changes: [
+        "A atualização do Build 71 para o Build 72 permanece manual e preserva configurações e documentos.",
+      ],
+    },
+    artifact: {
+      platform: "windows-x64",
+      fileName: "NexactCAD-Setup-0.4.0-Build72-x64.exe",
+      downloadUrl: "https://www.nexact.com.br/downloads/nexactcad/windows",
+      bytes: 104248855,
+      sha256:
+        "8bb9c68930a2ce21a89147efa459cc91c66a929ede495141baadfb7d3a430fd4",
+      signatureSubject: null,
+      deliveryMode: "manual",
+      signed: false,
+      authenticodePolicy: "REL-DEBT-001-temporary-acceptance",
+    },
+  } as const;
+
+  const releases =
+    channel === "beta"
+      ? [betaRelease]
+      : channel === "early-access"
+        ? [earlyAccessRelease]
+        : [];
+
   return NextResponse.json(
     {
       schemaVersion: 1,
       product: "NexactCAD",
-      enabled: channel === "beta",
+      enabled: channel === "beta" || channel === "early-access",
       origin: "https://www.nexact.com.br",
       generatedAt: new Date().toISOString(),
       channel,
-      releases: channel === "beta" ? [betaRelease] : [],
+      releases,
     },
     {
       headers: {
