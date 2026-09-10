@@ -17,7 +17,7 @@ export function DownloadProductCard({
   historyHref,
   product,
 }: DownloadProductCardProps) {
-  const available = product.name === "NexactCAD";
+  const available = Boolean(product.href);
 
   return (
     <Card
@@ -38,6 +38,9 @@ export function DownloadProductCard({
       <p className="mt-4 text-sm font-semibold text-content-primary">
         {product.version ? `Versão ${product.version}` : "Download futuro"}
       </p>
+      {product.platform ? (
+        <p className="mt-2 text-sm text-content-muted">{product.platform}</p>
+      ) : null}
       {available && typeof currentDownloadCount === "number" ? (
         <div className="mt-4 rounded-2xl border border-brand-100 bg-white/80 p-4">
           <p className="text-xs font-bold uppercase tracking-[0.15em] text-content-muted">
@@ -51,15 +54,19 @@ export function DownloadProductCard({
       <div className="mt-auto flex flex-col gap-2 pt-6 sm:flex-row">
         {available ? (
           <>
-            <LinkButton href="/downloads/nexactcad" size="sm">
-              Download
+            <LinkButton
+              href={product.downloadHref ?? product.href!}
+              download={product.fileName}
+              size="sm"
+            >
+              Baixar
             </LinkButton>
             <LinkButton
-              href={historyHref ?? "/downloads/nexactcad#detalhes"}
+              href={historyHref ?? product.href!}
               size="sm"
               variant="outline"
             >
-              Histórico
+              {historyHref ? "Histórico" : "Saiba mais"}
             </LinkButton>
           </>
         ) : (

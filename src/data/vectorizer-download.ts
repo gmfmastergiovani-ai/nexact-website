@@ -1,0 +1,37 @@
+const releaseBase =
+  "https://github.com/gmfmastergiovani-ai/nexact-releases/releases";
+const tag = "nexactcad-vectorizer-v0.3.0-early-access-build64";
+const assetBase = `${releaseBase}/download/${tag}`;
+const fileName =
+  "NexactCAD-Vectorizer-Early-Access-Setup-0.3.0-build64-x64.exe";
+
+export const vectorizerDownload = {
+  name: "NexactCAD Vectorizer",
+  channel: "EARLY ACCESS",
+  version: "0.3.0",
+  build: "64",
+  platform: "Windows",
+  architecture: "x64",
+  fileName,
+  sizeBytes: 109015518,
+  size: "103,97 MiB",
+  sha256: "db68c4b0c615272be0918e20b4f748824b6fc21c89f2ecb364bc363f35f47cea",
+  href: "/downloads/nexactcad-vectorizer/windows",
+  detailsHref: "/downloads/nexactcad-vectorizer",
+  assetUrl: `${assetBase}/${fileName}`,
+  releaseUrl: `${releaseBase}/tag/${tag}`,
+  guideUrl: `${assetBase}/NEXACTCAD_VECTORIZER_EARLY_ACCESS_GUIDE.md`,
+  quickStartUrl: `${assetBase}/VECTORIZE_QUICK_START.md`,
+  notesUrl: `${assetBase}/RELEASE_NOTES.md`,
+  feedbackHref: "/feedback-beta",
+  description:
+    "Transforme desenhos PDF e imagens compatíveis em geometria CAD editável, revise o resultado e escolha o que será incorporado ao desenho.",
+  limitations: [
+    "Imagens raster muito grandes ou complexas podem não ser processadas.",
+    "Algumas regiões raster de PDFs híbridos podem ser omitidas.",
+    "OCR ainda não está disponível; alguns textos e fontes podem não ser recuperados.",
+    "Algumas curvas complexas podem ser excluídas.",
+    "Semântica automática ainda não está disponível publicamente.",
+    "Revise os resultados e as omissões antes da inserção no desenho.",
+  ],
+} as const;

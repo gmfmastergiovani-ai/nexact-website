@@ -12,7 +12,7 @@ import { downloadProducts, nexactCadDownload } from "@/data/downloads";
 import { getNexactCadPublicDownloadStats } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Central oficial de Downloads da NEXACT: baixe o NexactCAD com Architecture Early Access para Windows e acompanhe versões e requisitos.";
+  "Central oficial de Downloads da NEXACT: NexactCAD e Vectorizer Early Access para Windows. Confira versões, capacidades e limitações.";
 
 export const metadata: Metadata = {
   title: "Central de Downloads",
@@ -60,8 +60,9 @@ export default async function DownloadsPage() {
                 Localize seu produto em segundos.
               </Heading>
               <Paragraph className="mt-3 max-w-2xl">
-                O NexactCAD recebe destaque no Early Access. Os demais cards
-                reservam a estrutura visual para futuras distribuições.
+                Baixe o NexactCAD ou conheça o instalador específico do
+                Vectorizer Early Access. Confira o escopo e as limitações de
+                cada versão.
               </Paragraph>
             </div>
             <p className="rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">

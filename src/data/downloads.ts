@@ -1,7 +1,13 @@
+import { vectorizerDownload } from "@/data/vectorizer-download";
+
 export type DownloadProduct = {
+  href?: string;
+  downloadHref?: string;
+  fileName?: string;
+  platform?: string;
   description: string;
   name: string;
-  status: "🟣 Early Access" | "Em preparação";
+  status: "🟣 Early Access" | "EARLY ACCESS" | "Em preparação";
   version: string | null;
 };
 
@@ -123,8 +129,19 @@ export const downloadProducts: readonly DownloadProduct[] = [
     description:
       "Software desktop de desenho técnico 2D com Free, PRO e Architecture Early Access integrados.",
     name: "NexactCAD",
+    href: "/downloads/nexactcad",
     status: "🟣 Early Access",
     version: nexactCadDownload.version,
+  },
+  {
+    name: vectorizerDownload.name,
+    description: `Integrado ao NexactCAD Desktop, em um instalador específico de avaliação. ${vectorizerDownload.description}`,
+    status: vectorizerDownload.channel,
+    version: `${vectorizerDownload.version} · Build ${vectorizerDownload.build}`,
+    platform: `${vectorizerDownload.platform} ${vectorizerDownload.architecture}`,
+    href: vectorizerDownload.detailsHref,
+    downloadHref: vectorizerDownload.href,
+    fileName: vectorizerDownload.fileName,
   },
   {
     description: "Aplicativo de agenda e compromissos do Ecossistema Fácil.",
