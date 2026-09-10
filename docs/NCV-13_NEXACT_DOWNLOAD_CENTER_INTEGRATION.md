@@ -2,8 +2,10 @@
 
 ## Status
 
-Implementation, authorized security upgrade and local verification completed.
-Production publication/verification is pending.
+`NCV-13 APPROVED WITH LIMITATIONS — VECTORIZE AVAILABLE THROUGH NEXACT DOWNLOAD CENTER`
+
+Production published and verified on 2026-09-10.
+Status: `EARLY ACCESS — OFFICIAL NEXACT DOWNLOAD SURFACE`.
 
 ## Baseline and architecture
 
@@ -91,7 +93,7 @@ Initial axe audit: zero violations, 20 passes, one incomplete contrast category
 on existing gradient styles requiring manual review; not a claim of full WCAG
 certification.
 
-The browser automation twice canceled the EXE download. No protection was
+The browser automation canceled the EXE download in local and production tests. No protection was
 disabled and no cause was presumed. Download through the exact rendered local
 CTA route using HTTP succeeded: expected size and SHA-256 matched. Browser
 download completion is therefore not claimed; HTTP route integrity is PASS.
@@ -140,8 +142,70 @@ After production verification, intended status is
 `EARLY ACCESS — RELEASED`, distribution
 `NEXACT Download Center + technical release backend`.
 
-## Remaining steps
+## Production and remote gates
 
-Complete post-upgrade gates; review diff/secrets/corpus; commit/push through the
-official pipeline; verify production rendering, links and SHA-256 through the
-production download route. Do not claim NCV-13 approval before those checks.
+- Implementation commit: `3a17ab4d23a94d0820db9aa0e4f4f0f278845993`.
+- Feature-branch Quality Gate:
+  https://github.com/gmfmastergiovani-ai/nexact-platform/actions/runs/34522218428
+  — PASS, 2m7s. Lint, typecheck, full formatting, unit/integration tests,
+  Prisma, assets, secrets, build and dependency audit passed.
+- Main Quality Gate:
+  https://github.com/gmfmastergiovani-ai/nexact-platform/actions/runs/34522615642
+  — PASS, including production readiness.
+- Feature preview: https://nexact-platform-xhz7-3hqd8h9a6-nexact.vercel.app — Ready.
+- Production deployment: `dpl_123yPFKRCikjT4cbSKGQ99aq9sXc`, Ready.
+- Deployment URL: https://nexact-platform-xhz7-ozfptn7n1-nexact.vercel.app
+- Aliases confirmed: `nexact.com.br` and `www.nexact.com.br`.
+- Public page: https://www.nexact.com.br/downloads/nexactcad-vectorizer
+- Public download: https://www.nexact.com.br/downloads/nexactcad-vectorizer/windows
+
+The production browser followed Home → Downloads → Vectorizer card → Saiba mais.
+Version 0.3.0, Build 64, EARLY ACCESS, limitations, CTA, checksum, guide, Quick Start,
+release notes and feedback links were verified from the rendered production DOM.
+No browser page errors were reported. Public evidence:
+`production-download-center.png` and `production-vectorizer.png`.
+The local unavailable state is also recorded in `download-unavailable.png`.
+
+Production download through the official site's redirect, without authentication,
+completed via HTTP:
+
+```text
+Filename: NexactCAD-Vectorizer-Early-Access-Setup-0.3.0-build64-x64.exe
+Bytes: 109015518
+SHA-256: db68c4b0c615272be0918e20b4f748824b6fc21c89f2ecb364bc363f35f47cea
+SITE DOWNLOAD HASH == RELEASE HASH: PASS
+```
+
+Production feedback, release guide, Quick Start and release notes returned HTTP 200.
+The known cancellation in the isolated automation browser remains a testing
+limitation: its download history reported only “Falha - Erro no download”,
+state 5, dangerType 0. No inference of a SmartScreen/Safe Browsing cause and no
+claim of completed browser save. No security protections were changed.
+
+Public Beta and Early Access feed response bodies include a dynamic `generatedAt`,
+so raw body hashes differ between requests. Their complete handler and the
+principal Desktop download redirect are byte-identical in Git to the baseline.
+Production release data matches the existing Beta Build 64 and Architecture
+Early Access Build 72 contracts; no Vectorizer entry was added to either feed.
+The existing feed regression suite passed locally and in CI.
+
+A deployment-scoped error-log query for the post-deploy ten-minute window
+returned no logs. This is not proof of long-term monitoring or complete log
+coverage. No new drains/telemetry were configured.
+
+## Limitations and follow-up
+
+- Existing Early Access scope and unsigned installer remain transparently disclosed.
+- Browser-automation EXE save cancellation remains unresolved; public HTTP download
+  and byte integrity are verified. A normal-user browser save is not certified here.
+- 48 non-critical dependency audit findings remain for separate platform maintenance.
+  Critical gate passes after the explicitly authorized website-only upgrade.
+- Guides remain downloadable Markdown assets, not a new hosted documentation system.
+- Gradient contrast audit has an incomplete category; this is not full WCAG certification.
+- Existing Home/footer Beta terminology was not redesigned in this focused milestone.
+- Master Portfolio update remains pending until the canonical file is located.
+- No pricing, entitlement, Vectorizer algorithms, binary mutation or update feed change.
+
+Product discovery source of truth is now the NEXACT Download Center.
+The existing release remains the technical binary source and fallback.
+Next product work should follow user feedback and the NCV-EA backlog.
