@@ -1,9 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { DatabaseService } from '../database/database.service';
 export interface FounderDelivery {event_id:string;event_type:string;aggregate_id:string;aggregate_version:number;payload:unknown}
 @Injectable()
 export class FounderOutbox {
+ private readonly logger = new Logger(FounderOutbox.name);
  constructor(private readonly db:DatabaseService){}
  /** Delivery is an injected worker boundary, never the Admission Commit. No provider enabled by default. */
  async dispatch(deliver:(event:FounderDelivery)=>Promise<void>):Promise<boolean>{
@@ -23,6 +24,7 @@ export class FounderOutbox {
    await this.db.query(`UPDATE founder_outbox SET state='DELIVERED',delivered_at=clock_timestamp(),lease_until=NULL
      WHERE event_id=$1 AND lease_token=$2 AND state='PROCESSING'`,[event.event_id,token]);
   }catch{
+   this.logger.warn({event:'founders.outbox.delivery.failed',event_id:event.event_id});
    await this.db.query(`UPDATE founder_outbox SET state=CASE WHEN attempts>=10 THEN 'DEAD' ELSE 'PENDING' END,
      next_attempt_at=clock_timestamp()+least(attempts*attempts,3600)*interval '1 second',lease_until=NULL
      WHERE event_id=$1 AND lease_token=$2 AND state='PROCESSING'`,[event.event_id,token]);

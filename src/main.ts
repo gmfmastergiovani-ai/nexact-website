@@ -1,4 +1,5 @@
 import helmet from '@fastify/helmet';
+import { trustedProxy } from './config/trusted-proxy';
 import rateLimit from '@fastify/rate-limit';
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -16,7 +17,7 @@ async function bootstrap(): Promise<void> {
   const adapter = new FastifyAdapter({
     logger: config.NODE_ENV !== 'test',
     genReqId: () => randomUUID(),
-    trustProxy: true,
+    trustProxy: trustedProxy(process.env.TRUSTED_PROXY_CIDRS),
   });
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,

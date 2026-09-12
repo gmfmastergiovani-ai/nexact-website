@@ -22,3 +22,9 @@ Thumbs.db
 *.log
 tmp/
 .pnpm-store/
+
+# Private backup/recovery artifacts
+*.dump
+*.backup
+*.dump.manifest.json
+*.backup.manifest.json

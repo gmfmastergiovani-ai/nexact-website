@@ -56,6 +56,8 @@
     "founders:test-db": "node scripts/founder-test-db.mjs",
     "founders:test": "vitest run test/founder.integration.spec.ts test/founder-contract.spec.ts",
     "founders:demo": "node scripts/founder-demo-setup.mjs",
-    "founders:http-smoke": "node scripts/founder-http-smoke.mjs"
+    "founders:http-smoke": "node scripts/founder-http-smoke.mjs",
+    "founders:preflight": "node scripts/founder-pilot-preflight.mjs",
+    "founders:reconcile": "node scripts/founder-reconcile.mjs"
   }
 }

@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { afterAll,beforeAll,describe,expect,it,vi } from 'vitest';
 import { DatabaseService } from '../src/database/database.service';
@@ -41,10 +42,21 @@ describe.skipIf(!url)('Founder PostgreSQL integrity',()=>{
   await db.query(`TRUNCATE founder_generations CASCADE`);
   await db.query("DELETE FROM audit_logs WHERE action NOT LIKE 'founders.%'");
   await db.query("INSERT INTO founder_generations(id) VALUES ('FOUNDING_100')");
+  await db.query(readFileSync('ops/founders-runtime-role.sql','utf8'));
+  await db.query(`DO $$ BEGIN
+   IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='nf05_test_runtime') THEN
+    CREATE ROLE nf05_test_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+   END IF;
+  END $$; GRANT nexact_founders_runtime TO nf05_test_runtime`);
+  const runtimePassword=randomUUID();
+  await db.query(`ALTER ROLE nf05_test_runtime PASSWORD '${runtimePassword}'`);
+  await db.onApplicationShutdown();
+  const runtimeUrl=new URL(url!);runtimeUrl.username='nf05_test_runtime';runtimeUrl.password=runtimePassword;
+  db=new DatabaseService({DATABASE_URL:runtimeUrl.href} as RuntimeConfig);
   audit=new AuditService(db);svc=new FounderService(db,audit,identity,new FounderAccess());
   await svc.configure(owner,k(),{applications_enabled:true,admissions_enabled:true});
  });
- afterAll(async()=>{await db?.onApplicationShutdown();});
+ afterAll(async()=>{if(svc)await svc.configure(owner,k(),{applications_enabled:false,admissions_enabled:false});await db?.onApplicationShutdown();});
  it('T1 first Founder is 001/100',async()=>{
   firstInput=await candidate();firstKey=k();first=await svc.admit(owner,firstKey,firstInput);
   expect(first.number).toBe(1);expect(first.display).toBe('NEXACT FOUNDER · 001/100');
@@ -83,7 +95,7 @@ describe.skipIf(!url)('Founder PostgreSQL integrity',()=>{
   await expect(svc.approve(owner,k(),a.action_id)).rejects.toThrow('SECOND_REVIEW_REQUIRED');
   await svc.approve(second,k(),a.action_id);
   await expect(db.query("UPDATE founder_numbers SET state='ASSIGNED' WHERE membership_id=$1",[first.membership_id])).rejects.toThrow('NUMBER_IMMUTABLE');
-  await expect(db.query("DELETE FROM founder_numbers WHERE membership_id=$1",[first.membership_id])).rejects.toThrow('FOUNDER_HISTORY_DELETE_DENIED');
+  await expect(db.query("DELETE FROM founder_numbers WHERE membership_id=$1",[first.membership_id])).rejects.toThrow('permission denied for table founder_numbers');
   expect((await svc.capacity(owner)).committed).toBe(3);
  });
  it('T9 CLOSED reactivation denied in service and DB',async()=>{
@@ -109,7 +121,10 @@ describe.skipIf(!url)('Founder PostgreSQL integrity',()=>{
  });
  it('outbox transport failure does not revert membership; retry stable event',async()=>{
   const worker=new FounderOutbox(db);
+  const log=vi.spyOn((await import('@nestjs/common')).Logger.prototype,'warn');
   await worker.dispatch(()=>Promise.reject(Error('MAIL_DOWN')));
+  expect(log).toHaveBeenCalledWith(expect.objectContaining({event:'founders.outbox.delivery.failed'}));
+  log.mockRestore();
   const row=(await db.query<{event_id:string;state:string;attempts:number}>("SELECT * FROM founder_outbox ORDER BY next_attempt_at DESC LIMIT 1")).rows[0]!;
   expect(row.state).toBe('PENDING');expect(row.attempts).toBe(1);
   await db.query('UPDATE founder_outbox SET next_attempt_at=clock_timestamp()');
@@ -153,4 +168,13 @@ describe.skipIf(!url)('Founder PostgreSQL integrity',()=>{
   await expect(db.query(`INSERT INTO founder_numbers(id,generation_id,ordinal,membership_id,original_person_id,state)
    VALUES($1,'FOUNDING_100',101,$2,$3,'ASSIGNED')`,[k(),k(),k()])).rejects.toThrow();
  });
-});
+ it('NF05 runtime cannot DDL, truncate history or alter audit',async()=>{
+  const r=(await db.query<{safe:boolean}>(`SELECT NOT rolsuper AND NOT rolcreatedb AND NOT rolcreaterole
+   AND NOT rolbypassrls AND oid<>(SELECT datdba FROM pg_database WHERE datname=current_database()) safe
+   FROM pg_roles WHERE rolname=current_user`)).rows[0]!;
+  expect(r.safe).toBe(true);
+  await expect(db.query('CREATE TABLE nf05_forbidden(id int)')).rejects.toThrow();
+  await expect(db.query('TRUNCATE founder_numbers CASCADE')).rejects.toThrow();
+  await expect(db.query("UPDATE audit_logs SET reason='tampered' WHERE false")).rejects.toThrow();
+  await expect(db.query('DELETE FROM founder_numbers WHERE false')).rejects.toThrow();
+ });});

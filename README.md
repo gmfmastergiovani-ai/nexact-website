@@ -57,3 +57,13 @@ Admin shell: `/v1/founders/admin`. APIs require existing Platform access tokens 
 Run normal `pnpm db:migrate`, `pnpm build`, `pnpm start:prod` using private environment configuration. `pnpm founders:test` needs `FOUNDERS_TEST_DATABASE_URL` pointing to isolated `nf04_test` on loopback port 55441 (destructive reset of synthetic Founder test state only). `pnpm founders:test-db` creates that test database when absent. Demo setup (`pnpm founders:demo`, after build) uses separate local `nf04_demo`; it generates private synthetic sessions, no membership. Start `node --env-file=.env.founder-demo dist/main.js`, then use tokens from ignored `tmp/founder-demo.json`. HTTP smoke is first-run-only against that synthetic demo. Never use demo credentials/configuration for a real pilot.
 
 Read-only integrity check: `node scripts/founder-reconcile.mjs` with `DATABASE_URL`. Before real admissions: approve applicable Legal Gate, verify PF mapping/grants, security review, non-owner runtime DB role, backup/restore rehearsal and reconciliation. No deployment/push or real admissions authorized by this code delivery.
+
+## NF-05 controlled pilot preparation
+
+`ops/founders-runtime-role.sql` grants only the implemented module/runtime privileges to a NOLOGIN capability role. Apply with migration/admin credentials, then grant it to a distinct non-owner runtime login through the existing secret mechanism. `pnpm founders:preflight` checks effective privileges, checksum history, flags OFF and empty real generation using runtime credentials; set `PILOT_ENVIRONMENT_ID` to the actual candidate identifier. `NF05_LOCAL_REHEARSAL=true` labels a check explicitly non-candidate and omits the empty-real-generation requirement. Never set it for a pilot gate.
+
+`TRUSTED_PROXY_CIDRS` defaults empty (no trust); configure only actual ingress IP/CIDRs. HTTP/TLS candidate smoke: `node scripts/founder-pilot-http-check.mjs`, with HTTPS `PILOT_URL`, private real test-session `PILOT_REVIEW_TOKEN` and `PILOT_UNPRIVILEGED_TOKEN`. It performs only GETs and never enables admissions.
+
+Backup/restore helper: `scripts/founder-backup-restore.ps1`, using installed PostgreSQL clients and private libpq service/pass files. It refuses archive overwrite and restore into a nonempty or same-named source database; restore never cleans an existing target. Reconcile after restore and validate migration checksums. Scripts prepared locally do not prove a remote backup/restore gate.
+
+No remote target was identified in this execution. No push, deployment, real person or flag activation is authorized implicitly by these helpers. Docker/CI artifacts use the existing Platform delivery mechanism; development compose is not a production deployment.
