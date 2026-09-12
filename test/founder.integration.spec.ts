@@ -8,6 +8,7 @@ import { AuditService } from '../src/audit/audit.service';
 import { FounderService, type Admission } from '../src/founders/founder.service';
 import { FounderAccess, type PersonIdentityPort } from '../src/founders/founder-identity';
 import { FounderOutbox } from '../src/founders/founder-outbox';
+import { assertFounderTestTarget } from './support/founder-test-target';
 
 const url=process.env.FOUNDERS_TEST_DATABASE_URL;
 describe.skipIf(!url)('Founder PostgreSQL integrity',()=>{
@@ -33,8 +34,7 @@ describe.skipIf(!url)('Founder PostgreSQL integrity',()=>{
   return {application_id:a.application_id,hold_id:hold.id};
  }
  beforeAll(async()=>{
-  const u=new URL(url!);
-  if(u.hostname!=='127.0.0.1'||u.port!=='55441'||u.pathname!=='/nf04_test')throw Error('Unsafe test target');
+  assertFounderTestTarget(url!);
   process.env.FOUNDERS_REVIEWER_IDS=owner;process.env.FOUNDERS_ADMISSION_IDS=owner;
   process.env.FOUNDERS_OWNER_IDS=owner;process.env.FOUNDERS_SENSITIVE_IDS=second+','+owner;
   db=new DatabaseService({DATABASE_URL:url} as RuntimeConfig);
