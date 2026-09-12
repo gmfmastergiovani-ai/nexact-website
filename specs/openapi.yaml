@@ -30,7 +30,339 @@ tags:
     description: Protected release, rollout, and update-policy operations.
   - name: Observability
     description: Protected operational health, logs, metrics, traces, and alerts.
+  - name: Founders
+    description: Controlled membership capability; no public applications or commercial pricing.
 paths:
+  /admin/founders/applications:
+    post:
+      tags: [Founders]
+      operationId: founderAdminapplications
+      summary: Controlled Founder applications command
+      description: Requires scoped Platform permission. Strict body; same key and intent replay the committed result. No client ordinal.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 150}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [subject_id]
+              properties:
+                subject_id: {type: string, format: uuid}
+      responses:
+        '201': {description: Committed command result or identical replay}
+        '401': {description: Authentication required}
+        '403': {description: Permission or second-review failure}
+        '404': {description: Referenced entity absent}
+        '409': {description: Invalid state or capacity or idempotency conflict}
+        '422': {description: Invalid input}
+        '503': {description: Required identity verification or dependency unavailable}
+  /admin/founders/reviews:
+    post:
+      tags: [Founders]
+      operationId: founderAdminreviews
+      summary: Controlled Founder reviews command
+      description: Requires scoped Platform permission. Strict body; same key and intent replay the committed result. No client ordinal.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 150}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [application_id, outcome, policy_version, requirements_satisfied, reason, expected_version]
+              properties:
+                application_id: {type: string, format: uuid}
+                outcome: {type: string, enum: [ELIGIBLE, NOT_ELIGIBLE, REVIEW_REQUIRED]}
+                policy_version: {type: string, minLength: 1, maxLength: 80}
+                requirements_satisfied: {type: boolean}
+                reason: {type: string, minLength: 3, maxLength: 1000}
+                expected_version: {type: integer, minimum: 0}
+      responses:
+        '201': {description: Committed command result or identical replay}
+        '401': {description: Authentication required}
+        '403': {description: Permission or second-review failure}
+        '404': {description: Referenced entity absent}
+        '409': {description: Invalid state or capacity or idempotency conflict}
+        '422': {description: Invalid input}
+        '503': {description: Required identity verification or dependency unavailable}
+  /admin/founders/holds:
+    post:
+      tags: [Founders]
+      operationId: founderAdminholds
+      summary: Controlled Founder holds command
+      description: Requires scoped Platform permission. Strict body; same key and intent replay the committed result. No client ordinal.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 150}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+      responses:
+        '201': {description: Committed command result or identical replay}
+        '401': {description: Authentication required}
+        '403': {description: Permission or second-review failure}
+        '404': {description: Referenced entity absent}
+        '409': {description: Invalid state or capacity or idempotency conflict}
+        '422': {description: Invalid input}
+        '503': {description: Required identity verification or dependency unavailable}
+  /admin/founders/extensions:
+    post:
+      tags: [Founders]
+      operationId: founderAdminextensions
+      summary: Controlled Founder extensions command
+      description: Requires scoped Platform permission. Strict body; same key and intent replay the committed result. No client ordinal.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 150}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [hold_id, hours, reason, expected_version]
+              properties:
+                hold_id: {type: string, format: uuid}
+                hours: {type: number, exclusiveMinimum: 0, maximum: 24}
+                reason: {type: string, minLength: 3, maxLength: 1000}
+                expected_version: {type: integer, minimum: 0}
+      responses:
+        '201': {description: Committed command result or identical replay}
+        '401': {description: Authentication required}
+        '403': {description: Permission or second-review failure}
+        '404': {description: Referenced entity absent}
+        '409': {description: Invalid state or capacity or idempotency conflict}
+        '422': {description: Invalid input}
+        '503': {description: Required identity verification or dependency unavailable}
+  /admin/founders/releases:
+    post:
+      tags: [Founders]
+      operationId: founderAdminreleases
+      summary: Controlled Founder releases command
+      description: Requires scoped Platform permission. Strict body; same key and intent replay the committed result. No client ordinal.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 150}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [hold_id, reason]
+              properties:
+                hold_id: {type: string, format: uuid}
+                reason: {type: string, minLength: 3, maxLength: 1000}
+      responses:
+        '201': {description: Committed command result or identical replay}
+        '401': {description: Authentication required}
+        '403': {description: Permission or second-review failure}
+        '404': {description: Referenced entity absent}
+        '409': {description: Invalid state or capacity or idempotency conflict}
+        '422': {description: Invalid input}
+        '503': {description: Required identity verification or dependency unavailable}
+  /admin/founders/admissions:
+    post:
+      tags: [Founders]
+      operationId: founderAdminadmissions
+      summary: Controlled Founder admissions command
+      description: Requires scoped Platform permission. Strict body; same key and intent replay the committed result. No client ordinal.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 150}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [application_id, hold_id]
+              properties:
+                application_id: {type: string, format: uuid}
+                hold_id: {type: string, format: uuid}
+      responses:
+        '201': {description: Committed command result or identical replay}
+        '401': {description: Authentication required}
+        '403': {description: Permission or second-review failure}
+        '404': {description: Referenced entity absent}
+        '409': {description: Invalid state or capacity or idempotency conflict}
+        '422': {description: Invalid input}
+        '503': {description: Required identity verification or dependency unavailable}
+  /admin/founders/transitions:
+    post:
+      tags: [Founders]
+      operationId: founderAdmintransitions
+      summary: Controlled Founder transitions command
+      description: Requires scoped Platform permission. Strict body; same key and intent replay the committed result. No client ordinal.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 150}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [membership_id, action, reason, expected_version]
+              properties:
+                membership_id: {type: string, format: uuid}
+                action: {type: string, enum: [SUSPEND, RESTORE, CLOSE]}
+                reason: {type: string, minLength: 3, maxLength: 1000}
+                expected_version: {type: integer, minimum: 0}
+      responses:
+        '201': {description: Committed command result or identical replay}
+        '401': {description: Authentication required}
+        '403': {description: Permission or second-review failure}
+        '404': {description: Referenced entity absent}
+        '409': {description: Invalid state or capacity or idempotency conflict}
+        '422': {description: Invalid input}
+        '503': {description: Required identity verification or dependency unavailable}
+  /admin/founders/approvals/{id}:
+    post:
+      tags: [Founders]
+      operationId: founderAdminapprovals
+      summary: Controlled Founder approvals command
+      description: Requires scoped Platform permission. Strict body; same key and intent replay the committed result. No client ordinal.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 150}
+        - in: path
+          name: id
+          required: true
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+      responses:
+        '201': {description: Committed command result or identical replay}
+        '401': {description: Authentication required}
+        '403': {description: Permission or second-review failure}
+        '404': {description: Referenced entity absent}
+        '409': {description: Invalid state or capacity or idempotency conflict}
+        '422': {description: Invalid input}
+        '503': {description: Required identity verification or dependency unavailable}
+  /admin/founders/configuration:
+    post:
+      tags: [Founders]
+      operationId: founderAdminconfiguration
+      summary: Controlled Founder configuration command
+      description: Requires scoped Platform permission. Strict body; same key and intent replay the committed result. No client ordinal.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 150}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [applications_enabled, admissions_enabled]
+              properties:
+                applications_enabled: {type: boolean}
+                admissions_enabled: {type: boolean}
+      responses:
+        '201': {description: Committed command result or identical replay}
+        '401': {description: Authentication required}
+        '403': {description: Permission or second-review failure}
+        '404': {description: Referenced entity absent}
+        '409': {description: Invalid state or capacity or idempotency conflict}
+        '422': {description: Invalid input}
+        '503': {description: Required identity verification or dependency unavailable}
+  /admin/founders:
+    get:
+      tags: [Founders]
+      operationId: founderAdminList
+      summary: Protected applications, holds, memberships, pending actions and recent audit; lists are bounded.
+      responses:
+        '200': {description: Query result}
+        '401': {description: Authentication required}
+        '403': {description: Insufficient permission}
+  /admin/founders/capacity:
+    get:
+      tags: [Founders]
+      operationId: founderCapacity
+      summary: Exact internal capacity and allocator integrity.
+      responses:
+        '200': {description: Query result}
+        '401': {description: Authentication required}
+        '403': {description: Insufficient permission}
+  /founders/me:
+    get:
+      tags: [Founders]
+      operationId: founderMe
+      summary: Current authenticated subject memberships.
+      responses:
+        '200': {description: Query result}
+        '401': {description: Authentication required}
+        '403': {description: Insufficient permission}
+  /founders/admissions:
+    post:
+      tags: [Founders]
+      operationId: founderSelfAdmission
+      summary: Controlled Founder admissions command
+      description: Requires authenticated application owner and verified Person Identity. Strict body; same key and intent replay the committed result. No client ordinal.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 150}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [application_id, hold_id]
+              properties:
+                application_id: {type: string, format: uuid}
+                hold_id: {type: string, format: uuid}
+      responses:
+        '201': {description: Committed command result or identical replay}
+        '401': {description: Authentication required}
+        '403': {description: Permission or second-review failure}
+        '404': {description: Referenced entity absent}
+        '409': {description: Invalid state or capacity or idempotency conflict}
+        '422': {description: Invalid input}
+        '503': {description: Required identity verification or dependency unavailable}
   /health:
     get:
       tags: [System]

@@ -52,6 +52,10 @@
     "db:migrate": "tsx src/database/migrate.ts",
     "validate:architecture": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate-architecture.ps1",
     "validate:security": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate-security.ps1",
-    "validate": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm smoke && pnpm validate:security && pnpm validate:architecture"
+    "validate": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm smoke && pnpm validate:security && pnpm validate:architecture",
+    "founders:test-db": "node scripts/founder-test-db.mjs",
+    "founders:test": "vitest run test/founder.integration.spec.ts test/founder-contract.spec.ts",
+    "founders:demo": "node scripts/founder-demo-setup.mjs",
+    "founders:http-smoke": "node scripts/founder-http-smoke.mjs"
   }
 }

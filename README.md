@@ -47,3 +47,13 @@ O CI também executa `pnpm smoke:database` contra PostgreSQL real, cobrindo read
 ## Estado
 
 NEX-PLAT-01 está concluída. NEX-PLAT-02 está em execução: o runtime local existe, mas cloud, cache, fila, storage, backup/restore e deploy ainda não foram provisionados.
+
+## Founder MVP (NF-04)
+
+Controlled internal capability under `src/founders`, PostgreSQL migration `0005_founder_mvp.sql`, contracts in `specs/openapi.yaml`. No public applications, billing, or real members seeded. Flags default to false; roles/verified-person UUID lists in `.env.example` default empty.
+
+Admin shell: `/v1/founders/admin`. APIs require existing Platform access tokens and explicit Founder grants. Person Identity adapter requires operator-verified Platform subjects; never matches emails. Lifecycle closure requires a different sensitive reviewer. Audit shares the admission transaction; external outbox delivery remains unconfigured.
+
+Run normal `pnpm db:migrate`, `pnpm build`, `pnpm start:prod` using private environment configuration. `pnpm founders:test` needs `FOUNDERS_TEST_DATABASE_URL` pointing to isolated `nf04_test` on loopback port 55441 (destructive reset of synthetic Founder test state only). `pnpm founders:test-db` creates that test database when absent. Demo setup (`pnpm founders:demo`, after build) uses separate local `nf04_demo`; it generates private synthetic sessions, no membership. Start `node --env-file=.env.founder-demo dist/main.js`, then use tokens from ignored `tmp/founder-demo.json`. HTTP smoke is first-run-only against that synthetic demo. Never use demo credentials/configuration for a real pilot.
+
+Read-only integrity check: `node scripts/founder-reconcile.mjs` with `DATABASE_URL`. Before real admissions: approve applicable Legal Gate, verify PF mapping/grants, security review, non-owner runtime DB role, backup/restore rehearsal and reconciliation. No deployment/push or real admissions authorized by this code delivery.

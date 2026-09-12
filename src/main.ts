@@ -30,7 +30,7 @@ async function bootstrap(): Promise<void> {
   app.setGlobalPrefix('v1');
   app.useGlobalFilters(new ProblemDetailsFilter());
   app.enableShutdownHooks();
-  await app.listen(config.PORT, '0.0.0.0');
+  await app.listen(config.PORT, process.env.HOST ?? '0.0.0.0');
   Logger.log(`NEXACT Platform API listening on port ${config.PORT}`, 'Bootstrap');
 }
 
