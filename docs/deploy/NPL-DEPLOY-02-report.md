@@ -1,5 +1,7 @@
 # NPL-DEPLOY-02 — Railway Platform Deployment Report
 
+> **SUPERSEDED EM 2026-09-13 POR NPL-DEPLOY-03.** Não ativar Railway Pro/Hobby. A diretriz vigente é Trial/crédito gratuito, sem cartão ou plano pago.
+
 ## Status
 
 # EXTERNAL_RAILWAY_ACTION_REQUIRED
