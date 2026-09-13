@@ -1,6 +1,6 @@
 # Founder 001 — checklist de autorização e execução humana
 
-> **Estado:** `READY FOR HUMAN EXECUTION — DO NOT EXECUTE`
+> **Estado:** `BLOCKED — NO ACTIVE OPERATOR IDENTITIES`
 > **Legal mínimo:** `FOUNDERS-PILOT-LEGAL-MINIMUM-v1`
 > Este documento prepara a primeira admissão real. Não adiciona pessoa à allowlist, não ativa flags e não autoriza o commit.
 
@@ -10,10 +10,14 @@ Duas contas ativas distintas da Plataforma precisam ser indicadas; nenhuma ident
 
 | Responsabilidade | Configuração mínima | Identidade |
 | --- | --- | --- |
-| Operador primário/de admissão | UUID em `FOUNDERS_OWNER_IDS` e `FOUNDERS_ADMISSION_IDS`, durante a janela autorizada | **PENDENTE DE INDICAÇÃO HUMANA** |
-| Segundo revisor | UUID diferente em `FOUNDERS_REVIEWER_IDS`; incluir também em `FOUNDERS_SENSITIVE_IDS` se executar aprovação sensível em duas pessoas | **PENDENTE DE INDICAÇÃO HUMANA** |
+| Operador primário/de admissão | UUID em `FOUNDERS_OWNER_IDS` e `FOUNDERS_ADMISSION_IDS`, durante a janela autorizada | **INDISPONÍVEL — nenhuma conta ativa** |
+| Segundo revisor | UUID diferente em `FOUNDERS_REVIEWER_IDS`; incluir também em `FOUNDERS_SENSITIVE_IDS` se executar aprovação sensível em duas pessoas | **INDISPONÍVEL — nenhuma conta ativa** |
 
 O segundo revisor não pode ser a mesma pessoa nem a mesma conta do operador primário. Não conceder papéis adicionais sem necessidade operacional.
+
+Consulta somente leitura realizada em 13 de setembro de 2026 no banco real `nexact-platform-pilot`: **0 contas com `users.status='active'`**. Portanto, não existem nomes ou UUIDs candidatos a listar e nenhum grant Founder atual pode ser atribuído a uma conta ativa.
+
+Para resolver o bloqueio, duas pessoas distintas devem criar contas separadas por `POST /v1/auth/register`, informando os aceites exigidos e um nome de exibição. O cadastro atual nasce com estado `pending`; como a API não expõe fluxo de ativação, um responsável autorizado deverá definir e executar uma ativação controlada e auditável para cada UUID antes de qualquer grant Founder. Não improvisar alteração direta no banco nem adicionar os UUIDs às variáveis enquanto as contas não aparecerem como `active` em nova consulta somente leitura.
 
 ## 2. Pessoa física e allowlist
 
@@ -32,7 +36,7 @@ Nenhuma pessoa foi escolhida ou adicionada durante a preparação deste document
 
 ## 3. Evidência técnica atual
 
-Em 13 de setembro de 2026, o preflight somente leitura `node scripts/founder-pilot-preflight.mjs` foi executado na instância real `nexact-platform-pilot` e retornou `PASS`:
+Em 13 de setembro de 2026, o preflight somente leitura `node scripts/founder-pilot-preflight.mjs` foi novamente executado na instância real `nexact-platform-pilot` e retornou `PASS`:
 
 - geração Founding 100 com capacidade 100;
 - `applications_enabled=false` e `admissions_enabled=false`;
@@ -46,7 +50,7 @@ Public Applications e FD35 continuam ausentes/desligados conforme a configuraç�
 
 ## 4. Checklist obrigatório antes da admissão
 
-- [ ] Legal Minimum human-approved (`FOUNDERS-PILOT-LEGAL-MINIMUM-v1`, com contato oficial confirmado).
+- [x] Legal Minimum human-approved (`FOUNDERS-PILOT-LEGAL-MINIMUM-v1`, decisão `APPROVED_FOR_CLOSED_CONTROLLED_PILOT`; contato `feedback@nexact.com.br`).
 - [ ] participant identified (uma pessoa física escolhida por decisão humana).
 - [ ] PF verified.
 - [ ] `person_id` linked à conta ativa da Plataforma; e-mail não usado como chave canônica.
@@ -160,9 +164,8 @@ Em qualquer divergência: **STOP ADMISSIONS**, preservar banco, logs, auditoria 
 
 ## 9. Pendências exclusivamente humanas
 
-- aprovar a versão legal mínima e confirmar o contato oficial;
-- indicar o UUID do operador primário/de admissão;
-- indicar o UUID distinto do segundo revisor;
+- criar e ativar, por procedimento controlado e auditável, duas contas distintas da Plataforma;
+- depois de nova leitura confirmar ambas como `active`, escolher explicitamente qual UUID será o operador primário/de admissão e qual UUID distinto será o segundo revisor;
 - escolher e verificar a primeira pessoa física, obter seu aceite e autorizar expressamente a janela.
 
 Até essas decisões, todos os flags permanecem desligados e o Founder 001 não é admitido.

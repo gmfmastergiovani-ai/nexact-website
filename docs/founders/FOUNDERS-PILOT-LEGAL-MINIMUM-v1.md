@@ -2,10 +2,11 @@
 
 > **Versão:** `FOUNDERS-PILOT-LEGAL-MINIMUM-v1`
 > **Data:** 13 de setembro de 2026
-> **Estado:** `LEGAL_MINIMUM_READY_FOR_HUMAN_APPROVAL`
+> **Decisão humana:** `APPROVED_FOR_CLOSED_CONTROLLED_PILOT`
+> **Data da decisão:** 13 de setembro de 2026
 > **Escopo:** piloto fechado, controlado e gratuito
 
-Este documento contém o texto operacional mínimo proposto para autorização humana do piloto. Ele não é parecer jurídico, não registra revisão por advogado e não autoriza, por si só, a admissão de uma pessoa real.
+Este documento contém o texto operacional mínimo aprovado para o piloto fechado, controlado e gratuito. A aprovação humana é exclusiva para esse escopo. Ela não é parecer jurídico, não registra revisão por advogado e não autoriza, por si só, a admissão de uma pessoa real.
 
 ## 1. Quem é a NEXACT e o que é o programa
 
@@ -51,9 +52,7 @@ A admissão não cria perfil público e não autoriza divulgação automática d
 
 O participante poderá exercer os direitos aplicáveis sobre seus dados, incluindo confirmação, acesso, correção, informação, oposição, portabilidade e eliminação, conforme a legislação aplicável e observadas as obrigações legais e justificativas de segurança, prevenção a fraude e preservação de auditoria.
 
-**Canal do programa e privacidade:** `[CONTATO OFICIAL NEXACT — PREENCHER E CONFIRMAR ANTES DA APROVAÇÃO HUMANA]`.
-
-O repositório não documenta atualmente um canal oficial confirmado. Nenhum endereço foi presumido. O contato deve ser preenchido e validado pelo responsável humano antes da aprovação desta versão.
+**Canal oficial operacional e de privacidade do Controlled Pilot:** `feedback@nexact.com.br`.
 
 ## 8. Aceite e versionamento
 
@@ -72,8 +71,7 @@ Mudança material exige uma nova versão e decisão humana sobre a necessidade d
 
 | Gate | Estado |
 | --- | --- |
-| Mínimo legal para piloto fechado | `LEGAL_MINIMUM_READY_FOR_HUMAN_APPROVAL` |
-| Aprovação humana desta versão e confirmação do contato oficial | `PENDING HUMAN APPROVAL` |
+| Mínimo legal para piloto fechado | `APPROVED_FOR_CLOSED_CONTROLLED_PILOT` em 13 de setembro de 2026 |
 | Gate jurídico final para lançamento público/comercial | `PENDING FINAL VALIDATION` |
 
-O primeiro Founder somente poderá ser admitido depois da aprovação humana registrada desta versão, do preenchimento do contato oficial e do cumprimento integral do checklist operacional. Isso não equivale a afirmar revisão jurídica profissional.
+O primeiro Founder somente poderá ser admitido depois do cumprimento integral do checklist operacional e de nova autorização humana para a janela controlada. Esta aprovação limitada não equivale a revisão jurídica profissional nem altera o gate final público/comercial.
