@@ -58,6 +58,7 @@
     "founders:demo": "node scripts/founder-demo-setup.mjs",
     "founders:http-smoke": "node scripts/founder-http-smoke.mjs",
     "founders:preflight": "node scripts/founder-pilot-preflight.mjs",
-    "founders:reconcile": "node scripts/founder-reconcile.mjs"
+    "founders:reconcile": "node scripts/founder-reconcile.mjs",
+    "founders:activate-operators": "node scripts/founder-operator-activate.mjs"
   }
 }

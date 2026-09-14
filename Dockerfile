@@ -16,7 +16,7 @@ COPY --from=build --chown=nexact:nexact /app/node_modules ./node_modules
 COPY --from=build --chown=nexact:nexact /app/dist ./dist
 COPY --from=build --chown=nexact:nexact /app/package.json ./package.json
 COPY --chown=nexact:nexact db ./db
-COPY --chown=nexact:nexact scripts/founder-pilot-preflight.mjs scripts/founder-pilot-http-check.mjs scripts/founder-reconcile.mjs ./scripts/
+COPY --chown=nexact:nexact scripts/founder-pilot-preflight.mjs scripts/founder-pilot-http-check.mjs scripts/founder-reconcile.mjs scripts/founder-operator-activate.mjs ./scripts/
 USER nexact
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \

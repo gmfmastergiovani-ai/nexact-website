@@ -1,6 +1,6 @@
 # Founder 001 — checklist de autorização e execução humana
 
-> **Estado:** `BLOCKED — NO ACTIVE OPERATOR IDENTITIES`
+> **Estado:** `HUMAN_CREDENTIAL_ACTION_REQUIRED`
 > **Legal mínimo:** `FOUNDERS-PILOT-LEGAL-MINIMUM-v1`
 > Este documento prepara a primeira admissão real. Não adiciona pessoa à allowlist, não ativa flags e não autoriza o commit.
 
@@ -17,7 +17,9 @@ O segundo revisor não pode ser a mesma pessoa nem a mesma conta do operador pri
 
 Consulta somente leitura realizada em 13 de setembro de 2026 no banco real `nexact-platform-pilot`: **0 contas com `users.status='active'`**. Portanto, não existem nomes ou UUIDs candidatos a listar e nenhum grant Founder atual pode ser atribuído a uma conta ativa.
 
-Para resolver o bloqueio, duas pessoas distintas devem criar contas separadas por `POST /v1/auth/register`, informando os aceites exigidos e um nome de exibição. O cadastro atual nasce com estado `pending`; como a API não expõe fluxo de ativação, um responsável autorizado deverá definir e executar uma ativação controlada e auditável para cada UUID antes de qualquer grant Founder. Não improvisar alteração direta no banco nem adicionar os UUIDs às variáveis enquanto as contas não aparecerem como `active` em nova consulta somente leitura.
+Para resolver o bloqueio, duas pessoas distintas devem criar contas separadas por `POST /v1/auth/register`, informando os aceites exigidos e um nome de exibição. O cadastro atual nasce com estado `pending`; como a API não expõe fluxo de ativação, um responsável autorizado deverá executar o mecanismo controlado e auditável descrito abaixo para cada UUID antes de qualquer grant Founder. Não improvisar alteração direta no banco nem adicionar os UUIDs às variáveis enquanto as contas não aparecerem como `active` em nova consulta somente leitura.
+
+O helper `scripts/register-pilot-operator.ps1` coleta a senha diretamente no terminal humano, envia o cadastro por HTTPS e exibe somente nome, UUID e status. A senha não é recebida pelo agente nem gravada em arquivo. Após os dois cadastros, `scripts/founder-operator-activate.mjs` executa a transição `pending` → `active` em uma transação controlada, exige ambiente e confirmação explícitos, valida identidades distintas, bloqueia se Founding 100 ou flags divergirem e grava `auth.user.activated` com estado anterior, estado novo, contexto, timestamp e correlação na auditoria.
 
 ## 2. Pessoa física e allowlist
 
