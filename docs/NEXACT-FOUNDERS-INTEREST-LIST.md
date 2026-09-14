@@ -44,10 +44,13 @@ Cada registro é salvo como feedback com:
 
 - `INTERESTED`.
 - `CONTACTED`.
-- `CONVERTED`.
+- `INVITED_TO_PILOT`.
+- `CONVERTED_TO_APPLICATION`.
 - `ARCHIVED`.
 
-`CONVERTED` não cria candidatura nem Founder automaticamente.
+`INVITED_TO_PILOT` não cria candidatura, HOLD, reserva, Founder Membership ou Founder Number.
+
+`CONVERTED_TO_APPLICATION` indica apenas que um operador avançou manualmente o registro para uma candidatura controlada. A admissão continua manual e separada.
 
 ## Duplicidade
 
@@ -93,6 +96,12 @@ A lista pode ser consultada no NEXACT Admin pelo Painel Central de Feedback:
 
 `/admin/feedback?q=Founders%20Interest%20List`
 
+Para a seleção operacional do Controlled Pilot, use:
+
+`/admin/founders`
+
+A tela `/admin/founders` não expõe dados pessoais sem token administrativo. Ela consome APIs protegidas por NEXACT ID e RBAC.
+
 Campos mínimos visíveis no registro:
 
 - nome;
@@ -111,6 +120,8 @@ A Interest List não altera:
 - Founder Numbers;
 - capacity;
 - ordem de admissão futura.
+
+O próximo número esperado é `002/100`, mas ele não é reservado, exibido a candidatos ou comprometido antes de um Admission Commit manual.
 
 ## Public Applications
 

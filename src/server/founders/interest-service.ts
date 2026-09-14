@@ -13,7 +13,8 @@ import { serviceError, serviceOk } from "@/server/services/service-result";
 export const founderInterestStatusSchema = z.enum([
   "INTERESTED",
   "CONTACTED",
-  "CONVERTED",
+  "INVITED_TO_PILOT",
+  "CONVERTED_TO_APPLICATION",
   "ARCHIVED",
 ]);
 

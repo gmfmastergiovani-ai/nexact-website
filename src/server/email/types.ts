@@ -1,5 +1,6 @@
 export type TransactionalEmailTemplate =
   | "founders-interest-confirmation"
+  | "founders-pilot-invitation"
   | "nexact-id-email-verification"
   | "nexact-id-password-reset";
 

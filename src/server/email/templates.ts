@@ -85,7 +85,7 @@ export function createFoundersInterestConfirmationTemplate(input: {
       <p>Recebemos seu interesse em acompanhar o Founding 100 na área de <strong>${area}</strong>.</p>
       <p>Este registro não é candidatura, reserva de vaga, admissão, Founder Membership ou Founder Number. As candidaturas públicas ainda não estão abertas.</p>
       <p>Avisaremos quando houver novidades relacionadas à abertura do NEXACT Founders.</p>
-      <p style="margin:28px 0;"><a href="${foundersUrl}" style="${buttonStyle}">Ver página do Founding 100</a></p>
+      <p style="margin:28px 0;"><a href="${foundersUrl}" style="${buttonStyle}">Conhecer o Founding 100</a></p>
       <p style="font-size:14px;color:#475569;">Contato oficial: feedback@nexact.com.br</p>
     `,
       "NEXACT FOUNDERS",
@@ -97,6 +97,40 @@ export function createFoundersInterestConfirmationTemplate(input: {
       "Este registro não é candidatura, reserva de vaga, admissão, Founder Membership ou Founder Number.",
       "As candidaturas públicas ainda não estão abertas.",
       "Avisaremos quando houver novidades relacionadas à abertura do NEXACT Founders.",
+      foundersUrl,
+      "Contato oficial: feedback@nexact.com.br",
+    ].join("\n\n"),
+  };
+}
+
+export function createFoundersPilotInvitationTemplate(input: {
+  area: string;
+  fullName: string;
+}) {
+  const foundersUrl = new URL("/founders", appConfig.appUrl).toString();
+  const area = escapeHtml(input.area);
+  const fullName = escapeHtml(input.fullName);
+
+  return {
+    html: shell(
+      `
+      <h1 style="font-size:28px;line-height:1.2;margin:0 0 16px;">Você foi convidado para participar da próxima etapa do NEXACT Founders</h1>
+      <p>Olá, ${fullName}.</p>
+      <p>Seu registro de interesse na área de <strong>${area}</strong> foi selecionado para a próxima conversa do Controlled Pilot.</p>
+      <p>Este convite não representa candidatura aprovada, admissão, reserva de vaga, Founder Membership ou Founder Number. A análise ainda será realizada manualmente pela equipe NEXACT.</p>
+      <p>Se fizer sentido para você avançar, acompanhe as próximas orientações pelo contato oficial da NEXACT.</p>
+      <p style="margin:28px 0;"><a href="${foundersUrl}" style="${buttonStyle}">Conhecer o Founding 100</a></p>
+      <p style="font-size:14px;color:#475569;">Contato oficial: feedback@nexact.com.br</p>
+    `,
+      "NEXACT FOUNDERS",
+    ),
+    subject: "Próxima etapa do NEXACT Founders",
+    text: [
+      `Olá, ${input.fullName}.`,
+      "Você foi convidado para participar da próxima etapa do NEXACT Founders.",
+      `Seu registro de interesse na área de ${input.area} foi selecionado para a próxima conversa do Controlled Pilot.`,
+      "Este convite não representa candidatura aprovada, admissão, reserva de vaga, Founder Membership ou Founder Number.",
+      "A análise ainda será realizada manualmente pela equipe NEXACT.",
       foundersUrl,
       "Contato oficial: feedback@nexact.com.br",
     ].join("\n\n"),

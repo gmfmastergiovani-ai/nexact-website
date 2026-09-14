@@ -156,6 +156,13 @@ export const adminNavigation: readonly AdminNavItem[] = [
     permission: "feedback:read",
   },
   {
+    description: "Interest List e Pilot Batch 01",
+    href: "/admin/founders",
+    icon: "spark",
+    label: "Founders",
+    permission: "admin:write",
+  },
+  {
     description: "Push, e-mail e sistema",
     href: "/admin/notifications",
     icon: "refresh",

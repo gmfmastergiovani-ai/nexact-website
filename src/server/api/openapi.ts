@@ -289,6 +289,67 @@ export const platformOpenApiDocument = {
         tags: ["feedback"],
       },
     },
+    "/api/admin/founders/interests": {
+      get: {
+        parameters: [
+          { in: "query", name: "q", schema: { type: "string" } },
+          {
+            in: "query",
+            name: "status",
+            schema: {
+              enum: [
+                "INTERESTED",
+                "CONTACTED",
+                "INVITED_TO_PILOT",
+                "CONVERTED_TO_APPLICATION",
+                "ARCHIVED",
+              ],
+            },
+          },
+        ],
+        responses: {
+          "200": jsonResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary:
+          "Lista a Interest List do NEXACT Founders para seleção manual do Pilot Batch 01.",
+        tags: ["Admin Founders"],
+      },
+    },
+    "/api/admin/founders/interests/{id}/invite": {
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+          "404": errorResponse,
+          "409": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary:
+          "Convida um interessado para o Controlled Pilot sem criar candidatura, HOLD, Founder Number ou admissão.",
+        tags: ["Admin Founders"],
+      },
+    },
+    "/api/admin/founders/interests/{id}/convert": {
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+          "404": errorResponse,
+          "409": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary:
+          "Converte um interesse em Founder Application controlada com origem CONTROLLED_PILOT_INTEREST_LIST.",
+        tags: ["Admin Founders"],
+      },
+    },
     "/api/v1/organizations": {
       get: {
         parameters: [

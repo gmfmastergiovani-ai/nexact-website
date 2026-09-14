@@ -34,6 +34,7 @@ https://www.nexact.com.br/api/v1
 - Atualizações: `/api/v1/updates/check`
 - Feedback: `/api/v1/feedback`, `/api/v1/feedbacks`
 - NEXACT Founders Interest List: `/api/v1/founders/interest`
+- NEXACT Founders Pilot Batch 01: `/api/admin/founders/interests`
 - Admin Feedback: `/api/admin/feedback`, `/api/admin/feedback/:id/history`
 - Admin Usuários: `/api/admin/users`
 - Admin Organizações: `/api/admin/organizations`, `/api/admin/organizations/teams`, `/api/admin/organizations/invitations`, `/api/admin/organizations/members/:id`
@@ -79,6 +80,18 @@ O NEXACT Admin consome a triagem por `GET /api/admin/feedback`, com autenticaç�
 O Website institucional usa `POST /api/v1/founders/interest` para registrar interesse futuro no Founding 100.
 
 Esse endpoint não cria candidatura, HOLD, Founder Membership, Founder Number, reserva de vaga ou prioridade ordinal. Os registros ficam separados por `metadata.kind = "founders_interest"` e podem ser consultados no Admin via `/admin/feedback?q=Founders%20Interest%20List`.
+
+### NEXACT Founders Controlled Pilot
+
+O NEXACT Admin usa APIs protegidas por NEXACT ID e RBAC para operar o Pilot Batch 01:
+
+- `GET /api/admin/founders/interests`
+- `POST /api/admin/founders/interests/{id}/invite`
+- `POST /api/admin/founders/interests/{id}/convert`
+
+O convite registra auditoria e e-mail transacional, mas não cria candidatura, HOLD, Founder Membership, Founder Number ou admissão.
+
+A conversão cria uma candidatura controlada separada com `metadata.source = "CONTROLLED_PILOT_INTEREST_LIST"` e mantém elegibilidade, Second Review e admissão como etapas manuais futuras.
 
 ## Usuários e organizações
 
