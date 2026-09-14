@@ -16,10 +16,18 @@ const buttonStyle = `
   font-weight: 700;
 `;
 
-const shell = (content: string) => `
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+
+const shell = (content: string, label = "NEXACT ID") => `
   <div style="${baseStyles} background:#f8fafc; padding:32px;">
     <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:32px;">
-      <p style="margin:0 0 24px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#0f5fff;font-weight:800;">NEXACT ID</p>
+      <p style="margin:0 0 24px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#0f5fff;font-weight:800;">${label}</p>
       ${content}
       <hr style="border:none;border-top:1px solid #e2e8f0;margin:32px 0;" />
       <p style="font-size:13px;color:#64748b;margin:0;">
@@ -57,6 +65,40 @@ export function createEmailVerificationTemplate(input: {
       `Olá, ${input.fullName}.`,
       "Confirme seu e-mail para ativar sua identidade digital NEXACT ID.",
       verificationUrl,
+    ].join("\n\n"),
+  };
+}
+
+export function createFoundersInterestConfirmationTemplate(input: {
+  area: string;
+  fullName: string;
+}) {
+  const foundersUrl = new URL("/founders", appConfig.appUrl).toString();
+  const area = escapeHtml(input.area);
+  const fullName = escapeHtml(input.fullName);
+
+  return {
+    html: shell(
+      `
+      <h1 style="font-size:28px;line-height:1.2;margin:0 0 16px;">Interesse registrado no NEXACT Founders</h1>
+      <p>Olá, ${fullName}.</p>
+      <p>Recebemos seu interesse em acompanhar o Founding 100 na área de <strong>${area}</strong>.</p>
+      <p>Este registro não é candidatura, reserva de vaga, admissão, Founder Membership ou Founder Number. As candidaturas públicas ainda não estão abertas.</p>
+      <p>Avisaremos quando houver novidades relacionadas à abertura do NEXACT Founders.</p>
+      <p style="margin:28px 0;"><a href="${foundersUrl}" style="${buttonStyle}">Ver página do Founding 100</a></p>
+      <p style="font-size:14px;color:#475569;">Contato oficial: feedback@nexact.com.br</p>
+    `,
+      "NEXACT FOUNDERS",
+    ),
+    subject: "Interesse registrado no NEXACT Founders",
+    text: [
+      `Olá, ${input.fullName}.`,
+      `Recebemos seu interesse em acompanhar o Founding 100 na área de ${input.area}.`,
+      "Este registro não é candidatura, reserva de vaga, admissão, Founder Membership ou Founder Number.",
+      "As candidaturas públicas ainda não estão abertas.",
+      "Avisaremos quando houver novidades relacionadas à abertura do NEXACT Founders.",
+      foundersUrl,
+      "Contato oficial: feedback@nexact.com.br",
     ].join("\n\n"),
   };
 }

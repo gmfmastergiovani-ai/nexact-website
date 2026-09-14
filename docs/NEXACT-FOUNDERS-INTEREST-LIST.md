@@ -15,6 +15,7 @@ A Interest List não é candidatura, elegibilidade, reserva, HOLD, Founder Membe
 3. Visitante informa nome, e-mail, área de atuação e mensagem opcional.
 4. Visitante aceita o aviso obrigatório de não garantia.
 5. Plataforma registra o interesse e retorna “Interesse registrado.”.
+6. Quando `RESEND_API_KEY` está configurada, a Plataforma envia uma confirmação transacional de recebimento do interesse.
 
 ## Dados coletados
 
@@ -61,6 +62,20 @@ Finalidades permitidas:
 - informar futura abertura de candidaturas.
 
 Contato para dúvidas: `feedback@nexact.com.br`.
+
+## E-mail transacional
+
+O fluxo reutiliza o serviço transacional oficial da plataforma:
+
+- provider: Resend;
+- variável: `RESEND_API_KEY`;
+- template: `founders-interest-confirmation`;
+- from: `TRANSACTIONAL_EMAIL_FROM`;
+- reply-to: `TRANSACTIONAL_EMAIL_REPLY_TO`.
+
+O e-mail confirma apenas o registro de interesse. Ele não abre candidatura, não reserva vaga e não atribui Founder Number.
+
+Envios duplicados utilizam `Idempotency-Key` baseada no e-mail para reduzir spam em retentativas.
 
 ## Anti-abuse
 

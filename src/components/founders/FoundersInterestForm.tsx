@@ -14,6 +14,11 @@ type FieldErrors = Partial<
 >;
 
 type ApiError = {
+  data?: {
+    emailDelivery?: {
+      sent: boolean;
+    };
+  };
   error?: {
     details?: {
       issues?: {
@@ -95,7 +100,9 @@ export function FoundersInterestForm() {
 
       setState("success");
       setMessage(
-        "Interesse registrado. Isso não reserva uma posição no Founding 100. Avisaremos quando houver novidades sobre a abertura das candidaturas.",
+        data.data?.emailDelivery?.sent
+          ? "Interesse registrado. Enviamos uma confirmação para seu e-mail. Isso não reserva uma posição no Founding 100. Avisaremos quando houver novidades sobre a abertura das candidaturas."
+          : "Interesse registrado. Isso não reserva uma posição no Founding 100. Avisaremos quando houver novidades sobre a abertura das candidaturas.",
       );
       form.reset();
     } catch {

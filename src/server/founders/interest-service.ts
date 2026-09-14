@@ -2,6 +2,10 @@ import type { Prisma } from "@prisma/client";
 import { z } from "zod";
 
 import { isDatabaseConfigured, prisma } from "@/server/database/prisma";
+import {
+  createFoundersInterestConfirmationTemplate,
+  transactionalEmailService,
+} from "@/server/email";
 import { feedbackCenterService } from "@/server/feedback";
 import { checkRateLimit } from "@/server/middleware/rate-limit";
 import { serviceError, serviceOk } from "@/server/services/service-result";
@@ -57,6 +61,30 @@ const publicDescription = (interest: ReturnType<typeof normalizeInterest>) =>
   ]
     .filter(Boolean)
     .join("\n");
+
+async function sendInterestConfirmation(input: {
+  area: string;
+  email: string;
+  id: string;
+  name: string;
+}) {
+  const template = createFoundersInterestConfirmationTemplate({
+    area: input.area,
+    fullName: input.name,
+  });
+
+  return transactionalEmailService.sendSafely({
+    ...template,
+    idempotencyKey: `founders-interest-confirmation-${input.email}`,
+    tags: {
+      flow: "founders-interest",
+      module: MODULE,
+      recordId: input.id,
+      template: "founders-interest-confirmation",
+    },
+    to: input.email,
+  });
+}
 
 async function auditFoundersInterest(params: {
   action: string;
@@ -166,6 +194,12 @@ export const foundersInterestService = {
         },
         where: { id: existing.id },
       });
+      const emailDelivery = await sendInterestConfirmation({
+        area: interest.area,
+        email: interest.email,
+        id: updated.id,
+        name: interest.name,
+      });
 
       await auditFoundersInterest({
         action: "FoundersInterestUpdated",
@@ -173,12 +207,19 @@ export const foundersInterestService = {
         metadata: {
           duplicate: true,
           email: interest.email,
+          emailDelivery,
           status: "INTERESTED",
         },
       });
 
       return serviceOk({
         duplicate: true,
+        emailDelivery: {
+          ...(emailDelivery.error ? { error: emailDelivery.error } : {}),
+          id: emailDelivery.id,
+          provider: emailDelivery.provider,
+          sent: emailDelivery.status === "sent",
+        },
         id: updated.id,
         status: "INTERESTED" as const,
       });
@@ -211,6 +252,12 @@ export const foundersInterestService = {
     });
 
     if (!result.ok) return result;
+    const emailDelivery = await sendInterestConfirmation({
+      area: interest.area,
+      email: interest.email,
+      id: result.data.id,
+      name: interest.name,
+    });
 
     await auditFoundersInterest({
       action: "FoundersInterestRegistered",
@@ -218,12 +265,19 @@ export const foundersInterestService = {
       metadata: {
         duplicate: false,
         email: interest.email,
+        emailDelivery,
         status: "INTERESTED",
       },
     });
 
     return serviceOk({
       duplicate: false,
+      emailDelivery: {
+        ...(emailDelivery.error ? { error: emailDelivery.error } : {}),
+        id: emailDelivery.id,
+        provider: emailDelivery.provider,
+        sent: emailDelivery.status === "sent",
+      },
       id: result.data.id,
       status: "INTERESTED" as const,
     });

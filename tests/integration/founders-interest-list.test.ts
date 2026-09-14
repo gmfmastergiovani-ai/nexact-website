@@ -54,10 +54,11 @@ describe("NF-WEB-02 — Founders Interest List", () => {
   });
 
   it("usa o Feedback Center como persistência separada de Founder Application", async () => {
-    const [service, route, docs] = await Promise.all([
+    const [service, route, docs, template] = await Promise.all([
       source("src/server/founders/interest-service.ts"),
       source("src/app/api/v1/founders/interest/route.ts"),
       source("docs/NEXACT-FOUNDERS-INTEREST-LIST.md"),
+      source("src/server/email/templates.ts"),
     ]);
 
     expect(route).toContain("foundersInterestService.register");
@@ -66,7 +67,11 @@ describe("NF-WEB-02 — Founders Interest List", () => {
     expect(service).toContain("feedbackCenterService.createFeedback");
     expect(service).toContain("submittedCount");
     expect(service).toContain("FoundersInterestRegistered");
+    expect(service).toContain("sendInterestConfirmation");
+    expect(service).toContain("founders-interest-confirmation");
+    expect(template).toContain("Interesse registrado no NEXACT Founders");
     expect(docs).toContain("/admin/feedback?q=Founders%20Interest%20List");
+    expect(docs).toContain("E-mail transacional");
     expect(`${service}\n${route}`).not.toMatch(
       /FounderApplication|ready_for_admission_at|Founder Number criado|HOLD/,
     );
