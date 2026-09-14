@@ -68,6 +68,7 @@ export const feedbackCreateSchema = z.object({
   description: z.string().min(10).max(5000),
   diagnostics: z.record(z.string(), z.unknown()).optional(),
   language: z.string().min(2).max(12).default("pt-BR"),
+  metadata: z.record(z.string(), z.unknown()).optional(),
   platform: feedbackPlatformSchema.optional(),
   priority: feedbackPrioritySchema.default("medium"),
   productVersion: z.string().min(1).max(80).optional(),
@@ -251,6 +252,7 @@ export const feedbackCenterService = {
         description: input.description,
         diagnostics: input.diagnostics as Prisma.InputJsonValue,
         language: input.language,
+        metadata: input.metadata as Prisma.InputJsonValue,
         platform: input.platform ? platformToPrisma[input.platform] : undefined,
         priority: input.priority,
         productVersion: input.productVersion,
@@ -265,6 +267,7 @@ export const feedbackCenterService = {
       entityId: feedback.id,
       metadata: {
         category: input.category,
+        metadata: input.metadata,
         productVersion: input.productVersion,
         source: "api",
       },

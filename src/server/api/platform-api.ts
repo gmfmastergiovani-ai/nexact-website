@@ -126,6 +126,7 @@ export const centralApiModules: readonly PlatformApiModule[] = [
     endpoints: [
       "/api/v1/feedback",
       "/api/v1/feedbacks",
+      "/api/v1/founders/interest",
       "/api/admin/feedback",
       "/api/admin/feedback/{id}/history",
     ],

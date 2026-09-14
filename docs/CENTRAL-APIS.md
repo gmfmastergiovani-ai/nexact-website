@@ -33,6 +33,7 @@ https://www.nexact.com.br/api/v1
 - Distribuição: `/api/v1/distribution`
 - Atualizações: `/api/v1/updates/check`
 - Feedback: `/api/v1/feedback`, `/api/v1/feedbacks`
+- NEXACT Founders Interest List: `/api/v1/founders/interest`
 - Admin Feedback: `/api/admin/feedback`, `/api/admin/feedback/:id/history`
 - Admin Usuários: `/api/admin/users`
 - Admin Organizações: `/api/admin/organizations`, `/api/admin/organizations/teams`, `/api/admin/organizations/invitations`, `/api/admin/organizations/members/:id`
@@ -72,6 +73,12 @@ Esses endpoints centralizam instaladores, canais, plataformas, versões, release
 Produtos como NexactCAD devem enviar sugestões, bugs, dúvidas, elogios, arquivos preparados e diagnósticos exclusivamente por `POST /api/v1/feedbacks`.
 
 O NEXACT Admin consome a triagem por `GET /api/admin/feedback`, com autenticação via NEXACT ID, RBAC, pesquisa, filtros, status, prioridade, categoria e histórico auditável.
+
+### NEXACT Founders Interest List
+
+O Website institucional usa `POST /api/v1/founders/interest` para registrar interesse futuro no Founding 100.
+
+Esse endpoint não cria candidatura, HOLD, Founder Membership, Founder Number, reserva de vaga ou prioridade ordinal. Os registros ficam separados por `metadata.kind = "founders_interest"` e podem ser consultados no Admin via `/admin/feedback?q=Founders%20Interest%20List`.
 
 ## Usuários e organizações
 

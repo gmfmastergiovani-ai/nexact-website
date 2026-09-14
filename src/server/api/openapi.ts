@@ -253,6 +253,42 @@ export const platformOpenApiDocument = {
         tags: ["feedback"],
       },
     },
+    "/api/v1/founders/interest": {
+      post: {
+        requestBody: {
+          content: {
+            "application/json": {
+              schema: {
+                properties: {
+                  area: { maxLength: 120, minLength: 2, type: "string" },
+                  consent: { const: true, type: "boolean" },
+                  email: { format: "email", maxLength: 254, type: "string" },
+                  message: { maxLength: 1000, type: "string" },
+                  name: { maxLength: 120, minLength: 2, type: "string" },
+                  website: {
+                    description:
+                      "Honeypot anti-abuse; deve permanecer vazio para envios humanos.",
+                    maxLength: 120,
+                    type: "string",
+                  },
+                },
+                required: ["name", "email", "area", "consent"],
+                type: "object",
+              },
+            },
+          },
+          required: true,
+        },
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "429": errorResponse,
+        },
+        summary:
+          "Registra interesse público no NEXACT Founders sem criar candidatura, HOLD, Founder Number ou admissão.",
+        tags: ["feedback"],
+      },
+    },
     "/api/v1/organizations": {
       get: {
         parameters: [

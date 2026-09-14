@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { FoundersInterestForm } from "@/components/founders/FoundersInterestForm";
 import { LineIcon } from "@/components/marketing/LineIcon";
 import { PageSchema } from "@/components/seo/PageSchema";
 import { Badge } from "@/components/ui/Badge";
@@ -65,7 +66,7 @@ const benefits = [
 ] as const;
 
 const flow = [
-  "Interesse / candidatura",
+  "Registro de interesse",
   "Análise",
   "Elegibilidade",
   "Admissão",
@@ -114,9 +115,9 @@ export default function FoundersPage() {
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                   <Link
                     className="inline-flex min-h-12 items-center justify-center rounded-md border border-brand-600 bg-gradient-to-b from-brand-500 to-brand-700 px-6 py-3 text-base font-semibold text-white shadow-brand transition duration-250 hover:-translate-y-0.5 hover:border-brand-500 hover:from-brand-400 hover:to-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
-                    href="#founding-100"
+                    href="#interest-list"
                   >
-                    Conheça o Founding 100
+                    Quero fazer parte do Founding 100
                   </Link>
                   <Link
                     className="inline-flex min-h-12 items-center justify-center rounded-md border border-slate-300 bg-white/90 px-6 py-3 text-base font-semibold text-content-primary shadow-xs transition duration-250 hover:-translate-y-0.5 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
@@ -269,7 +270,7 @@ export default function FoundersPage() {
                         <p className="font-semibold text-white">{step}</p>
                         <p className="mt-1 text-sm leading-6 text-slate-400">
                           {index === 0
-                            ? "Candidatura pública ainda não está aberta."
+                            ? "Você pode registrar interesse para acompanhar a abertura."
                             : index === 4
                               ? "Número atribuído somente após admissão."
                               : "Etapa sujeita às regras do programa."}
@@ -285,24 +286,34 @@ export default function FoundersPage() {
 
         <Section>
           <Container>
-            <Card className="relative overflow-hidden p-8 text-center sm:p-10 lg:p-12">
+            <Card
+              className="relative overflow-hidden p-8 sm:p-10 lg:p-12"
+              id="interest-list"
+            >
               <div
                 aria-hidden="true"
                 className="absolute left-1/2 top-0 h-32 w-96 -translate-x-1/2 rounded-full bg-cyan-300/20 blur-3xl"
               />
-              <Badge variant="outline">Em breve: candidaturas</Badge>
-              <Heading as="h2" className="relative mt-5" size="lg">
-                Acompanhe a abertura do NEXACT Founders
-              </Heading>
-              <Paragraph className="relative mx-auto mt-4 max-w-2xl">
-                Public Applications permanecem OFF neste marco. Nenhum
-                formulário público foi ativado e nenhuma coleta improvisada de
-                e-mail foi criada.
-              </Paragraph>
-              <p className="relative mx-auto mt-6 max-w-2xl text-sm leading-6 text-content-muted">
-                Programa em fase de piloto controlado. Condições e
-                disponibilidade podem evoluir antes da abertura pública.
-              </p>
+              <div className="relative grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+                <div>
+                  <Badge variant="outline">Interest List</Badge>
+                  <Heading as="h2" className="mt-5" size="lg">
+                    Quero fazer parte do Founding 100
+                  </Heading>
+                  <Paragraph className="mt-4">
+                    As candidaturas públicas ainda não estão abertas. Você pode
+                    registrar seu interesse para acompanhar a abertura do
+                    Founding 100 e receber novidades relacionadas ao programa.
+                  </Paragraph>
+                  <div className="mt-6 rounded-2xl border border-cyan-200 bg-cyan-50/70 p-5 text-sm leading-6 text-content-secondary">
+                    A Interest List não é candidatura, reserva de vaga,
+                    prioridade ordinal, admissão, Founder Membership ou Founder
+                    Number. A sequência Founding 100 permanece preservada.
+                  </div>
+                </div>
+
+                <FoundersInterestForm />
+              </div>
             </Card>
           </Container>
         </Section>
