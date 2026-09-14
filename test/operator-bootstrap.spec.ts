@@ -29,12 +29,15 @@ describe('controlled pilot operator bootstrap', () => {
           rowCount: 2,
           rows: [
             { id: primaryId, display_name: 'Giovani Marques', status: 'pending' },
-            { id: secondReviewerId, display_name: 'Heloísa', status: 'pending' },
+            { id: secondReviewerId, display_name: `Helo${String.fromCharCode(0xfffd)}sa`, status: 'pending' },
           ],
         });
       }
       if (sql.startsWith("UPDATE users SET status='active'")) {
         return Promise.resolve({ rowCount: 1, rows: [{ id: values?.[0], status: 'active' }] });
+      }
+      if (sql.startsWith('UPDATE profiles SET display_name=')) {
+        return Promise.resolve({ rowCount: 1, rows: [] });
       }
       if (sql.includes('INSERT INTO audit_logs')) return Promise.resolve({ rowCount: 1, rows: [] });
       return Promise.reject(new Error(`Unexpected query: ${sql}`));
@@ -51,7 +54,8 @@ describe('controlled pilot operator bootstrap', () => {
     expect(result.operators).toHaveLength(2);
     expect(result.operators.every((operator) => operator.new_status === 'active')).toBe(true);
     expect(safetyReads).toBe(2);
-    expect(query.mock.calls.filter(([sql]) => String(sql).includes('INSERT INTO audit_logs'))).toHaveLength(2);
+    expect(query.mock.calls.filter(([sql]) => String(sql).includes('INSERT INTO audit_logs'))).toHaveLength(3);
+    expect(result.operators.find((operator) => operator.user_id === secondReviewerId)?.display_name).toBe('Heloísa');
   });
 
   it('rejects the same identity for primary and second review', async () => {

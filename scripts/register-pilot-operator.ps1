@@ -4,19 +4,26 @@ param(
     [string]$Email,
 
     [Parameter(Mandatory = $true)]
-    [ValidateSet('Giovani Marques', 'Heloísa')]
+    [ValidateNotNullOrEmpty()]
     [string]$DisplayName,
 
     [string]$BaseUrl = 'https://platform-api-pilot.up.railway.app'
 )
 
-$securePassword = Read-Host "Digite a senha de $DisplayName (mínimo 12 caracteres; não será exibida)" -AsSecureString
+$authorizedHeloisa = [string]::Concat('Helo', [char]0x00ED, 'sa')
+$isAuthorized = [System.StringComparer]::Ordinal.Equals($DisplayName, 'Giovani Marques') -or
+    [System.StringComparer]::Ordinal.Equals($DisplayName, $authorizedHeloisa)
+if (-not $isAuthorized) {
+    throw 'DisplayName is not an authorized pilot operator.'
+}
+
+$securePassword = Read-Host "Digite a senha de $DisplayName (minimo 12 caracteres; nao sera exibida)" -AsSecureString
 $credential = [System.Management.Automation.PSCredential]::new($Email, $securePassword)
 $plainPassword = $credential.GetNetworkCredential().Password
 
 try {
     if ($plainPassword.Length -lt 12) {
-        throw 'A senha deve possuir no mínimo 12 caracteres.'
+        throw 'A senha deve possuir no minimo 12 caracteres.'
     }
 
     $body = @{
@@ -29,7 +36,8 @@ try {
         privacy_version = 'FOUNDERS-PILOT-LEGAL-MINIMUM-v1'
     } | ConvertTo-Json
 
-    $response = Invoke-RestMethod -Method Post -Uri "$BaseUrl/v1/auth/register" -ContentType 'application/json' -Body $body
+    $bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($body)
+    $response = Invoke-RestMethod -Method Post -Uri "$BaseUrl/v1/auth/register" -ContentType 'application/json; charset=utf-8' -Body $bodyBytes
     [pscustomobject]@{
         display_name = $response.display_name
         users_id = $response.id
@@ -38,6 +46,7 @@ try {
 }
 finally {
     $plainPassword = $null
+    $bodyBytes = $null
     $credential = $null
     $securePassword.Dispose()
 }

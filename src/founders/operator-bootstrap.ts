@@ -87,11 +87,35 @@ export async function activatePilotOperators(
     [primaryId, 'Giovani Marques'],
     [secondReviewerId, 'Heloísa'],
   ]);
+  const corruptedHeloisa = `Helo${String.fromCharCode(0xfffd)}sa`;
   const correlationId = randomUUID();
   const results = [];
   for (const user of users.rows) {
-    if (user.display_name !== expected.get(user.id)) {
-      throw new Error('OPERATOR_IDENTITY_MISMATCH');
+    const expectedName = expected.get(user.id)!;
+    if (user.display_name !== expectedName) {
+      if (user.id !== secondReviewerId || user.display_name !== corruptedHeloisa) {
+        throw new Error('OPERATOR_IDENTITY_MISMATCH');
+      }
+      await client.query(
+        `UPDATE profiles SET display_name=$2,updated_at=clock_timestamp()
+         WHERE user_id=$1 AND display_name=$3`,
+        [user.id, expectedName, corruptedHeloisa],
+      );
+      await client.query(
+        `INSERT INTO audit_logs
+         (id,actor_id,action,resource_type,resource_id,correlation_id,outcome,reason,
+          before_state,after_state,occurred_at)
+         VALUES($1,NULL,'profile.display_name.corrected','profile',$2,$3,'success',$4,$5::jsonb,$6::jsonb,clock_timestamp())`,
+        [
+          randomUUID(),
+          user.id,
+          correlationId,
+          input.actorContext,
+          JSON.stringify({ display_name: corruptedHeloisa }),
+          JSON.stringify({ display_name: expectedName }),
+        ],
+      );
+      user.display_name = expectedName;
     }
     if (!['pending', 'active'].includes(user.status)) {
       throw new Error('OPERATOR_STATUS_NOT_ACTIVATABLE');
