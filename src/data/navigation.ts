@@ -13,6 +13,7 @@ export const mainNavigation: readonly NavigationItem[] = [
   { href: "/produtos", label: "Produtos" },
   { href: "/downloads", label: "Downloads" },
   { href: "/feedback-beta", label: "Feedback Beta" },
+  { href: "/founders", label: "Founders" },
   { href: "/blog", label: "Blog" },
   { href: "/desenvolvedores", label: "Desenvolvedores" },
   { href: "/sobre", label: "Sobre" },
@@ -25,6 +26,7 @@ export const footerNavigation: readonly NavigationGroup[] = [
     items: [
       { href: "/sobre", label: "Sobre a NEXACT" },
       { href: "/sobre#filosofia", label: "Nossa filosofia" },
+      { href: "/founders", label: "NEXACT Founders" },
       { href: "/contato", label: "Contato" },
     ],
   },
@@ -43,6 +45,7 @@ export const footerNavigation: readonly NavigationGroup[] = [
     label: "Recursos",
     items: [
       { href: "/blog", label: "Blog" },
+      { href: "/founders", label: "Founding 100" },
       { href: "/desenvolvedores", label: "Desenvolvedores" },
       { href: "/desenvolvedores/api", label: "Documentação das APIs" },
       { href: "/design-system", label: "Design System" },
