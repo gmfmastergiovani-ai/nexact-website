@@ -10,9 +10,11 @@ export {
   type FoundersPilotInterestRow,
 } from "./pilot-service";
 export {
+  foundersPilotArchiveSchema,
   foundersPilotConvertSchema,
   foundersPilotInterestStatusSchema,
   foundersPilotInviteSchema,
+  type FoundersPilotArchiveInput,
   type FoundersPilotConvertInput,
   type FoundersPilotInterestStatus,
   type FoundersPilotInviteInput,

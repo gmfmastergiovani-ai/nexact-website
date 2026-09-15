@@ -40,9 +40,11 @@ Campos mínimos:
 - origem;
 - notas operacionais mínimas;
 - ação `Convidar para piloto`;
-- ação `Converter em candidatura`.
+- ação `Converter em candidatura`;
+- ação `Arquivar`.
 
 A tela carrega registros apenas por API administrativa autenticada.
+Por padrão, registros `ARCHIVED` ficam ocultos da lista operacional; o filtro de status permite consulta histórica.
 
 ## APIs administrativas
 
@@ -53,11 +55,13 @@ A autoridade operacional de autenticação é a Platform API/Railway. O Website/
 - `GET /api/admin/founders/interests`
 - `POST /api/admin/founders/interests/{id}/invite`
 - `POST /api/admin/founders/interests/{id}/convert`
+- `POST /api/admin/founders/interests/{id}/archive`
 
 Integração configurável:
 
 - `PLATFORM_API_BASE_URL`
 - `PLATFORM_API_ADMIN_FOUNDERS_OPERATOR_PATH`
+- `PLATFORM_API_ADMIN_FOUNDERS_MEMBERSHIP_RESOLUTION_PATH`
 
 Contrato de autorização:
 
@@ -66,6 +70,32 @@ Contrato de autorização:
 - `founder_operator_grants` representa as permissões operacionais administrativas.
 - Founder Membership e Founder Operator Grants são conceitos separados.
 - O Website deve consumir esse contrato explícito da Platform API e não reconstruir permissões a partir de claims JWT.
+- O Website usa `POST /v1/admin/founders/membership-resolution` para descobrir, por identidade canônica ativa da Platform API, se um registro da Interest List já possui Founder Membership.
+
+## Proteção de Founder existente
+
+Antes de convidar ou converter, o Website consulta a Platform API para confirmar se a identidade vinculada ao contato já possui Founder Membership ativa na geração `FOUNDING_100`.
+
+Quando existir membership ativa:
+
+- a UI exibe `Já é Founder`;
+- `Convidar para piloto` fica indisponível;
+- `Converter em candidatura` fica indisponível;
+- o servidor retorna conflito se a ação for chamada diretamente.
+
+Essa proteção não usa e-mail como prova final de Founder. O e-mail é usado apenas para resolver a conta ativa na Platform API; a confirmação depende do vínculo canônico em `founder_identity_links`/`founder_memberships`.
+
+## Arquivamento
+
+O arquivamento:
+
+- preserva fisicamente o registro original;
+- altera `metadata.status` para `ARCHIVED`;
+- registra `metadata.previousStatus`;
+- adiciona nota operacional quando fornecida;
+- registra auditoria `FoundersInterestArchived`;
+- é idempotente quando o registro já está arquivado;
+- não cria candidatura, HOLD, Founder Membership, Founder Number ou admissão.
 
 ## Convite
 

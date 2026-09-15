@@ -350,6 +350,22 @@ export const platformOpenApiDocument = {
         tags: ["Admin Founders"],
       },
     },
+    "/api/admin/founders/interests/{id}/archive": {
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "403": errorResponse,
+          "404": errorResponse,
+          "409": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary:
+          "Arquiva um registro da Interest List preservando histórico e sem alterar o Founding 100.",
+        tags: ["Admin Founders"],
+      },
+    },
     "/api/v1/organizations": {
       get: {
         parameters: [

@@ -138,12 +138,14 @@ describe("BUGFIX — Admin Founders Platform API auth", () => {
   });
 
   it("delegates Admin Founders authentication to Platform API instead of validating JWT locally", async () => {
-    const [auth, listRoute, inviteRoute, convertRoute] = await Promise.all([
-      source("src/server/platform-api/auth.ts"),
-      source("src/app/api/admin/founders/interests/route.ts"),
-      source("src/app/api/admin/founders/interests/[id]/invite/route.ts"),
-      source("src/app/api/admin/founders/interests/[id]/convert/route.ts"),
-    ]);
+    const [auth, listRoute, inviteRoute, convertRoute, archiveRoute] =
+      await Promise.all([
+        source("src/server/platform-api/auth.ts"),
+        source("src/app/api/admin/founders/interests/route.ts"),
+        source("src/app/api/admin/founders/interests/[id]/invite/route.ts"),
+        source("src/app/api/admin/founders/interests/[id]/convert/route.ts"),
+        source("src/app/api/admin/founders/interests/[id]/archive/route.ts"),
+      ]);
 
     expect(auth).toContain("https://platform-api-pilot.up.railway.app");
     expect(auth).toContain("/v1/admin/founders/operator");
@@ -157,18 +159,11 @@ describe("BUGFIX — Admin Founders Platform API auth", () => {
     expect(auth).not.toContain("console.log");
     expect(auth).not.toContain("console.error");
     expect(auth).not.toContain("decodeJwtPayload");
-    expect(`${listRoute}\n${inviteRoute}\n${convertRoute}`).toContain(
-      "platformApiAuthService",
-    );
-    expect(`${listRoute}\n${inviteRoute}\n${convertRoute}`).not.toContain(
-      "nexactIdService.getAuthenticatedUser",
-    );
-    expect(`${listRoute}\n${inviteRoute}\n${convertRoute}`).not.toContain(
-      "runNexactIdAction",
-    );
-    expect(`${listRoute}\n${inviteRoute}\n${convertRoute}`).not.toContain(
-      "@/server/nexact-id",
-    );
+    const routes = `${listRoute}\n${inviteRoute}\n${convertRoute}\n${archiveRoute}`;
+    expect(routes).toContain("platformApiAuthService");
+    expect(routes).not.toContain("nexactIdService.getAuthenticatedUser");
+    expect(routes).not.toContain("runNexactIdAction");
+    expect(routes).not.toContain("@/server/nexact-id");
   });
 
   it("documents that Platform API is the operational authentication authority", async () => {

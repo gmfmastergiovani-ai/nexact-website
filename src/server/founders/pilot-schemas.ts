@@ -26,6 +26,13 @@ export const foundersPilotConvertSchema = z.object({
   operationalNote: z.string().trim().max(1000).optional().default(""),
 });
 
+export const foundersPilotArchiveSchema = z.object({
+  operationalNote: z.string().trim().max(1000).optional().default(""),
+});
+
+export type FoundersPilotArchiveInput = z.infer<
+  typeof foundersPilotArchiveSchema
+>;
 export type FoundersPilotConvertInput = z.infer<
   typeof foundersPilotConvertSchema
 >;

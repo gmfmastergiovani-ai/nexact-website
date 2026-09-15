@@ -119,7 +119,19 @@ export function FoundersPilotConsole() {
     }
   }
 
-  async function runAction(interestId: string, action: "convert" | "invite") {
+  async function runAction(
+    interestId: string,
+    action: "archive" | "convert" | "invite",
+  ) {
+    if (
+      action === "archive" &&
+      !window.confirm(
+        "Arquivar este registro da Interest List?\n\nO registro permanecerá no histórico, mas deixará de aparecer na lista operacional padrão.",
+      )
+    ) {
+      return;
+    }
+
     setLoading(true);
     setMessage("");
 
@@ -155,9 +167,13 @@ export function FoundersPilotConsole() {
           ? payload.data?.duplicate
             ? "Convite já registrado anteriormente. Nenhum número, HOLD ou admissão foi criado."
             : "Convite enviado para o Controlled Pilot. Nenhum número, HOLD ou admissão foi criado."
-          : payload.data?.duplicate
-            ? "Conversão idempotente: a candidatura controlada já existia."
-            : "Interesse convertido em candidatura controlada. A admissão permanece manual.",
+          : action === "archive"
+            ? payload.data?.duplicate
+              ? "Registro já estava arquivado. Nenhuma alteração adicional foi aplicada."
+              : "Registro arquivado com segurança. O histórico foi preservado."
+            : payload.data?.duplicate
+              ? "Conversão idempotente: a candidatura controlada já existia."
+              : "Interesse convertido em candidatura controlada. A admissão permanece manual.",
       );
       await loadInterests();
     } catch (error) {
@@ -197,7 +213,7 @@ export function FoundersPilotConsole() {
             onChange={(event) => setStatus(event.target.value)}
             value={status}
           >
-            <option value="">Todos</option>
+            <option value="">Operacionais</option>
             {statusOptions.map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
@@ -252,6 +268,11 @@ export function FoundersPilotConsole() {
                     <p className="mt-1 text-xs text-content-muted">
                       {row.email}
                     </p>
+                    {row.existingFounder ? (
+                      <p className="mt-2 inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                        Já é Founder · {row.existingFounder.display}
+                      </p>
+                    ) : null}
                   </td>
                   <td className="px-5 py-4 text-content-secondary">
                     {row.area}
@@ -278,24 +299,44 @@ export function FoundersPilotConsole() {
                   </td>
                   <td className="px-5 py-4">
                     <div className="flex flex-col gap-2">
-                      <Button
-                        disabled={loading || row.status === "ARCHIVED"}
-                        onClick={() => void runAction(row.id, "invite")}
-                        size="sm"
-                      >
-                        Convidar para piloto
-                      </Button>
+                      {row.existingFounder ? (
+                        <span className="rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700">
+                          Founder ativo / ingresso bloqueado
+                        </span>
+                      ) : (
+                        <>
+                          <Button
+                            disabled={loading || row.status === "ARCHIVED"}
+                            onClick={() => void runAction(row.id, "invite")}
+                            size="sm"
+                          >
+                            Convidar para piloto
+                          </Button>
+                          <Button
+                            disabled={
+                              loading ||
+                              row.status === "ARCHIVED" ||
+                              row.status === "CONVERTED_TO_APPLICATION"
+                            }
+                            onClick={() => void runAction(row.id, "convert")}
+                            size="sm"
+                            variant="outline"
+                          >
+                            Converter em candidatura
+                          </Button>
+                        </>
+                      )}
                       <Button
                         disabled={
                           loading ||
                           row.status === "ARCHIVED" ||
                           row.status === "CONVERTED_TO_APPLICATION"
                         }
-                        onClick={() => void runAction(row.id, "convert")}
+                        onClick={() => void runAction(row.id, "archive")}
                         size="sm"
-                        variant="outline"
+                        variant="ghost"
                       >
-                        Converter em candidatura
+                        Arquivar
                       </Button>
                     </div>
                   </td>

@@ -130,6 +130,7 @@ export const centralApiModules: readonly PlatformApiModule[] = [
       "/api/admin/founders/interests",
       "/api/admin/founders/interests/{id}/invite",
       "/api/admin/founders/interests/{id}/convert",
+      "/api/admin/founders/interests/{id}/archive",
       "/api/admin/feedback",
       "/api/admin/feedback/{id}/history",
     ],

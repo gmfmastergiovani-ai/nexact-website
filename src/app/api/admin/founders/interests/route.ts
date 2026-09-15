@@ -10,6 +10,10 @@ import {
 } from "@/server/services/service-result";
 
 const querySchema = z.object({
+  includeArchived: z
+    .enum(["false", "true"])
+    .optional()
+    .transform((value) => value === "true"),
   q: z.string().trim().min(1).max(120).optional(),
   status: foundersPilotInterestStatusSchema.optional(),
 });
@@ -37,6 +41,7 @@ export async function GET(request: NextRequest) {
     return apiFromServiceResult(
       (await foundersPilotService.listInterests(
         parsed.data,
+        admin.data,
       )) as ServiceResult<unknown>,
     );
   } catch (error) {

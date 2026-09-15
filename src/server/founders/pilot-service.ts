@@ -6,11 +6,15 @@ import {
   transactionalEmailService,
 } from "@/server/email";
 import { feedbackCenterService } from "@/server/feedback";
-import type { PlatformAdminActor } from "@/server/platform-api";
+import {
+  platformApiAuthService,
+  type PlatformAdminActor,
+} from "@/server/platform-api";
 import { serviceError, serviceOk } from "@/server/services/service-result";
 
 import {
   foundersPilotInterestStatusSchema,
+  type FoundersPilotArchiveInput,
   type FoundersPilotConvertInput,
   type FoundersPilotInterestStatus,
   type FoundersPilotInviteInput,
@@ -50,6 +54,11 @@ export type FoundersPilotInterestRow = {
   area: string;
   createdAt: string;
   email: string;
+  existingFounder: null | {
+    display: string;
+    ordinal: number;
+    state: string;
+  };
   id: string;
   name: string;
   notes: string[];
@@ -91,6 +100,7 @@ function toInterestRow(feedback: {
     area: metadata.area ?? "Não informado",
     createdAt: feedback.createdAt.toISOString(),
     email: metadata.email ?? "não informado",
+    existingFounder: null,
     id: feedback.id,
     name:
       metadata.name ?? feedback.title.replace("Founders Interest List — ", ""),
@@ -100,6 +110,73 @@ function toInterestRow(feedback: {
     status: normalizeStatus(metadata.status),
     updatedAt: feedback.updatedAt.toISOString(),
   };
+}
+
+const withExistingFounder = (
+  row: FoundersPilotInterestRow,
+  resolution?: {
+    founderMembership: Array<{ ordinal: number; state: string }>;
+    isFounder: boolean;
+  },
+): FoundersPilotInterestRow => {
+  const activeMembership =
+    resolution?.founderMembership.find(
+      (membership) => membership.state === "ACTIVE",
+    ) ?? resolution?.founderMembership[0];
+
+  return resolution?.isFounder && activeMembership
+    ? {
+        ...row,
+        existingFounder: {
+          display: `NEXACT FOUNDER · ${String(activeMembership.ordinal).padStart(
+            3,
+            "0",
+          )}/100`,
+          ordinal: activeMembership.ordinal,
+          state: activeMembership.state,
+        },
+      }
+    : row;
+};
+
+async function ensureNotExistingFounder(
+  interest: { metadata: Prisma.JsonValue | null },
+  actor: PlatformAdminActor,
+) {
+  const metadata = metadataObject(interest.metadata);
+  const email = metadata.email?.trim().toLowerCase();
+  if (!email) return serviceOk({ existingFounder: null });
+
+  const resolution =
+    await platformApiAuthService.resolveFounderMembershipsByEmail(actor, [
+      email,
+    ]);
+  if (!resolution.ok) return resolution;
+
+  const existing = resolution.data.find((item) => item.email === email);
+  const activeMembership =
+    existing?.founderMembership.find(
+      (membership) => membership.state === "ACTIVE",
+    ) ?? null;
+
+  if (existing?.isFounder && activeMembership) {
+    return serviceError(
+      "CONFLICT",
+      "Esta identidade já possui Founder Membership ativa. Operações de ingresso foram bloqueadas.",
+      {
+        existingFounder: {
+          display: `NEXACT FOUNDER · ${String(
+            activeMembership.ordinal,
+          ).padStart(3, "0")}/100`,
+          ordinal: activeMembership.ordinal,
+          state: activeMembership.state,
+        },
+        reasonCode: "EXISTING_FOUNDER_MEMBERSHIP",
+      },
+    );
+  }
+
+  return serviceOk({ existingFounder: null });
 }
 
 async function auditFounderPilot(params: {
@@ -212,9 +289,11 @@ export const foundersPilotService = {
 
   async listInterests(
     filters: {
+      includeArchived?: boolean;
       q?: string;
       status?: FoundersPilotInterestStatus;
     } = {},
+    actor?: PlatformAdminActor,
   ) {
     if (!isDatabaseConfigured()) {
       return serviceOk({ data: [] as FoundersPilotInterestRow[], total: 0 });
@@ -239,9 +318,117 @@ export const foundersPilotService = {
 
     const rows = feedbacks
       .map(toInterestRow)
-      .filter((row) => (filters.status ? row.status === filters.status : true));
+      .filter((row) => (filters.status ? row.status === filters.status : true))
+      .filter((row) =>
+        filters.status || filters.includeArchived
+          ? true
+          : row.status !== "ARCHIVED",
+      );
+
+    if (actor) {
+      const membershipResolution =
+        await platformApiAuthService.resolveFounderMembershipsByEmail(
+          actor,
+          rows.map((row) => row.email),
+        );
+      if (!membershipResolution.ok) return membershipResolution;
+
+      const byEmail = new Map(
+        membershipResolution.data.map((resolution) => [
+          resolution.email,
+          resolution,
+        ]),
+      );
+
+      const enrichedRows = rows.map((row) =>
+        withExistingFounder(row, byEmail.get(row.email.trim().toLowerCase())),
+      );
+
+      return serviceOk({ data: enrichedRows, total: enrichedRows.length });
+    }
 
     return serviceOk({ data: rows, total: rows.length });
+  },
+
+  async archiveInterest(
+    interestId: string,
+    input: FoundersPilotArchiveInput,
+    actor: PlatformAdminActor,
+  ) {
+    const interestResult = await findInterest(interestId);
+    if (!interestResult.ok) return interestResult;
+
+    const interest = interestResult.data;
+    const previousMetadata = metadataObject(interest.metadata);
+    const previousStatus = normalizeStatus(previousMetadata.status);
+
+    if (previousStatus === "CONVERTED_TO_APPLICATION") {
+      return serviceError(
+        "CONFLICT",
+        "Registros convertidos em candidatura não podem ser arquivados pela Interest List.",
+      );
+    }
+
+    if (previousStatus === "ARCHIVED") {
+      return serviceOk({
+        duplicate: true,
+        interest: toInterestRow(interest),
+        safety: {
+          admissionCreated: false,
+          founderNumberReserved: false,
+          founding100Changed: false,
+          holdCreated: false,
+        },
+      });
+    }
+
+    const now = new Date().toISOString();
+    const updated = await prisma.feedback.update({
+      data: {
+        metadata: {
+          ...previousMetadata,
+          archivedAt: now,
+          archivedBy: actor.externalId,
+          kind: INTEREST_KIND,
+          lastPilotActionAt: now,
+          module: MODULE,
+          operationalNotes: appendNote(previousMetadata, {
+            actorId: actor.externalId,
+            at: now,
+            note: input.operationalNote,
+            type: "interest_archive",
+          }),
+          previousStatus,
+          status: "ARCHIVED",
+        } as Prisma.InputJsonValue,
+        status: "ARCHIVED",
+      },
+      where: { id: interest.id },
+    });
+
+    await auditFounderPilot({
+      action: "FoundersInterestArchived",
+      actor,
+      entityId: interest.id,
+      entityType: "FoundersInterest",
+      metadata: {
+        archivedAt: now,
+        previousStatus,
+        status: "ARCHIVED",
+        operationalNoteProvided: Boolean(input.operationalNote),
+      },
+    });
+
+    return serviceOk({
+      duplicate: false,
+      interest: toInterestRow(updated),
+      safety: {
+        admissionCreated: false,
+        founderNumberReserved: false,
+        founding100Changed: false,
+        holdCreated: false,
+      },
+    });
   },
 
   async inviteToPilot(
@@ -255,6 +442,9 @@ export const foundersPilotService = {
     const interest = interestResult.data;
     const previousMetadata = metadataObject(interest.metadata);
     const previousStatus = normalizeStatus(previousMetadata.status);
+
+    const existingFounder = await ensureNotExistingFounder(interest, actor);
+    if (!existingFounder.ok) return existingFounder;
 
     if (previousStatus === "CONVERTED_TO_APPLICATION") {
       return serviceError(
@@ -367,6 +557,9 @@ export const foundersPilotService = {
 
     const interest = interestResult.data;
     const previousMetadata = metadataObject(interest.metadata);
+
+    const existingFounder = await ensureNotExistingFounder(interest, actor);
+    if (!existingFounder.ok) return existingFounder;
 
     if (previousMetadata.applicationId) {
       return serviceOk({

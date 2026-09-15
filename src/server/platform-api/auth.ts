@@ -8,6 +8,8 @@ const DEFAULT_PLATFORM_API_BASE_URL =
   "https://platform-api-pilot.up.railway.app";
 const DEFAULT_PLATFORM_API_ADMIN_FOUNDERS_OPERATOR_PATH =
   "/v1/admin/founders/operator";
+const DEFAULT_PLATFORM_API_ADMIN_FOUNDERS_MEMBERSHIP_RESOLUTION_PATH =
+  "/v1/admin/founders/membership-resolution";
 
 type FounderOperatorGrant = "admission" | "owner" | "review" | "sensitive";
 
@@ -21,7 +23,13 @@ type PlatformFounderOperatorPayload = {
   user_id?: unknown;
 };
 
+type FounderMembershipResolutionPayload = {
+  data?: unknown;
+  results?: unknown;
+};
+
 export type PlatformAdminActor = {
+  accessToken: string;
   authEndpoint: string;
   email: null;
   externalId: string;
@@ -32,6 +40,17 @@ export type PlatformAdminActor = {
   name: null;
   permissions: Record<FounderOperatorGrant, boolean>;
   roles: string[];
+};
+
+export type PlatformFounderMembershipResolution = {
+  email: string;
+  founderMembership: Array<{
+    founderSince: string;
+    id: string;
+    ordinal: number;
+    state: string;
+  }>;
+  isFounder: boolean;
 };
 
 export const normalizeBearerToken = (value: string) =>
@@ -54,6 +73,13 @@ const getFoundersOperatorUrl = () =>
   new URL(
     process.env.PLATFORM_API_ADMIN_FOUNDERS_OPERATOR_PATH ??
       DEFAULT_PLATFORM_API_ADMIN_FOUNDERS_OPERATOR_PATH,
+    getPlatformApiBaseUrl(),
+  );
+
+const getFoundersMembershipResolutionUrl = () =>
+  new URL(
+    process.env.PLATFORM_API_ADMIN_FOUNDERS_MEMBERSHIP_RESOLUTION_PATH ??
+      DEFAULT_PLATFORM_API_ADMIN_FOUNDERS_MEMBERSHIP_RESOLUTION_PATH,
     getPlatformApiBaseUrl(),
   );
 
@@ -115,6 +141,7 @@ const normalizePermissions = (value: unknown) => {
 const collectActor = (
   payload: PlatformFounderOperatorPayload,
   authEndpoint: string,
+  accessToken = "",
 ): PlatformAdminActor => {
   const envelope = asRecord(payload);
   const data = asRecord(envelope.data ?? payload);
@@ -133,6 +160,7 @@ const collectActor = (
   const externalIdHash = hashIdentifier(data.user_id ?? envelope.user_id);
 
   return {
+    accessToken,
     authEndpoint,
     email: null,
     externalId: externalIdHash ? `platform:${externalIdHash}` : "platform",
@@ -201,6 +229,57 @@ async function fetchPlatformOperator(
   });
 }
 
+const membershipObject = (value: unknown) => {
+  const record = asRecord(value);
+  const id = asString(record.id);
+  const state = asString(record.state);
+  const founderSince = asString(record.founder_since ?? record.founderSince);
+  const ordinal =
+    typeof record.ordinal === "number" && Number.isFinite(record.ordinal)
+      ? record.ordinal
+      : null;
+
+  return id && state && founderSince && ordinal
+    ? { founderSince, id, ordinal, state }
+    : null;
+};
+
+const collectMembershipResolutions = (
+  payload: FounderMembershipResolutionPayload,
+): PlatformFounderMembershipResolution[] => {
+  const envelope = asRecord(payload);
+  const data = asRecord(envelope.data ?? payload);
+  const results = Array.isArray(data.results ?? envelope.results)
+    ? ((data.results ?? envelope.results) as unknown[])
+    : [];
+
+  return results.flatMap((item) => {
+    const record = asRecord(item);
+    const email = asString(record.email);
+    if (!email) return [];
+
+    const memberships = Array.isArray(
+      record.founder_membership ?? record.founderMembership,
+    )
+      ? ((record.founder_membership ?? record.founderMembership) as unknown[])
+          .map(membershipObject)
+          .filter(
+            (membership): membership is NonNullable<
+              ReturnType<typeof membershipObject>
+            > => Boolean(membership),
+          )
+      : [];
+
+    return [
+      {
+        email: email.toLowerCase(),
+        founderMembership: memberships,
+        isFounder: record.is_founder === true || record.isFounder === true,
+      },
+    ];
+  });
+};
+
 async function authenticate(request: NextRequest) {
   const token = getBearerToken(request);
   if (!token) return serviceError("UNAUTHORIZED", "Token ausente.");
@@ -251,7 +330,7 @@ async function authenticate(request: NextRequest) {
     );
   }
 
-  return serviceOk(collectActor(payload, authEndpoint));
+  return serviceOk(collectActor(payload, authEndpoint, token));
 }
 
 export const platformApiAuthService = {
@@ -279,5 +358,55 @@ export const platformApiAuthService = {
           "Ação administrativa permitida apenas para operadores autorizados.",
           sanitizeAccessTrace(actor.data, writeAccess),
         );
+  },
+
+  async resolveFounderMembershipsByEmail(
+    actor: PlatformAdminActor,
+    emails: string[],
+  ) {
+    const normalizedEmails = Array.from(
+      new Set(
+        emails
+          .map((email) => email.trim().toLowerCase())
+          .filter((email) => email.length > 0),
+      ),
+    );
+    if (!normalizedEmails.length) {
+      return serviceOk([] as PlatformFounderMembershipResolution[]);
+    }
+
+    const response = await fetch(getFoundersMembershipResolutionUrl(), {
+      body: JSON.stringify({ emails: normalizedEmails }),
+      cache: "no-store",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${normalizeBearerToken(actor.accessToken)}`,
+        "Content-Type": "application/json",
+        "User-Agent": "NEXACT-Website-Admin/1.0",
+      },
+      method: "POST",
+    });
+    const payload = (await response
+      .json()
+      .catch(() => ({}))) as FounderMembershipResolutionPayload;
+
+    if (!response.ok) {
+      return serviceError(
+        response.status === 401
+          ? "UNAUTHORIZED"
+          : response.status === 403
+            ? "FORBIDDEN"
+            : "INTERNAL_ERROR",
+        response.status === 403
+          ? "Conta autenticada, mas sem permissão para resolver Founder Membership."
+          : "Não foi possível consultar a identidade Founder na Platform API.",
+        {
+          platformApiStatus: response.status,
+          reasonCode: "PLATFORM_API_FOUNDER_MEMBERSHIP_RESOLUTION_ERROR",
+        },
+      );
+    }
+
+    return serviceOk(collectMembershipResolutions(payload));
   },
 };

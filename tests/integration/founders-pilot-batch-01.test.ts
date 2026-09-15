@@ -26,21 +26,25 @@ describe("NF-PILOT-02 — Controlled Pilot Batch 01", () => {
     }
   });
 
-  it("expõe APIs administrativas protegidas para seleção, convite e conversão", async () => {
-    const [listRoute, inviteRoute, convertRoute] = await Promise.all([
+  it("expõe APIs administrativas protegidas para seleção, convite, conversão e arquivamento", async () => {
+    const [listRoute, inviteRoute, convertRoute, archiveRoute] =
+      await Promise.all([
       source("src/app/api/admin/founders/interests/route.ts"),
       source("src/app/api/admin/founders/interests/[id]/invite/route.ts"),
       source("src/app/api/admin/founders/interests/[id]/convert/route.ts"),
+      source("src/app/api/admin/founders/interests/[id]/archive/route.ts"),
     ]);
 
     expect(listRoute).toContain("platformApiAuthService.requireAdminRead");
     expect(inviteRoute).toContain("platformApiAuthService.requireAdminWrite");
     expect(convertRoute).toContain("platformApiAuthService.requireAdminWrite");
-    expect(`${listRoute}\n${inviteRoute}\n${convertRoute}`).not.toContain(
-      "requireNexactIdUser",
-    );
+    expect(archiveRoute).toContain("platformApiAuthService.requireAdminWrite");
+    expect(
+      `${listRoute}\n${inviteRoute}\n${convertRoute}\n${archiveRoute}`,
+    ).not.toContain("requireNexactIdUser");
     expect(inviteRoute).toContain("inviteToPilot");
     expect(convertRoute).toContain("convertToApplication");
+    expect(archiveRoute).toContain("archiveInterest");
   });
 
   it("mantém convite separado de candidatura, HOLD, número e admissão", async () => {
@@ -53,6 +57,44 @@ describe("NF-PILOT-02 — Controlled Pilot Batch 01", () => {
     expect(service).toContain("holdCreated: false");
     expect(service).toContain("CONVERTED_TO_APPLICATION");
     expect(service).toContain("CONTROLLED_PILOT_INTEREST_LIST");
+  });
+
+  it("arquiva a Interest List com histórico preservado e ação idempotente", async () => {
+    const service = await source("src/server/founders/pilot-service.ts");
+
+    expect(service).toContain("async archiveInterest");
+    expect(service).toContain("FoundersInterestArchived");
+    expect(service).toContain('previousStatus === "ARCHIVED"');
+    expect(service).toContain('status: "ARCHIVED"');
+    expect(service).toContain("founding100Changed: false");
+    expect(service).not.toContain("deleteMany");
+  });
+
+  it("oculta ARCHIVED no filtro padrão e permite consulta histórica", async () => {
+    const [route, service, consoleComponent] = await Promise.all([
+      source("src/app/api/admin/founders/interests/route.ts"),
+      source("src/server/founders/pilot-service.ts"),
+      source("src/components/admin/FoundersPilotConsole.tsx"),
+    ]);
+
+    expect(route).toContain("includeArchived");
+    expect(service).toContain('row.status !== "ARCHIVED"');
+    expect(consoleComponent).toContain('<option value="">Operacionais</option>');
+    expect(consoleComponent).toContain("ARCHIVED");
+  });
+
+  it("bloqueia convite e conversão quando a Platform API resolve Founder ativo", async () => {
+    const [service, consoleComponent, auth] = await Promise.all([
+      source("src/server/founders/pilot-service.ts"),
+      source("src/components/admin/FoundersPilotConsole.tsx"),
+      source("src/server/platform-api/auth.ts"),
+    ]);
+
+    expect(auth).toContain("/v1/admin/founders/membership-resolution");
+    expect(service).toContain("ensureNotExistingFounder");
+    expect(service).toContain("EXISTING_FOUNDER_MEMBERSHIP");
+    expect(consoleComponent).toContain("Já é Founder");
+    expect(consoleComponent).toContain("Founder ativo / ingresso bloqueado");
   });
 
   it("prepara Second Review, elegibilidade manual e próximo número não reservado", async () => {
@@ -93,5 +135,6 @@ describe("NF-PILOT-02 — Controlled Pilot Batch 01", () => {
     expect(consoleComponent).toContain("/api/admin/founders/interests");
     expect(consoleComponent).toContain("Convidar para piloto");
     expect(consoleComponent).toContain("Converter em candidatura");
+    expect(consoleComponent).toContain("Arquivar");
   });
 });
