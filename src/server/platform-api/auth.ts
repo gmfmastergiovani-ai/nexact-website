@@ -72,7 +72,96 @@ const asStringArray = (value: unknown): string[] => {
     .map((item) => item.toLowerCase());
 };
 
-const collectActor = (payload: PlatformApiAuthPayload): PlatformAdminActor => {
+const decodeJwtPayload = (token: string): Record<string, unknown> => {
+  const [, payload] = token.split(".");
+  if (!payload) return {};
+
+  try {
+    const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = normalized.padEnd(
+      normalized.length + ((4 - (normalized.length % 4)) % 4),
+      "=",
+    );
+
+    return asRecord(JSON.parse(Buffer.from(padded, "base64").toString("utf8")));
+  } catch {
+    return {};
+  }
+};
+
+const permissionKeys = new Set([
+  "access",
+  "claim",
+  "claims",
+  "grant",
+  "grants",
+  "permission",
+  "permissions",
+  "role",
+  "roles",
+  "scope",
+  "scopes",
+]);
+
+const normalizeKey = (key: string) => key.toLowerCase().replace(/[_-]/g, "");
+
+const isPermissionKey = (key: string) => {
+  const normalizedKey = normalizeKey(key);
+
+  return (
+    permissionKeys.has(normalizedKey) ||
+    normalizedKey.endsWith("grant") ||
+    normalizedKey.endsWith("grants") ||
+    normalizedKey.endsWith("permission") ||
+    normalizedKey.endsWith("permissions") ||
+    normalizedKey.endsWith("role") ||
+    normalizedKey.endsWith("roles") ||
+    normalizedKey.endsWith("scope") ||
+    normalizedKey.endsWith("scopes")
+  );
+};
+
+const collectPermissionValues = (
+  value: unknown,
+  options: { activeKey?: null | string; depth?: number } = {},
+): string[] => {
+  const depth = options.depth ?? 0;
+  if (depth > 8) return [];
+
+  if (typeof value === "string") {
+    return options.activeKey && isPermissionKey(options.activeKey)
+      ? value
+          .split(/[,\s]+/)
+          .map((item) => item.trim().toLowerCase())
+          .filter(Boolean)
+      : [];
+  }
+
+  if (Array.isArray(value)) {
+    return value.flatMap((item) =>
+      collectPermissionValues(item, {
+        activeKey: options.activeKey,
+        depth: depth + 1,
+      }),
+    );
+  }
+
+  const record = asRecord(value);
+
+  return Object.entries(record).flatMap(([key, item]) => {
+    const activeKey = options.activeKey ?? (isPermissionKey(key) ? key : null);
+
+    return collectPermissionValues(item, {
+      activeKey,
+      depth: depth + 1,
+    });
+  });
+};
+
+const collectActor = (
+  payload: PlatformApiAuthPayload,
+  tokenClaims: Record<string, unknown> = {},
+): PlatformAdminActor => {
   const envelope = asRecord(payload);
   const data = asRecord(envelope.data ?? envelope.user ?? payload);
   const user = asRecord(data.user ?? data.account ?? data.profile ?? data);
@@ -93,6 +182,8 @@ const collectActor = (payload: PlatformApiAuthPayload): PlatformAdminActor => {
     ...asStringArray(user.permissions),
     ...asStringArray(data.permissions),
   ];
+  const claimAccess = collectPermissionValues(tokenClaims);
+  const payloadAccess = collectPermissionValues(payload);
 
   return {
     email: asString(user.email) ?? asString(data.email),
@@ -103,16 +194,22 @@ const collectActor = (payload: PlatformApiAuthPayload): PlatformAdminActor => {
       asString(data.id) ??
       asString(data.userId) ??
       "platform-api-user",
-    grants: Array.from(new Set(grants)),
+    grants: Array.from(new Set([...grants, ...claimAccess, ...payloadAccess])),
     localActorId: null,
     name:
       asString(user.fullName) ??
       asString(user.name) ??
       asString(data.fullName) ??
       asString(data.name),
-    permissions: Array.from(new Set(permissions)),
-    roles: Array.from(new Set(roles)),
+    permissions: Array.from(new Set([...permissions, ...claimAccess])),
+    roles: Array.from(new Set([...roles, ...claimAccess])),
   };
+};
+
+export const platformApiAuthInternals = {
+  collectActor,
+  collectPermissionValues,
+  decodeJwtPayload,
 };
 
 const hasAny = (values: string[], allowed: readonly string[]) =>
@@ -172,14 +269,18 @@ async function authenticate(request: NextRequest) {
         : "Falha na integração com a Platform API.");
 
     return serviceError(
-      response.status === 401 || response.status === 403
+      response.status === 401
         ? "UNAUTHORIZED"
-        : "INTERNAL_ERROR",
+        : response.status === 403
+          ? "FORBIDDEN"
+          : "INTERNAL_ERROR",
       isExpiredMessage(message)
         ? "Token de acesso expirado. Autentique-se novamente."
         : response.status === 401
           ? "Token de acesso inválido."
-          : `Erro de integração com a Platform API (${response.status}).`,
+          : response.status === 403
+            ? "Conta autenticada, mas sem permissão para acessar o NEXACT Founders."
+            : `Erro de integração com a Platform API (${response.status}).`,
       {
         platformApiStatus: response.status,
         platformApiTitle: payload.error?.title ?? null,
@@ -187,7 +288,7 @@ async function authenticate(request: NextRequest) {
     );
   }
 
-  return serviceOk(collectActor(payload));
+  return serviceOk(collectActor(payload, decodeJwtPayload(token)));
 }
 
 export const platformApiAuthService = {

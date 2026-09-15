@@ -21,6 +21,31 @@ type ApiListResponse = {
   ok: boolean;
 };
 
+const getAdminApiErrorMessage = (
+  response: Response,
+  fallbackMessage: string,
+) => {
+  if (response.status === 401) {
+    return fallbackMessage || "Autenticação necessária ou token inválido.";
+  }
+
+  if (response.status === 403) {
+    return (
+      fallbackMessage ||
+      "Conta autenticada, mas sem permissão para acessar este recurso."
+    );
+  }
+
+  if (response.status >= 500) {
+    return (
+      fallbackMessage ||
+      "Erro operacional ao integrar com a Platform API. Tente novamente em instantes."
+    );
+  }
+
+  return fallbackMessage;
+};
+
 const statusLabels: Record<FoundersPilotInterestRow["status"], string> = {
   ARCHIVED: "Arquivado",
   CONTACTED: "Contatado",
@@ -77,7 +102,10 @@ export function FoundersPilotConsole() {
 
       if (!payload.ok || !payload.data) {
         throw new Error(
-          payload.error?.message ?? "Não foi possível carregar a lista.",
+          getAdminApiErrorMessage(
+            response,
+            payload.error?.message ?? "Não foi possível carregar a lista.",
+          ),
         );
       }
 
@@ -114,7 +142,12 @@ export function FoundersPilotConsole() {
       };
 
       if (!payload.ok) {
-        throw new Error(payload.error?.message ?? "Ação não concluída.");
+        throw new Error(
+          getAdminApiErrorMessage(
+            response,
+            payload.error?.message ?? "Ação não concluída.",
+          ),
+        );
       }
 
       setMessage(
