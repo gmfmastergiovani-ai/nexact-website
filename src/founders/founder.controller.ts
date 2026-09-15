@@ -19,6 +19,7 @@ const flags=z.object({applications_enabled:z.boolean(),admissions_enabled:z.bool
 @UseGuards(AccessTokenGuard)
 export class FounderAdminController {
  constructor(private readonly service:FounderService){}
+ @Get('operator') operator(@CurrentAuth() c:AuthContext){return this.service.operator(c.userId);}
  @Get() list(@CurrentAuth() c:AuthContext){return this.service.list(c.userId);}
  @Get('capacity') capacity(@CurrentAuth() c:AuthContext){return this.service.capacity(c.userId);}
  @Post('configuration') configure(@CurrentAuth() c:AuthContext,@Headers('idempotency-key') k:unknown,@Body() b:unknown){

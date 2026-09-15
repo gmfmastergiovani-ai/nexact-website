@@ -221,7 +221,7 @@ export class FounderService {
     });
   }
   async capacity(actor:string){
-    this.access.assert(actor,'review');
+    this.access.assertAny(actor,['review','admission','owner']);
     return this.db.transaction(async tx=>{
       const g=(await tx.query<Generation>('SELECT * FROM founder_generations WHERE id=$1 FOR UPDATE',[G])).rows[0]!;
       const c=await this.counts(tx);
@@ -229,7 +229,7 @@ export class FounderService {
     });
   }
   async list(actor:string){
-    this.access.assert(actor,'review');
+    this.access.assertAny(actor,['review','admission','owner']);
     const [applications,holds,memberships,audit,actions]=await Promise.all([
       this.db.query(`SELECT * FROM founder_applications ORDER BY ready_for_admission_at NULLS LAST,id LIMIT 200`),
       this.db.query(`SELECT *,CASE WHEN state='ACTIVE' AND expires_at<=clock_timestamp() THEN 'EXPIRED' ELSE state END logical_state
@@ -239,6 +239,12 @@ export class FounderService {
       this.db.query("SELECT * FROM founder_pending_actions WHERE state='REQUESTED' ORDER BY created_at LIMIT 100"),
     ]);
     return {applications:applications.rows,holds:holds.rows,memberships:memberships.rows,audit:audit.rows,actions:actions.rows};
+  }
+  async operator(actor:string){
+    const grants=this.access.grants(actor);
+    return {authenticated:true,user_id:actor,founder_membership:await this.me(actor),founder_operator_grants:grants,
+      permissions:{owner:grants.includes('owner'),admission:grants.includes('admission'),
+        review:grants.includes('review'),sensitive:grants.includes('sensitive')}};
   }
   async me(subject:string){
     return (await this.db.query(`SELECT m.id,m.state,m.founder_since,n.ordinal FROM founder_memberships m

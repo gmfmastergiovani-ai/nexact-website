@@ -17,10 +17,33 @@ const ids = (name: string): Set<string> => new Set(
 export type Permission = 'review' | 'admission' | 'sensitive' | 'owner';
 @Injectable()
 export class FounderAccess {
+  resolve(actor: string): Record<Permission, boolean> {
+    return {
+      review: ids('FOUNDERS_REVIEWER_IDS').has(actor),
+      admission: ids('FOUNDERS_ADMISSION_IDS').has(actor),
+      sensitive: ids('FOUNDERS_SENSITIVE_IDS').has(actor),
+      owner: ids('FOUNDERS_OWNER_IDS').has(actor),
+    };
+  }
+
+  grants(actor: string): Permission[] {
+    const resolved = this.resolve(actor);
+    return (Object.keys(resolved) as Permission[]).filter(
+      (permission) => resolved[permission],
+    );
+  }
+
   assert(actor: string, permission: Permission): void {
-    const names = {review:'FOUNDERS_REVIEWER_IDS',admission:'FOUNDERS_ADMISSION_IDS',
-      sensitive:'FOUNDERS_SENSITIVE_IDS',owner:'FOUNDERS_OWNER_IDS'};
-    if (!ids(names[permission]).has(actor)) throw new ForbiddenException('FOUNDER_PERMISSION_DENIED');
+    if (!this.resolve(actor)[permission]) {
+      throw new ForbiddenException('FOUNDER_PERMISSION_DENIED');
+    }
+  }
+
+  assertAny(actor: string, permissions: Permission[]): void {
+    const resolved = this.resolve(actor);
+    if (!permissions.some((permission) => resolved[permission])) {
+      throw new ForbiddenException('FOUNDER_PERMISSION_DENIED');
+    }
   }
 }
 /** Temporary adapter: explicit operator-verified Platform subjects, never email matching.
