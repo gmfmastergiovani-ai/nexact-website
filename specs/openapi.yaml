@@ -315,6 +315,38 @@ paths:
         '200': {description: Query result}
         '401': {description: Authentication required}
         '403': {description: Insufficient permission}
+  /admin/founders/operator:
+    get:
+      tags: [Founders]
+      operationId: founderAdminOperator
+      summary: Explicit authenticated Founder operator grant contract.
+      responses:
+        '200': {description: Operator grants and current subject membership}
+        '401': {description: Authentication required}
+        '403': {description: Insufficient permission}
+  /admin/founders/membership-resolution:
+    post:
+      tags: [Founders]
+      operationId: founderMembershipResolution
+      summary: Resolve active canonical Founder memberships for Interest List contacts.
+      description: Uses active Platform identity plus founder_identity_links/founder_memberships; email is not the final proof of Founder status.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [emails]
+              properties:
+                emails:
+                  type: array
+                  maxItems: 200
+                  items: {type: string, format: email}
+      responses:
+        '200': {description: Membership resolution result}
+        '401': {description: Authentication required}
+        '403': {description: Insufficient permission}
   /admin/founders/capacity:
     get:
       tags: [Founders]

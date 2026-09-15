@@ -26,6 +26,13 @@ describe('Founder HTTP input boundary',()=>{
    {authenticated:true,founder_operator_grants:['owner','admission']});
   expect(operator).toHaveBeenCalledWith('subject-1');
  });
+ it('membership-resolution endpoint delegates canonical Founder lookup to service',async()=>{
+  const resolveMembershipsByEmail=vi.fn().mockResolvedValue({results:[{email:'founder@nexact.com.br',is_founder:true}]});
+  const c=new FounderAdminController({resolveMembershipsByEmail} as unknown as FounderService);
+  await expect(c.membershipResolution({userId:'subject-1',sessionId:'session-1'},
+   {emails:['Founder@NEXACT.com.br']})).resolves.toEqual({results:[{email:'founder@nexact.com.br',is_founder:true}]});
+  expect(resolveMembershipsByEmail).toHaveBeenCalledWith('subject-1',['founder@nexact.com.br']);
+ });
  it('T14 rejects client ordinal before invoking admission',()=>{
   const admit=vi.fn();const c=new FounderAdminController({admit} as unknown as FounderService);
   expect(()=>c.admit({userId:randomUUID(),sessionId:randomUUID()},randomUUID(),

@@ -8,6 +8,7 @@ import { FounderAccess, PERSON_IDENTITY, type PersonIdentityPort } from './found
 type App = {id:string;person_id:string;auth_subject:string;state:string;version:number;requirements_satisfied:boolean;ready_for_admission_at:Date|null};
 type Hold = {id:string;person_id:string;application_id:string;state:string;created_at:Date;expires_at:Date;renewal_count:number;version:number};
 type Generation = {last_ordinal:number;state:string;applications_enabled:boolean;admissions_enabled:boolean};
+type MembershipResolution = {email:string;founder_membership:{id:string;state:string;founder_since:string;ordinal:number}[];is_founder:boolean};
 export type Admission = {membership_id:string;person_id:string;number:number;display:string;founder_since:string;state:string};
 const G='FOUNDING_100';
 function conflict(code:string):never {throw new ConflictException(code);}
@@ -245,6 +246,30 @@ export class FounderService {
     return {authenticated:true,user_id:actor,founder_membership:await this.me(actor),founder_operator_grants:grants,
       permissions:{owner:grants.includes('owner'),admission:grants.includes('admission'),
         review:grants.includes('review'),sensitive:grants.includes('sensitive')}};
+  }
+  async resolveMembershipsByEmail(actor:string,emails:string[]):Promise<{results:MembershipResolution[]}>{
+    this.access.assertAny(actor,['review','admission','owner']);
+    const normalized=Array.from(new Set(emails.map(email=>email.trim().toLowerCase()).filter(Boolean)));
+    if(!normalized.length)return {results:[]};
+    const rows=(await this.db.query<{
+      email:string;membership_id:string|null;state:string|null;founder_since:Date|null;ordinal:number|null;
+    }>(`SELECT u.email_normalized email,m.id membership_id,m.state,m.founder_since,n.ordinal
+      FROM users u
+      LEFT JOIN founder_identity_links l ON l.auth_subject=u.id AND l.generation_id=$1
+      LEFT JOIN founder_memberships m ON m.id=l.membership_id AND m.generation_id=l.generation_id
+      LEFT JOIN founder_numbers n ON n.id=m.number_id
+      WHERE u.email_normalized=ANY($2::text[]) AND u.deleted_at IS NULL AND u.status='active'`,[G,normalized])).rows;
+    const byEmail=new Map<string,MembershipResolution>();
+    for(const email of normalized)byEmail.set(email,{email,founder_membership:[],is_founder:false});
+    for(const row of rows){
+      const current=byEmail.get(row.email) ?? {email:row.email,founder_membership:[],is_founder:false};
+      if(row.membership_id&&row.state&&row.founder_since&&row.ordinal){
+        current.founder_membership.push({id:row.membership_id,state:row.state,founder_since:row.founder_since.toISOString(),ordinal:row.ordinal});
+        if(row.state==='ACTIVE')current.is_founder=true;
+      }
+      byEmail.set(row.email,current);
+    }
+    return {results:Array.from(byEmail.values())};
   }
   async me(subject:string){
     return (await this.db.query(`SELECT m.id,m.state,m.founder_since,n.ordinal FROM founder_memberships m

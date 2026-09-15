@@ -14,12 +14,17 @@ const admission=z.object({application_id:uuid,hold_id:uuid}).strict();
 const extension=z.object({hold_id:uuid,hours:z.number().positive().max(24),reason,expected_version:z.number().int().min(0)}).strict();
 const transition=z.object({membership_id:uuid,action:z.enum(['SUSPEND','RESTORE','CLOSE']),reason,expected_version:z.number().int().min(0)}).strict();
 const flags=z.object({applications_enabled:z.boolean(),admissions_enabled:z.boolean()}).strict();
+const membershipResolution=z.object({
+ emails:z.array(z.email().transform((email)=>email.trim().toLowerCase())).max(200),
+}).strict();
 
 @Controller('admin/founders')
 @UseGuards(AccessTokenGuard)
 export class FounderAdminController {
  constructor(private readonly service:FounderService){}
  @Get('operator') operator(@CurrentAuth() c:AuthContext){return this.service.operator(c.userId);}
+ @Post('membership-resolution') membershipResolution(@CurrentAuth() c:AuthContext,@Body() b:unknown){
+  return this.service.resolveMembershipsByEmail(c.userId,membershipResolution.parse(b).emails);}
  @Get() list(@CurrentAuth() c:AuthContext){return this.service.list(c.userId);}
  @Get('capacity') capacity(@CurrentAuth() c:AuthContext){return this.service.capacity(c.userId);}
  @Post('configuration') configure(@CurrentAuth() c:AuthContext,@Headers('idempotency-key') k:unknown,@Body() b:unknown){
