@@ -1,26 +1,36 @@
+import { createHash } from "node:crypto";
+
 import type { NextRequest } from "next/server";
 
 import { serviceError, serviceOk } from "@/server/services/service-result";
 
 const DEFAULT_PLATFORM_API_BASE_URL =
   "https://platform-api-pilot.up.railway.app";
-const DEFAULT_PLATFORM_API_FOUNDERS_IDENTITY_PATH = "/v1/founders/me";
-const DEFAULT_PLATFORM_API_CURRENT_USER_PATH = "/v1/users/me";
+const DEFAULT_PLATFORM_API_ADMIN_FOUNDERS_OPERATOR_PATH =
+  "/v1/admin/founders/operator";
 
-type PlatformApiAuthPayload = {
+type FounderOperatorGrant = "admission" | "owner" | "review" | "sensitive";
+
+type PlatformFounderOperatorPayload = {
+  authenticated?: boolean;
   data?: unknown;
   error?: { code?: string; detail?: string; message?: string; title?: string };
-  user?: unknown;
+  founder_membership?: unknown;
+  founder_operator_grants?: unknown;
+  permissions?: unknown;
+  user_id?: unknown;
 };
 
 export type PlatformAdminActor = {
   authEndpoint: string;
-  email: null | string;
+  email: null;
   externalId: string;
-  grants: string[];
+  externalIdHash: null | string;
+  founderMembership: unknown;
+  grants: FounderOperatorGrant[];
   localActorId: null;
-  name: null | string;
-  permissions: string[];
+  name: null;
+  permissions: Record<FounderOperatorGrant, boolean>;
   roles: string[];
 };
 
@@ -40,17 +50,10 @@ const getPlatformApiBaseUrl = () =>
     "",
   );
 
-const getFoundersIdentityUrl = () =>
+const getFoundersOperatorUrl = () =>
   new URL(
-    process.env.PLATFORM_API_ADMIN_FOUNDERS_IDENTITY_PATH ??
-      DEFAULT_PLATFORM_API_FOUNDERS_IDENTITY_PATH,
-    getPlatformApiBaseUrl(),
-  );
-
-const getCurrentUserUrl = () =>
-  new URL(
-    process.env.PLATFORM_API_CURRENT_USER_PATH ??
-      DEFAULT_PLATFORM_API_CURRENT_USER_PATH,
+    process.env.PLATFORM_API_ADMIN_FOUNDERS_OPERATOR_PATH ??
+      DEFAULT_PLATFORM_API_ADMIN_FOUNDERS_OPERATOR_PATH,
     getPlatformApiBaseUrl(),
   );
 
@@ -62,219 +65,125 @@ const asRecord = (value: unknown): Record<string, unknown> =>
 const asString = (value: unknown): null | string =>
   typeof value === "string" && value.trim() ? value.trim() : null;
 
-const asStringArray = (value: unknown): string[] => {
+const hashIdentifier = (value: unknown) => {
+  const text = asString(value);
+  if (!text) return null;
+
+  return createHash("sha256").update(text).digest("hex").slice(0, 12);
+};
+
+const grantNames: FounderOperatorGrant[] = [
+  "owner",
+  "admission",
+  "review",
+  "sensitive",
+];
+
+const normalizeGrant = (value: unknown): FounderOperatorGrant | null => {
+  if (typeof value !== "string") return null;
+
+  const normalized = value.trim().toLowerCase();
+
+  return grantNames.includes(normalized as FounderOperatorGrant)
+    ? (normalized as FounderOperatorGrant)
+    : null;
+};
+
+const normalizeGrantList = (value: unknown): FounderOperatorGrant[] => {
   if (!Array.isArray(value)) return [];
 
-  return value
-    .map((item) => {
-      if (typeof item === "string") return item;
-      const record = asRecord(item);
-      return (
-        asString(record.slug) ??
-        asString(record.key) ??
-        asString(record.name) ??
-        asString(record.role) ??
-        asString(record.grant)
-      );
-    })
-    .filter((item): item is string => Boolean(item))
-    .map((item) => item.toLowerCase());
-};
-
-const decodeJwtPayload = (token: string): Record<string, unknown> => {
-  const [, payload] = token.split(".");
-  if (!payload) return {};
-
-  try {
-    const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
-    const padded = normalized.padEnd(
-      normalized.length + ((4 - (normalized.length % 4)) % 4),
-      "=",
-    );
-
-    return asRecord(JSON.parse(Buffer.from(padded, "base64").toString("utf8")));
-  } catch {
-    return {};
-  }
-};
-
-const permissionKeys = new Set([
-  "access",
-  "claim",
-  "claims",
-  "grant",
-  "grants",
-  "permission",
-  "permissions",
-  "role",
-  "roles",
-  "scope",
-  "scopes",
-]);
-
-const normalizeKey = (key: string) => key.toLowerCase().replace(/[_-]/g, "");
-
-const isPermissionKey = (key: string) => {
-  const normalizedKey = normalizeKey(key);
-
-  return (
-    permissionKeys.has(normalizedKey) ||
-    normalizedKey.endsWith("grant") ||
-    normalizedKey.endsWith("grants") ||
-    normalizedKey.endsWith("permission") ||
-    normalizedKey.endsWith("permissions") ||
-    normalizedKey.endsWith("role") ||
-    normalizedKey.endsWith("roles") ||
-    normalizedKey.endsWith("scope") ||
-    normalizedKey.endsWith("scopes")
+  return Array.from(
+    new Set(
+      value
+        .map((item) => normalizeGrant(item))
+        .filter((item): item is FounderOperatorGrant => Boolean(item)),
+    ),
   );
 };
 
-const collectPermissionValues = (
-  value: unknown,
-  options: { activeKey?: null | string; depth?: number } = {},
-): string[] => {
-  const depth = options.depth ?? 0;
-  if (depth > 8) return [];
-
-  if (typeof value === "string") {
-    return options.activeKey && isPermissionKey(options.activeKey)
-      ? value
-          .split(/[,\s]+/)
-          .map((item) => item.trim().toLowerCase())
-          .filter(Boolean)
-      : [];
-  }
-
-  if (Array.isArray(value)) {
-    return value.flatMap((item) =>
-      collectPermissionValues(item, {
-        activeKey: options.activeKey,
-        depth: depth + 1,
-      }),
-    );
-  }
-
+const normalizePermissions = (value: unknown) => {
   const record = asRecord(value);
 
-  return Object.entries(record).flatMap(([key, item]) => {
-    const activeKey = options.activeKey ?? (isPermissionKey(key) ? key : null);
-
-    return collectPermissionValues(item, {
-      activeKey,
-      depth: depth + 1,
-    });
-  });
+  return {
+    admission: record.admission === true,
+    owner: record.owner === true,
+    review: record.review === true,
+    sensitive: record.sensitive === true,
+  } satisfies Record<FounderOperatorGrant, boolean>;
 };
 
 const collectActor = (
-  payload: PlatformApiAuthPayload,
-  tokenClaims: Record<string, unknown> = {},
-  authEndpoint = "",
+  payload: PlatformFounderOperatorPayload,
+  authEndpoint: string,
 ): PlatformAdminActor => {
   const envelope = asRecord(payload);
-  const data = asRecord(envelope.data ?? envelope.user ?? payload);
-  const user = asRecord(data.user ?? data.account ?? data.profile ?? data);
+  const data = asRecord(envelope.data ?? payload);
+  const permissions = normalizePermissions(
+    data.permissions ?? envelope.permissions,
+  );
+  const grants = Array.from(
+    new Set([
+      ...normalizeGrantList(
+        data.founder_operator_grants ?? envelope.founder_operator_grants,
+      ),
+      ...grantNames.filter((grant) => permissions[grant]),
+    ]),
+  );
 
-  const roles = [
-    ...asStringArray(user.roles),
-    ...asStringArray(data.roles),
-    ...(asString(user.role) ? [asString(user.role)!.toLowerCase()] : []),
-    ...(asString(data.role) ? [asString(data.role)!.toLowerCase()] : []),
-  ];
-  const grants = [
-    ...asStringArray(user.grants),
-    ...asStringArray(data.grants),
-    ...asStringArray(user.permissions),
-    ...asStringArray(data.permissions),
-  ];
-  const permissions = [
-    ...asStringArray(user.permissions),
-    ...asStringArray(data.permissions),
-  ];
-  const claimAccess = collectPermissionValues(tokenClaims);
-  const payloadAccess = collectPermissionValues(payload);
+  const externalIdHash = hashIdentifier(data.user_id ?? envelope.user_id);
 
   return {
     authEndpoint,
-    email: asString(user.email) ?? asString(data.email),
-    externalId:
-      asString(user.id) ??
-      asString(user.userId) ??
-      asString(user.nexactId) ??
-      asString(data.id) ??
-      asString(data.userId) ??
-      "platform-api-user",
-    grants: Array.from(new Set([...grants, ...claimAccess, ...payloadAccess])),
+    email: null,
+    externalId: externalIdHash ? `platform:${externalIdHash}` : "platform",
+    externalIdHash,
+    founderMembership:
+      data.founder_membership ?? envelope.founder_membership ?? [],
+    grants,
     localActorId: null,
-    name:
-      asString(user.fullName) ??
-      asString(user.name) ??
-      asString(data.fullName) ??
-      asString(data.name),
-    permissions: Array.from(new Set([...permissions, ...claimAccess])),
-    roles: Array.from(new Set([...roles, ...claimAccess])),
+    name: null,
+    permissions: {
+      admission: grants.includes("admission") || permissions.admission,
+      owner: grants.includes("owner") || permissions.owner,
+      review: grants.includes("review") || permissions.review,
+      sensitive: grants.includes("sensitive") || permissions.sensitive,
+    },
+    roles: [],
   };
 };
 
 export const platformApiAuthInternals = {
   collectActor,
-  collectPermissionValues,
-  decodeJwtPayload,
+  normalizeGrantList,
+  normalizePermissions,
 };
 
-const hasAny = (values: string[], allowed: readonly string[]) =>
-  values.some((value) => allowed.includes(value.toLowerCase()));
+const readAccess: FounderOperatorGrant[] = ["owner", "admission", "review"];
+const writeAccess: FounderOperatorGrant[] = ["owner", "admission"];
 
-const readAccess = [
-  "admin",
-  "owner",
-  "super-admin",
-  "support",
-  "developer",
-  "admission",
-  "founder:owner",
-  "founder:admission",
-  "founders:owner",
-  "founders:admission",
-  "admin:read",
-  "founders:read",
-] as const;
-
-const writeAccess = [
-  "admin",
-  "owner",
-  "super-admin",
-  "developer",
-  "admission",
-  "founder:owner",
-  "founder:admission",
-  "founders:owner",
-  "founders:admission",
-  "admin:write",
-  "founders:write",
-  "founders:admission",
-] as const;
+const hasAny = (
+  permissions: Record<FounderOperatorGrant, boolean>,
+  allowed: readonly FounderOperatorGrant[],
+) => allowed.some((grant) => permissions[grant]);
 
 const isExpiredMessage = (message: string) =>
   /expir|expired|jwt expired|token expired/i.test(message);
 
 const sanitizeAccessTrace = (
-  access: string[],
-  allowed: readonly string[],
-  authEndpoint: string,
+  actor: PlatformAdminActor,
+  allowed: readonly FounderOperatorGrant[],
 ) => ({
-  authEndpoint,
+  authEndpoint: actor.authEndpoint,
   authenticated: true,
   decision: "deny",
-  matchedAccess: access.filter((value) => allowed.includes(value)),
-  normalizedFoundersAccess: access.filter((value) =>
-    /^(admin|owner|admission|founder|founders|founding)/i.test(value),
-  ),
-  reasonCode: "MISSING_FOUNDER_GRANT",
+  grantedFounderOperatorAccess: actor.grants,
+  matchedAccess: actor.grants.filter((grant) => allowed.includes(grant)),
+  reasonCode: "MISSING_FOUNDER_OPERATOR_GRANT",
+  requiredAnyOf: allowed,
+  userRefHash: actor.externalIdHash,
 });
 
-async function fetchPlatformIdentity(
+async function fetchPlatformOperator(
   url: URL,
   token: string,
   request: NextRequest,
@@ -282,8 +191,8 @@ async function fetchPlatformIdentity(
   return fetch(url, {
     cache: "no-store",
     headers: {
-      Authorization: `Bearer ${normalizeBearerToken(token)}`,
       Accept: "application/json",
+      Authorization: `Bearer ${normalizeBearerToken(token)}`,
       "User-Agent": "NEXACT-Website-Admin/1.0",
       ...(request.headers.get("x-request-id")
         ? { "X-Request-ID": request.headers.get("x-request-id")! }
@@ -296,21 +205,18 @@ async function authenticate(request: NextRequest) {
   const token = getBearerToken(request);
   if (!token) return serviceError("UNAUTHORIZED", "Token ausente.");
 
-  const foundersIdentityUrl = getFoundersIdentityUrl();
-  let response = await fetchPlatformIdentity(
-    foundersIdentityUrl,
+  const foundersOperatorUrl = getFoundersOperatorUrl();
+  const response = await fetchPlatformOperator(
+    foundersOperatorUrl,
     token,
     request,
   );
-
-  if (response.status === 404) {
-    response = await fetchPlatformIdentity(getCurrentUserUrl(), token, request);
-  }
   const authEndpoint = response.url ? new URL(response.url).pathname : "";
 
   const payload = (await response
     .json()
-    .catch(() => ({}))) as PlatformApiAuthPayload;
+    .catch(() => ({}))) as PlatformFounderOperatorPayload;
+
   if (!response.ok) {
     const message =
       payload.error?.message ??
@@ -329,20 +235,23 @@ async function authenticate(request: NextRequest) {
       isExpiredMessage(message)
         ? "Token de acesso expirado. Autentique-se novamente."
         : response.status === 401
-          ? "Token de acesso inválido."
+          ? "Autenticação necessária ou token inválido."
           : response.status === 403
             ? "Conta autenticada, mas sem permissão para acessar o NEXACT Founders."
-            : `Erro de integração com a Platform API (${response.status}).`,
+            : `Erro operacional na autorização Founder da Platform API (${response.status}).`,
       {
+        authEndpoint,
         platformApiStatus: response.status,
         platformApiTitle: payload.error?.title ?? null,
+        reasonCode:
+          response.status === 403
+            ? "PLATFORM_API_FOUNDER_OPERATOR_DENIED"
+            : "PLATFORM_API_FOUNDER_OPERATOR_ERROR",
       },
     );
   }
 
-  return serviceOk(
-    collectActor(payload, decodeJwtPayload(token), authEndpoint),
-  );
+  return serviceOk(collectActor(payload, authEndpoint));
 }
 
 export const platformApiAuthService = {
@@ -350,18 +259,12 @@ export const platformApiAuthService = {
     const actor = await authenticate(request);
     if (!actor.ok) return actor;
 
-    const access = [
-      ...actor.data.roles,
-      ...actor.data.grants,
-      ...actor.data.permissions,
-    ];
-
-    return hasAny(access, readAccess)
+    return hasAny(actor.data.permissions, readAccess)
       ? actor
       : serviceError(
           "FORBIDDEN",
           "Conta autenticada, mas sem permissão para acessar o NEXACT Founders.",
-          sanitizeAccessTrace(access, readAccess, actor.data.authEndpoint),
+          sanitizeAccessTrace(actor.data, readAccess),
         );
   },
 
@@ -369,18 +272,12 @@ export const platformApiAuthService = {
     const actor = await authenticate(request);
     if (!actor.ok) return actor;
 
-    const access = [
-      ...actor.data.roles,
-      ...actor.data.grants,
-      ...actor.data.permissions,
-    ];
-
-    return hasAny(access, writeAccess)
+    return hasAny(actor.data.permissions, writeAccess)
       ? actor
       : serviceError(
           "FORBIDDEN",
           "Ação administrativa permitida apenas para operadores autorizados.",
-          sanitizeAccessTrace(access, writeAccess, actor.data.authEndpoint),
+          sanitizeAccessTrace(actor.data, writeAccess),
         );
   },
 };

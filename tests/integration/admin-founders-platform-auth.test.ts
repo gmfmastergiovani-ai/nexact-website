@@ -12,12 +12,6 @@ import {
 
 const root = process.cwd();
 
-const encodeJwtPart = (value: unknown) =>
-  Buffer.from(JSON.stringify(value)).toString("base64url").replace(/=+$/g, "");
-
-const unsignedTestJwt = (payload: unknown) =>
-  `${encodeJwtPart({ alg: "none", typ: "JWT" })}.${encodeJwtPart(payload)}.`;
-
 async function source(path: string) {
   return readFile(resolve(root, path), "utf8");
 }
@@ -38,77 +32,70 @@ describe("BUGFIX — Admin Founders Platform API auth", () => {
     expect(normalizeBearerToken("bearer abc.def.ghi ")).toBe("abc.def.ghi");
   });
 
-  it("reconhece grants owner/admission em claims JWT validadas pela Platform API", () => {
-    const claims = platformApiAuthInternals.decodeJwtPayload(
-      unsignedTestJwt({
-        email: "giovani@nexact.com.br",
-        founder: {
-          grants: ["owner", "admission"],
-        },
-        status: "ACTIVE",
-      }),
-    );
-
+  it("reconhece grants owner/admission do contrato explícito da Platform API", () => {
     const actor = platformApiAuthInternals.collectActor(
       {
-        data: {
-          user: {
-            email: "giovani@nexact.com.br",
-            id: "platform-user-giovani",
-          },
+        authenticated: true,
+        founder_membership: [],
+        founder_operator_grants: ["owner", "admission"],
+        permissions: {
+          admission: true,
+          owner: true,
+          review: false,
+          sensitive: false,
         },
+        user_id: "00000000-0000-4000-8000-000000000001",
       },
-      claims,
+      "/v1/admin/founders/operator",
     );
 
     expect(actor.grants).toEqual(
       expect.arrayContaining(["owner", "admission"]),
     );
+    expect(actor.permissions.owner).toBe(true);
+    expect(actor.permissions.admission).toBe(true);
   });
 
-  it("reconhece grants de identidade aninhados retornados pela Platform API", () => {
-    const actor = platformApiAuthInternals.collectActor({
-      data: {
-        identity: {
-          status: "ACTIVE",
+  it("reconhece review/sensitive de permissions explícitas da Platform API", () => {
+    const actor = platformApiAuthInternals.collectActor(
+      {
+        authenticated: true,
+        founder_membership: [],
+        permissions: {
+          admission: false,
+          owner: false,
+          review: true,
+          sensitive: true,
         },
-        memberships: [
-          {
-            founderGrants: ["owner", "admission"],
-          },
-        ],
-        user: {
-          email: "giovani@nexact.com.br",
-          id: "platform-user-giovani",
-        },
+        user_id: "00000000-0000-4000-8000-000000000002",
       },
-    });
+      "/v1/admin/founders/operator",
+    );
 
     expect(actor.grants).toEqual(
-      expect.arrayContaining(["owner", "admission"]),
+      expect.arrayContaining(["review", "sensitive"]),
     );
+    expect(actor.permissions.review).toBe(true);
+    expect(actor.permissions.sensitive).toBe(true);
   });
 
   it("permite Interest List para conta ACTIVE com grants owner/admission", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       Response.json({
-        data: {
-          identity: { status: "ACTIVE" },
-          user: {
-            email: "giovani@nexact.com.br",
-            id: "platform-user-giovani",
-          },
+        authenticated: true,
+        founder_operator_grants: ["owner", "admission"],
+        permissions: {
+          admission: true,
+          owner: true,
+          review: false,
+          sensitive: false,
         },
+        user_id: "00000000-0000-4000-8000-000000000001",
       }),
     );
 
     const result = await platformApiAuthService.requireAdminRead(
-      requestWithToken(
-        unsignedTestJwt({
-          founder: { grants: ["owner", "admission"] },
-          status: "ACTIVE",
-        }),
-      ),
+      requestWithToken("fresh-platform-token"),
     );
 
     expect(result.ok).toBe(true);
@@ -122,13 +109,10 @@ describe("BUGFIX — Admin Founders Platform API auth", () => {
   it("nega Interest List para conta autenticada sem grant homologado", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       Response.json({
-        data: {
-          identity: { status: "ACTIVE" },
-          user: {
-            email: "user@nexact.com.br",
-            id: "platform-user-without-founder-grant",
-          },
-        },
+        authenticated: true,
+        founder_operator_grants: [],
+        permissions: {},
+        user_id: "00000000-0000-4000-8000-000000000003",
       }),
     );
 
@@ -162,8 +146,8 @@ describe("BUGFIX — Admin Founders Platform API auth", () => {
     ]);
 
     expect(auth).toContain("https://platform-api-pilot.up.railway.app");
-    expect(auth).toContain("/v1/founders/me");
-    expect(auth).toContain("/v1/users/me");
+    expect(auth).toContain("/v1/admin/founders/operator");
+    expect(auth).toContain("founder_operator_grants");
     expect(auth).toContain(
       "Token de acesso expirado. Autentique-se novamente.",
     );
@@ -172,6 +156,7 @@ describe("BUGFIX — Admin Founders Platform API auth", () => {
     );
     expect(auth).not.toContain("console.log");
     expect(auth).not.toContain("console.error");
+    expect(auth).not.toContain("decodeJwtPayload");
     expect(`${listRoute}\n${inviteRoute}\n${convertRoute}`).toContain(
       "platformApiAuthService",
     );

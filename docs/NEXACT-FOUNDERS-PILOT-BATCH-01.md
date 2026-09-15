@@ -57,7 +57,15 @@ A autoridade operacional de autenticação é a Platform API/Railway. O Website/
 Integração configurável:
 
 - `PLATFORM_API_BASE_URL`
-- `PLATFORM_API_CURRENT_USER_PATH`
+- `PLATFORM_API_ADMIN_FOUNDERS_OPERATOR_PATH`
+
+Contrato de autorização:
+
+- `GET /v1/admin/founders/operator`
+- `founder_membership` representa apenas a participação Founder do usuário.
+- `founder_operator_grants` representa as permissões operacionais administrativas.
+- Founder Membership e Founder Operator Grants são conceitos separados.
+- O Website deve consumir esse contrato explícito da Platform API e não reconstruir permissões a partir de claims JWT.
 
 ## Convite
 
