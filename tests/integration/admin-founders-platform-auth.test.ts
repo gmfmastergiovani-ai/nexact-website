@@ -162,6 +162,7 @@ describe("BUGFIX — Admin Founders Platform API auth", () => {
     ]);
 
     expect(auth).toContain("https://platform-api-pilot.up.railway.app");
+    expect(auth).toContain("/v1/founders/me");
     expect(auth).toContain("/v1/users/me");
     expect(auth).toContain(
       "Token de acesso expirado. Autentique-se novamente.",

@@ -4,6 +4,7 @@ import { serviceError, serviceOk } from "@/server/services/service-result";
 
 const DEFAULT_PLATFORM_API_BASE_URL =
   "https://platform-api-pilot.up.railway.app";
+const DEFAULT_PLATFORM_API_FOUNDERS_IDENTITY_PATH = "/v1/founders/me";
 const DEFAULT_PLATFORM_API_CURRENT_USER_PATH = "/v1/users/me";
 
 type PlatformApiAuthPayload = {
@@ -13,6 +14,7 @@ type PlatformApiAuthPayload = {
 };
 
 export type PlatformAdminActor = {
+  authEndpoint: string;
   email: null | string;
   externalId: string;
   grants: string[];
@@ -36,6 +38,13 @@ const getPlatformApiBaseUrl = () =>
   (process.env.PLATFORM_API_BASE_URL ?? DEFAULT_PLATFORM_API_BASE_URL).replace(
     /\/+$/,
     "",
+  );
+
+const getFoundersIdentityUrl = () =>
+  new URL(
+    process.env.PLATFORM_API_ADMIN_FOUNDERS_IDENTITY_PATH ??
+      DEFAULT_PLATFORM_API_FOUNDERS_IDENTITY_PATH,
+    getPlatformApiBaseUrl(),
   );
 
 const getCurrentUserUrl = () =>
@@ -161,6 +170,7 @@ const collectPermissionValues = (
 const collectActor = (
   payload: PlatformApiAuthPayload,
   tokenClaims: Record<string, unknown> = {},
+  authEndpoint = "",
 ): PlatformAdminActor => {
   const envelope = asRecord(payload);
   const data = asRecord(envelope.data ?? envelope.user ?? payload);
@@ -186,6 +196,7 @@ const collectActor = (
   const payloadAccess = collectPermissionValues(payload);
 
   return {
+    authEndpoint,
     email: asString(user.email) ?? asString(data.email),
     externalId:
       asString(user.id) ??
@@ -222,6 +233,10 @@ const readAccess = [
   "support",
   "developer",
   "admission",
+  "founder:owner",
+  "founder:admission",
+  "founders:owner",
+  "founders:admission",
   "admin:read",
   "founders:read",
 ] as const;
@@ -232,6 +247,10 @@ const writeAccess = [
   "super-admin",
   "developer",
   "admission",
+  "founder:owner",
+  "founder:admission",
+  "founders:owner",
+  "founders:admission",
   "admin:write",
   "founders:write",
   "founders:admission",
@@ -240,11 +259,27 @@ const writeAccess = [
 const isExpiredMessage = (message: string) =>
   /expir|expired|jwt expired|token expired/i.test(message);
 
-async function authenticate(request: NextRequest) {
-  const token = getBearerToken(request);
-  if (!token) return serviceError("UNAUTHORIZED", "Token ausente.");
+const sanitizeAccessTrace = (
+  access: string[],
+  allowed: readonly string[],
+  authEndpoint: string,
+) => ({
+  authEndpoint,
+  authenticated: true,
+  decision: "deny",
+  matchedAccess: access.filter((value) => allowed.includes(value)),
+  normalizedFoundersAccess: access.filter((value) =>
+    /^(admin|owner|admission|founder|founders|founding)/i.test(value),
+  ),
+  reasonCode: "MISSING_FOUNDER_GRANT",
+});
 
-  const response = await fetch(getCurrentUserUrl(), {
+async function fetchPlatformIdentity(
+  url: URL,
+  token: string,
+  request: NextRequest,
+) {
+  return fetch(url, {
     cache: "no-store",
     headers: {
       Authorization: `Bearer ${normalizeBearerToken(token)}`,
@@ -255,6 +290,23 @@ async function authenticate(request: NextRequest) {
         : {}),
     },
   });
+}
+
+async function authenticate(request: NextRequest) {
+  const token = getBearerToken(request);
+  if (!token) return serviceError("UNAUTHORIZED", "Token ausente.");
+
+  const foundersIdentityUrl = getFoundersIdentityUrl();
+  let response = await fetchPlatformIdentity(
+    foundersIdentityUrl,
+    token,
+    request,
+  );
+
+  if (response.status === 404) {
+    response = await fetchPlatformIdentity(getCurrentUserUrl(), token, request);
+  }
+  const authEndpoint = response.url ? new URL(response.url).pathname : "";
 
   const payload = (await response
     .json()
@@ -288,7 +340,9 @@ async function authenticate(request: NextRequest) {
     );
   }
 
-  return serviceOk(collectActor(payload, decodeJwtPayload(token)));
+  return serviceOk(
+    collectActor(payload, decodeJwtPayload(token), authEndpoint),
+  );
 }
 
 export const platformApiAuthService = {
@@ -304,7 +358,11 @@ export const platformApiAuthService = {
 
     return hasAny(access, readAccess)
       ? actor
-      : serviceError("FORBIDDEN", "Acesso restrito ao NEXACT Admin.");
+      : serviceError(
+          "FORBIDDEN",
+          "Conta autenticada, mas sem permissão para acessar o NEXACT Founders.",
+          sanitizeAccessTrace(access, readAccess, actor.data.authEndpoint),
+        );
   },
 
   async requireAdminWrite(request: NextRequest) {
@@ -322,6 +380,7 @@ export const platformApiAuthService = {
       : serviceError(
           "FORBIDDEN",
           "Ação administrativa permitida apenas para operadores autorizados.",
+          sanitizeAccessTrace(access, writeAccess, actor.data.authEndpoint),
         );
   },
 };
