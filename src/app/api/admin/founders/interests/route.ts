@@ -2,15 +2,8 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 
 import { apiFromServiceResult } from "@/server/api/http";
-import { assertAdminUser } from "@/server/admin/admin-auth";
-import {
-  foundersPilotInterestStatusSchema,
-  foundersPilotService,
-} from "@/server/founders";
-import {
-  requireNexactIdUser,
-  runNexactIdAction,
-} from "@/server/nexact-id/route-handlers";
+import { foundersPilotInterestStatusSchema } from "@/server/founders/pilot-schemas";
+import { platformApiAuthService } from "@/server/platform-api";
 import {
   serviceError,
   type ServiceResult,
@@ -22,10 +15,7 @@ const querySchema = z.object({
 });
 
 export async function GET(request: NextRequest) {
-  const user = await requireNexactIdUser(request);
-  if (!user.ok) return apiFromServiceResult(user);
-
-  const admin = assertAdminUser(user.data);
+  const admin = await platformApiAuthService.requireAdminRead(request);
   if (!admin.ok) return apiFromServiceResult(admin);
 
   const parsed = querySchema.safeParse(
@@ -40,12 +30,23 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  return apiFromServiceResult(
-    await runNexactIdAction<unknown>(
-      async () =>
-        (await foundersPilotService.listInterests(
-          parsed.data,
-        )) as ServiceResult<unknown>,
-    ),
-  );
+  try {
+    const { foundersPilotService } =
+      await import("@/server/founders/pilot-service");
+
+    return apiFromServiceResult(
+      (await foundersPilotService.listInterests(
+        parsed.data,
+      )) as ServiceResult<unknown>,
+    );
+  } catch (error) {
+    console.error("[admin-founders]", error);
+
+    return apiFromServiceResult(
+      serviceError(
+        "INTERNAL_ERROR",
+        "Não foi possível carregar a Interest List do NEXACT Founders.",
+      ),
+    );
+  }
 }

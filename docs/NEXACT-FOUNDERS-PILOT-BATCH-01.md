@@ -46,11 +46,18 @@ A tela carrega registros apenas por API administrativa autenticada.
 
 ## APIs administrativas
 
-Todas exigem `Authorization: Bearer <token>` e permissão administrativa via RBAC.
+Todas exigem `Authorization: Bearer <token>` e permissão administrativa validada pela Platform API.
+
+A autoridade operacional de autenticação é a Platform API/Railway. O Website/Vercel não deve validar localmente tokens emitidos pela Platform API e não deve manter um segundo sistema de autenticação para o Admin Founders.
 
 - `GET /api/admin/founders/interests`
 - `POST /api/admin/founders/interests/{id}/invite`
 - `POST /api/admin/founders/interests/{id}/convert`
+
+Integração configurável:
+
+- `PLATFORM_API_BASE_URL`
+- `PLATFORM_API_CURRENT_USER_PATH`
 
 ## Convite
 

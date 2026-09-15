@@ -40,6 +40,9 @@ const statusVariants: Record<
   INVITED_TO_PILOT: "outline",
 };
 
+const normalizeAccessTokenInput = (value: string) =>
+  value.replace(/^Bearer\s+/i, "").trim();
+
 export function FoundersPilotConsole() {
   const [token, setToken] = useState("");
   const [query, setQuery] = useState("");
@@ -65,9 +68,10 @@ export function FoundersPilotConsole() {
       const params = new URLSearchParams();
       if (query.trim()) params.set("q", query.trim());
       if (status) params.set("status", status);
+      const accessToken = normalizeAccessTokenInput(token);
 
       const response = await fetch(`/api/admin/founders/interests?${params}`, {
-        headers: { Authorization: `Bearer ${token.trim()}` },
+        headers: { Authorization: `Bearer ${accessToken}` },
       });
       const payload = (await response.json()) as ApiListResponse;
 
@@ -97,7 +101,7 @@ export function FoundersPilotConsole() {
         {
           body: JSON.stringify({ operationalNote: note }),
           headers: {
-            Authorization: `Bearer ${token.trim()}`,
+            Authorization: `Bearer ${normalizeAccessTokenInput(token)}`,
             "Content-Type": "application/json",
           },
           method: "POST",

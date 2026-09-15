@@ -1,5 +1,4 @@
-import type { Prisma, User } from "@prisma/client";
-import { z } from "zod";
+import type { Prisma } from "@prisma/client";
 
 import { isDatabaseConfigured, prisma } from "@/server/database/prisma";
 import {
@@ -7,44 +6,21 @@ import {
   transactionalEmailService,
 } from "@/server/email";
 import { feedbackCenterService } from "@/server/feedback";
+import type { PlatformAdminActor } from "@/server/platform-api";
 import { serviceError, serviceOk } from "@/server/services/service-result";
+
+import {
+  foundersPilotInterestStatusSchema,
+  type FoundersPilotConvertInput,
+  type FoundersPilotInterestStatus,
+  type FoundersPilotInviteInput,
+} from "./pilot-schemas";
 
 const INTEREST_KIND = "founders_interest";
 const APPLICATION_KIND = "founders_application";
 const MODULE = "nexact-founders";
 const PILOT_BATCH_01 = "PILOT_BATCH_01";
 const APPLICATION_SOURCE = "CONTROLLED_PILOT_INTEREST_LIST";
-
-export const foundersPilotInterestStatusSchema = z.enum([
-  "INTERESTED",
-  "CONTACTED",
-  "INVITED_TO_PILOT",
-  "CONVERTED_TO_APPLICATION",
-  "ARCHIVED",
-]);
-
-export const foundersPilotInviteSchema = z.object({
-  batch: z.string().trim().min(3).max(80).default(PILOT_BATCH_01),
-  operationalNote: z.string().trim().max(1000).optional().default(""),
-});
-
-export const foundersPilotConvertSchema = z.object({
-  batch: z.string().trim().min(3).max(80).default(PILOT_BATCH_01),
-  eligibilityChecklistVersion: z
-    .string()
-    .trim()
-    .min(3)
-    .max(120)
-    .default("NF-ELIGIBILITY-CHECKLIST-v1"),
-  operationalNote: z.string().trim().max(1000).optional().default(""),
-});
-
-export type FoundersPilotInviteInput = z.infer<
-  typeof foundersPilotInviteSchema
->;
-export type FoundersPilotConvertInput = z.infer<
-  typeof foundersPilotConvertSchema
->;
 
 type FounderInterestMetadata = {
   applicationId?: string | null;
@@ -65,7 +41,7 @@ type FounderInterestMetadata = {
   }>;
   pilotInvitationEmail?: unknown;
   source?: string;
-  status?: z.infer<typeof foundersPilotInterestStatusSchema>;
+  status?: FoundersPilotInterestStatus;
   submittedCount?: number;
 };
 
@@ -79,7 +55,7 @@ export type FoundersPilotInterestRow = {
   notes: string[];
   origin: string;
   source: string;
-  status: z.infer<typeof foundersPilotInterestStatusSchema>;
+  status: FoundersPilotInterestStatus;
   updatedAt: string;
 };
 
@@ -90,9 +66,7 @@ const metadataObject = (
     ? (metadata as FounderInterestMetadata)
     : {};
 
-const normalizeStatus = (
-  status: unknown,
-): z.infer<typeof foundersPilotInterestStatusSchema> => {
+const normalizeStatus = (status: unknown): FoundersPilotInterestStatus => {
   const parsed = foundersPilotInterestStatusSchema.safeParse(status);
   return parsed.success ? parsed.data : "INTERESTED";
 };
@@ -130,7 +104,7 @@ function toInterestRow(feedback: {
 
 async function auditFounderPilot(params: {
   action: string;
-  actorId?: string | null;
+  actor?: PlatformAdminActor | null;
   entityId?: string | null;
   entityType?: string;
   metadata?: Record<string, unknown>;
@@ -140,10 +114,21 @@ async function auditFounderPilot(params: {
   await prisma.auditLog.create({
     data: {
       action: params.action,
-      actorId: params.actorId,
       entityId: params.entityId,
       entityType: params.entityType ?? "FoundersPilot",
-      metadata: params.metadata as Prisma.InputJsonValue,
+      metadata: {
+        ...params.metadata,
+        platformActor: params.actor
+          ? {
+              email: params.actor.email,
+              externalId: params.actor.externalId,
+              grants: params.actor.grants,
+              name: params.actor.name,
+              permissions: params.actor.permissions,
+              roles: params.actor.roles,
+            }
+          : null,
+      } as Prisma.InputJsonValue,
     },
   });
 }
@@ -228,7 +213,7 @@ export const foundersPilotService = {
   async listInterests(
     filters: {
       q?: string;
-      status?: z.infer<typeof foundersPilotInterestStatusSchema>;
+      status?: FoundersPilotInterestStatus;
     } = {},
   ) {
     if (!isDatabaseConfigured()) {
@@ -262,7 +247,7 @@ export const foundersPilotService = {
   async inviteToPilot(
     interestId: string,
     input: FoundersPilotInviteInput,
-    actor: Pick<User, "id">,
+    actor: PlatformAdminActor,
   ) {
     const interestResult = await findInterest(interestId);
     if (!interestResult.ok) return interestResult;
@@ -324,7 +309,7 @@ export const foundersPilotService = {
           lastPilotActionAt: now,
           module: MODULE,
           operationalNotes: appendNote(previousMetadata, {
-            actorId: actor.id,
+            actorId: actor.externalId,
             at: now,
             note: input.operationalNote,
             type: "pilot_invitation",
@@ -344,7 +329,7 @@ export const foundersPilotService = {
 
     await auditFounderPilot({
       action: "FoundersPilotInvitationSent",
-      actorId: actor.id,
+      actor,
       entityId: interest.id,
       entityType: "FoundersInterest",
       metadata: {
@@ -375,7 +360,7 @@ export const foundersPilotService = {
   async convertToApplication(
     interestId: string,
     input: FoundersPilotConvertInput,
-    actor: Pick<User, "id">,
+    actor: PlatformAdminActor,
   ) {
     const interestResult = await findInterest(interestId);
     if (!interestResult.ok) return interestResult;
@@ -444,7 +429,7 @@ export const foundersPilotService = {
         priority: "medium",
         title: `Founder Candidate Application — ${name}`,
       },
-      actor,
+      null,
     );
 
     if (!application.ok) return application;
@@ -458,7 +443,7 @@ export const foundersPilotService = {
       lastPilotActionAt: now,
       module: MODULE,
       operationalNotes: appendNote(previousMetadata, {
-        actorId: actor.id,
+        actorId: actor.externalId,
         at: now,
         note: input.operationalNote,
         type: "interest_conversion",
@@ -476,7 +461,7 @@ export const foundersPilotService = {
 
     await auditFounderPilot({
       action: "FoundersInterestConvertedToApplication",
-      actorId: actor.id,
+      actor,
       entityId: application.data.id,
       entityType: "FoundersApplication",
       metadata: {

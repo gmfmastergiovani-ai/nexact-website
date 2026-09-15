@@ -2,15 +2,8 @@ import type { NextRequest } from "next/server";
 
 import { apiFromServiceResult } from "@/server/api/http";
 import { parseJsonBody } from "@/server/api/request";
-import { assertAdminWriteUser } from "@/server/admin/admin-auth";
-import {
-  foundersPilotConvertSchema,
-  foundersPilotService,
-} from "@/server/founders";
-import {
-  requireNexactIdUser,
-  runNexactIdAction,
-} from "@/server/nexact-id/route-handlers";
+import { foundersPilotConvertSchema } from "@/server/founders/pilot-schemas";
+import { platformApiAuthService } from "@/server/platform-api";
 import {
   serviceError,
   type ServiceResult,
@@ -21,10 +14,7 @@ type RouteContext = {
 };
 
 export async function POST(request: NextRequest, context: RouteContext) {
-  const user = await requireNexactIdUser(request);
-  if (!user.ok) return apiFromServiceResult(user);
-
-  const admin = assertAdminWriteUser(user.data);
+  const admin = await platformApiAuthService.requireAdminWrite(request);
   if (!admin.ok) return apiFromServiceResult(admin);
 
   const body = await parseJsonBody<unknown>(request);
@@ -41,14 +31,25 @@ export async function POST(request: NextRequest, context: RouteContext) {
 
   const { id } = await context.params;
 
-  return apiFromServiceResult(
-    await runNexactIdAction<unknown>(
-      async () =>
-        (await foundersPilotService.convertToApplication(
-          id,
-          parsed.data,
-          user.data,
-        )) as ServiceResult<unknown>,
-    ),
-  );
+  try {
+    const { foundersPilotService } =
+      await import("@/server/founders/pilot-service");
+
+    const result = (await foundersPilotService.convertToApplication(
+      id,
+      parsed.data,
+      admin.data,
+    )) as ServiceResult<unknown>;
+
+    return apiFromServiceResult(result);
+  } catch (error) {
+    console.error("[admin-founders]", error);
+
+    return apiFromServiceResult(
+      serviceError(
+        "INTERNAL_ERROR",
+        "Não foi possível converter a candidatura Founders.",
+      ),
+    );
+  }
 }

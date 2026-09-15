@@ -33,10 +33,12 @@ describe("NF-PILOT-02 — Controlled Pilot Batch 01", () => {
       source("src/app/api/admin/founders/interests/[id]/convert/route.ts"),
     ]);
 
-    expect(listRoute).toContain("requireNexactIdUser");
-    expect(listRoute).toContain("assertAdminUser");
-    expect(inviteRoute).toContain("assertAdminWriteUser");
-    expect(convertRoute).toContain("assertAdminWriteUser");
+    expect(listRoute).toContain("platformApiAuthService.requireAdminRead");
+    expect(inviteRoute).toContain("platformApiAuthService.requireAdminWrite");
+    expect(convertRoute).toContain("platformApiAuthService.requireAdminWrite");
+    expect(`${listRoute}\n${inviteRoute}\n${convertRoute}`).not.toContain(
+      "requireNexactIdUser",
+    );
     expect(inviteRoute).toContain("inviteToPilot");
     expect(convertRoute).toContain("convertToApplication");
   });
@@ -87,6 +89,7 @@ describe("NF-PILOT-02 — Controlled Pilot Batch 01", () => {
 
     expect(page).toContain("Pilot Batch 01");
     expect(consoleComponent).toContain("Token administrativo");
+    expect(consoleComponent).toContain("normalizeAccessTokenInput");
     expect(consoleComponent).toContain("/api/admin/founders/interests");
     expect(consoleComponent).toContain("Convidar para piloto");
     expect(consoleComponent).toContain("Converter em candidatura");

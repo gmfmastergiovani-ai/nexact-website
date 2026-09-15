@@ -6,11 +6,14 @@ export {
 } from "./interest-service";
 export { founding100State } from "./founding-100";
 export {
+  foundersPilotService,
+  type FoundersPilotInterestRow,
+} from "./pilot-service";
+export {
   foundersPilotConvertSchema,
   foundersPilotInterestStatusSchema,
   foundersPilotInviteSchema,
-  foundersPilotService,
   type FoundersPilotConvertInput,
-  type FoundersPilotInterestRow,
+  type FoundersPilotInterestStatus,
   type FoundersPilotInviteInput,
-} from "./pilot-service";
+} from "./pilot-schemas";
