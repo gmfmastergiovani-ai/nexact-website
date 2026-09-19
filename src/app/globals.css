@@ -98,3 +98,25 @@ textarea {
     animation-iteration-count: 1 !important;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .founder-certificate,
+  .founder-certificate * {
+    visibility: visible;
+  }
+
+  .founder-certificate {
+    position: absolute;
+    inset: 1.5cm;
+    border: 2px solid rgb(var(--color-brand-deep));
+    box-shadow: none;
+  }
+
+  .founder-certificate button {
+    display: none;
+  }
+}

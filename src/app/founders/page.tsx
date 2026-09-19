@@ -114,6 +114,12 @@ export default function FoundersPage() {
 
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                   <Link
+                    className="inline-flex min-h-12 items-center justify-center rounded-md border border-navy-900 bg-navy-950 px-6 py-3 text-base font-semibold text-white shadow-soft transition duration-250 hover:-translate-y-0.5 hover:bg-navy-900"
+                    href="/founders/me"
+                  >
+                    Acessar meu espaço Founder
+                  </Link>
+                  <Link
                     className="inline-flex min-h-12 items-center justify-center rounded-md border border-brand-600 bg-gradient-to-b from-brand-500 to-brand-700 px-6 py-3 text-base font-semibold text-white shadow-brand transition duration-250 hover:-translate-y-0.5 hover:border-brand-500 hover:from-brand-400 hover:to-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
                     href="#interest-list"
                   >

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { FoundersPilotConsole } from "@/components/admin/FoundersPilotConsole";
+import { FounderOperationsPanel } from "@/components/admin/FounderOperationsPanel";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -67,6 +68,10 @@ export default function AdminFoundersPage() {
 
       <section className="mt-8">
         <FoundersPilotConsole />
+      </section>
+
+      <section className="mt-8">
+        <FounderOperationsPanel />
       </section>
 
       <section className="mt-8 grid gap-4 lg:grid-cols-3">
