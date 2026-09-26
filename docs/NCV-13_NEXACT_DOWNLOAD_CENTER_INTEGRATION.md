@@ -1,5 +1,75 @@
 # NCV-13 — NEXACT Download Center Integration
 
+## NCV-13R — current publication preflight (2026-09-26)
+
+`NCV-13 CORRECTIONS REQUIRED — DOWNLOAD CENTER INTEGRATION CONTINUES`
+
+This section supersedes the historical approval below for the new Vec-branded
+distribution only. The earlier release has not been removed or overwritten.
+
+- Clean Desktop branding branch: `codex/ncv-brand-01-display`, HEAD
+  `5720c89c12bde580fd702ea174d00cc0c35c3be9`.
+- Clean Website branding branch: `codex/ncv-brand-01-display`, entry HEAD
+  `7642237a035618f0af86baa79d6bd6992e2470fe`.
+- Branding compatibility: **Case B**. Desktop commit changes visible workflow,
+  Review and window text plus shortcut/uninstall labels. The published artifact
+  predates it and must not be represented as containing the new display branding.
+- GitHub read-only inspection confirms the old prerelease remains public,
+  non-draft, version 0.3.0/build 64, 109,015,518-byte installer with digest
+  `db68c4b0c615272be0918e20b4f748824b6fc21c89f2ecb364bc363f35f47cea`.
+  Rehash of the local canonical installer matches that digest. No new site
+  download verification has been claimed.
+- Installer decision: rebuild required using only approved branding and the
+  official pipeline, with a distinct artifact/release revision and new checksum.
+  Do not clobber the historical asset. No rebuild or upload was executed yet.
+- Runtime preflight: local `node_modules/electron/dist/version` is **43.1.0**,
+  not the required 43.5.0. The packaging script correctly rejects this runtime.
+  Restore an official verified 43.5.0 distribution before packaging; do not alter
+  runtime policy. The previous branding development smoke is not a qualification
+  of a new installed 43.5.0 package.
+
+### Publishing access requires reconciliation
+
+The authenticated GitHub CLI account outside the sandbox is **GMF91**.
+Neither `gmfmastergiovani-ai/NexactCAD` nor
+`gmfmastergiovani-ai/nexact-platform` is accessible to that account. The public
+`gmfmastergiovani-ai/nexact-releases` repository grants it **READ**, not publication
+rights. This is an access/destination issue, not a reason to force a push.
+
+The website has another pre-existing remote, `operational`, pointing to the private
+`GMF91/nexact-platform` repository (ADMIN access). Its default branch is
+`codex/npl-deploy-03-free-pilot`, with remote HEAD
+`72c306ab873c58c3d67001d5006f5dc95430fc08`, not the historical production baseline.
+No permission was inferred to substitute that repository/branch or deploy the
+older branding worktree over this newer operational state. No remote URL, default
+branch, credential, access grant or production setting was changed.
+
+Required direction: restore access to the original source/distribution repositories,
+or confirm the current canonical source repositories, production branch/pipeline,
+and authorized binary destination. Reconcile newer website changes before any
+deployment. Never send private application source to the public binary repository.
+
+### Gate status for this continuation
+
+PASS: local branding commits and clean entry trees; historical artifact
+identity/hash; A/B compatibility decision; no new secrets/corpus upload.
+
+PENDING, not PASS: branding push/remote verification; rebuilt installer audit,
+installation and focal smoke; fresh website tests/build; desktop/mobile preview;
+deploy; current production navigation/CTA/docs/feedback; actual site download and
+new hash equality. The earlier branding turn's 196 Desktop and 75 Website tests
+and builds remain recorded evidence, not substitutes for these publication gates.
+
+No binary, feed, public release or website was modified in this continuation.
+No new prerelease milestone was created. Skills deployments-cicd and agent-browser
+were read to plan the required deploy/preview sequence; browser verification was
+not started because the production baseline/destination remains unresolved.
+
+Portfolio pending: `Update Master Portfolio → NexactCAD Vectorizer = EARLY ACCESS — RELEASED`.
+NMP registry integration remains a parallel non-blocking administrative item.
+The immediate dependency is publication access and target reconciliation, not NMP,
+Portfolio, pricing or renewed human homologation.
+
 ## Status
 
 `NCV-13 APPROVED WITH LIMITATIONS — VECTORIZE AVAILABLE THROUGH NEXACT DOWNLOAD CENTER`
