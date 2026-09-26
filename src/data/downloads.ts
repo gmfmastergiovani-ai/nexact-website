@@ -1,7 +1,14 @@
+import { vectorizerDownload } from "@/data/vectorizer-download";
+
 export type DownloadProduct = {
+  href?: string;
+  downloadHref?: string;
+  fileName?: string;
+  platform?: string;
+  displayName?: string;
   description: string;
   name: string;
-  status: "🟢 Teste Beta" | "Em preparação";
+  status: "🟢 Teste Beta" | "EARLY ACCESS" | "Em preparação";
   version: string | null;
 };
 
@@ -126,8 +133,20 @@ export const downloadProducts: readonly DownloadProduct[] = [
     description:
       "Software desktop de desenho técnico 2D, disponível para testes no canal oficial Beta.",
     name: "NexactCAD",
+    href: "/downloads/nexactcad",
     status: "🟢 Teste Beta",
     version: nexactCadDownload.version,
+  },
+  {
+    name: vectorizerDownload.name,
+    displayName: vectorizerDownload.displayName,
+    description: `Integrado ao NexactCAD Desktop, em um instalador específico de avaliação. ${vectorizerDownload.description}`,
+    status: vectorizerDownload.channel,
+    version: `${vectorizerDownload.version} · Build ${vectorizerDownload.build}`,
+    platform: `${vectorizerDownload.platform} ${vectorizerDownload.architecture}`,
+    href: vectorizerDownload.detailsHref,
+    downloadHref: vectorizerDownload.href,
+    fileName: vectorizerDownload.fileName,
   },
   {
     description: "Aplicativo de agenda e compromissos do Ecossistema Fácil.",

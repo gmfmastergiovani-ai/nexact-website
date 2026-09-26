@@ -35,13 +35,14 @@ describe("Central pública de Downloads", () => {
     expect(formatDownloadCount(1234)).toBe("1.234");
   });
 
-  it("expõe somente o NexactCAD como download disponível nesta versão", () => {
-    const available = downloadProducts.filter(
-      (product) => product.status === "🟢 Teste Beta",
+  it("preserva o Desktop e adiciona o download específico do Vectorizer", () => {
+    const available = downloadProducts.filter((product) =>
+      Boolean(product.href),
     );
 
-    expect(available).toHaveLength(1);
+    expect(available).toHaveLength(2);
     expect(available[0]?.name).toBe("NexactCAD");
-    expect(downloadProducts).toHaveLength(8);
+    expect(available[1]?.name).toBe("NexactCAD Vectorizer");
+    expect(downloadProducts).toHaveLength(9);
   });
 });

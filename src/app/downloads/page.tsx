@@ -60,8 +60,9 @@ export default async function DownloadsPage() {
                 Localize seu produto em segundos.
               </Heading>
               <Paragraph className="mt-3 max-w-2xl">
-                O NexactCAD recebe destaque no lançamento Beta. Os demais cards
-                reservam a estrutura visual para futuras distribuições.
+                Baixe o NexactCAD Beta ou conheça o NexactCAD Vec em Early
+                Access. Os produtos ainda indisponíveis estão identificados nos
+                cards.
               </Paragraph>
             </div>
             <p className="rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">
