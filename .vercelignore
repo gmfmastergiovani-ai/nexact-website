@@ -4,3 +4,6 @@
 node_modules
 .env*
 public/assets/downloads/**/*.exe
+docs
+*.log
+*.tsbuildinfo
