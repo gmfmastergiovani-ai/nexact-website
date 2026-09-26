@@ -26,7 +26,7 @@ export function DownloadProductCard({
     >
       <div className="flex items-start justify-between gap-4">
         <Heading as="h2" size="sm">
-          {product.name}
+          {product.displayName ?? product.name}
         </Heading>
         <Badge variant={available ? "primary" : "outline"}>
           {product.status}

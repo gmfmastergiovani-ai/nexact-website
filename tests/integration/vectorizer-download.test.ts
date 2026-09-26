@@ -13,6 +13,10 @@ afterEach(() => vi.unstubAllGlobals());
 describe("Vectorizer Early Access — superfície oficial", () => {
   it("mantém identidade e bytes homologados sem substituir o Desktop", () => {
     expect(release.version).toBe("0.3.0");
+    expect(release.formalName).toBe("NexactCAD Vectorizer");
+    expect(release.name).toBe(release.formalName);
+    expect(release.displayName).toBe("NexactCAD Vec");
+    expect(metadata.title).toBe(`${release.formalName} — Early Access`);
     expect(release.build).toBe("64");
     expect(release.channel).toBe("EARLY ACCESS");
     expect(release.sizeBytes).toBe(109015518);
@@ -34,7 +38,7 @@ describe("Vectorizer Early Access — superfície oficial", () => {
       createElement(DownloadProductCard, { product }),
     );
     for (const text of [
-      release.name,
+      release.displayName,
       "EARLY ACCESS",
       "0.3.0 · Build 64",
       "Windows x64",
@@ -46,6 +50,7 @@ describe("Vectorizer Early Access — superfície oficial", () => {
       expect(html).toContain(text);
     }
     expect(html).toContain('download="' + release.fileName + '"');
+    expect(html).not.toContain(release.formalName);
   });
 
   it("apresenta escopo, limitações, documentação e integridade sem detalhes internos", async () => {
@@ -73,6 +78,8 @@ describe("Vectorizer Early Access — superfície oficial", () => {
       expect(html).toContain(text);
     }
     expect(html).toContain("<summary");
+    expect(html).toMatch(/<h1\b[^>]*>NexactCAD Vec<\/h1>/);
+    expect(html).toContain(release.formalName);
     expect(html).not.toMatch(/PWV|DIAGNOSTIC|utilityProcess|NDR/);
     expect(metadata.alternates?.canonical).toBe(release.detailsHref);
     expect(

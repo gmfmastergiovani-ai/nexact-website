@@ -7,6 +7,7 @@ export type DownloadProduct = {
   platform?: string;
   description: string;
   name: string;
+  displayName?: string;
   status: "🟣 Early Access" | "EARLY ACCESS" | "Em preparação";
   version: string | null;
 };
@@ -135,6 +136,7 @@ export const downloadProducts: readonly DownloadProduct[] = [
   },
   {
     name: vectorizerDownload.name,
+    displayName: vectorizerDownload.displayName,
     description: `Integrado ao NexactCAD Desktop, em um instalador específico de avaliação. ${vectorizerDownload.description}`,
     status: vectorizerDownload.channel,
     version: `${vectorizerDownload.version} · Build ${vectorizerDownload.build}`,

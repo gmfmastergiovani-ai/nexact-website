@@ -5,8 +5,14 @@ const assetBase = `${releaseBase}/download/${tag}`;
 const fileName =
   "NexactCAD-Vectorizer-Early-Access-Setup-0.3.0-build64-x64.exe";
 
+// Branding is copy, never a source for routes, release tags or asset identifiers.
+const formalName = "NexactCAD Vectorizer";
+const displayName = "NexactCAD Vec";
+
 export const vectorizerDownload = {
-  name: "NexactCAD Vectorizer",
+  name: formalName,
+  formalName,
+  displayName,
   channel: "EARLY ACCESS",
   version: "0.3.0",
   build: "64",

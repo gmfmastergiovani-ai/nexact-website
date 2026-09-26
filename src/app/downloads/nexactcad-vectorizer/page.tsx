@@ -10,11 +10,11 @@ import { Section } from "@/components/ui/Section";
 import { vectorizerDownload as release } from "@/data/vectorizer-download";
 
 export const metadata: Metadata = {
-  title: "NexactCAD Vectorizer — Early Access",
+  title: `${release.formalName} — Early Access`,
   description: release.description,
   alternates: { canonical: release.detailsHref },
   openGraph: {
-    title: "NexactCAD Vectorizer — Early Access | NEXACT",
+    title: `${release.formalName} — Early Access | NEXACT`,
     description: release.description,
     type: "website",
     url: release.detailsHref,
@@ -30,16 +30,16 @@ export default async function VectorizerDownloadPage({
   return (
     <>
       <PageSchema
-        name={release.name}
+        name={release.formalName}
         description={release.description}
         path={release.detailsHref}
       />
       <PageHero
         breadcrumbs={[
           { href: "/downloads", label: "Downloads" },
-          { label: release.name },
+          { label: release.displayName },
         ]}
-        title={release.name}
+        title={release.displayName}
         description={release.description}
         eyebrow={`${release.channel} · ${release.version} · Build ${release.build}`}
         action={
