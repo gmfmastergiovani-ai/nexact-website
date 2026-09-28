@@ -1,0 +1,85 @@
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import { publishedTools, tools } from "@/modules/tools/catalog/registry";
+import { nxtAnalyticsPolicy } from "@/modules/tools/framework/analytics";
+import { isNexactToolsEnabled } from "@/server/config/feature-flags";
+
+const toolComponents = [
+  "cal-01/Cal01Tool.tsx",
+  "con-01/Con01Tool.tsx",
+  "cad-01/Cad01Tool.tsx",
+  "top-01/Top01Tool.tsx",
+  "top-04/Top04Tool.tsx",
+] as const;
+
+describe("NXT-PUB-01 publicação fail-closed", () => {
+  it("mantém NXT desligado para flag ausente, vazia ou inválida", () => {
+    expect(isNexactToolsEnabled({})).toBe(false);
+    expect(isNexactToolsEnabled({ NXT_ENABLED: "" })).toBe(false);
+    expect(isNexactToolsEnabled({ NXT_ENABLED: "invalid" })).toBe(false);
+    expect(isNexactToolsEnabled({ NXT_ENABLED: " false " })).toBe(false);
+    expect(isNexactToolsEnabled({ NXT_ENABLED: " TRUE " })).toBe(true);
+  });
+
+  it("publica exatamente cinco ferramentas locais e anônimas", () => {
+    expect(publishedTools).toHaveLength(5);
+    expect(tools.filter((tool) => tool.status === "available")).toHaveLength(5);
+    expect(
+      publishedTools.every(
+        (tool) =>
+          tool.access === "free-anonymous" && tool.executionMode === "client",
+      ),
+    ).toBe(true);
+  });
+});
+
+describe("NXT-PUB-01 privacidade e isolamento", () => {
+  it("mantém analytics desligado e sem retenção", () => {
+    expect(nxtAnalyticsPolicy).toMatchObject({
+      collectionEnabled: false,
+      retentionDays: 0,
+    });
+  });
+
+  it("não adiciona rede, upload, storage técnico ou logs às cinco UIs", async () => {
+    const sources = await Promise.all(
+      toolComponents.map((file) =>
+        readFile(
+          resolve(process.cwd(), "src/modules/tools/tools", file),
+          "utf8",
+        ),
+      ),
+    );
+    expect(sources.join("\n")).not.toMatch(
+      /fetch\(|XMLHttpRequest|FormData|sendBeacon|sessionStorage|console\.(?:log|info|warn|error)/,
+    );
+  });
+
+  it("mantém integrações futuras fora do runtime produtivo", async () => {
+    const sources = await Promise.all(
+      toolComponents.map((file) =>
+        readFile(
+          resolve(process.cwd(), "src/modules/tools/tools", file),
+          "utf8",
+        ),
+      ),
+    );
+    expect(sources.join("\n")).not.toMatch(
+      /nexactcad:\/\/|postMessage\(|websocket|WebSocket|integration-adapter/i,
+    );
+  });
+});
+
+describe("NXT-PUB-01 acessibilidade estrutural", () => {
+  it("mantém skip link e destino principal programaticamente focável", async () => {
+    const source = await readFile(
+      resolve(process.cwd(), "src/app/layout.tsx"),
+      "utf8",
+    );
+    expect(source).toContain('href="#conteudo-principal"');
+    expect(source).toContain('id="conteudo-principal"');
+    expect(source).toContain("tabIndex={-1}");
+  });
+});

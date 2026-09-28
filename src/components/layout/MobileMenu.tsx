@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import { mainNavigation } from "@/data/navigation";
+import type { NavigationItem } from "@/data/navigation";
 
-export function MobileMenu() {
+type MobileMenuProps = { items: readonly NavigationItem[] };
+
+export function MobileMenu({ items }: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
@@ -48,7 +50,7 @@ export function MobileMenu() {
             </p>
           </div>
           <ul className="pt-2">
-            {mainNavigation.map((item) => (
+            {items.map((item) => (
               <li key={item.href}>
                 <Link
                   aria-current={pathname === item.href ? "page" : undefined}

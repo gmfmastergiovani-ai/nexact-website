@@ -65,7 +65,7 @@ export default function RootLayout({
           Ir para o conteúdo principal
         </a>
         <Header />
-        <main id="conteudo-principal" className="flex-1">
+        <main id="conteudo-principal" className="flex-1" tabIndex={-1}>
           {children}
         </main>
         <Footer />

@@ -1,0 +1,46 @@
+import type { ToolCategory } from "./types";
+
+export const toolCategories = [
+  {
+    slug: "calculadoras",
+    label: "Calculadoras",
+    description:
+      "Cálculos técnicos rápidos com unidades e hipóteses explícitas.",
+  },
+  {
+    slug: "conversores",
+    label: "Conversores",
+    description: "Conversões profissionais de unidades, ângulos e coordenadas.",
+  },
+  {
+    slug: "cad",
+    label: "CAD",
+    description:
+      "Inspeção, preparação e intercâmbio de dados de desenho técnico.",
+  },
+  {
+    slug: "topografia-geodesia",
+    label: "Topografia e Geodésia",
+    description: "Fluxos COGO, nivelamento, poligonais e pontos de campo.",
+  },
+  {
+    slug: "engenharia-civil",
+    label: "Engenharia Civil",
+    description: "Apoio preliminar para obra, infraestrutura e quantitativos.",
+  },
+  {
+    slug: "arquitetura-building",
+    label: "Arquitetura e Building",
+    description: "Estudos preliminares, áreas e estimativas para edificações.",
+  },
+  {
+    slug: "arquivos-processamento",
+    label: "Arquivos e Processamento",
+    description:
+      "Validação, comparação e transformação controlada de arquivos.",
+  },
+] as const satisfies readonly ToolCategory[];
+
+export function getToolCategory(slug: string) {
+  return toolCategories.find((category) => category.slug === slug);
+}

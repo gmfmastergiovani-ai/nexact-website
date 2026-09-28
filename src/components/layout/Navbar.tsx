@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { mainNavigation } from "@/data/navigation";
+import type { NavigationItem } from "@/data/navigation";
 
-export function Navbar() {
+type NavbarProps = { items: readonly NavigationItem[] };
+
+export function Navbar({ items }: NavbarProps) {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Navegação principal" className="hidden lg:block">
       <ul className="flex items-center gap-0.5">
-        {mainNavigation.map((item) => {
+        {items.map((item) => {
           const active =
             item.href === "/"
               ? pathname === "/"
