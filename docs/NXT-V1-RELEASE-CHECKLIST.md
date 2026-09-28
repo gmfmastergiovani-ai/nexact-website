@@ -1,8 +1,10 @@
-# NEXACT Tools v1.0.0-rc.1 — Checklist de Release
+# NEXACT Tools v1.0.0 — Checklist de Release
 
-**Estado:** release candidate preparado; não publicado  
+**Estado:** smoke público aprovado; release preparada para publicação  
 **Gate de origem:** `NXT_READY_FOR_PUBLICATION`  
-**Feature flag:** `NXT_ENABLED`, desligada por padrão
+**Deployment:** `dpl_J3x82tSUd9UtaeadFXJoy3J2nrp2`  
+**Commit:** `aab2068aacfcca3f4e60bf6e53e68bf072df0c5c`  
+**Feature flag:** `NXT_ENABLED=true` em produção; desligada por padrão no código
 
 ## Escopo do RC
 
@@ -17,16 +19,16 @@ As cinco ferramentas são gratuitas, anônimas e client-side. Este RC não inclu
 
 ## Checklist antes da ativação
 
-- [ ] Aprovação explícita para deploy/ativação recebida.
-- [ ] Revisar o diff e confirmar que não há mudança alheia ao NXT no artefato.
-- [ ] Confirmar lint, typecheck, Prettier do escopo, suíte NXT e build verdes no commit candidato.
-- [ ] Confirmar zero P0/P1 aberto no `NXT-PUB-01-READINESS.md`.
-- [ ] Confirmar audit de produção sem vulnerabilidade crítica.
-- [ ] Confirmar que engines e parsers continuam lazy e ausentes do bundle do catálogo.
-- [ ] Confirmar que analytics NXT continua desligado e retenção configurada como zero.
-- [ ] Confirmar que nenhum arquivo, nome, coordenada ou resultado técnico entra em URL, log, storage indevido ou backend.
-- [ ] Confirmar canonical, metadata, JSON-LD, robots e sitemap do ambiente candidato.
-- [ ] Configurar `NXT_ENABLED=true` somente no ambiente autorizado de build e runtime.
+- [x] Aprovação explícita para deploy/ativação recebida.
+- [x] Revisar o diff e confirmar que não há mudança alheia ao NXT no artefato.
+- [x] Confirmar lint, typecheck, Prettier do escopo, suíte NXT e build verdes no commit candidato.
+- [x] Confirmar zero P0/P1 aberto no `NXT-PUB-01-READINESS.md`.
+- [x] Confirmar audit de produção sem vulnerabilidade crítica.
+- [x] Confirmar que engines e parsers continuam lazy e ausentes do bundle do catálogo.
+- [x] Confirmar que analytics NXT continua desligado e retenção configurada como zero.
+- [x] Confirmar que nenhum arquivo, nome, coordenada ou resultado técnico entra em URL, log, storage indevido ou backend.
+- [x] Confirmar canonical, metadata, JSON-LD, robots e sitemap do ambiente candidato.
+- [x] Configurar `NXT_ENABLED=true` somente no ambiente autorizado de build e runtime.
 
 ## Segurança e privacidade
 
@@ -39,12 +41,12 @@ As cinco ferramentas são gratuitas, anônimas e client-side. Este RC não inclu
 
 ## SEO e publicação
 
-- [ ] Com a flag ativa, `/tools`, categorias publicáveis e cinco ferramentas retornam conteúdo e canonical corretos.
-- [ ] Somente as cinco ferramentas `available` são indexáveis.
-- [ ] As outras 23 ferramentas permanecem indisponíveis e não indexáveis.
-- [ ] Sitemap contém somente rotas NXT publicáveis.
-- [ ] Nenhuma fixture, rota interna ou ferramenta futura está indexável.
-- [ ] Com a flag inativa, navegação omite NXT, rotas retornam not found, sitemap omite NXT e robots bloqueia `/tools`.
+- [x] Com a flag ativa, `/tools`, categorias publicáveis e cinco ferramentas retornam conteúdo e canonical corretos.
+- [x] Somente as cinco ferramentas `available` são indexáveis.
+- [x] As outras 23 ferramentas permanecem indisponíveis e não indexáveis.
+- [x] Sitemap contém somente rotas NXT publicáveis.
+- [x] Nenhuma fixture, rota interna ou ferramenta futura está indexável.
+- [x] Com a flag inativa, navegação omite NXT, rotas retornam not found, sitemap omite NXT e robots bloqueia `/tools` (gate automatizado pré-deploy).
 
 ## Limitações conhecidas aceitas
 
@@ -65,16 +67,16 @@ As cinco ferramentas são gratuitas, anônimas e client-side. Este RC não inclu
 
 ## Smoke pós-deploy
 
-- [ ] `/tools` abre, busca e filtra as 28 entradas, mostrando exatamente cinco disponíveis.
-- [ ] CON-01 converte, inverte, aplica precisão e compartilha.
-- [ ] CAL-01 calcula modos principais, sinais e precisão.
-- [ ] TOP-01 executa direta, inversa, DMS e quadrantes.
-- [ ] TOP-04 aceita texto e arquivo, exige confirmação ambígua, normaliza, mostra preview e exporta.
-- [ ] CAD-01 aceita DXF válido, mostra entidades/layers/blocos, trata arquivo inválido e reinicia.
-- [ ] Workspace registra favoritos/recentes e pode ser limpo localmente.
-- [ ] Teclado, foco, mobile e zoom 200% permanecem utilizáveis.
-- [ ] Console e rede não mostram erros nem transmissão de dados técnicos.
-- [ ] Canonical, robots, sitemap e JSON-LD correspondem à flag ativa.
+- [x] `/tools` abre, busca e filtra as 28 entradas, mostrando exatamente cinco disponíveis.
+- [x] CON-01 converte, inverte, aplica precisão e compartilha.
+- [x] CAL-01 calcula modos principais, sinais e precisão.
+- [x] TOP-01 executa direta, inversa, DMS e quadrantes.
+- [x] TOP-04 aceita texto e arquivo, exige confirmação ambígua, normaliza, mostra preview e exporta.
+- [x] CAD-01 aceita DXF válido, mostra entidades/layers/blocos, trata arquivo inválido e reinicia.
+- [x] Workspace registra favoritos/recentes e pode ser limpo localmente.
+- [x] Teclado, foco, mobile e zoom 200% permanecem utilizáveis.
+- [x] Console e rede não mostram erros nem transmissão de dados técnicos.
+- [x] Canonical, robots, sitemap e JSON-LD correspondem à flag ativa.
 
 ## Rollback
 
@@ -86,4 +88,4 @@ As cinco ferramentas são gratuitas, anônimas e client-side. Este RC não inclu
 
 ## Critério de promoção
 
-Promover `v1.0.0-rc.1` somente se todos os itens obrigatórios e o smoke pós-deploy passarem sem P0/P1. Falha real exige rollback, classificação e nova RC. Este documento não autoriza deploy, tag, release final, ativação em produção ou NXT-05.
+O smoke público do deployment indicado passou sem P0/P1. A tag e a release `nxt-v1.0.0` podem ser criadas no commit registrado. NXT-05 continua fora de escopo.
