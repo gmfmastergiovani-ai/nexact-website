@@ -19,6 +19,19 @@ export const mainNavigation: readonly NavigationItem[] = [
   { href: "/contato", label: "Contato" },
 ] as const;
 
+export function getMainNavigation(nexactToolsEnabled: boolean) {
+  if (!nexactToolsEnabled) return mainNavigation;
+
+  const productsIndex = mainNavigation.findIndex(
+    (item) => item.href === "/produtos",
+  );
+  return [
+    ...mainNavigation.slice(0, productsIndex + 1),
+    { href: "/tools", label: "Tools" },
+    ...mainNavigation.slice(productsIndex + 1),
+  ] satisfies readonly NavigationItem[];
+}
+
 export const footerNavigation: readonly NavigationGroup[] = [
   {
     label: "Empresa",

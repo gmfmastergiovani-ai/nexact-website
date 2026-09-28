@@ -1,0 +1,5 @@
+P;N;E;Z;D
+=CMD();10;20;30;IDENTIFICADOR
+2;11;21;31;=HYPERLINK("https://example.invalid")
+3;NaN;22;32;NAN
+4;Infinity;23;33;INFINITO

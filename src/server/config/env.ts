@@ -1,5 +1,6 @@
 type EnvKey =
   | "NEXT_PUBLIC_APP_URL"
+  | "NXT_ENABLED"
   | "DATABASE_URL"
   | "SUPABASE_URL"
   | "SUPABASE_ANON_KEY"
@@ -25,6 +26,7 @@ type EnvKey =
 
 export const envKeys: readonly EnvKey[] = [
   "NEXT_PUBLIC_APP_URL",
+  "NXT_ENABLED",
   "DATABASE_URL",
   "DIRECT_URL",
   "DATABASE_SHADOW_URL",
