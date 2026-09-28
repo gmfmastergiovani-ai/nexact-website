@@ -19,15 +19,15 @@ export function BetaSection() {
             <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
               <div>
                 <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-700">
-                  NexactCAD Beta
+                  NexactCAD 3D Early Access
                 </p>
                 <Heading className="mt-4 max-w-3xl">
                   Teste, explore e ajude a evoluir o NexactCAD.
                 </Heading>
                 <Paragraph className="mt-4 max-w-2xl" size="lg">
-                  O canal Beta aproxima usuários e equipe de produto. Envie
+                  O Early Access aproxima usuários e equipe de produto. Envie
                   sugestões, relate comportamentos inesperados e compartilhe o
-                  contexto do seu fluxo de desenho técnico.
+                  contexto dos seus fluxos 2D e 3D.
                 </Paragraph>
               </div>
               <LinkButton href="/feedback-beta" size="lg">

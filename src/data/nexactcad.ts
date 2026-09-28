@@ -1,7 +1,7 @@
 export const nexactCadProduct = {
-  slogan: "CAD 2D profissional, direto ao ponto.",
+  slogan: "CAD profissional com Workspace 3D Early Access.",
   audience:
-    "Profissionais, estudantes e equipes que produzem ou revisam desenhos técnicos 2D no Windows.",
+    "Profissionais, estudantes e equipes que produzem desenhos técnicos 2D e visualizam modelos espaciais compatíveis no Windows.",
   differentiators: [
     "Interface autoral focada em fluidez e leitura do desenho",
     "Comandos familiares para uma curva de aprendizado objetiva",
@@ -37,9 +37,14 @@ export const nexactCadProduct = {
         "Walls, Doors, Windows, Rooms, Columns, Floors, Ceilings, Stairs, Ramps, Roofs, Sections, Elevations, Schedules, Styles e Templates com documentação associativa.",
     },
     {
-      title: "NexactCAD Topo v0.1.0",
+      title: "Workspace 3D Early Access",
       description:
-        "Points & COGO, TXT/CSV, Groups/Codes/Styles, Terrain/TIN, Breaklines/Boundaries, Contours, Elevation/Slope/Aspect, Profiles, Comparison/Volumes, Traverse e Geometric Leveling com visualização N3D.",
+        "Visualização espacial de modelos compatíveis, Orbit/Pan/Zoom, vistas padrão, seleção e picking, inferências espaciais, Wireframe, Hidden Line, Shaded e Shaded + Edges.",
+    },
+    {
+      title: "Inspeção espacial",
+      description:
+        "Hide, Isolate, Transparency, Section Plane e Section Box, com integração Architecture disponível conforme módulo e capability.",
     },
   ],
   gallery: [
@@ -80,7 +85,7 @@ export const nexactCadProduct = {
     {
       question: "O que é o NexactCAD?",
       answer:
-        "É um software desktop autoral da NEXACT para criação, edição e intercâmbio de desenhos técnicos 2D.",
+        "É um software desktop autoral da NEXACT para criação, edição e intercâmbio de desenhos técnicos 2D, com um Workspace 3D Early Access para modelos compatíveis.",
     },
     {
       question: "Quem pode utilizar?",
@@ -90,7 +95,7 @@ export const nexactCadProduct = {
     {
       question: "O software é gratuito?",
       answer:
-        "O Build 73 preserva os modos Free, PRO e Architecture Early Access e adiciona o NexactCAD Topo v0.1.0. Os recursos comerciais dependem do entitlement correspondente.",
+        "O Build 73 preserva os modos Free, PRO e Architecture existentes e inclui o Workspace 3D Early Access. Uma política comercial específica para 3D ainda não foi anunciada; os recursos comerciais atuais dependem do entitlement correspondente.",
     },
     {
       question: "Como funciona o PRO Early Access pago?",

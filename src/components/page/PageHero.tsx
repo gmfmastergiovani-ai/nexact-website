@@ -38,12 +38,12 @@ export function PageHero({
       />
       <PageContainer>
         <Breadcrumb inverse items={breadcrumbs} />
-        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
+        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="min-w-0">
             <Badge className="border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
               {eyebrow}
             </Badge>
-            <Heading as="h1" className="mt-5 text-white" size="lg">
+            <Heading as="h1" className="mt-5 break-words text-white" size="lg">
               {title}
             </Heading>
             <Paragraph className="mt-5 max-w-2xl text-slate-300" size="lg">

@@ -16,14 +16,14 @@ import {
 } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Baixe o NexactCAD 0.4 Build 73 com Architecture Early Access preservado e NexactCAD Topo v0.1.0 para Windows x64.";
+  "Baixe o NexactCAD 0.4.0 Build 73 com Workspace 3D Early Access para Windows x64.";
 
 export const metadata: Metadata = {
-  title: "Download do NexactCAD Architecture Early Access",
+  title: "Download do NexactCAD 3D Early Access",
   description,
   alternates: { canonical: "/downloads/nexactcad" },
   openGraph: {
-    title: "Download do NexactCAD Architecture Early Access — NEXACT",
+    title: "Download do NexactCAD 3D Early Access — NEXACT",
     description,
     type: "website",
     url: "/downloads/nexactcad",
@@ -45,7 +45,7 @@ export default async function NexactCadDownloadPage() {
     <>
       <PageSchema
         description={description}
-        name="Download do NexactCAD Architecture Early Access"
+        name="Download do NexactCAD 3D Early Access"
         path="/downloads/nexactcad"
       />
       <PageHero
@@ -87,8 +87,8 @@ export default async function NexactCadDownloadPage() {
           { href: "/downloads", label: "Downloads" },
           { label: "NexactCAD" },
         ]}
-        description="Architecture Early Access preservado e NexactCAD Topo v0.1.0 integrado ao Desktop com infraestrutura espacial N3D."
-        eyebrow={`Architecture + Topo · Build ${nexactCadDownload.build}`}
+        description="Workspace 3D Early Access integrado ao aplicativo principal, com visualização espacial, navegação, seleção, inferências e inspeção, preservando o fluxo CAD 2D."
+        eyebrow={`3D Early Access · Build ${nexactCadDownload.build}`}
         title="Download do NexactCAD"
       />
 
@@ -110,7 +110,7 @@ export default async function NexactCadDownloadPage() {
               </div>
 
               <Card className="mt-6 border-brand-200 bg-brand-50 p-6">
-                <Badge>Architecture Early Access + NexactCAD Topo</Badge>
+                <Badge>Workspace 3D Early Access</Badge>
                 <Heading as="h2" className="mt-4" size="sm">
                   Antes de instalar
                 </Heading>

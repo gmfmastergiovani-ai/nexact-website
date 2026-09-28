@@ -64,15 +64,16 @@ export async function GET(_request: Request, context: RouteContext) {
     version: "0.4.0",
     build: "73",
     channel: "early-access",
-    publishedAt: "2026-09-28T02:29:20.000Z",
+    publishedAt: "2026-09-28T00:00:00.000Z",
     summary:
-      "Architecture Early Access preservado e NexactCAD Topo v0.1.0 integrado ao Desktop com infraestrutura N3D.",
+      "Workspace 3D Early Access integrado ao NexactCAD, preservando o fluxo CAD 2D.",
     critical: false,
     notes: {
       improvements: [
         "Modelagem Architecture 2D paramétrica com Walls, Doors, Windows, Rooms, Columns, Floors, Ceilings, Stairs, Ramps e Roofs.",
         "Documentação associativa com Sections, Elevations, Schedules, Styles e Templates.",
-        "Topografia profissional com Points/COGO, Terrain/TIN, contours, análises, profiles, volumes, traverse e geometric leveling.",
+        "Workspace 3D Early Access com Orbit/Pan/Zoom, vistas padrão, seleção, picking e inferências espaciais.",
+        "Wireframe, Hidden Line, Shaded, Shaded + Edges, Hide/Isolate/Transparency, Section Plane e Section Box.",
       ],
       fixes: [
         "Preservação semântica DNX e interoperabilidade DXF/PDF validadas no package público.",
@@ -88,9 +89,9 @@ export async function GET(_request: Request, context: RouteContext) {
       platform: "windows-x64",
       fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.exe",
       downloadUrl: "https://www.nexact.com.br/downloads/nexactcad/windows",
-      bytes: 105533899,
+      bytes: 119094044,
       sha256:
-        "0e80f7e3d01f4647c6bd583437be930db8c256148d95f5c33d3ec0bc641975a1",
+        "14eb648b1f3a8476fb05e8aa0b645e724a172080c024062a9181ceaea96f2af4",
       signatureSubject: null,
       deliveryMode: "manual",
       signed: false,

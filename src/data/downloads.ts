@@ -22,30 +22,30 @@ export const nexactCadDownload = {
       label: "Setup EXE",
       recommended: true,
       sha256:
-        "0E80F7E3D01F4647C6BD583437BE930DB8C256148D95F5C33D3EC0BC641975A1",
-      size: "100,64 MiB",
+        "14EB648B1F3A8476FB05E8AA0B645E724A172080C024062A9181CEAEA96F2AF4",
+      size: "113,58 MiB",
     },
     {
       fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.msi",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build73/NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.msi",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-3d-early-access-build73/NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.msi",
       label: "Setup MSI",
       recommended: false,
       sha256:
-        "BA86CBC89245B28FC38A10597ADC73E35752596F630B9E27949289BD25DC5EC1",
-      size: "113,03 MiB",
+        "5816BC89C7F3971722AB19C4B1BF22335887B01187704DE41DFD1EECF8D72FB5",
+      size: "127,06 MiB",
     },
     {
       fileName: "NexactCAD-Pro-Early-Access-Portable-0.4.0-build73-x64.exe",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build73/NexactCAD-Pro-Early-Access-Portable-0.4.0-build73-x64.exe",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-3d-early-access-build73/NexactCAD-Pro-Early-Access-Portable-0.4.0-build73-x64.exe",
       label: "Portable EXE",
       recommended: false,
       sha256:
-        "7201CA1E8459728CE258E53667AE6DF61E456D1F04DDC9A1999C1CDC3A9D5D9A",
-      size: "100,31 MiB",
+        "96C986BA09B7A11B1872D2A59886435B697BCE042AC9BD470AC64E91108E8800",
+      size: "113,23 MiB",
     },
   ],
   betaNotice:
-    "O Build 73 preserva o NexactCAD Architecture Early Access e adiciona o NexactCAD Topo v0.1.0 com infraestrutura espacial N3D. Preserve cópias de segurança dos seus arquivos e envie feedback pelo canal oficial.",
+    "O Build 73 inclui o Workspace 3D Early Access no aplicativo principal e preserva integralmente o fluxo 2D. O 3D permanece em evolução; preserve cópias de segurança dos seus arquivos e envie feedback pelo canal oficial.",
   build: "73",
   downloadHistoryHref: "/downloads/nexactcad#historico-downloads",
   downloadStats: {
@@ -53,14 +53,20 @@ export const nexactCadDownload = {
     githubOwner: "gmfmastergiovani-ai",
     githubRepo: "nexact-releases",
     installerExtensions: [".exe", ".msi"],
-    tag: "nexactcad-v0.4.0-early-access-build73",
+    tag: "nexactcad-v0.4.0-3d-early-access-build73",
   },
   changelog: [
     {
+      date: "28 de setembro de 2026",
+      summary:
+        "Novo Workspace 3D Early Access com Orbit/Pan/Zoom, vistas padrão, seleção e picking, inferências espaciais, quatro Visual Styles, Hide/Isolate/Transparency, Section Plane/Section Box e integração Architecture conforme módulo e capability. O fluxo CAD 2D permanece disponível.",
+      version: "0.4.0 3D Early Access · Build 73",
+    },
+    {
       date: "27 de setembro de 2026",
       summary:
-        "Architecture Early Access preservado e NexactCAD Topo v0.1.0 integrado com Points/COGO, Terrain/TIN, contours, análises, profiles, volumes, traverse, geometric leveling e visualização N3D.",
-      version: "0.4.0 Architecture Early Access · Build 73",
+        "Distribuição anterior do Build 73 com Architecture Early Access e NexactCAD Topo v0.1.0, preservada para rollback e histórico.",
+      version: "0.4.0 Architecture + Topo Early Access · Build 73",
     },
     {
       date: "7 de setembro de 2026",
@@ -136,22 +142,22 @@ export const nexactCadDownload = {
     "Windows 10 ou Windows 11",
     "Processador e sistema operacional de 64 bits",
     "4 GB de memória RAM",
-    "GPU compatível com aceleração básica de canvas",
+    "GPU compatível com WebGL2; para a melhor experiência 3D, use drivers gráficos atualizados",
     "500 MB livres para instalação e dados locais",
   ],
   platform: "Windows 10 e 11",
-  publishedAt: "27 de setembro de 2026",
-  sha256: "0E80F7E3D01F4647C6BD583437BE930DB8C256148D95F5C33D3EC0BC641975A1",
+  publishedAt: "28 de setembro de 2026",
+  sha256: "14EB648B1F3A8476FB05E8AA0B645E724A172080C024062A9181CEAEA96F2AF4",
   signatureNotice:
     "Esta versão Early Access ainda não possui assinatura digital Authenticode. Faça o download exclusivamente pelo site oficial NEXACT e confira o SHA-256 publicado. O Windows pode exibir SmartScreen; a instalação permanece manual.",
-  size: "100,64 MiB",
-  version: "0.4.0 Architecture Early Access",
+  size: "113,58 MiB",
+  version: "0.4.0 3D Early Access",
 } as const;
 
 export const downloadProducts: readonly DownloadProduct[] = [
   {
     description:
-      "Software desktop de desenho técnico 2D com Free, PRO, Architecture Early Access e NexactCAD Topo integrados.",
+      "Aplicativo CAD desktop com fluxo 2D preservado e Workspace 3D Early Access para visualização, navegação, seleção, inferências e inspeção espacial.",
     name: "NexactCAD",
     href: "/downloads/nexactcad",
     status: "🟣 Early Access",

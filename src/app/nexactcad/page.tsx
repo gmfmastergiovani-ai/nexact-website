@@ -16,14 +16,14 @@ import { nexactCadDownload } from "@/data/downloads";
 import { nexactCadPaidEarlyAccess, nexactCadProduct } from "@/data/nexactcad";
 
 const description =
-  "Conheça o NexactCAD Build 73 com Architecture Early Access e NexactCAD Topo v0.1.0 integrado à infraestrutura espacial N3D.";
+  "Conheça o NexactCAD 0.4.0 Build 73 com Workspace 3D Early Access e o fluxo CAD 2D preservado.";
 
 export const metadata: Metadata = {
-  title: "NexactCAD — Architecture + Topo Early Access",
+  title: "NexactCAD — 3D Early Access",
   description,
   alternates: { canonical: "/nexactcad" },
   openGraph: {
-    title: "NexactCAD Architecture + Topo Early Access — CAD profissional",
+    title: "NexactCAD 3D Early Access — CAD profissional",
     description,
     type: "website",
     url: "/nexactcad",
@@ -90,8 +90,8 @@ export default function NexactCadPage() {
           </div>
         }
         breadcrumbs={[{ label: "NexactCAD" }]}
-        description="Uma base CAD 2D autoral para desenhar, editar e compartilhar projetos técnicos com precisão e uma experiência objetiva."
-        eyebrow="NexactCAD · Architecture + Topo Early Access"
+        description="Uma base CAD autoral que preserva o fluxo técnico 2D e acrescenta visualização, navegação, seleção, inferências e inspeção em um Workspace 3D Early Access."
+        eyebrow="NexactCAD · 3D Early Access"
         illustration={
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-navy-950">
             <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
@@ -134,10 +134,10 @@ export default function NexactCadPage() {
               <Heading className="mt-3">Desenho técnico sem excesso</Heading>
               <Paragraph className="mt-5" size="lg">
                 O NexactCAD é um aplicativo desktop para criar e editar desenhos
-                técnicos 2D. O Early Access reúne desenho, precisão,
-                organização, sistemas profissionais, Architecture Early Access,
-                NexactCAD Topo e intercâmbio disponíveis conforme o entitlement
-                da conta.
+                técnicos 2D e visualizar modelos espaciais compatíveis. O Early
+                Access reúne desenho, precisão, organização, sistemas
+                profissionais, Architecture e um Workspace 3D em evolução,
+                disponíveis conforme o módulo e a capability da conta.
               </Paragraph>
               <Paragraph className="mt-4">
                 <strong className="text-content-primary">Para quem:</strong>{" "}
@@ -249,8 +249,8 @@ export default function NexactCadPage() {
             {nexactCadProduct.featureGroups.map((group, index) => (
               <Card
                 id={
-                  group.title === "NexactCAD Topo v0.1.0"
-                    ? "nexactcad-topo"
+                  group.title === "Workspace 3D Early Access"
+                    ? "workspace-3d"
                     : undefined
                 }
                 interactive

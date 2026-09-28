@@ -72,7 +72,7 @@ export function BenefitsSection() {
           <SectionIntro
             align="center"
             eyebrow="Portal oficial"
-            title="Uma referência confiável para o NexactCAD Beta."
+            title="Uma referência confiável para o NexactCAD Early Access."
             description="Informação atualizada, acesso ao produto e feedback reunidos em uma jornada simples."
           />
         </MotionReveal>

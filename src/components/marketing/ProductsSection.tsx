@@ -30,7 +30,7 @@ export function ProductsSection() {
           <SectionIntro
             eyebrow="Portfólio NEXACT"
             title="Produtos em diferentes estágios, apresentados com transparência."
-            description="O NexactCAD está em Beta e recebe o destaque deste lançamento. Os demais produtos seguem com seu estágio atual claramente identificado."
+            description="O NexactCAD está em 3D Early Access e recebe o destaque deste lançamento. Os demais produtos seguem com seu estágio atual claramente identificado."
           />
         </MotionReveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -58,7 +58,9 @@ export function ProductsSection() {
                     <Badge variant="outline">{product.tag}</Badge>
                     <Badge
                       variant={
-                        product.status === "BETA" ? "primary" : "secondary"
+                        product.status === "EARLY ACCESS"
+                          ? "primary"
+                          : "secondary"
                       }
                     >
                       {product.status}
@@ -78,7 +80,7 @@ export function ProductsSection() {
                   variant="ghost"
                 >
                   {product.title === "NexactCAD"
-                    ? "Conhecer o Beta"
+                    ? "Conhecer o Early Access"
                     : "Saiba mais"}{" "}
                   <span
                     aria-hidden="true"

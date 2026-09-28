@@ -27,7 +27,8 @@ describe("Página oficial do NexactCAD", () => {
       "Precisão",
       "Arquivos e saída",
       "Architecture Early Access",
-      "NexactCAD Topo v0.1.0",
+      "Workspace 3D Early Access",
+      "Inspeção espacial",
     ]);
     expect(JSON.stringify(nexactCadProduct.featureGroups)).not.toMatch(
       /\bBIM\b|Premium|em breve/i,
@@ -35,7 +36,7 @@ describe("Página oficial do NexactCAD", () => {
   });
 
   it("reutiliza a versão oficial definida pela Central de Downloads", () => {
-    expect(nexactCadDownload.version).toBe("0.4.0 Architecture Early Access");
+    expect(nexactCadDownload.version).toBe("0.4.0 3D Early Access");
     expect(nexactCadDownload.build).toBe("73");
     expect(nexactCadDownload.href).toBe("/downloads/nexactcad/windows");
   });

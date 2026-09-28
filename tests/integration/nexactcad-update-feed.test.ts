@@ -23,9 +23,9 @@ describe("Feed público de atualização do NexactCAD", () => {
           channel: "early-access",
           artifact: {
             fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.exe",
-            bytes: 105533899,
+            bytes: 119094044,
             sha256:
-              "0e80f7e3d01f4647c6bd583437be930db8c256148d95f5c33d3ec0bc641975a1",
+              "14eb648b1f3a8476fb05e8aa0b645e724a172080c024062a9181ceaea96f2af4",
             deliveryMode: "manual",
             signed: false,
             authenticodePolicy: "REL-DEBT-001-temporary-acceptance",

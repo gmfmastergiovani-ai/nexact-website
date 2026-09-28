@@ -33,7 +33,7 @@ export function HeroSection() {
             {hero.eyebrow}
           </div>
           <h1 className="mt-7 max-w-3xl text-balance text-5xl font-bold leading-[1.02] tracking-[-0.055em] sm:text-6xl lg:text-[4.75rem]">
-            NexactCAD Beta para projetos que{" "}
+            NexactCAD 3D Early Access para projetos que{" "}
             <span className="bg-gradient-to-r from-brand-300 via-cyan-300 to-cyan-400 bg-clip-text text-transparent">
               pedem precisão.
             </span>
@@ -58,7 +58,7 @@ export function HeroSection() {
           <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-400">
             {[
               "Distribuição oficial NEXACT",
-              "Versão Beta para Windows",
+              "3D Early Access para Windows",
               "Evolução guiada por feedback",
             ].map((item) => (
               <span className="flex items-center gap-2" key={item}>
@@ -75,7 +75,7 @@ export function HeroSection() {
           <div className="mt-10 grid max-w-2xl gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 text-sm shadow-[0_24px_80px_-48px_rgba(103,232,249,0.85)] sm:grid-cols-3">
             {[
               ["Produto", "NexactCAD"],
-              ["Status", "Beta"],
+              ["Status", "3D Early Access"],
               ["Acesso", "Download oficial"],
             ].map(([label, value]) => (
               <div className="bg-white/[0.045] p-4 backdrop-blur" key={label}>

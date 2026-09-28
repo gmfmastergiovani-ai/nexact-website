@@ -14,14 +14,14 @@ import { resolveMetadataImage } from "@/lib/assets";
 const homeOgImage = resolveMetadataImage(brandAssetIds.openGraph.home);
 
 export const metadata: Metadata = {
-  title: "NexactCAD Beta — Download oficial e novidades",
+  title: "NexactCAD 3D Early Access — Download oficial",
   description:
-    "Conheça e baixe o NexactCAD Beta para Windows no portal oficial da NEXACT. Consulte o status dos produtos e envie seu feedback.",
+    "Conheça e baixe o NexactCAD 0.4.0 Build 73 com Workspace 3D Early Access para Windows no portal oficial da NEXACT.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "NexactCAD Beta — Portal oficial NEXACT",
+    title: "NexactCAD 3D Early Access — Portal oficial NEXACT",
     description:
-      "Baixe o NexactCAD Beta, conheça o software e participe da evolução do produto com seu feedback.",
+      "Baixe o NexactCAD com Workspace 3D Early Access e participe da evolução do produto com seu feedback.",
     locale: "pt_BR",
     siteName: "NEXACT",
     type: "website",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexactCAD Beta — Portal oficial NEXACT",
+    title: "NexactCAD 3D Early Access — Portal oficial NEXACT",
     description:
-      "Baixe o NexactCAD Beta, conheça o software e participe da evolução do produto com seu feedback.",
+      "Baixe o NexactCAD com Workspace 3D Early Access e participe da evolução do produto com seu feedback.",
     images: homeOgImage ? [homeOgImage] : undefined,
   },
 };
@@ -46,7 +46,7 @@ export default function HomePage() {
     name: "NEXACT",
     url: "https://nexact.com.br",
     description:
-      "Portal oficial do NexactCAD Beta e dos produtos digitais do ecossistema NEXACT.",
+      "Portal oficial do NexactCAD 3D Early Access e dos produtos digitais do ecossistema NEXACT.",
   };
 
   return (

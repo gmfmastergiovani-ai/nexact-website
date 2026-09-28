@@ -24,7 +24,7 @@ export function FinalCtaSection() {
       <Container>
         <MotionReveal className="mx-auto max-w-4xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">
-            Comece pelo NexactCAD Beta
+            Comece pelo NexactCAD 3D Early Access
           </p>
           <Heading className="mt-5 text-white" size="lg">
             Baixe, conheça e participe da evolução do produto.

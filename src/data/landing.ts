@@ -1,9 +1,9 @@
 export const landingContent = {
   hero: {
-    eyebrow: "NexactCAD Beta já disponível",
+    eyebrow: "NexactCAD 3D Early Access já disponível",
     title: "Projetos técnicos com a precisão que o trabalho exige.",
     description:
-      "Conheça o NexactCAD, o software desktop da NEXACT para desenho técnico, agora em Beta. Baixe a versão atual, participe dos testes e ajude a construir uma ferramenta cada vez mais sólida.",
+      "Conheça o NexactCAD 0.4.0 Build 73 para desenho técnico 2D e visualização espacial no novo Workspace 3D Early Access. Baixe a versão atual e compartilhe seu feedback.",
     primaryAction: {
       href: "/downloads/nexactcad",
       label: "Download do NexactCAD",
@@ -55,8 +55,8 @@ export const landingContent = {
       icon: "ruler",
       title: "NexactCAD",
       description:
-        "Software desktop para desenho técnico, em validação pública com a comunidade NEXACT.",
-      status: "BETA",
+        "CAD desktop com fluxo 2D preservado e Workspace 3D Early Access para visualização, navegação e inspeção espacial.",
+      status: "EARLY ACCESS",
       tag: "Desktop",
     },
     {
@@ -135,7 +135,7 @@ export const landingContent = {
       number: "01",
       title: "Conheça",
       description:
-        "Entenda a proposta do NexactCAD, o estágio Beta e os recursos disponíveis nesta versão.",
+        "Entenda a proposta do NexactCAD, o estágio Early Access e os recursos 2D e 3D disponíveis nesta versão.",
     },
     {
       number: "02",
@@ -147,7 +147,7 @@ export const landingContent = {
       number: "03",
       title: "Experimente",
       description:
-        "Use o NexactCAD em seus fluxos de desenho técnico e avalie a experiência da versão Beta.",
+        "Use o NexactCAD em seus fluxos 2D e explore o Workspace 3D Early Access com modelos compatíveis.",
     },
     {
       number: "04",
@@ -165,12 +165,12 @@ export const landingContent = {
   after: [
     "Experiência de desenho técnico clara e focada",
     "Versão e status apresentados com transparência",
-    "Canal direto para contribuir com o Beta",
+    "Canal direto para contribuir com o Early Access",
     "Distribuição centralizada no portal oficial NEXACT",
   ],
   metrics: [
     { label: "Produto em destaque", value: "NexactCAD" },
-    { label: "Canal atual", value: "Beta" },
+    { label: "Canal atual", value: "Early Access" },
     { label: "Plataforma", value: "Windows" },
     { label: "Evolução", value: "Com feedback" },
   ],

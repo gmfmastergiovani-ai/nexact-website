@@ -16,7 +16,7 @@ export function HowItWorksSection() {
             align="center"
             eyebrow="Como participar"
             title="Do primeiro contato ao feedback, em quatro passos."
-            description="Uma jornada objetiva para conhecer, baixar e experimentar o NexactCAD Beta pelo canal oficial."
+            description="Uma jornada objetiva para conhecer, baixar e experimentar o NexactCAD 3D Early Access pelo canal oficial."
           />
         </MotionReveal>
         <ol className="relative mt-14 grid gap-8 md:grid-cols-4 md:gap-4">
