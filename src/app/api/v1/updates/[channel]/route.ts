@@ -60,18 +60,19 @@ export async function GET(_request: Request, context: RouteContext) {
   } as const;
 
   const earlyAccessRelease = {
-    releaseId: "0.4.0-early-access.72",
+    releaseId: "0.4.0-early-access.73",
     version: "0.4.0",
-    build: "72",
+    build: "73",
     channel: "early-access",
-    publishedAt: "2026-09-07T14:45:48.000Z",
+    publishedAt: "2026-09-28T02:29:20.000Z",
     summary:
-      "NexactCAD Architecture integrado ao Desktop como Early Access, preservando os modos Free e PRO.",
+      "Architecture Early Access preservado e NexactCAD Topo v0.1.0 integrado ao Desktop com infraestrutura N3D.",
     critical: false,
     notes: {
       improvements: [
         "Modelagem Architecture 2D paramétrica com Walls, Doors, Windows, Rooms, Columns, Floors, Ceilings, Stairs, Ramps e Roofs.",
         "Documentação associativa com Sections, Elevations, Schedules, Styles e Templates.",
+        "Topografia profissional com Points/COGO, Terrain/TIN, contours, análises, profiles, volumes, traverse e geometric leveling.",
       ],
       fixes: [
         "Preservação semântica DNX e interoperabilidade DXF/PDF validadas no package público.",
@@ -80,16 +81,16 @@ export async function GET(_request: Request, context: RouteContext) {
         "Esta versão ainda não possui assinatura digital Authenticode; faça o download exclusivamente pelo site oficial NEXACT.",
       ],
       changes: [
-        "A atualização do Build 71 para o Build 72 permanece manual e preserva configurações e documentos.",
+        "A atualização do Build 72 para o Build 73 permanece manual e preserva configurações e documentos.",
       ],
     },
     artifact: {
       platform: "windows-x64",
-      fileName: "NexactCAD-Setup-0.4.0-Build72-x64.exe",
+      fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.exe",
       downloadUrl: "https://www.nexact.com.br/downloads/nexactcad/windows",
-      bytes: 104248855,
+      bytes: 105533899,
       sha256:
-        "8bb9c68930a2ce21a89147efa459cc91c66a929ede495141baadfb7d3a430fd4",
+        "0e80f7e3d01f4647c6bd583437be930db8c256148d95f5c33d3ec0bc641975a1",
       signatureSubject: null,
       deliveryMode: "manual",
       signed: false,

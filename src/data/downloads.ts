@@ -17,27 +17,51 @@ export const nexactCadDownload = {
   architecture: "x64",
   artifacts: [
     {
-      fileName: "NexactCAD-Setup-0.4.0-Build72-x64.exe",
+      fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.exe",
       href: "/downloads/nexactcad/windows",
       label: "Setup EXE",
       recommended: true,
       sha256:
-        "8BB9C68930A2CE21A89147EFA459CC91C66A929EDE495141BAADFB7D3A430FD4",
-      size: "99,42 MiB",
+        "0E80F7E3D01F4647C6BD583437BE930DB8C256148D95F5C33D3EC0BC641975A1",
+      size: "100,64 MiB",
+    },
+    {
+      fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.msi",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build73/NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.msi",
+      label: "Setup MSI",
+      recommended: false,
+      sha256:
+        "BA86CBC89245B28FC38A10597ADC73E35752596F630B9E27949289BD25DC5EC1",
+      size: "113,03 MiB",
+    },
+    {
+      fileName: "NexactCAD-Pro-Early-Access-Portable-0.4.0-build73-x64.exe",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build73/NexactCAD-Pro-Early-Access-Portable-0.4.0-build73-x64.exe",
+      label: "Portable EXE",
+      recommended: false,
+      sha256:
+        "7201CA1E8459728CE258E53667AE6DF61E456D1F04DDC9A1999C1CDC3A9D5D9A",
+      size: "100,31 MiB",
     },
   ],
   betaNotice:
-    "O NexactCAD Architecture está integrado ao NexactCAD Desktop como Early Access funcional em evolução contínua. Preserve cópias de segurança dos seus arquivos e envie feedback pelo canal oficial.",
-  build: "72",
+    "O Build 73 preserva o NexactCAD Architecture Early Access e adiciona o NexactCAD Topo v0.1.0 com infraestrutura espacial N3D. Preserve cópias de segurança dos seus arquivos e envie feedback pelo canal oficial.",
+  build: "73",
   downloadHistoryHref: "/downloads/nexactcad#historico-downloads",
   downloadStats: {
     fallbackTotal: 0,
     githubOwner: "gmfmastergiovani-ai",
     githubRepo: "nexact-releases",
-    installerExtensions: [".exe"],
-    tag: "nexactcad-v0.4.0-early-access-build72",
+    installerExtensions: [".exe", ".msi"],
+    tag: "nexactcad-v0.4.0-early-access-build73",
   },
   changelog: [
+    {
+      date: "27 de setembro de 2026",
+      summary:
+        "Architecture Early Access preservado e NexactCAD Topo v0.1.0 integrado com Points/COGO, Terrain/TIN, contours, análises, profiles, volumes, traverse, geometric leveling e visualização N3D.",
+      version: "0.4.0 Architecture Early Access · Build 73",
+    },
     {
       date: "7 de setembro de 2026",
       summary:
@@ -105,7 +129,7 @@ export const nexactCadDownload = {
       version: "0.1.0 Preview · Build 49",
     },
   ],
-  fileName: "NexactCAD-Setup-0.4.0-Build72-x64.exe",
+  fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.exe",
   downloadAvailable: true,
   href: officialInstallerUrl,
   minimumRequirements: [
@@ -116,18 +140,18 @@ export const nexactCadDownload = {
     "500 MB livres para instalação e dados locais",
   ],
   platform: "Windows 10 e 11",
-  publishedAt: "7 de setembro de 2026",
-  sha256: "8BB9C68930A2CE21A89147EFA459CC91C66A929EDE495141BAADFB7D3A430FD4",
+  publishedAt: "27 de setembro de 2026",
+  sha256: "0E80F7E3D01F4647C6BD583437BE930DB8C256148D95F5C33D3EC0BC641975A1",
   signatureNotice:
     "Esta versão Early Access ainda não possui assinatura digital Authenticode. Faça o download exclusivamente pelo site oficial NEXACT e confira o SHA-256 publicado. O Windows pode exibir SmartScreen; a instalação permanece manual.",
-  size: "99,42 MiB",
+  size: "100,64 MiB",
   version: "0.4.0 Architecture Early Access",
 } as const;
 
 export const downloadProducts: readonly DownloadProduct[] = [
   {
     description:
-      "Software desktop de desenho técnico 2D com Free, PRO e Architecture Early Access integrados.",
+      "Software desktop de desenho técnico 2D com Free, PRO, Architecture Early Access e NexactCAD Topo integrados.",
     name: "NexactCAD",
     href: "/downloads/nexactcad",
     status: "🟣 Early Access",

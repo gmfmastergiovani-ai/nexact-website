@@ -16,14 +16,14 @@ import { nexactCadDownload } from "@/data/downloads";
 import { nexactCadPaidEarlyAccess, nexactCadProduct } from "@/data/nexactcad";
 
 const description =
-  "Conheça o NexactCAD, software CAD 2D da NEXACT para Windows, explore os recursos disponíveis e baixe o Early Access oficial.";
+  "Conheça o NexactCAD Build 73 com Architecture Early Access e NexactCAD Topo v0.1.0 integrado à infraestrutura espacial N3D.";
 
 export const metadata: Metadata = {
-  title: "NexactCAD — Architecture Early Access",
+  title: "NexactCAD — Architecture + Topo Early Access",
   description,
   alternates: { canonical: "/nexactcad" },
   openGraph: {
-    title: "NexactCAD Architecture Early Access — CAD 2D profissional",
+    title: "NexactCAD Architecture + Topo Early Access — CAD profissional",
     description,
     type: "website",
     url: "/nexactcad",
@@ -91,7 +91,7 @@ export default function NexactCadPage() {
         }
         breadcrumbs={[{ label: "NexactCAD" }]}
         description="Uma base CAD 2D autoral para desenhar, editar e compartilhar projetos técnicos com precisão e uma experiência objetiva."
-        eyebrow="NexactCAD · Architecture Early Access"
+        eyebrow="NexactCAD · Architecture + Topo Early Access"
         illustration={
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-navy-950">
             <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
@@ -135,8 +135,9 @@ export default function NexactCadPage() {
               <Paragraph className="mt-5" size="lg">
                 O NexactCAD é um aplicativo desktop para criar e editar desenhos
                 técnicos 2D. O Early Access reúne desenho, precisão,
-                organização, sistemas profissionais, Architecture Early Access e
-                intercâmbio disponíveis conforme o entitlement da conta.
+                organização, sistemas profissionais, Architecture Early Access,
+                NexactCAD Topo e intercâmbio disponíveis conforme o entitlement
+                da conta.
               </Paragraph>
               <Paragraph className="mt-4">
                 <strong className="text-content-primary">Para quem:</strong>{" "}
@@ -246,7 +247,15 @@ export default function NexactCadPage() {
           </Paragraph>
           <div className="mt-9 grid gap-5 md:grid-cols-2">
             {nexactCadProduct.featureGroups.map((group, index) => (
-              <Card interactive key={group.title}>
+              <Card
+                id={
+                  group.title === "NexactCAD Topo v0.1.0"
+                    ? "nexactcad-topo"
+                    : undefined
+                }
+                interactive
+                key={group.title}
+              >
                 <span className="text-xs font-bold tracking-[0.18em] text-brand-700">
                   0{index + 1}
                 </span>

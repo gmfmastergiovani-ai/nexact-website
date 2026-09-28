@@ -16,7 +16,7 @@ import {
 } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Baixe o NexactCAD 0.4 Build 72 com Architecture Early Access para Windows x64 e consulte requisitos, checksum e histórico de versões.";
+  "Baixe o NexactCAD 0.4 Build 73 com Architecture Early Access preservado e NexactCAD Topo v0.1.0 para Windows x64.";
 
 export const metadata: Metadata = {
   title: "Download do NexactCAD Architecture Early Access",
@@ -87,8 +87,8 @@ export default async function NexactCadDownloadPage() {
           { href: "/downloads", label: "Downloads" },
           { label: "NexactCAD" },
         ]}
-        description="Architecture Early Access integrado ao NexactCAD Desktop, preservando os modos Free e PRO."
-        eyebrow={`Architecture Early Access · Build ${nexactCadDownload.build}`}
+        description="Architecture Early Access preservado e NexactCAD Topo v0.1.0 integrado ao Desktop com infraestrutura espacial N3D."
+        eyebrow={`Architecture + Topo · Build ${nexactCadDownload.build}`}
         title="Download do NexactCAD"
       />
 
@@ -110,7 +110,7 @@ export default async function NexactCadDownloadPage() {
               </div>
 
               <Card className="mt-6 border-brand-200 bg-brand-50 p-6">
-                <Badge>Architecture Early Access</Badge>
+                <Badge>Architecture Early Access + NexactCAD Topo</Badge>
                 <Heading as="h2" className="mt-4" size="sm">
                   Antes de instalar
                 </Heading>
@@ -255,10 +255,10 @@ export default async function NexactCadDownloadPage() {
                   ],
                 ].map((row) => (
                   <tr key={row[0]}>
-                    {row.map((value) => (
+                    {row.map((value, columnIndex) => (
                       <td
                         className="border-b border-slate-100 px-3 py-4"
-                        key={value}
+                        key={`${row[0]}-${String(columnIndex)}`}
                       >
                         {value}
                       </td>

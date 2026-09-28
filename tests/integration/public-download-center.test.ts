@@ -1,18 +1,19 @@
 import { describe, expect, it } from "vitest";
 
+import { GET as getNexactCadWindowsDownload } from "@/app/downloads/nexactcad/windows/route";
 import { downloadProducts, nexactCadDownload } from "@/data/downloads";
 import { formatDownloadCount } from "@/server/downloads/public-download-stats";
 
 describe("Central pública de Downloads", () => {
   it("publica metadados oficiais do Early Access sem versionar binários grandes", () => {
-    expect(nexactCadDownload.size).toBe("99,42 MiB");
+    expect(nexactCadDownload.size).toBe("100,64 MiB");
     expect(nexactCadDownload.sha256).toBe(
-      "8BB9C68930A2CE21A89147EFA459CC91C66A929EDE495141BAADFB7D3A430FD4",
+      "0E80F7E3D01F4647C6BD583437BE930DB8C256148D95F5C33D3EC0BC641975A1",
     );
     expect(nexactCadDownload.fileName).toBe(
-      "NexactCAD-Setup-0.4.0-Build72-x64.exe",
+      "NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.exe",
     );
-    expect(nexactCadDownload.artifacts).toHaveLength(1);
+    expect(nexactCadDownload.artifacts).toHaveLength(3);
   });
 
   it("mantém o endereço oficial centralizado e substituível por ambiente", () => {
@@ -20,12 +21,22 @@ describe("Central pública de Downloads", () => {
     expect(typeof nexactCadDownload.downloadAvailable).toBe("boolean");
   });
 
+  it("redireciona o CTA principal ao Setup canônico do Build 73", () => {
+    const response = getNexactCadWindowsDownload();
+
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe(
+      "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-early-access-build73/NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.exe",
+    );
+  });
+
   it("prepara contador público e histórico de downloads por versão", () => {
     expect(nexactCadDownload.downloadStats.tag).toBe(
-      "nexactcad-v0.4.0-early-access-build72",
+      "nexactcad-v0.4.0-early-access-build73",
     );
     expect(nexactCadDownload.downloadStats.installerExtensions).toEqual([
       ".exe",
+      ".msi",
     ]);
     expect(nexactCadDownload.downloadHistoryHref).toBe(
       "/downloads/nexactcad#historico-downloads",

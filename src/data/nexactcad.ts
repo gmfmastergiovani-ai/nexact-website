@@ -36,6 +36,11 @@ export const nexactCadProduct = {
       description:
         "Walls, Doors, Windows, Rooms, Columns, Floors, Ceilings, Stairs, Ramps, Roofs, Sections, Elevations, Schedules, Styles e Templates com documentação associativa.",
     },
+    {
+      title: "NexactCAD Topo v0.1.0",
+      description:
+        "Points & COGO, TXT/CSV, Groups/Codes/Styles, Terrain/TIN, Breaklines/Boundaries, Contours, Elevation/Slope/Aspect, Profiles, Comparison/Volumes, Traverse e Geometric Leveling com visualização N3D.",
+    },
   ],
   gallery: [
     {
@@ -85,7 +90,7 @@ export const nexactCadProduct = {
     {
       question: "O software é gratuito?",
       answer:
-        "O Build 72 preserva o modo Free, o PRO Early Access e integra o Architecture Early Access. Os recursos comerciais dependem do entitlement correspondente.",
+        "O Build 73 preserva os modos Free, PRO e Architecture Early Access e adiciona o NexactCAD Topo v0.1.0. Os recursos comerciais dependem do entitlement correspondente.",
     },
     {
       question: "Como funciona o PRO Early Access pago?",
