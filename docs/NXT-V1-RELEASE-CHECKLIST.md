@@ -1,10 +1,11 @@
 # NEXACT Tools v1.0.0 — Checklist de Release
 
-**Estado:** smoke público aprovado; release preparada para publicação  
+**Estado:** release `nxt-v1.0.0` publicada após smoke público aprovado  
 **Gate de origem:** `NXT_READY_FOR_PUBLICATION`  
 **Deployment:** `dpl_J3x82tSUd9UtaeadFXJoy3J2nrp2`  
 **Commit:** `aab2068aacfcca3f4e60bf6e53e68bf072df0c5c`  
-**Feature flag:** `NXT_ENABLED=true` em produção; desligada por padrão no código
+**Feature flag:** `NXT_ENABLED=true` em produção; desligada por padrão no código  
+**Release:** https://github.com/gmfmastergiovani-ai/nexact-platform/releases/tag/nxt-v1.0.0
 
 ## Escopo do RC
 

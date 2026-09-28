@@ -1,12 +1,15 @@
 # NXT-PUB-02 — Deploy controlado e release v1.0.0
 
 **Data:** 28 de setembro de 2026  
-**Status:** `NXT_PRODUCTION_SMOKE_PASS`  
+**Status:** `NXT_V1_RELEASED_DEVELOPMENT_COMPLETE`  
+**Progresso da v1 inicial:** 100%  
 **Produto:** NEXACT Tools v1.0.0  
 **Commit:** `aab2068aacfcca3f4e60bf6e53e68bf072df0c5c`  
 **Deployment:** `dpl_J3x82tSUd9UtaeadFXJoy3J2nrp2`  
 **URL:** https://nexact.com.br/tools  
-**Flag:** `NXT_ENABLED=true` em Production
+**Flag:** `NXT_ENABLED=true` em Production  
+**Tag:** `nxt-v1.0.0`  
+**Release:** https://github.com/gmfmastergiovani-ai/nexact-platform/releases/tag/nxt-v1.0.0
 
 ## Preflight e rollback
 
