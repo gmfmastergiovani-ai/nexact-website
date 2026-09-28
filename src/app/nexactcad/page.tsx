@@ -16,7 +16,7 @@ import { nexactCadDownload } from "@/data/downloads";
 import { nexactCadPaidEarlyAccess, nexactCadProduct } from "@/data/nexactcad";
 
 const description =
-  "Conheça o NexactCAD 0.4.0 Build 73 com Workspace 3D Early Access e o fluxo CAD 2D preservado.";
+  "Conheça o NexactCAD 0.4.0 Build 74 com Architecture integrado ao Workspace 3D Early Access e o fluxo CAD 2D preservado.";
 
 export const metadata: Metadata = {
   title: "NexactCAD — 3D Early Access",

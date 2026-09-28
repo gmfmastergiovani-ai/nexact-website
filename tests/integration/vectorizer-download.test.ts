@@ -22,7 +22,7 @@ describe("Vectorizer Early Access — superfície oficial", () => {
     expect(release.assetUrl).toBe(
       "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-vectorizer-v0.3.0-early-access-build64/NexactCAD-Vectorizer-Early-Access-Setup-0.3.0-build64-x64.exe",
     );
-    expect(nexactCadDownload.build).toBe("73");
+    expect(nexactCadDownload.build).toBe("74");
     expect(nexactCadDownload.href).not.toBe(release.href);
   });
 

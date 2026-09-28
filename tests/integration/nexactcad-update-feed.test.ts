@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { GET } from "@/app/api/v1/updates/[channel]/route";
 
 describe("Feed público de atualização do NexactCAD", () => {
-  it("oferece o Build 73 manual ao cliente Early Access Build 72", async () => {
+  it("oferece o Build 74 manual ao cliente Early Access Build 73", async () => {
     const response = await GET(
       new Request("https://www.nexact.com.br/api/v1/updates/early-access"),
       {
@@ -17,15 +17,15 @@ describe("Feed público de atualização do NexactCAD", () => {
       channel: "early-access",
       releases: [
         {
-          releaseId: "0.4.0-early-access.73",
+          releaseId: "0.4.0-early-access.74",
           version: "0.4.0",
-          build: "73",
+          build: "74",
           channel: "early-access",
           artifact: {
-            fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.exe",
-            bytes: 119094044,
+            fileName: "NexactCAD-Setup-0.4.0-Build74-x64.exe",
+            bytes: 119258378,
             sha256:
-              "14eb648b1f3a8476fb05e8aa0b645e724a172080c024062a9181ceaea96f2af4",
+              "5d4c94c28b638d768f696015c9e09e5f43b3bf33be7aa19f2c397bc15873c08e",
             deliveryMode: "manual",
             signed: false,
             authenticodePolicy: "REL-DEBT-001-temporary-acceptance",

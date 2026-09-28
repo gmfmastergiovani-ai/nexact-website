@@ -95,7 +95,7 @@ export const nexactCadProduct = {
     {
       question: "O software é gratuito?",
       answer:
-        "O Build 73 preserva os modos Free, PRO e Architecture existentes e inclui o Workspace 3D Early Access. Uma política comercial específica para 3D ainda não foi anunciada; os recursos comerciais atuais dependem do entitlement correspondente.",
+        "O Build 74 preserva os modos Free, PRO e Architecture existentes e integra o Architecture ao Workspace 3D Early Access. Uma política comercial específica para 3D ainda não foi anunciada; os recursos comerciais atuais dependem do entitlement correspondente.",
     },
     {
       question: "Como funciona o PRO Early Access pago?",

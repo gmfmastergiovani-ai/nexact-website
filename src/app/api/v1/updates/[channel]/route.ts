@@ -60,13 +60,13 @@ export async function GET(_request: Request, context: RouteContext) {
   } as const;
 
   const earlyAccessRelease = {
-    releaseId: "0.4.0-early-access.73",
+    releaseId: "0.4.0-early-access.74",
     version: "0.4.0",
-    build: "73",
+    build: "74",
     channel: "early-access",
     publishedAt: "2026-09-28T00:00:00.000Z",
     summary:
-      "Workspace 3D Early Access integrado ao NexactCAD, preservando o fluxo CAD 2D.",
+      "NexactCAD Architecture integrado ao Workspace 3D Early Access, preservando o fluxo CAD 2D.",
     critical: false,
     notes: {
       improvements: [
@@ -82,16 +82,16 @@ export async function GET(_request: Request, context: RouteContext) {
         "Esta versão ainda não possui assinatura digital Authenticode; faça o download exclusivamente pelo site oficial NEXACT.",
       ],
       changes: [
-        "A atualização do Build 72 para o Build 73 permanece manual e preserva configurações e documentos.",
+        "A atualização do Build 73 para o Build 74 permanece manual e preserva configurações, documentos e entitlement.",
       ],
     },
     artifact: {
       platform: "windows-x64",
-      fileName: "NexactCAD-Pro-Early-Access-Setup-0.4.0-build73-x64.exe",
+      fileName: "NexactCAD-Setup-0.4.0-Build74-x64.exe",
       downloadUrl: "https://www.nexact.com.br/downloads/nexactcad/windows",
-      bytes: 119094044,
+      bytes: 119258378,
       sha256:
-        "14eb648b1f3a8476fb05e8aa0b645e724a172080c024062a9181ceaea96f2af4",
+        "5d4c94c28b638d768f696015c9e09e5f43b3bf33be7aa19f2c397bc15873c08e",
       signatureSubject: null,
       deliveryMode: "manual",
       signed: false,

@@ -3,7 +3,7 @@ export const landingContent = {
     eyebrow: "NexactCAD 3D Early Access já disponível",
     title: "Projetos técnicos com a precisão que o trabalho exige.",
     description:
-      "Conheça o NexactCAD 0.4.0 Build 73 para desenho técnico 2D e visualização espacial no novo Workspace 3D Early Access. Baixe a versão atual e compartilhe seu feedback.",
+      "Conheça o NexactCAD 0.4.0 Build 74 para desenho técnico 2D e Architecture integrado ao Workspace 3D Early Access. Baixe a versão atual e compartilhe seu feedback.",
     primaryAction: {
       href: "/downloads/nexactcad",
       label: "Download do NexactCAD",

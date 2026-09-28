@@ -16,7 +16,7 @@ import {
 } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Baixe o NexactCAD 0.4.0 Build 73 com Workspace 3D Early Access para Windows x64.";
+  "Baixe o NexactCAD 0.4.0 Build 74 com Architecture integrado ao Workspace 3D Early Access para Windows x64.";
 
 export const metadata: Metadata = {
   title: "Download do NexactCAD 3D Early Access",
