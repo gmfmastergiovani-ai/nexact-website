@@ -24,12 +24,12 @@ O artefato integrado foi publicado diretamente em Production como
 locais da integração são `3de4c80` (NXT sobre o HEAD canônico) e `dbbb353`
 (prevenção e RCA).
 
-No encerramento técnico desta execução, o push para `main` permanecia bloqueado
-porque a credencial GitHub ativa (`GMF91`) não possui acesso ao repositório
-canônico `gmfmastergiovani-ai/nexact-platform`, e a credencial persistida do
-owner canônico não estava disponível ao GitHub CLI. Até o fast-forward remoto
-ser concluído, a restauração pública está válida, mas um novo deployment Git de
-`main` ainda pode substituir o artefato.
+Após a autenticação da conta canônica, `main` recebeu por fast-forward os commits
+`3de4c80` e `e4a1ccb`. O deployment Git automático
+`dpl_iQ6zYC9QabRNpR8uZMoHbsrRjFdG` foi construído a partir de `e4a1ccb`, passou
+o Quality Gate e assumiu os aliases públicos. Assim, a restauração deixou de
+depender do deployment manual anterior e passou a fazer parte da origem normal
+de Production.
 
 ## Prevenção
 
