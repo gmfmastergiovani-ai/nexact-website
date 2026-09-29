@@ -48,6 +48,7 @@ jobs:
       RATE_LIMIT_MAX: 120
       RATE_LIMIT_WINDOW_SECONDS: 60
       NEXACT_SKIP_DB_MIGRATIONS: "1"
+      NXT_ENABLED: "true"
 
     steps:
       - name: Checkout
@@ -83,11 +84,17 @@ jobs:
       - name: Unit tests
         run: npm run test -- --reporter=default --reporter=junit --outputFile=reports/vitest-unit.xml
 
+      - name: NXT production anti-regression gate
+        run: npm run test:nxt:production-gate
+
       - name: Integration tests
         run: npm run test:integration -- --reporter=default --reporter=junit --outputFile=reports/vitest-integration.xml
 
       - name: Build
         run: npm run build
+
+      - name: Verify NXT in production build artifact
+        run: npm run gate:nxt:build
 
       - name: Dependency audit
         run: npm run security:audit

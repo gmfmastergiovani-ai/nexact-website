@@ -281,7 +281,7 @@ describe("TOP-04 exportação e segurança CSV", () => {
       precision: 3,
     });
     expect(artifact.content.replaceAll("\r\n", "\n")).toBe(
-      (await fixture("golden-pnezd.csv")).trim(),
+      (await fixture("golden-pnezd.csv")).replaceAll("\r\n", "\n").trim(),
     );
     expect(artifact).toMatchObject({
       encoding: "utf-8",

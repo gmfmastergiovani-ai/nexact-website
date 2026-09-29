@@ -24,6 +24,8 @@
     "db:seed": "node prisma/seed.mjs",
     "test": "vitest run",
     "test:integration": "vitest run tests/integration",
+    "test:nxt:production-gate": "vitest run tests/tools/nxt-production-regression.test.ts",
+    "gate:nxt:build": "node scripts/nxt-production-build-gate.mjs",
     "security:scan": "node scripts/security-scan.mjs",
     "security:audit": "npm audit --audit-level=critical",
     "ci:quality": "npm run lint && npm run typecheck && npm run format:check && npm run db:validate && npm run assets:validate && npm run security:scan && npm run security:audit && npm run test && npm run test:integration && npm run build",
