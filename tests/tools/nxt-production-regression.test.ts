@@ -16,16 +16,27 @@ const v1Tools = [
   ["TOP-04", "normalizador-pontos-csv-txt", "top-04/Top04Tool.tsx"],
 ] as const;
 
+const postV1Tools = [
+  [
+    "STR-01",
+    "diagramas-esforco-cortante-momento-fletor",
+    "str-01/Str01Tool.tsx",
+  ],
+] as const;
+
+const protectedTools = [...v1Tools, ...postV1Tools] as const;
+
 afterEach(() => vi.unstubAllEnvs());
 
 describe("NXT production anti-regression gate", () => {
-  it("mantém o catálogo e as cinco ferramentas v1 na origem canônica", async () => {
+  it("mantém as cinco ferramentas v1 e o STR-01 na origem canônica", async () => {
+    expect(publishedTools).toHaveLength(6);
     expect(publishedTools.map(({ id, slug }) => [id, slug])).toEqual(
-      expect.arrayContaining(v1Tools.map(([id, slug]) => [id, slug])),
+      expect.arrayContaining(protectedTools.map(([id, slug]) => [id, slug])),
     );
 
     await Promise.all(
-      v1Tools.map(([, , component]) =>
+      protectedTools.map(([, , component]) =>
         access(resolve(process.cwd(), "src/modules/tools/tools", component)),
       ),
     );
@@ -39,13 +50,16 @@ describe("NXT production anti-regression gate", () => {
     expect(ToolsPage()).toBeTruthy();
   });
 
-  it("mantém catálogo e cinco ferramentas no sitemap sem bloqueio no robots", () => {
+  it("mantém catálogo, seis ferramentas e Estruturas no sitemap", () => {
     vi.stubEnv("NXT_ENABLED", "true");
 
     const urls = sitemap().map(({ url }) => url);
     const expectedUrls = [
       "https://nexact.com.br/tools",
-      ...v1Tools.map(([, slug]) => `https://nexact.com.br/tools/${slug}`),
+      "https://nexact.com.br/tools/categoria/estruturas",
+      ...protectedTools.map(
+        ([, slug]) => `https://nexact.com.br/tools/${slug}`,
+      ),
     ];
 
     expect(urls).toEqual(expect.arrayContaining(expectedUrls));
