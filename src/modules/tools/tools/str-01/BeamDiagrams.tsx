@@ -4,6 +4,8 @@ const WIDTH = 760;
 const HEIGHT = 260;
 const PADDING = { bottom: 38, left: 66, right: 24, top: 24 };
 
+type PositiveDirection = "down" | "up";
+
 function formatCompact(value: number) {
   return new Intl.NumberFormat("pt-BR", {
     maximumFractionDigits: 3,
@@ -11,10 +13,25 @@ function formatCompact(value: number) {
   }).format(value);
 }
 
+export function projectDiagramValueToY(
+  value: number,
+  minValue: number,
+  maxValue: number,
+  positiveDirection: PositiveDirection,
+) {
+  const range = Math.max(maxValue - minValue, 1e-12);
+  const chartHeight = HEIGHT - PADDING.top - PADDING.bottom;
+
+  return positiveDirection === "down"
+    ? PADDING.top + ((value - minValue) / range) * chartHeight
+    : PADDING.top + ((maxValue - value) / range) * chartHeight;
+}
+
 function DiagramChart({
   id,
   label,
   points,
+  positiveDirection,
   span,
   unit,
   xUnit,
@@ -22,6 +39,7 @@ function DiagramChart({
   id: string;
   label: string;
   points: readonly Str01DiagramPoint[];
+  positiveDirection: PositiveDirection;
   span: number;
   unit: string;
   xUnit: string;
@@ -29,12 +47,10 @@ function DiagramChart({
   const values = points.map((point) => point.value);
   const minValue = Math.min(0, ...values);
   const maxValue = Math.max(0, ...values);
-  const range = Math.max(maxValue - minValue, 1e-12);
   const chartWidth = WIDTH - PADDING.left - PADDING.right;
-  const chartHeight = HEIGHT - PADDING.top - PADDING.bottom;
   const x = (value: number) => PADDING.left + (value / span) * chartWidth;
   const y = (value: number) =>
-    PADDING.top + ((maxValue - value) / range) * chartHeight;
+    projectDiagramValueToY(value, minValue, maxValue, positiveDirection);
   const path = points
     .map(
       (point, index) =>
@@ -48,14 +64,19 @@ function DiagramChart({
       <svg
         aria-labelledby={`${id}-title ${id}-description`}
         className="h-auto w-full min-w-[34rem]"
+        data-diagram-id={id}
+        data-positive-direction={positiveDirection}
         role="img"
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       >
         <title id={`${id}-title`}>{label}</title>
         <desc id={`${id}-description`}>
           {label} ao longo da viga, de x igual a zero até x igual a {span}
-          {xUnit}. Valores positivos são desenhados acima do eixo e valores
-          negativos abaixo, sem inversão visual de sinais.
+          {xUnit}. Valores positivos são desenhados
+          {positiveDirection === "down" ? " abaixo" : " acima"} do eixo e
+          valores negativos
+          {positiveDirection === "down" ? " acima" : " abaixo"}, sem alterar
+          seus sinais matemáticos.
         </desc>
         <line
           stroke="rgb(148 163 184)"
@@ -81,7 +102,8 @@ function DiagramChart({
           strokeWidth="3"
         />
         <text fill="rgb(71 85 105)" fontSize="12" x="8" y={PADDING.top + 4}>
-          {formatCompact(maxValue)} {unit}
+          {formatCompact(positiveDirection === "down" ? minValue : maxValue)}{" "}
+          {unit}
         </text>
         <text
           fill="rgb(71 85 105)"
@@ -89,7 +111,8 @@ function DiagramChart({
           x="8"
           y={HEIGHT - PADDING.bottom}
         >
-          {formatCompact(minValue)} {unit}
+          {formatCompact(positiveDirection === "down" ? maxValue : minValue)}{" "}
+          {unit}
         </text>
         <text
           fill="rgb(71 85 105)"
@@ -111,7 +134,8 @@ function DiagramChart({
         </text>
       </svg>
       <figcaption className="mt-2 text-xs text-content-muted">
-        {label}. Eixo horizontal em {xUnit}; valores positivos acima do eixo.
+        {label}. Eixo horizontal em {xUnit}; valores positivos
+        {positiveDirection === "down" ? " abaixo" : " acima"} do eixo.
       </figcaption>
     </figure>
   );
@@ -146,6 +170,7 @@ export function BeamDiagrams({ result }: { result: Str01CanonicalResult }) {
           id="str01-shear-diagram"
           label="Diagrama de esforço cortante V(x)"
           points={shear}
+          positiveDirection="up"
           span={span}
           unit={result.forceUnit}
           xUnit={result.lengthUnit}
@@ -161,10 +186,14 @@ export function BeamDiagrams({ result }: { result: Str01CanonicalResult }) {
           id="str01-moment-diagram"
           label="Diagrama de momento fletor M(x)"
           points={moment}
+          positiveDirection="down"
           span={span}
           unit={momentUnit}
           xUnit={result.lengthUnit}
         />
+        <p className="mt-2 text-xs text-content-muted">
+          Convenção gráfica: momento positivo (+) representado abaixo do eixo.
+        </p>
       </div>
     </div>
   );
