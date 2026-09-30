@@ -155,6 +155,32 @@ O STR-01 não usa backend, `fetch`, upload, banco, `localStorage`, `sessionStora
 - smoke desktop e mobile: PASS, sem erro de console e sem overflow global; os gráficos usam rolagem horizontal localizada quando necessário;
 - o `format:check` integral mantém a falha de baseline anterior por arquivos não relacionados fora do padrão atual; nenhum arquivo alterado por este marco falha no formatador.
 
+## Integração canônica — NXT-STR-01-I1
+
+O preflight de 30 de setembro de 2026 encontrou `origin/main` em `9d8d3a6`,
+exatamente o pai de `df01165`. Os commits `3de4c80` (release NXT v1) e
+`e4a1ccb` (proteção contra regressão em produção) são ancestrais de
+`origin/main`; Build 73, 3D, Topography e as alterações canônicas posteriores
+também já pertencem a essa linha. A estratégia de integração é, portanto,
+fast-forward, sem rebase destrutivo, force push ou descarte de trabalho válido.
+
+### Evidência da contagem 143 × 144
+
+- o commit histórico `3de4c80`, reconstruído com Next.js 16.3.3 e
+  `NXT_ENABLED=true`, gera atualmente `143/143` páginas;
+- o `origin/main` anterior ao STR-01 (`9d8d3a6`) também gera `143/143`;
+- entre esses dois commits não existe alteração em `src/app`;
+- os dois builds apresentam 171 entradas idênticas em
+  `app-paths-manifest.json` e 59 rotas idênticas em
+  `prerender-manifest.json`;
+- nenhuma rota pública deixou de ser compilada; as cinco ferramentas v1,
+  catálogo, categorias, Workspace, sitemap e robots continuam presentes.
+
+Assim, a menção histórica a 144 páginas não corresponde a uma diferença
+reproduzível no conteúdo versionado e não indica rota perdida. O baseline
+canônico reproduzível anterior ao STR-01 já é 143; não foi criada rota
+artificial para alterar a contagem.
+
 ## Riscos e expansões
 
 - P0/P1 conhecidos: nenhum após os gates automatizados.

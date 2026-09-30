@@ -45,7 +45,10 @@ describe("STR-01 integração, conteúdo e compartilhamento", () => {
     expect(html).toContain('id="str01-span"');
     expect(html).toContain('id="str01-point-magnitude"');
     expect(html).toContain("Convenções de sinais e eixos");
-    expect(html).toContain("Use como verificação preliminar");
+    expect(html).toContain("análise estática simplificada");
+    expect(html).toContain("não verifica resistência");
+    expect(html).toContain("não substitui projeto estrutural");
+    expect(html).toContain("responsabilidade técnica");
     expect(html).toContain('aria-live="polite"');
     expect(html).toContain("sm:grid-cols-2");
   });

@@ -250,16 +250,17 @@ export function Str01Tool() {
               Escopo e limitações
             </h2>
             <p className="mt-3">
-              Suporta uma viga biapoiada ou um balanço com uma carga vertical
-              concentrada, uma carga uniforme em todo o vão ou uma carga
-              uniforme parcial. Não calcula deslocamentos, tensões,
-              estabilidade, combinações normativas, dimensionamento ou vigas
+              Esta é uma análise estática simplificada de uma viga biapoiada ou
+              um balanço com uma carga vertical concentrada, uma carga uniforme
+              em todo o vão ou uma carga uniforme parcial. Não dimensiona a
+              estrutura, não verifica resistência e não calcula deslocamentos,
+              tensões, estabilidade, combinações normativas ou vigas
               hiperestáticas.
             </p>
             <p className="mt-3 font-semibold text-content-primary">
-              Use como verificação preliminar. Um projeto estrutural requer
-              modelo, ações, combinações, materiais, ligações e normas revisados
-              por profissional habilitado.
+              Use somente como verificação preliminar. A ferramenta não
+              substitui projeto estrutural, aplicação de normas nem
+              responsabilidade técnica de profissional habilitado.
             </p>
           </section>
           <section aria-labelledby="str01-privacy">
