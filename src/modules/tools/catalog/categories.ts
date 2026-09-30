@@ -29,6 +29,12 @@ export const toolCategories = [
     description: "Apoio preliminar para obra, infraestrutura e quantitativos.",
   },
   {
+    slug: "estruturas",
+    label: "Estruturas",
+    description:
+      "Análise preliminar de modelos estruturais com hipóteses e sinais explícitos.",
+  },
+  {
     slug: "arquitetura-building",
     label: "Arquitetura e Building",
     description: "Estudos preliminares, áreas e estimativas para edificações.",

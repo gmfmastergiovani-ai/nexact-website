@@ -47,9 +47,9 @@ describe("NXT runtime feature flag", () => {
 });
 
 describe("catálogo tipado do NEXACT Tools", () => {
-  it("registra 28 ferramentas, sete categorias e os cinco shells da primeira onda", () => {
-    expect(tools).toHaveLength(28);
-    expect(toolCategories).toHaveLength(7);
+  it("registra 29 ferramentas, oito categorias e preserva os cinco shells da primeira onda", () => {
+    expect(tools).toHaveLength(29);
+    expect(toolCategories).toHaveLength(8);
     expect(firstWaveTools.map((tool) => tool.id).sort()).toEqual(
       ["CAD-01", "CAL-01", "CON-01", "TOP-01", "TOP-04"].sort(),
     );
@@ -58,7 +58,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
   it("mantém ids e slugs únicos e contratos válidos", () => {
     expect(new Set(tools.map((tool) => tool.id)).size).toBe(tools.length);
     expect(new Set(tools.map((tool) => tool.slug)).size).toBe(tools.length);
-    expect(validateToolRegistry(tools)).toHaveLength(28);
+    expect(validateToolRegistry(tools)).toHaveLength(29);
   });
 
   it("rejeita duplicidade de id e slug", () => {
@@ -67,21 +67,27 @@ describe("catálogo tipado do NEXACT Tools", () => {
     );
   });
 
-  it("publica as cinco ferramentas da primeira onda após o gate NXT-03C", () => {
+  it("preserva as cinco ferramentas da primeira onda e publica o STR-01 pós-v1", () => {
     expect(publishedTools.map((tool) => tool.id)).toEqual([
       "CAL-01",
       "CON-01",
       "CAD-01",
       "TOP-01",
       "TOP-04",
+      "STR-01",
     ]);
     expect(
       tools
         .filter(
           (tool) =>
-            !["CAD-01", "CAL-01", "CON-01", "TOP-01", "TOP-04"].includes(
-              tool.id,
-            ),
+            ![
+              "CAD-01",
+              "CAL-01",
+              "CON-01",
+              "TOP-01",
+              "TOP-04",
+              "STR-01",
+            ].includes(tool.id),
         )
         .every(
           (tool) => tool.status !== "available" && tool.seo.indexable === false,
@@ -106,6 +112,9 @@ describe("SEO e descoberta protegidos por flag", () => {
     const cadCategoryMetadata = await generateCategoryMetadata({
       params: Promise.resolve({ categoria: "cad" }),
     });
+    const structuresCategoryMetadata = await generateCategoryMetadata({
+      params: Promise.resolve({ categoria: "estruturas" }),
+    });
     const con01Metadata = await generateToolMetadata({
       params: Promise.resolve({
         toolSlug: "conversor-unidades-engenharia",
@@ -123,6 +132,11 @@ describe("SEO e descoberta protegidos por flag", () => {
     const dxfMetadata = await generateToolMetadata({
       params: Promise.resolve({ toolSlug: "inspetor-dxf" }),
     });
+    const str01Metadata = await generateToolMetadata({
+      params: Promise.resolve({
+        toolSlug: "diagramas-esforco-cortante-momento-fletor",
+      }),
+    });
 
     expect(catalogMetadata.alternates?.canonical).toBe("/tools");
     expect(catalogMetadata.robots).toMatchObject({ index: true });
@@ -130,6 +144,7 @@ describe("SEO e descoberta protegidos por flag", () => {
     expect(calculatorCategoryMetadata.robots).toMatchObject({ index: true });
     expect(surveyCategoryMetadata.robots).toMatchObject({ index: true });
     expect(cadCategoryMetadata.robots).toMatchObject({ index: true });
+    expect(structuresCategoryMetadata.robots).toMatchObject({ index: true });
     expect(con01Metadata.alternates?.canonical).toBe(
       "/tools/conversor-unidades-engenharia",
     );
@@ -148,6 +163,10 @@ describe("SEO e descoberta protegidos por flag", () => {
     expect(top04Metadata.robots).toMatchObject({ follow: true, index: true });
     expect(dxfMetadata.alternates?.canonical).toBe("/tools/inspetor-dxf");
     expect(dxfMetadata.robots).toMatchObject({ follow: true, index: true });
+    expect(str01Metadata.alternates?.canonical).toBe(
+      "/tools/diagramas-esforco-cortante-momento-fletor",
+    );
+    expect(str01Metadata.robots).toMatchObject({ follow: true, index: true });
   });
 
   it("inclui somente rotas publicadas no sitemap e abre crawling com a flag ligada", () => {
@@ -162,6 +181,7 @@ describe("SEO e descoberta protegidos por flag", () => {
       "https://nexact.com.br/tools/categoria/topografia-geodesia",
     );
     expect(urls).toContain("https://nexact.com.br/tools/categoria/cad");
+    expect(urls).toContain("https://nexact.com.br/tools/categoria/estruturas");
     expect(urls).toContain(
       "https://nexact.com.br/tools/conversor-unidades-engenharia",
     );
@@ -173,6 +193,9 @@ describe("SEO e descoberta protegidos por flag", () => {
       "https://nexact.com.br/tools/normalizador-pontos-csv-txt",
     );
     expect(urls).toContain("https://nexact.com.br/tools/inspetor-dxf");
+    expect(urls).toContain(
+      "https://nexact.com.br/tools/diagramas-esforco-cortante-momento-fletor",
+    );
     const rules = robots().rules;
     expect(JSON.stringify(rules)).not.toContain('"/tools"');
   });

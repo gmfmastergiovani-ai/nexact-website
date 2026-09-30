@@ -113,6 +113,19 @@ export default async function ToolPage({ params }: ToolPageProps) {
           path={`/tools/${tool.slug}`}
         />
       ) : null}
+      {tool.id === "STR-01" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Vigas biapoiadas e em balanço",
+            "Carga concentrada e carga distribuída uniforme total ou parcial",
+            "Reações e verificações internas de equilíbrio",
+            "Diagramas de esforço cortante V e momento fletor M",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
       <ToolShell tool={tool} />
     </>
   );

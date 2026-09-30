@@ -30,6 +30,9 @@ const Top04Tool = dynamic(() =>
 const Cad01Tool = dynamic(() =>
   import("../tools/cad-01/Cad01Tool").then((module) => module.Cad01Tool),
 );
+const Str01Tool = dynamic(() =>
+  import("../tools/str-01/Str01Tool").then((module) => module.Str01Tool),
+);
 
 export function ToolShell({ tool }: { tool: ToolDefinition }) {
   const category = getToolCategory(tool.category);
@@ -99,6 +102,8 @@ export function ToolShell({ tool }: { tool: ToolDefinition }) {
                 <Top04Tool />
               ) : tool.id === "CAD-01" ? (
                 <Cad01Tool />
+              ) : tool.id === "STR-01" ? (
+                <Str01Tool />
               ) : (
                 <ToolFrameworkShell
                   actions={<ToolActionBar disabled />}

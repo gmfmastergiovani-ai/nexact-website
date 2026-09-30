@@ -21,7 +21,7 @@ afterEach(() => vi.unstubAllEnvs());
 describe("NXT production anti-regression gate", () => {
   it("mantém o catálogo e as cinco ferramentas v1 na origem canônica", async () => {
     expect(publishedTools.map(({ id, slug }) => [id, slug])).toEqual(
-      v1Tools.map(([id, slug]) => [id, slug]),
+      expect.arrayContaining(v1Tools.map(([id, slug]) => [id, slug])),
     );
 
     await Promise.all(

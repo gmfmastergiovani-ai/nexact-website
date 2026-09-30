@@ -234,6 +234,17 @@ const toolDrafts: readonly ToolDraft[] = [
     tags: ["traço", "consumo", "materiais"],
   },
   {
+    id: "STR-01",
+    slug: "diagramas-esforco-cortante-momento-fletor",
+    name: "Diagramas de esforço cortante e momento fletor",
+    summary:
+      "Calcula reações e diagramas V/M de vigas isostáticas sob carga concentrada ou distribuída uniforme.",
+    category: "estruturas",
+    tags: ["vigas", "esforço cortante", "momento fletor", "estruturas"],
+    indexable: true,
+    status: "available",
+  },
+  {
     id: "ARQ-01",
     slug: "escada-preliminar",
     name: "Escada preliminar",

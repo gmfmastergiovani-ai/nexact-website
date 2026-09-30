@@ -12,6 +12,7 @@ const toolComponents = [
   "cad-01/Cad01Tool.tsx",
   "top-01/Top01Tool.tsx",
   "top-04/Top04Tool.tsx",
+  "str-01/Str01Tool.tsx",
 ] as const;
 
 describe("NXT-PUB-01 publicação fail-closed", () => {
@@ -23,9 +24,9 @@ describe("NXT-PUB-01 publicação fail-closed", () => {
     expect(isNexactToolsEnabled({ NXT_ENABLED: " TRUE " })).toBe(true);
   });
 
-  it("publica exatamente cinco ferramentas locais e anônimas", () => {
-    expect(publishedTools).toHaveLength(5);
-    expect(tools.filter((tool) => tool.status === "available")).toHaveLength(5);
+  it("preserva a v1 e publica seis ferramentas locais e anônimas", () => {
+    expect(publishedTools).toHaveLength(6);
+    expect(tools.filter((tool) => tool.status === "available")).toHaveLength(6);
     expect(
       publishedTools.every(
         (tool) =>
@@ -43,7 +44,7 @@ describe("NXT-PUB-01 privacidade e isolamento", () => {
     });
   });
 
-  it("não adiciona rede, upload, storage técnico ou logs às cinco UIs", async () => {
+  it("não adiciona rede, upload, storage técnico ou logs às UIs publicadas", async () => {
     const sources = await Promise.all(
       toolComponents.map((file) =>
         readFile(
