@@ -87,6 +87,59 @@ export function parsePtBrNumber(
   return { ok: true, value: { normalized, value } };
 }
 
+export function parsePtBrScientificNumber(
+  raw: string,
+  field?: string,
+): ToolStageResult<ParsedNumber> {
+  const input = raw.trim();
+  const match = input.match(/^(.+?)(?:[eE]([+-]?\d+))?$/);
+  if (!match) {
+    return {
+      issues: [toolError("INPUT_INVALID", "Número inválido.", field)],
+      ok: false,
+    };
+  }
+
+  const mantissa = parsePtBrNumber(match[1], field);
+  if (!mantissa.ok) return mantissa;
+  const exponent = match[2] === undefined ? 0 : Number(match[2]);
+  if (!Number.isSafeInteger(exponent)) {
+    return {
+      issues: [
+        toolError("INPUT_INVALID", "Expoente fora da faixa suportada.", field),
+      ],
+      ok: false,
+    };
+  }
+
+  const value = mantissa.value.value * 10 ** exponent;
+  if (!Number.isFinite(value)) {
+    return {
+      issues: [
+        toolError("INPUT_INVALID", "Número fora da faixa suportada.", field),
+      ],
+      ok: false,
+    };
+  }
+  if (mantissa.value.value !== 0 && value === 0) {
+    return {
+      issues: [
+        toolError(
+          "INPUT_INVALID",
+          "Número pequeno demais para ser representado.",
+          field,
+        ),
+      ],
+      ok: false,
+    };
+  }
+
+  return {
+    ok: true,
+    value: { normalized: String(value), value },
+  };
+}
+
 export function parseControlledText(
   raw: string,
   options: { field?: string; maximumLength?: number; pattern?: RegExp } = {},

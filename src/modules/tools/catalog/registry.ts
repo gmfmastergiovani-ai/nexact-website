@@ -245,6 +245,16 @@ const toolDrafts: readonly ToolDraft[] = [
     status: "available",
   },
   {
+    id: "ELE-01",
+    slug: "calculadora-grandezas-eletricas",
+    name: "Calculadora de grandezas elétricas",
+    summary:
+      "Converte unidades elétricas e calcula relações fundamentais entre tensão, corrente, resistência e potência ativa.",
+    category: "eletrica",
+    tags: ["elétrica", "lei de Ohm", "potência", "unidades"],
+    status: "coming-soon",
+  },
+  {
     id: "ARQ-01",
     slug: "escada-preliminar",
     name: "Escada preliminar",

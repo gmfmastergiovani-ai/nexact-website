@@ -35,6 +35,12 @@ export const toolCategories = [
       "Análise preliminar de modelos estruturais com hipóteses e sinais explícitos.",
   },
   {
+    slug: "eletrica",
+    label: "Elétrica",
+    description:
+      "Conversões e cálculos elétricos com dimensões, hipóteses e limites explícitos.",
+  },
+  {
     slug: "arquitetura-building",
     label: "Arquitetura e Building",
     description: "Estudos preliminares, áreas e estimativas para edificações.",
