@@ -14,7 +14,7 @@ const toolDirectories = ["cal-01", "con-01", "cad-01", "top-01", "top-04"];
 afterEach(() => vi.unstubAllEnvs());
 
 describe("NXT-03G catálogo e descoberta da primeira onda", () => {
-  it("mantém as cinco ferramentas v1 e 23 planejadas após o STR-01 pós-v1", () => {
+  it("mantém as cinco ferramentas v1 e 24 indisponíveis durante ELE-01", () => {
     expect(
       publishedTools.filter((tool) => tool.firstWave).map((tool) => tool.id),
     ).toEqual(waveOneIds);
@@ -23,7 +23,7 @@ describe("NXT-03G catálogo e descoberta da primeira onda", () => {
       tools.filter(
         (tool) => tool.status !== "available" && !tool.seo.indexable,
       ),
-    ).toHaveLength(23);
+    ).toHaveLength(24);
   });
 
   it("distingue a ação de cards disponíveis e planejados", () => {

@@ -126,6 +126,19 @@ export default async function ToolPage({ params }: ToolPageProps) {
           path={`/tools/${tool.slug}`}
         />
       ) : null}
+      {tool.id === "ELE-01" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Conversão local de oito grandezas e 27 unidades elétricas",
+            "Lei de Ohm com unidades normalizadas",
+            "Potência ativa para corrente contínua ou carga resistiva",
+            "Precisão configurável e compartilhamento de estado escalar",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
       <ToolShell tool={tool} />
     </>
   );

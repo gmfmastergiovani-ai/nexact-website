@@ -47,9 +47,9 @@ describe("NXT runtime feature flag", () => {
 });
 
 describe("catálogo tipado do NEXACT Tools", () => {
-  it("registra 29 ferramentas, oito categorias e preserva os cinco shells da primeira onda", () => {
-    expect(tools).toHaveLength(29);
-    expect(toolCategories).toHaveLength(8);
+  it("registra 30 ferramentas, nove categorias e preserva os cinco shells da primeira onda", () => {
+    expect(tools).toHaveLength(30);
+    expect(toolCategories).toHaveLength(9);
     expect(firstWaveTools.map((tool) => tool.id).sort()).toEqual(
       ["CAD-01", "CAL-01", "CON-01", "TOP-01", "TOP-04"].sort(),
     );
@@ -58,7 +58,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
   it("mantém ids e slugs únicos e contratos válidos", () => {
     expect(new Set(tools.map((tool) => tool.id)).size).toBe(tools.length);
     expect(new Set(tools.map((tool) => tool.slug)).size).toBe(tools.length);
-    expect(validateToolRegistry(tools)).toHaveLength(29);
+    expect(validateToolRegistry(tools)).toHaveLength(30);
   });
 
   it("rejeita duplicidade de id e slug", () => {
@@ -115,6 +115,9 @@ describe("SEO e descoberta protegidos por flag", () => {
     const structuresCategoryMetadata = await generateCategoryMetadata({
       params: Promise.resolve({ categoria: "estruturas" }),
     });
+    const electricalCategoryMetadata = await generateCategoryMetadata({
+      params: Promise.resolve({ categoria: "eletrica" }),
+    });
     const con01Metadata = await generateToolMetadata({
       params: Promise.resolve({
         toolSlug: "conversor-unidades-engenharia",
@@ -137,6 +140,11 @@ describe("SEO e descoberta protegidos por flag", () => {
         toolSlug: "diagramas-esforco-cortante-momento-fletor",
       }),
     });
+    const ele01Metadata = await generateToolMetadata({
+      params: Promise.resolve({
+        toolSlug: "calculadora-grandezas-eletricas",
+      }),
+    });
 
     expect(catalogMetadata.alternates?.canonical).toBe("/tools");
     expect(catalogMetadata.robots).toMatchObject({ index: true });
@@ -145,6 +153,7 @@ describe("SEO e descoberta protegidos por flag", () => {
     expect(surveyCategoryMetadata.robots).toMatchObject({ index: true });
     expect(cadCategoryMetadata.robots).toMatchObject({ index: true });
     expect(structuresCategoryMetadata.robots).toMatchObject({ index: true });
+    expect(electricalCategoryMetadata.robots).toMatchObject({ index: false });
     expect(con01Metadata.alternates?.canonical).toBe(
       "/tools/conversor-unidades-engenharia",
     );
@@ -167,6 +176,10 @@ describe("SEO e descoberta protegidos por flag", () => {
       "/tools/diagramas-esforco-cortante-momento-fletor",
     );
     expect(str01Metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(ele01Metadata.alternates?.canonical).toBe(
+      "/tools/calculadora-grandezas-eletricas",
+    );
+    expect(ele01Metadata.robots).toMatchObject({ follow: false, index: false });
   });
 
   it("inclui somente rotas publicadas no sitemap e abre crawling com a flag ligada", () => {
@@ -182,6 +195,12 @@ describe("SEO e descoberta protegidos por flag", () => {
     );
     expect(urls).toContain("https://nexact.com.br/tools/categoria/cad");
     expect(urls).toContain("https://nexact.com.br/tools/categoria/estruturas");
+    expect(urls).not.toContain(
+      "https://nexact.com.br/tools/categoria/eletrica",
+    );
+    expect(urls).not.toContain(
+      "https://nexact.com.br/tools/calculadora-grandezas-eletricas",
+    );
     expect(urls).toContain(
       "https://nexact.com.br/tools/conversor-unidades-engenharia",
     );
