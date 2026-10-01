@@ -76,6 +76,21 @@ const toolDrafts: readonly ToolDraft[] = [
     tags: ["curva", "raio", "vias"],
   },
   {
+    id: "CALC-01",
+    slug: "calculadora-cientifica",
+    name: "Calculadora Científica NEXACT",
+    summary:
+      "Avalia expressões algébricas e funções científicas com modos angulares, ANS e apresentação normal, científica ou de engenharia.",
+    category: "matematica",
+    tags: [
+      "calculadora científica",
+      "trigonometria",
+      "logaritmos",
+      "expressões",
+    ],
+    status: "coming-soon",
+  },
+  {
     id: "CON-01",
     slug: "conversor-unidades-engenharia",
     name: "Conversor de unidades de engenharia",

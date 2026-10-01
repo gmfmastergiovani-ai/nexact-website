@@ -41,6 +41,12 @@ export const toolCategories = [
       "Conversões e cálculos elétricos com dimensões, hipóteses e limites explícitos.",
   },
   {
+    slug: "matematica",
+    label: "Matemática",
+    description:
+      "Cálculo numérico e científico com expressões, convenções e precisão explícitas.",
+  },
+  {
     slug: "arquitetura-building",
     label: "Arquitetura e Building",
     description: "Estudos preliminares, áreas e estimativas para edificações.",
