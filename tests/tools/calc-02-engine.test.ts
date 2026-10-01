@@ -4,6 +4,16 @@ import {
   compileGraphExpression,
   evaluateGraphExpression,
 } from "@/modules/tools/tools/calc-02/compiler";
+import {
+  CALC_02_ANALYSIS_MAX_EVALUATIONS,
+  CALC_02_ANALYSIS_MAX_ITERATIONS,
+  CALC_02_ANALYSIS_TIME_BUDGET_MS,
+  CALC_02_ANALYSIS_X_RELATIVE_TOLERANCE,
+  CALC_02_ANALYSIS_Y_TOLERANCE,
+  analyzeGraphExtrema,
+  analyzeGraphIntersection,
+  analyzeGraphZeros,
+} from "@/modules/tools/tools/calc-02/analysis";
 import { sampleGraphFunction } from "@/modules/tools/tools/calc-02/sampler";
 import { createGraphTable } from "@/modules/tools/tools/calc-02/table";
 import {
@@ -191,5 +201,241 @@ describe("CALC-02 viewport e tabela", () => {
         step: 1,
       }),
     ).toEqual([]);
+  });
+});
+
+function xs(points: readonly { x: number }[]) {
+  return points.map((point) => point.x);
+}
+
+describe("CALC-02B raízes e limites numéricos", () => {
+  const interval = { xMax: 10, xMin: -10 };
+
+  it.each([
+    ["2x-4", [2]],
+    ["x^2-4", [-2, 2]],
+    ["x^3-x", [-1, 0, 1]],
+    ["(x-2)^2", [2]],
+  ])("encontra raízes golden de %s", (expression, expected) => {
+    const result = analyzeGraphZeros(
+      compile(expression),
+      "f1",
+      interval,
+      "rad",
+    );
+    expect(xs(result.points)).toHaveLength(expected.length);
+    expected.forEach((value, index) =>
+      expect(result.points[index].x).toBeCloseTo(value, 7),
+    );
+  });
+
+  it("encontra raízes trigonométricas coerentes no intervalo", () => {
+    const result = analyzeGraphZeros(
+      compile("sin(x)"),
+      "f1",
+      { xMax: 7, xMin: -7 },
+      "rad",
+    );
+    const expected = [-2 * Math.PI, -Math.PI, 0, Math.PI, 2 * Math.PI];
+    expect(result.points).toHaveLength(expected.length);
+    expected.forEach((value, index) =>
+      expect(result.points[index].x).toBeCloseTo(value, 7),
+    );
+  });
+
+  it("não declara raiz inexistente nem atravessa assíntota", () => {
+    expect(
+      analyzeGraphZeros(compile("x^2+1"), "f1", interval, "rad").points,
+    ).toEqual([]);
+    expect(
+      analyzeGraphZeros(compile("1/x"), "f1", interval, "rad").points,
+    ).toEqual([]);
+    const tangent = analyzeGraphZeros(
+      compile("tan(x)"),
+      "f1",
+      { xMax: 2, xMin: -2 },
+      "rad",
+    );
+    expect(tangent.points).toHaveLength(1);
+    expect(tangent.points[0]).toMatchObject({ x: 0, y: 0 });
+  });
+
+  it("expõe tolerâncias e nunca ultrapassa limites de iteração/avaliação", () => {
+    expect(CALC_02_ANALYSIS_X_RELATIVE_TOLERANCE).toBe(1e-10);
+    expect(CALC_02_ANALYSIS_Y_TOLERANCE).toBe(1e-8);
+    expect(CALC_02_ANALYSIS_MAX_ITERATIONS).toBe(72);
+    expect(CALC_02_ANALYSIS_TIME_BUDGET_MS).toBe(500);
+    const result = analyzeGraphZeros(
+      compile("sin(100x)"),
+      "f1",
+      interval,
+      "rad",
+    );
+    expect(result.evaluationCount).toBeLessThanOrEqual(
+      CALC_02_ANALYSIS_MAX_EVALUATIONS,
+    );
+    expect(result.points.length).toBeLessThanOrEqual(64);
+  });
+});
+
+describe("CALC-02B interseções", () => {
+  it.each([
+    ["x", "2-x", [1]],
+    ["x^2", "4", [-2, 2]],
+    ["x^2", "0", [0]],
+  ])("resolve %s = %s", (first, second, expected) => {
+    const result = analyzeGraphIntersection(
+      compile(first),
+      "f1",
+      compile(second),
+      "f2",
+      { xMax: 5, xMin: -5 },
+      "rad",
+    );
+    expect(result.points).toHaveLength(expected.length);
+    expected.forEach((value, index) =>
+      expect(result.points[index].x).toBeCloseTo(value, 7),
+    );
+  });
+
+  it("informa nenhuma interseção e respeita domínio parcial", () => {
+    expect(
+      analyzeGraphIntersection(
+        compile("x^2"),
+        "f1",
+        compile("-1"),
+        "f2",
+        { xMax: 5, xMin: -5 },
+        "rad",
+      ).points,
+    ).toEqual([]);
+    const partial = analyzeGraphIntersection(
+      compile("sqrt(x)"),
+      "f1",
+      compile("x"),
+      "f2",
+      { xMax: 4, xMin: -4 },
+      "rad",
+    );
+    expect(xs(partial.points)).toHaveLength(2);
+    expect(partial.points[0].x).toBeCloseTo(0, 7);
+    expect(partial.points[1].x).toBeCloseTo(1, 7);
+  });
+
+  it("não transforma assíntota comum em interseção", () => {
+    const result = analyzeGraphIntersection(
+      compile("1/x"),
+      "f1",
+      compile("0"),
+      "f2",
+      { xMax: 1, xMin: -1 },
+      "rad",
+    );
+    expect(result.points).toEqual([]);
+  });
+});
+
+describe("CALC-02B extremos locais", () => {
+  it.each([
+    ["x^2", "minimum" as const, 0, 0],
+    ["-x^2", "maximum" as const, 0, 0],
+    ["(x-3)^2+2", "minimum" as const, 3, 2],
+  ])(
+    "refina o extremo golden de %s",
+    (expression, kind, expectedX, expectedY) => {
+      const result = analyzeGraphExtrema(
+        compile(expression),
+        "f1",
+        { xMax: 5, xMin: -5 },
+        "rad",
+        kind,
+      );
+      expect(result.points).toHaveLength(1);
+      expect(result.points[0].x).toBeCloseTo(expectedX, 6);
+      expect(result.points[0].y).toBeCloseTo(expectedY, 6);
+    },
+  );
+
+  it("encontra múltiplos extremos sem misturar mínimo e máximo", () => {
+    const compiled = compile("x^4-2x^2");
+    const minima = analyzeGraphExtrema(
+      compiled,
+      "f1",
+      { xMax: 2, xMin: -2 },
+      "rad",
+      "minimum",
+    );
+    const maxima = analyzeGraphExtrema(
+      compiled,
+      "f1",
+      { xMax: 2, xMin: -2 },
+      "rad",
+      "maximum",
+    );
+    expect(xs(minima.points)).toHaveLength(2);
+    expect(minima.points[0].x).toBeCloseTo(-1, 6);
+    expect(minima.points[1].x).toBeCloseTo(1, 6);
+    expect(maxima.points).toHaveLength(1);
+    expect(maxima.points[0].x).toBeCloseTo(0, 6);
+  });
+
+  it("não confunde monotonia, borda ou descontinuidade com extremo local", () => {
+    expect(
+      analyzeGraphExtrema(
+        compile("x"),
+        "f1",
+        { xMax: 4, xMin: -4 },
+        "rad",
+        "minimum",
+      ).points,
+    ).toEqual([]);
+    expect(
+      analyzeGraphExtrema(
+        compile("x^2"),
+        "f1",
+        { xMax: 3, xMin: 1 },
+        "rad",
+        "minimum",
+      ).points,
+    ).toEqual([]);
+    expect(
+      analyzeGraphExtrema(
+        compile("1/x"),
+        "f1",
+        { xMax: 1, xMin: -1 },
+        "rad",
+        "maximum",
+      ).points,
+    ).toEqual([]);
+  });
+
+  it("mantém uma rodada das quatro análises dentro do budget de 150 ms", () => {
+    const quadratic = compile("x^2-4");
+    const line = compile("x");
+    const started = performance.now();
+    analyzeGraphZeros(quadratic, "f1", { xMax: 10, xMin: -10 }, "rad");
+    analyzeGraphIntersection(
+      quadratic,
+      "f1",
+      line,
+      "f2",
+      { xMax: 10, xMin: -10 },
+      "rad",
+    );
+    analyzeGraphExtrema(
+      quadratic,
+      "f1",
+      { xMax: 10, xMin: -10 },
+      "rad",
+      "minimum",
+    );
+    analyzeGraphExtrema(
+      compile("-x^2"),
+      "f2",
+      { xMax: 10, xMin: -10 },
+      "rad",
+      "maximum",
+    );
+    expect(performance.now() - started).toBeLessThan(150);
   });
 });

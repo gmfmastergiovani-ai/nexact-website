@@ -2,7 +2,7 @@
 
 ## Estado
 
-- Marco: **CALC-02A — Foundation e Plot Engine**.
+- Marco: **CALC-02B — Raízes, Interseções e Extremos**.
 - Slug reservado: `/tools/calculadora-grafica`.
 - Categoria: **Matemática**.
 - Catálogo de desenvolvimento: 32 ferramentas, 8 disponíveis.
@@ -31,6 +31,7 @@ expressão
 | Núcleo compartilhado | `calc-01/parser.ts`, `calc-01/evaluator.ts`, `calc-01/functions.ts` | Sintaxe, AST, funções, domínios e avaliação segura                        |
 | Compiler gráfico     | `calc-02/compiler.ts`                                               | Habilita somente `x`, normaliza notação gráfica e converte erros          |
 | Sampling             | `calc-02/sampler.ts`                                                | Amostragem limitada, midpoint probe e separação de descontinuidades       |
+| Análise numérica     | `calc-02/analysis.ts`                                               | Candidatos, refinamento, validação e deduplicação limitados               |
 | Viewport             | `calc-02/viewport.ts`                                               | Zoom, pan, reset, validação e ajuste robusto do eixo Y                    |
 | Tabela               | `calc-02/table.ts`                                                  | Sequência limitada e avaliação independente por função                    |
 | Persistência         | `calc-02/persistence.ts`                                            | Schema local v1, allowlist, limite e fallback                             |
@@ -94,6 +95,64 @@ sem pontos válidos na janela.
 - A tabela recebe x inicial, passo não nulo e até 100 linhas; domínio inválido é
   mostrado como `—`. Cópia tabulada é local e explícita.
 
+## Raízes, interseções e extremos
+
+A análise é independente do SVG e segue o pipeline:
+
+```text
+função → segmentos válidos → candidatos → refinamento → validação → resultado
+```
+
+- **Zeros:** cruzamentos de sinal usam bisseção limitada. Pontos exatamente
+  amostrados são aceitos pela tolerância numérica. Mínimos locais de `|f(x)|`
+  viram candidatos a raízes tangenciais e passam por busca áurea antes da
+  validação residual.
+- **Interseções:** o engine avalia `f(x) - g(x)` sem concatenar expressões e
+  exige domínio válido nas duas funções. Os zeros refinados recebem o valor de
+  `f(x)` como coordenada vertical.
+- **Extremos:** mudanças locais no sentido das amostras geram candidatos. A
+  busca áurea refina o mínimo de `f(x)` ou de `-f(x)` e uma vizinhança interna
+  valida o tipo. Bordas não entram como candidatos.
+
+Cada operação usa os mesmos segmentos conservadores da plotagem. Refinamento
+jamais atravessa gap, domínio inválido ou resultado não finito. `1/x` e
+`tan(x)` têm casos golden contra falsos resultados em assíntotas.
+
+O intervalo X do viewport é o padrão e pode ser alterado manualmente. A análise
+ocorre somente no clique em **Analisar**; pan, zoom, expressão ou modo angular
+invalidam resultados anteriores e solicitam nova ação explícita.
+
+### Tolerâncias e limites
+
+| Controle                       | Valor                                     |
+| ------------------------------ | ----------------------------------------- |
+| Malha de análise               | 1.000 intervalos                          |
+| Tolerância X                   | `max(1e-10, span × 1e-10)`                |
+| Tolerância residual Y          | `1e-8`                                    |
+| Iterações por refinamento      | 72                                        |
+| Candidatos por operação        | 256                                       |
+| Resultados retornados          | 64                                        |
+| Avaliações máximas por análise | 30.000                                    |
+| Fail-safe temporal             | 500 ms                                    |
+| Formatação visual              | até 8 casas, separada da precisão interna |
+
+Falha de domínio ou convergência descarta somente o candidato. Todos os laços
+são limitados, e a lista informa quando o teto de resultados foi atingido.
+
+## UX da análise
+
+- ações textuais **Zero**, **Interseção**, **Mínimo** e **Máximo**;
+- seleção de uma ou duas funções válidas conforme a operação;
+- intervalo explícito e ação para restaurar o viewport atual;
+- lista acessível por teclado com tipo, índice, funções e coordenadas;
+- navegação Anterior/Próximo entre múltiplos resultados;
+- seleção sincroniza o cursor e realça o marcador sem modificar o viewport;
+- marcadores combinam círculo, rótulo textual `Z`, `I`, `Mín` ou `Máx` e índice,
+  sem depender apenas de cor.
+
+Resultados da análise não entram no schema persistido e não são enviados à
+rede.
+
 ## Limites e performance
 
 | Recurso             | Limite/budget                                           |
@@ -106,6 +165,7 @@ sem pontos válidos na janela.
 | Tabela              | 100 linhas                                              |
 | Viewport            | coordenadas até `±1e9`; span entre `1e-8` e `2e9`       |
 | Storage             | 32 KiB                                                  |
+| Análise             | 30.000 avaliações e 64 resultados por ação              |
 
 Meta de referência para o gate local: uma curva abaixo de 16 ms e seis curvas
 abaixo de 80 ms em máquina de desenvolvimento, sem cálculo ilimitado durante
@@ -141,8 +201,8 @@ logs de expressão ou chamadas de rede.
 
 ## Fora do escopo
 
-Raízes automáticas, extremos, interseções, derivadas, integrais, regressão,
-polar, paramétricas, inequações, 3D e CAS permanecem para CALC-02B/C.
+Derivadas, retas tangentes, integrais, áreas, regressão, polar, paramétricas,
+inequações, 3D e CAS permanecem para CALC-02C ou ondas posteriores.
 
 ## Gate CALC-02A
 
@@ -212,3 +272,75 @@ pacotes.
 - Próximo marco recomendado: CALC-02B — análises assistidas (raízes,
   interseções e extremos) sobre o contrato de segmentos já aprovado, sem tornar
   a ferramenta pública antes do gate final.
+
+## Gate CALC-02B
+
+O gate exige golden cases independentes para raízes, interseções e extremos;
+ausência de falsos resultados em assíntotas, bordas ou domínio inválido;
+marcadores coerentes com a lista textual; análise apenas sob ação explícita;
+desktop/mobile/teclado e regressão integral do NXT verdes.
+
+### Evidências CALC-02B
+
+Data: 2026-10-01.
+
+| Verificação            | Resultado                                                                 |
+| ---------------------- | ------------------------------------------------------------------------- |
+| CALC-02A+B             | 43/43 PASS em 3 arquivos                                                  |
+| Golden engine CALC-02  | 35/35 PASS                                                                |
+| CALC-01 preservada     | 116/116 PASS                                                              |
+| Suíte NXT              | 432/432 PASS em 29 arquivos                                               |
+| Suíte global           | 536/536 PASS em 45 arquivos                                               |
+| Integração global      | 104/104 PASS em 16 arquivos                                               |
+| Quality Gate NXT       | 3/3 PASS                                                                  |
+| Lint/typecheck         | PASS, sem warnings ou erros                                               |
+| Prettier do escopo     | PASS                                                                      |
+| Security scan          | PASS; nenhum segredo em 877 arquivos rastreados                           |
+| Audit                  | PASS no limiar crítico; 0 critical, 34 high e 14 moderate transitivos     |
+| Build NXT ON           | PASS; Next.js 16.3.8; 145/145 páginas                                     |
+| Gate do artefato       | PASS; três rotas NXT compiladas                                           |
+| Bundle engine          | chunk lazy de 17.935 B; ausente do chunk UI/catálogo                      |
+| Bundle UI CALC-02      | 181.243 B no chunk de ferramentas                                         |
+| Performance da análise | quatro operações golden abaixo do budget local de 150 ms                  |
+| Browser desktop        | 1280 px; resultados, marcadores, seleção e teclado PASS                   |
+| Browser mobile         | 390 px; `scrollWidth=390`, SVG 298 px, lista e controles utilizáveis PASS |
+| Catálogo/SEO           | 32/8; CALC-02 `coming-soon`, `noindex` e ausente do sitemap               |
+
+Golden cases cobrem:
+
+- raízes linear, quadrática, múltiplas, tangencial e trigonométrica;
+- ausência de raiz e proteção explícita para `1/x` e `tan(x)`;
+- interseções única, múltiplas, tangencial, inexistente e domínio parcial;
+- mínimo, máximo, múltiplos extremos, monotonia, borda e descontinuidade;
+- teto de 30.000 avaliações, 72 iterações e 64 resultados.
+
+Smoke de navegador:
+
+- `x²−4` retornou `(-2,0)` e `(2,0)` com `Z1/Z2` no SVG;
+- `x² = 4` retornou `(-2,4)` e `(2,4)` com `I1/I2` e lista coerente;
+- selecionar resultado sincronizou o cursor e realçou somente o marcador;
+- Zoom + removeu marcadores e retornou a “Nenhuma análise executada”, sem
+  recalcular automaticamente;
+- o botão Analisar recebeu foco e foi ativado por Enter na build de produção;
+- desktop e mobile não apresentaram erro de console, hidratação ou overflow;
+- nenhuma dependência, backend, analytics ou persistência de resultados foi
+  adicionada.
+
+O `format:check` global permanece no baseline ambiental de CRLF/LF e reporta
+790 arquivos fora do escopo. Os arquivos CALC-02B passam no check direcionado e
+em `git diff --check`. Os 48 advisories transitivos sem severidade critical
+continuam no baseline e não foram introduzidos por este marco.
+
+### Decisão CALC-02B
+
+`CALC_02B_APPROVED`
+
+- Marco CALC-02B: 100%.
+- CALC-02 estimada: 80% até publicação.
+- P0: nenhum.
+- P1: nenhum.
+- P2: advisories transitivos e baseline global de finais de linha, ambos
+  transversais e sem mudança neste marco.
+- A decisão anterior `CALC_02A_APPROVED` permanece como baseline histórico.
+- Próximo marco recomendado: CALC-02C — derivada, reta tangente, integral, área
+  e gate final controlado de publicação.
