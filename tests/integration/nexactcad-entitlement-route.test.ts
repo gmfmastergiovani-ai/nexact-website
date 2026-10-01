@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   authenticated: true,
   issue: vi.fn(),
+  reconcile: vi.fn(),
   validateAccess: vi.fn(),
 }));
 
@@ -51,6 +52,7 @@ vi.mock("@/server/licensing", async (importOriginal) => {
     ...actual,
     issueProductionEntitlement: mocks.issue,
     licensingService: { validateAccess: mocks.validateAccess },
+    reconcileEntitlementWatermark: mocks.reconcile,
   };
 });
 
@@ -82,6 +84,7 @@ describe("POST /api/v1/licensing/entitlement", () => {
     mocks.authenticated = true;
     mocks.validateAccess.mockReset();
     mocks.issue.mockReset();
+    mocks.reconcile.mockReset();
     mocks.validateAccess.mockResolvedValue({
       data: { allowed: true, checkedAt: "2026-09-30T12:00:00.000Z" },
       ok: true,
@@ -99,6 +102,11 @@ describe("POST /api/v1/licensing/entitlement", () => {
         revocationEpoch: 0,
         sequence: 1,
       },
+    });
+    mocks.reconcile.mockResolvedValue({
+      lastTrustedAt: "2026-09-30T12:00:00.000Z",
+      revocationEpoch: 0,
+      sequence: 1,
     });
   });
 
@@ -167,5 +175,65 @@ describe("POST /api/v1/licensing/entitlement", () => {
       ok: true,
     });
     expect(JSON.stringify(payload)).not.toMatch(/Bearer valid|private/i);
+    expect(mocks.issue).toHaveBeenCalledWith(
+      expect.anything(),
+      "user-1",
+      "device-production-1",
+      "nca-15.1",
+      undefined,
+      expect.any(Date),
+      expect.objectContaining({ sequence: 1 }),
+    );
+  });
+
+  it.each([
+    [2, 0, "CLIENT_SEQUENCE_AHEAD"],
+    [0, 2, "CLIENT_REVOCATION_EPOCH_AHEAD"],
+    [2, 2, "BOTH_AHEAD"],
+  ])(
+    "rejects an unverified client watermark without advancing authority",
+    async (currentSequence, currentRevocationEpoch, dimension) => {
+      const response = await POST(
+        request(
+          JSON.stringify({
+            ...validBody,
+            currentRevocationEpoch,
+            currentSequence,
+          }),
+        ),
+      );
+      expect(response.status).toBe(409);
+      await expect(response.json()).resolves.toMatchObject({
+        error: {
+          code: "CONFLICT",
+          details: {
+            authorityRevocationEpoch: 0,
+            authoritySequence: 1,
+            dimension,
+          },
+        },
+        ok: false,
+      });
+      expect(mocks.issue).not.toHaveBeenCalled();
+    },
+  );
+
+  it("accepts a client equal to the reconciled historical authority", async () => {
+    mocks.reconcile.mockResolvedValue({
+      lastTrustedAt: "2026-09-30T12:00:00.000Z",
+      revocationEpoch: 7,
+      sequence: 9,
+    });
+    const response = await POST(
+      request(
+        JSON.stringify({
+          ...validBody,
+          currentRevocationEpoch: 7,
+          currentSequence: 9,
+        }),
+      ),
+    );
+    expect(response.status).toBe(200);
+    expect(mocks.issue).toHaveBeenCalledOnce();
   });
 });

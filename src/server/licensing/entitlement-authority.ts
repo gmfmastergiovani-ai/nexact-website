@@ -19,6 +19,7 @@ import {
 } from "./capability-catalog";
 import { stableStringify } from "./signing";
 import type { LicenseValidationDecision } from "./types";
+import type { EntitlementWatermarkValue } from "./entitlement-watermark";
 
 const policyVersion = "nexactcad-early-access-policy-1";
 const trustVersion = "nca-entitlement-trust-1";
@@ -155,15 +156,24 @@ export function issueProductionEntitlement(
   capabilityCatalogVersion: EntitlementCatalogVersion,
   configuration: EntitlementAuthorityConfiguration = authorityConfiguration(),
   now = new Date(),
+  authoritativeWatermark?: EntitlementWatermarkValue,
 ): ProductionEntitlementBundle {
   const resolved = resolveAuthorityConfiguration(configuration);
   const publicKey = resolved.publicKey
     .export({ format: "pem", type: "spki" })
     .toString();
   const checkedAt = decision.checkedAt;
-  const sequence = monotonicValue(decision.license?.updatedAt ?? checkedAt);
-  const revocationEpoch = monotonicValue(decision.license?.revokedAt);
-  const watermark = { lastTrustedAt: checkedAt, revocationEpoch, sequence };
+  const sequence =
+    authoritativeWatermark?.sequence ??
+    monotonicValue(decision.license?.updatedAt ?? checkedAt);
+  const revocationEpoch =
+    authoritativeWatermark?.revocationEpoch ??
+    monotonicValue(decision.license?.revokedAt);
+  const watermark = authoritativeWatermark ?? {
+    lastTrustedAt: checkedAt,
+    revocationEpoch,
+    sequence,
+  };
   const policy = {
     channel: "early-access",
     graceDurationMs: 72 * 60 * 60 * 1_000,

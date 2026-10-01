@@ -250,6 +250,32 @@ describe("NXT-LIC-EA-01 entitlement authority", () => {
     expect(verifyBundle(bundle.snapshot)).toBe(true);
   });
 
+  it("signs the reconciled namespace watermark instead of resetting on replacement", () => {
+    const bundle = issueProductionEntitlement(
+      decision(),
+      "user-1",
+      "device-production-1",
+      EARLY_ACCESS_CATALOG_VERSION,
+      authority,
+      new Date(checkedAt),
+      {
+        lastTrustedAt: checkedAt,
+        revocationEpoch: 1788669427217,
+        sequence: 1790886362598,
+      },
+    );
+    expect(bundle.watermark).toEqual({
+      lastTrustedAt: checkedAt,
+      revocationEpoch: 1788669427217,
+      sequence: 1790886362598,
+    });
+    expect(bundle.snapshot).toMatchObject({
+      revocationEpoch: 1788669427217,
+      sequence: 1790886362598,
+    });
+    expect(verifyBundle(bundle.snapshot)).toBe(true);
+  });
+
   it("bounds expiry by the license and exposes the offline/reconnect policy", () => {
     const validUntil = "2026-09-30T18:00:00.000Z";
     const bundle = issueProductionEntitlement(

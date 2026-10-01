@@ -4,8 +4,10 @@ import type { NextRequest } from "next/server";
 import { isDatabaseConfigured } from "@/server/database/prisma";
 import {
   acquireEntitlementSchema,
+  classifyWatermarkConflict,
   issueProductionEntitlement,
   licensingService,
+  reconcileEntitlementWatermark,
 } from "@/server/licensing";
 import {
   nexactIdResponse,
@@ -96,23 +98,51 @@ export async function POST(request: NextRequest) {
     );
     if (!result.ok) return jsonResponse(result);
 
+    const watermark = await reconcileEntitlementWatermark(
+      user.data,
+      result.data,
+    );
+    const conflict = classifyWatermarkConflict(
+      {
+        revocationEpoch: parsed.data.currentRevocationEpoch,
+        sequence: parsed.data.currentSequence,
+      },
+      watermark,
+    );
+    if (conflict) {
+      console.warn("[Entitlement Authority] client watermark rejected", {
+        authorityRevocationEpoch: watermark.revocationEpoch,
+        authoritySequence: watermark.sequence,
+        clientRevocationEpoch: parsed.data.currentRevocationEpoch,
+        clientSequence: parsed.data.currentSequence,
+        conflict,
+        requestId,
+        subjectHash: createHash("sha256")
+          .update(user.data.id)
+          .digest("hex")
+          .slice(0, 16),
+      });
+      return jsonResponse(
+        serviceError(
+          "CONFLICT",
+          "Watermark do cliente está à frente da autoridade de entitlement.",
+          {
+            authorityRevocationEpoch: watermark.revocationEpoch,
+            authoritySequence: watermark.sequence,
+            dimension: conflict,
+          },
+        ),
+      );
+    }
     const bundle = issueProductionEntitlement(
       result.data,
       user.data.id,
       parsed.data.deviceFingerprint,
       parsed.data.capabilityCatalogVersion,
+      undefined,
+      new Date(),
+      watermark,
     );
-    if (
-      parsed.data.currentSequence > bundle.watermark.sequence ||
-      parsed.data.currentRevocationEpoch > bundle.watermark.revocationEpoch
-    ) {
-      return jsonResponse(
-        serviceError(
-          "CONFLICT",
-          "Watermark do cliente está à frente da autoridade de entitlement.",
-        ),
-      );
-    }
 
     console.info("[Entitlement Authority]", {
       capabilityCatalogVersion: bundle.capabilityCatalogVersion,

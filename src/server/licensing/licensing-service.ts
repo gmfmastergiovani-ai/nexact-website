@@ -379,7 +379,10 @@ export const licensingService = {
           : { status: { notIn: ["EXPIRED", "REVOKED"] } }),
         ...(filters.status ? { status: filters.status } : {}),
         deletedAt: null,
-        OR: [{ userId: user.id }, { companyId: user.companyId ?? "__none__" }],
+        OR: [
+          { userId: user.id },
+          { companyId: user.companyId ?? "__none__", userId: null },
+        ],
       },
     });
 
@@ -440,7 +443,10 @@ export const licensingService = {
         ...(input.licenseId ? { id: input.licenseId } : {}),
         ...(appId ? { appId } : {}),
         deletedAt: null,
-        OR: [{ userId: user.id }, { companyId: user.companyId ?? "__none__" }],
+        OR: [
+          { userId: user.id },
+          { companyId: user.companyId ?? "__none__", userId: null },
+        ],
       },
     });
 
@@ -580,7 +586,7 @@ export const licensingService = {
         id: licenseId,
         OR: [
           { userId: actor.id },
-          { companyId: actor.companyId ?? "__none__" },
+          { companyId: actor.companyId ?? "__none__", userId: null },
         ],
       },
     });
