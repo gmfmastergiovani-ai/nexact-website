@@ -1,13 +1,18 @@
 import type { NextRequest } from "next/server";
 
-import { assertAdminUser } from "@/server/admin/admin-auth";
+import {
+  assertAdminUser,
+  assertAdminWriteUser,
+} from "@/server/admin/admin-auth";
 import { isDatabaseConfigured } from "@/server/database/prisma";
 import {
   adminLicenseListQuerySchema,
+  createLicenseSchema,
   licensingService,
 } from "@/server/licensing";
 import {
   nexactIdResponse,
+  parseNexactIdBody,
   requireNexactIdUser,
   runNexactIdAction,
 } from "@/server/nexact-id/route-handlers";
@@ -43,5 +48,27 @@ export async function GET(request: NextRequest) {
 
   return nexactIdResponse(
     await runNexactIdAction(() => licensingService.listForAdmin(parsed.data)),
+  );
+}
+
+export async function POST(request: NextRequest) {
+  if (!isDatabaseConfigured()) {
+    return nexactIdResponse(
+      serviceError(
+        "INTERNAL_ERROR",
+        "DATABASE_URL não configurado para criação administrativa de licenças.",
+      ),
+    );
+  }
+  const user = await requireNexactIdUser(request);
+  if (!user.ok) return nexactIdResponse(user);
+  const admin = assertAdminWriteUser(user.data);
+  if (!admin.ok) return nexactIdResponse(admin);
+  const parsed = await parseNexactIdBody(request, createLicenseSchema);
+  if (!parsed.ok) return nexactIdResponse(parsed);
+  return nexactIdResponse(
+    await runNexactIdAction(() =>
+      licensingService.createAutomatic(parsed.data, user.data),
+    ),
   );
 }

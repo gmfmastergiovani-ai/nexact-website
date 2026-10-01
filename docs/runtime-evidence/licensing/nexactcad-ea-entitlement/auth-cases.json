@@ -1,0 +1,71 @@
+{
+  "milestone": "NXT-LIC-EA-01",
+  "capturedAt": "2026-09-30T23:55:00-03:00",
+  "cases": [
+    {
+      "case": "authenticated eligible Early Access account with bound device",
+      "expected": "HTTP 200 JSON, signed granted snapshot",
+      "localAutomated": "PASS"
+    },
+    {
+      "case": "anonymous",
+      "expected": "HTTP 401 JSON",
+      "localAutomated": "PASS",
+      "localBuiltRuntime": "PASS"
+    },
+    {
+      "case": "invalid or expired token",
+      "expected": "HTTP 401 JSON",
+      "localAutomated": "PASS"
+    },
+    {
+      "case": "invalid product, app slug, or audience",
+      "expected": "HTTP 400 JSON before licensing lookup",
+      "localAutomated": "PASS"
+    },
+    {
+      "case": "ineligible plan",
+      "expected": "HTTP 200 JSON with signed denied snapshot and no capabilities",
+      "localAutomated": "PASS"
+    },
+    {
+      "case": "unknown capability or incomplete EA catalog",
+      "expected": "HTTP 200 JSON with signed denied snapshot and no capabilities",
+      "localAutomated": "PASS"
+    },
+    {
+      "case": "unbound or mismatched device",
+      "expected": "denied; no grant",
+      "localAutomated": "PASS"
+    },
+    {
+      "case": "revoked license",
+      "expected": "next refresh has signed denial and increased revocation epoch; revocation overrides grace",
+      "localAutomated": "PASS"
+    },
+    {
+      "case": "stale client sequence or revocation watermark",
+      "expected": "HTTP 409 JSON",
+      "localAutomated": "PASS"
+    },
+    {
+      "case": "malformed JSON or schema mismatch",
+      "expected": "HTTP 400 JSON",
+      "localAutomated": "PASS"
+    },
+    {
+      "case": "database, validation, or signing failure",
+      "expected": "HTTP 500 JSON; no grant",
+      "localAutomated": "PASS"
+    }
+  ],
+  "headers": {
+    "contentTypeAlwaysJson": true,
+    "cacheControl": "no-store",
+    "xContentTypeOptions": "nosniff"
+  },
+  "secrets": {
+    "tokenPrinted": false,
+    "privateKeyPrinted": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "milestone": "NXT-LIC-EA-01",
+  "algorithm": "Ed25519",
+  "serialization": "RFC8785-JCS-compatible canonical JSON for the current flat scalar/string-array snapshot schema, using deterministic recursive key ordering shared with the existing Desktop contract implementation",
+  "keyConfiguration": {
+    "privateKeyEnvironmentVariable": "NEXACT_ENTITLEMENT_PRIVATE_KEY_BASE64",
+    "keyIdEnvironmentVariable": "NEXACT_ENTITLEMENT_KEY_ID",
+    "privateKeyIncludedInEvidence": false,
+    "keyIdValidation": "The configured keyId must equal sha256 of the derived SPKI public key or issuance fails closed.",
+    "productionConfigured": "not verified; no authorized deployment was performed"
+  },
+  "signedClaims": {
+    "subject": true,
+    "deviceBinding": true,
+    "audience": "nexactcad-desktop",
+    "product": "nexactcad",
+    "capabilityCatalogVersion": "Negotiated and returned as response metadata; the strict Desktop v1 snapshot does not allow this extra field, so the exact capability array selected by that catalog is the signed material.",
+    "sequence": true,
+    "revocationEpoch": true,
+    "issuedAt": true,
+    "notBefore": true,
+    "expiresAt": true
+  },
+  "policy": {
+    "snapshotLifetimeMs": 86400000,
+    "graceDurationMs": 259200000,
+    "reconnectRequiredAfterMs": 86400000,
+    "maximumClockSkewMs": 300000,
+    "revocationOverridesGrace": true,
+    "sequenceSource": "monotonic millisecond value derived from License.updatedAt",
+    "revocationEpochSource": "monotonic millisecond value derived from License.revokedAt; zero while not revoked"
+  },
+  "verification": {
+    "localEd25519RoundTrip": "PASS",
+    "tamperRejection": "PASS",
+    "expiryBoundedByLicense": "PASS",
+    "revocationSignedAsDenied": "PASS",
+    "focusedTestFiles": [
+      "tests/integration/nexactcad-entitlement-authority.test.ts",
+      "tests/integration/nexactcad-entitlement-route.test.ts"
+    ],
+    "focusedResult": "19 passed, 0 failed"
+  }
+}
