@@ -64,6 +64,36 @@ describe("CALC-01B contrato da pilha RPN", () => {
     expect(result.value).toBe(25);
   });
 
+  it.each([
+    [10, 4, "-", 6],
+    [6, 7, "*", 42],
+    [100, 4, "/", 25],
+  ] as const)(
+    "calcula %s ENTER %s %s = %s",
+    (left, right, operator, expected) => {
+      const entered = enterRpn(pushRpnValue(EMPTY_RPN_STATE, left));
+      expectOk(entered);
+      const result = applyRpnBinary(
+        pushRpnValue(entered.state, right),
+        operator,
+      );
+      expectOk(result);
+      expect(result.value).toBe(expected);
+    },
+  );
+
+  it("eleva o resultado antes da entrada numérica subsequente", () => {
+    const entered = enterRpn(pushRpnValue(EMPTY_RPN_STATE, 2));
+    expectOk(entered);
+    const sum = applyRpnBinary(pushRpnValue(entered.state, 3), "+");
+    expectOk(sum);
+    const withNextEntry = pushRpnValue(sum.state, 4);
+    expect(withNextEntry.stack).toEqual([4, 5, null, null]);
+    const product = applyRpnBinary(withNextEntry, "*");
+    expectOk(product);
+    expect(product.value).toBe(20);
+  });
+
   it("aplica seno somente em X e respeita DEG", () => {
     const initial = pushRpnValue(EMPTY_RPN_STATE, 30);
     const result = applyRpnUnary(initial, "sin", "deg");
