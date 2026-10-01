@@ -480,6 +480,22 @@ export const platformOpenApiDocument = {
         tags: ["Licensing"],
       },
     },
+    "/api/v1/licensing/entitlement": {
+      post: {
+        responses: {
+          "200": jsonResponse,
+          "400": errorResponse,
+          "401": errorResponse,
+          "409": errorResponse,
+          "429": errorResponse,
+          "500": errorResponse,
+        },
+        security: [{ bearerAuth: [] }],
+        summary:
+          "Emite snapshot Ed25519 de entitlement do NexactCAD Early Access.",
+        tags: ["Licensing"],
+      },
+    },
     "/api/v1/plans": {
       get: {
         parameters: [

@@ -1,0 +1,50 @@
+{
+  "milestone": "NXT-LIC-EA-01",
+  "status": "PARTIAL",
+  "localImplementation": "PASS",
+  "production": "BLOCKED",
+  "decision": "DESKTOP INTEGRATION REMAINS BLOCKED",
+  "endpoint": {
+    "routeImplemented": true,
+    "nextProductionBuild": "PASS",
+    "localBuiltAnonymousJson401": "PASS",
+    "productionAnonymousJson": "FAIL: HTTP 404 text/html"
+  },
+  "cohort": {
+    "mechanism": "Canonical Plan/License grant architecture",
+    "planSlug": "nexactcad-early-access",
+    "internalCode": "NEXACTCAD_EARLY_ACCESS",
+    "hardcodedUser": false,
+    "homologationAccountEligible": false,
+    "requiredAdminAction": "After deployment and migration, an authorized admin must grant the nexactcad-early-access plan to the homologation user's organization through the audited admin licensing workflow."
+  },
+  "capabilities": {
+    "architecture": 36,
+    "topography": 51,
+    "combinedEarlyAccess": 87,
+    "futureCapabilitiesImplicitlyGranted": false
+  },
+  "validation": {
+    "focusedEntitlementTests": "PASS: 19/19",
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "prismaValidate": "PASS",
+    "assetValidation": "PASS with pre-existing warnings",
+    "secretScan": "PASS",
+    "globalTests": "PARTIAL: 647 passed, 34 skipped, 1 failed in the unrelated Beyond Discovery legacy-entitlement environment case",
+    "formatCheck": "FAIL: 321 pre-existing dirty/historical files",
+    "dependencyAudit": "FAIL: 48 findings in the existing dependency tree (13 moderate, 34 high, 1 critical); not automatically mutated in this milestone"
+  },
+  "remainingProductionActions": [
+    "Authorize and deploy the reviewed Platform changes.",
+    "Apply migration 000015_nexactcad_early_access_entitlement.",
+    "Configure NEXACT_ENTITLEMENT_PRIVATE_KEY_BASE64 and matching NEXACT_ENTITLEMENT_KEY_ID through the production secret manager.",
+    "Grant the Early Access plan to the homologation account using the audited admin workflow.",
+    "Repeat anonymous and authenticated production verification without printing credentials."
+  ],
+  "desktop": {
+    "changed": false,
+    "build76Published": false
+  }
+}

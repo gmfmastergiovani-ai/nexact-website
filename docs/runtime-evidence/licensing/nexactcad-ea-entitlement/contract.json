@@ -1,0 +1,89 @@
+{
+  "milestone": "NXT-LIC-EA-01",
+  "capturedAt": "2026-09-30T23:55:00-03:00",
+  "route": {
+    "method": "POST",
+    "path": "/api/v1/licensing/entitlement",
+    "successContentType": "application/json",
+    "errorContentType": "application/json",
+    "cacheControl": "no-store",
+    "contentTypeOptions": "nosniff",
+    "maximumRequestBytes": 8192,
+    "rateLimit": "30 requests/minute per caller key"
+  },
+  "request": {
+    "required": [
+      "appSlug",
+      "audience",
+      "capabilityCatalogVersion",
+      "clientVersion",
+      "currentRevocationEpoch",
+      "currentSequence",
+      "deviceFingerprint"
+    ],
+    "optional": ["productId"],
+    "appSlug": "nexactcad",
+    "productId": "nexactcad.desktop",
+    "audience": "nexactcad-desktop",
+    "catalogVersions": ["nca-15.1", "nct-14b", "nexactcad-ea-1"]
+  },
+  "response": {
+    "envelope": {
+      "success": { "ok": true, "data": "ProductionEntitlementBundle" },
+      "error": {
+        "ok": false,
+        "error": { "code": "string", "message": "string" }
+      }
+    },
+    "bundleFields": [
+      "capabilityCatalogVersion",
+      "policy",
+      "productId",
+      "reason",
+      "snapshot",
+      "status",
+      "trust",
+      "watermark"
+    ],
+    "signedSnapshotFields": [
+      "algorithm",
+      "audience",
+      "capabilities",
+      "device",
+      "expiresAt",
+      "issuedAt",
+      "issuer",
+      "keyId",
+      "notBefore",
+      "policyVersion",
+      "product",
+      "revocationEpoch",
+      "schemaVersion",
+      "sequence",
+      "snapshotId",
+      "subject",
+      "signature"
+    ]
+  },
+  "identityCompatibility": {
+    "commercialProductId": "nexactcad.desktop",
+    "signedSnapshotProduct": "nexactcad",
+    "audience": "nexactcad-desktop",
+    "reason": "The strict Desktop snapshot v1 parser consumes product=nexactcad while the acquisition API validates the canonical commercial productId=nexactcad.desktop. No parallel product identity is created."
+  },
+  "failureContract": {
+    "anonymousOrInvalidToken": 401,
+    "malformedOrMismatchedIdentity": 400,
+    "staleClientWatermark": 409,
+    "rateLimited": 429,
+    "serviceOrSigningFailure": 500,
+    "ineligibleOrRevoked": "HTTP 200 with a signed denied snapshot and an empty capability list",
+    "htmlAllowed": false
+  },
+  "implementation": {
+    "routeFile": "src/app/api/v1/licensing/entitlement/route.ts",
+    "routeSha256": "b78625adfbdd145e6f52c49d7c25a893ab3711a90765f915aa862a1cd683514b",
+    "authorityFile": "src/server/licensing/entitlement-authority.ts",
+    "authoritySha256": "7d5f94a4ac788b818726ec18383cb267b9066e8686654fe3bd52f146860eb0b1"
+  }
+}

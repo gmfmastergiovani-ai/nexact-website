@@ -9,7 +9,7 @@ export const apiOk = <T>(data: T, init?: ResponseInit) =>
 export const apiFromServiceResult = <T>(result: ServiceResult<T>) => {
   if (result.ok) return apiOk(result.data);
 
-  void observabilityService.recordLog({
+  const logPersistence = observabilityService.recordLog({
     context: "api",
     level:
       result.error.code === "INTERNAL_ERROR"
@@ -26,6 +26,11 @@ export const apiFromServiceResult = <T>(result: ServiceResult<T>) => {
     },
     service: "platform-api",
     source: "api",
+  });
+  void logPersistence.catch((error: unknown) => {
+    console.error("[Observability] API log persistence failed", {
+      error: error instanceof Error ? error.name : "UnknownError",
+    });
   });
 
   const statusByCode = {

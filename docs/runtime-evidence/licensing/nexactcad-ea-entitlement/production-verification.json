@@ -1,0 +1,33 @@
+{
+  "milestone": "NXT-LIC-EA-01",
+  "verifiedAt": "2026-09-30T23:40:39-03:00",
+  "endpoint": "https://www.nexact.com.br/api/v1/licensing/entitlement",
+  "request": {
+    "method": "POST",
+    "authorization": "none",
+    "credentialPrinted": false
+  },
+  "observed": {
+    "status": 404,
+    "contentType": "text/html; charset=utf-8",
+    "xMatchedPath": "/404",
+    "contentLength": 0
+  },
+  "expected": {
+    "status": "401 or 403 according to the deployed auth contract",
+    "contentType": "application/json",
+    "html": false
+  },
+  "anonymousVerification": "FAIL",
+  "authenticatedHomologationVerification": {
+    "status": "NOT_RUN",
+    "reason": "Production route is not deployed and no production deployment was authorized. No credential was requested or exposed."
+  },
+  "deployment": {
+    "authorized": false,
+    "performed": false,
+    "migrationApplied": false
+  },
+  "productionOperational": false,
+  "decision": "DESKTOP INTEGRATION REMAINS BLOCKED"
+}
