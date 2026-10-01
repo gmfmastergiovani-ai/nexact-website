@@ -194,9 +194,9 @@ Data: 2026-10-01.
 
 | Verificação                         | Resultado                                                                         |
 | ----------------------------------- | --------------------------------------------------------------------------------- |
-| Golden/adversarial tests CALC-01    | 70/70 PASS no gate focado ALG/RPN/estado/integração                               |
-| Suíte NXT                           | 343/343 PASS em 26 arquivos                                                       |
-| Suíte global                        | 419/419 PASS em 38 arquivos                                                       |
+| Golden/adversarial tests CALC-01    | 74/74 PASS no gate focado ALG/RPN/estado/integração                               |
+| Suíte NXT                           | 347/347 PASS em 26 arquivos                                                       |
+| Suíte global                        | 423/423 PASS em 38 arquivos                                                       |
 | Integração global                   | 76/76 PASS em 12 arquivos                                                         |
 | Sete ferramentas públicas/Workspace | PASS dentro da suíte NXT                                                          |
 | Gate anti-regressão NXT             | 3/3 PASS                                                                          |
@@ -226,6 +226,7 @@ Smoke de navegador comprovado:
 - Backspace edita e Escape limpa somente com foco na calculadora;
 - catálogo mobile contém 31 ferramentas, categoria Matemática e busca por “científica” retorna apenas CALC-01.
 - RPN `2 ENTER 3 + = 5` por botões;
+- RPN `10 ENTER 4 − = 6`, `6 ENTER 7 × = 42` e `100 ENTER 4 ÷ = 25`;
 - RPN `5 ENTER 2 yˣ = 25` por teclado físico;
 - RPN `30 sin = 0,5` em DEG;
 - entrada `2` seguida de `π` preserva `Y = 2` e coloca π em X;
