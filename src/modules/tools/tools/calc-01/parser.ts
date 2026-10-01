@@ -131,11 +131,27 @@ class Parser {
       this.advance();
       if (token.lexeme === "pi") return { name: "pi", type: "constant" };
       if (token.lexeme === "e") return { name: "e", type: "constant" };
+      if (token.lexeme === "phi") return { name: "phi", type: "constant" };
+      if (token.lexeme === "tau") return { name: "tau", type: "constant" };
       if (token.lexeme === "ans") return { type: "ans" };
       if (this.matchType("left-paren")) {
-        const argument = this.parseAddition(depth + 1);
+        const argumentsList = [this.parseAddition(depth + 1)];
+        while (this.matchType("argument-separator")) {
+          if (argumentsList.length >= 2) {
+            throw new CalculatorEngineError(
+              "ARITY_ERROR",
+              "A função aceita no máximo dois argumentos.",
+              this.previous().position,
+            );
+          }
+          argumentsList.push(this.parseAddition(depth + 1));
+        }
         this.consumeRightParen();
-        return { argument, name: token.lexeme, type: "function" };
+        return {
+          arguments: argumentsList,
+          name: token.lexeme,
+          type: "function",
+        };
       }
       if (this.allowedVariables.has(token.lexeme)) {
         return { name: token.lexeme, type: "variable" };

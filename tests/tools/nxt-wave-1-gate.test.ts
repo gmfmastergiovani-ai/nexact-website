@@ -14,16 +14,16 @@ const toolDirectories = ["cal-01", "con-01", "cad-01", "top-01", "top-04"];
 afterEach(() => vi.unstubAllEnvs());
 
 describe("NXT-03G catálogo e descoberta da primeira onda", () => {
-  it("mantém as cinco ferramentas v1 e publica STR-01/ELE-01", () => {
+  it("mantém as cinco ferramentas v1 e publica as expansões aprovadas", () => {
     expect(
       publishedTools.filter((tool) => tool.firstWave).map((tool) => tool.id),
     ).toEqual(waveOneIds);
-    expect(tools.filter((tool) => tool.status === "available")).toHaveLength(7);
+    expect(tools.filter((tool) => tool.status === "available")).toHaveLength(8);
     expect(
       tools.filter(
         (tool) => tool.status !== "available" && !tool.seo.indexable,
       ),
-    ).toHaveLength(24);
+    ).toHaveLength(23);
   });
 
   it("distingue a ação de cards disponíveis e planejados", () => {
@@ -37,15 +37,15 @@ describe("NXT-03G catálogo e descoberta da primeira onda", () => {
     ).toContain("Ver escopo e preparação");
   });
 
-  it("publica catálogo, seis categorias e sete ferramentas", () => {
+  it("publica catálogo, sete categorias e oito ferramentas", () => {
     vi.stubEnv("NXT_ENABLED", "true");
     const urls = sitemap()
       .map((entry) => entry.url)
       .filter((url) => url.includes("/tools"));
-    expect(urls).toHaveLength(14);
-    expect(urls.filter((url) => url.includes("/categoria/"))).toHaveLength(6);
+    expect(urls).toHaveLength(16);
+    expect(urls.filter((url) => url.includes("/categoria/"))).toHaveLength(7);
     expect(urls.some((url) => /fixture|test|internal/i.test(url))).toBe(false);
-    expect(urls.filter((url) => /\/tools\/[^/]+$/.test(url))).toHaveLength(7);
+    expect(urls.filter((url) => /\/tools\/[^/]+$/.test(url))).toHaveLength(8);
   });
 });
 

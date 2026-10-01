@@ -80,15 +80,18 @@ const toolDrafts: readonly ToolDraft[] = [
     slug: "calculadora-cientifica",
     name: "Calculadora Científica NEXACT",
     summary:
-      "Avalia expressões algébricas e funções científicas com modos angulares, ANS e apresentação normal, científica ou de engenharia.",
+      "Calcula expressões em ALG ou RPN com trigonometria, logaritmos, combinatória, memória e histórico local.",
     category: "matematica",
     tags: [
       "calculadora científica",
       "trigonometria",
       "logaritmos",
       "expressões",
+      "RPN",
+      "combinatória",
     ],
-    status: "coming-soon",
+    indexable: true,
+    status: "available",
   },
   {
     id: "CON-01",

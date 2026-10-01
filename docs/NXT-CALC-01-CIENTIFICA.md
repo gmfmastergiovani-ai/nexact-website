@@ -2,12 +2,12 @@
 
 ## Estado
 
-- Marco: **CALC-01B — RPN, Memória e Histórico**.
-- Base aprovada: `234d148` (CALC-01A); branch local de trabalho: `codex/nxt-calc-01b`.
+- Marco: **CALC-01C — Acabamento e Gate de Publicação**.
+- Base aprovada: `15323ca` (CALC-01B); branch local de trabalho: `codex/nxt-calc-01c`.
 - Slug reservado: `/tools/calculadora-cientifica`.
 - Categoria: **Matemática**.
-- Catálogo: `coming-soon`, `noindex`, ausente do sitemap.
-- Publicação, deploy e release: fora do escopo deste marco.
+- Catálogo no código aprovado: `available`, indexável e presente no sitemap quando `NXT_ENABLED=true`.
+- Publicação, push, deploy, tag e release: não executados neste marco.
 
 ## Decisão de arquitetura
 
@@ -55,12 +55,15 @@ Consequências auditáveis:
 
 A UI aceita operadores ASCII ou `×`, `÷`, `−`, constante `π`, vírgula ou ponto decimal. Separadores de milhar não são inferidos. A representação léxica é normalizada internamente para ponto decimal antes da conversão numérica.
 
-## Capacidades CALC-01A/B
+## Capacidades CALC-01A/B/C
 
 - Aritmética: `+`, `−`, `×`, `÷`, potência, sinais unários e parênteses.
-- Funções: `sqrt`, `abs`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `log10` e `ln`.
+- Funções: `sqrt`, `cbrt`, raiz n-ésima, `abs`, `sin`, `cos`, `tan`, `asin`,
+  `acos`, `atan`, `log10`, `ln`, `log2`, `10ˣ`, `eˣ`, `2ˣ`, `x²`, `x³`,
+  inverso, troca de sinal, `trunc`, `floor` e `ceil`.
 - Pós-fixos: percentual e fatorial.
-- Constantes/estado: `π`, `e` e `ANS`.
+- Combinatória: `nPr` e `nCr`; módulo usa resto com sinal do dividendo.
+- Constantes/estado: `π`, `e`, `φ`, `τ` e `ANS`.
 - Exponenciais: `10^x` e `e^x` usam a mesma operação de potência do núcleo.
 - Ângulos: DEG, RAD e GRAD; funções inversas retornam no modo selecionado.
 - Apresentação: Normal, SCI e ENG, com precisão de 0 a 12 casas.
@@ -93,7 +96,8 @@ Limites:
 - 512 caracteres;
 - 256 tokens;
 - 48 níveis de parsing/avaliação;
-- fatorial `0..170`.
+- fatorial e operandos combinatórios com `0 ≤ r ≤ n ≤ 170`.
+- chamadas binárias ALG aceitam exatamente dois argumentos separados por `;`.
 
 Falhas preservam a expressão digitada e o último ANS válido. Entradas com JavaScript, HTML/script, acesso a propriedade/prototype ou tokens malformados são apenas dados inválidos.
 
@@ -120,7 +124,15 @@ Casos canônicos cobertos: `2 ENTER 3 + = 5`, `5 ENTER 2 yˣ = 25` e
 
 ## UI e teclado
 
-A interface possui display de expressão e resultado, teclado numérico, operadores, parênteses, funções científicas, ANS, backspace, limpar entrada e reset. DEG/RAD/GRAD e Normal/SCI/ENG usam grupos com estado `aria-pressed`.
+A interface possui display de expressão e resultado, teclado numérico, operadores,
+parênteses, funções científicas, ANS, backspace, limpar entrada e reset.
+DEG/RAD/GRAD e Normal/SCI/ENG usam grupos com estado `aria-pressed`. O botão
+`2nd`, também com estado exposto, alterna a camada secundária sem esconder as
+operações aritméticas essenciais.
+
+No modo ALG, funções binárias usam `função(Y;X)`, por exemplo `root(3;27)`,
+`mod(10;3)`, `nPr(5;2)` e `nCr(5;2)`. O ponto e vírgula evita ambiguidade com a
+vírgula decimal. No modo RPN, as mesmas operações calculam `Y op X`.
 
 O teclado físico só é tratado dentro da calculadora focada:
 
@@ -185,8 +197,10 @@ página. Quando o usuário calcula, a expressão ALG ou descrição da operaçã
 passa a integrar explicitamente o histórico local limitado. Preferências, M e
 histórico seguem a allowlist descrita acima. Nada é enviado ao
 backend/analytics, gravado em URL ou persistido no Workspace.
-A categoria Matemática e a CALC-01 permanecem `noindex` e fora do sitemap
-enquanto não houver marco de publicação aprovado.
+A categoria Matemática e a CALC-01 passam a ser publicáveis e indexáveis no
+código deste marco somente quando `NXT_ENABLED=true`. O catálogo contém 31
+ferramentas, das quais oito ficam disponíveis; as 23 restantes continuam sem
+indexação.
 
 ## Evidências do gate
 
@@ -194,20 +208,20 @@ Data: 2026-10-01.
 
 | Verificação                         | Resultado                                                                         |
 | ----------------------------------- | --------------------------------------------------------------------------------- |
-| Golden/adversarial tests CALC-01    | 74/74 PASS no gate focado ALG/RPN/estado/integração                               |
-| Suíte NXT                           | 347/347 PASS em 26 arquivos                                                       |
-| Suíte global                        | 423/423 PASS em 38 arquivos                                                       |
+| Golden/adversarial tests CALC-01    | 116/116 PASS no gate focado ALG/RPN/estado/integração                             |
+| Suíte NXT                           | 389/389 PASS em 26 arquivos                                                       |
+| Suíte global                        | 465/465 PASS em 38 arquivos                                                       |
 | Integração global                   | 76/76 PASS em 12 arquivos                                                         |
-| Sete ferramentas públicas/Workspace | PASS dentro da suíte NXT                                                          |
+| Oito ferramentas públicas/Workspace | PASS dentro da suíte NXT                                                          |
 | Gate anti-regressão NXT             | 3/3 PASS                                                                          |
 | Lint/typecheck                      | PASS, zero warnings/erros                                                         |
 | Prettier do escopo                  | PASS                                                                              |
-| Prisma/assets/security scan         | PASS; 0 erros/26 warnings históricos de assets; sem segredo em 839 arquivos       |
+| Security scan                       | PASS; nenhum segredo em 843 arquivos rastreados                                   |
 | Audit de dependências               | PASS no limiar crítico; 0 critical, 9 high e 7 moderate preexistentes/transitivos |
 | Builds NXT ON/OFF                   | PASS, Next.js 16.3.8, 143/143 páginas em ambos                                    |
 | Gate do artefato NXT                | PASS, três rotas compiladas                                                       |
-| Browser desktop/mobile/teclado      | PASS; 1280 px e 390 px, sem overflow/overlay/erro de console                      |
-| Bundle lazy                         | PASS; ALG 9.303 B, RPN 11.608 B; ausentes do chunk inicial da rota                |
+| Browser desktop/mobile/teclado      | PASS; 1280 px e 390 px, sem overflow/overlay/erro; axe: 0 violações               |
+| Bundle lazy                         | PASS; ALG 12.647 B, RPN 14.798 B; núcleo ausente do chunk inicial de UI           |
 
 O `format:check` global no checkout Windows continua com o baseline histórico de
 723 arquivos por normalização CRLF/LF, inclusive arquivos intocados da `main`.
@@ -232,10 +246,16 @@ Smoke de navegador comprovado:
 - entrada `2` seguida de `π` preserva `Y = 2` e coloca π em X;
 - memória e histórico sobrevivem a reload; “Limpar dados locais” mantém a chave removida;
 - viewport de 390 px e desktop de 1280 px sem overflow global.
+- ALG `root(3;27) = 3`, `nCr(10;3) = 120` por Enter físico e `mod(-10;3) = -1`;
+- camada `2nd` expõe inversas, raízes/potências, log₂, arredondamentos,
+  módulo, combinatória e constantes φ/τ;
+- RPN `3 ENTER 27 y√x = 3`, preservando a ordem Y/X;
+- nenhuma requisição de cálculo: somente o chunk lazy da engine foi carregado;
+- armazenamento limitado à chave `nexact.tools.calc-01.preferences.v1`.
 
-## Decisão do gate CALC-01B
+## Decisão do gate CALC-01C
 
-`CALC_01B_APPROVED`
+`CALC_01_READY_FOR_INTEGRATION`
 
 - P0: nenhum.
 - P1: nenhum.
@@ -243,13 +263,13 @@ Smoke de navegador comprovado:
   moderate), 26 warnings de propriedade de assets e normalização global de
   finais de linha; nenhum foi introduzido ou ampliado pela CALC-01B.
 - Limitação ambiental aceita: Prettier global do checkout Windows descrito acima.
-- CALC-01A: 100% do escopo aprovado.
-- CALC-01B: 100% do escopo aprovado, somente local e sem publicação.
-- CALC-01 completo estimado: 90%; falta o marco de acabamento/publicação CALC-01C.
+- CALC-01A/B/C: 100% dos escopos aprovados no código local.
+- CALC-01 completo: 100% para integração controlada; publicação ainda depende de
+  autorização e do fluxo canônico da `main`.
 
-## Critério para CALC-01C
+## Próximo gate
 
-CALC-01C somente deve promover a ferramenta de `coming-soon/noindex` após revisão
-final de conteúdo, browser/cross-mode, bundle, privacidade e regressão global,
-seguida de autorização explícita de integração/publicação. Recursos como
-matrizes, complexos, solver, estatística e gráficos exigem marcos próprios.
+Integrar o commit aprovado sobre a `main` canônica, repetir a regressão afetada,
+acompanhar o deployment originado da `main` e somente então executar smoke
+público e release incremental autorizada. Matrizes, complexos, solver,
+estatística e gráficos permanecem fora do escopo e exigem marcos próprios.
