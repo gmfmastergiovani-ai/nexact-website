@@ -1,0 +1,133 @@
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import sitemap from "@/app/sitemap";
+import { generateMetadata as generateToolMetadata } from "@/app/tools/[toolSlug]/page";
+import { generateMetadata as generateCategoryMetadata } from "@/app/tools/categoria/[categoria]/page";
+import { getToolBySlug, tools } from "@/modules/tools/catalog/registry";
+import { Calc01Tool } from "@/modules/tools/tools/calc-01/Calc01Tool";
+
+afterEach(() => vi.unstubAllEnvs());
+
+describe("CALC-01 catálogo, SEO e UI", () => {
+  it("registra CALC-01 em Matemática como coming-soon e noindex", async () => {
+    const tool = getToolBySlug("calculadora-cientifica");
+    expect(tools).toHaveLength(31);
+    expect(tool).toMatchObject({
+      access: "free-anonymous",
+      category: "matematica",
+      executionMode: "client",
+      id: "CALC-01",
+      seo: { indexable: false },
+      status: "coming-soon",
+    });
+
+    vi.stubEnv("NXT_ENABLED", "true");
+    const metadata = await generateToolMetadata({
+      params: Promise.resolve({ toolSlug: "calculadora-cientifica" }),
+    });
+    const categoryMetadata = await generateCategoryMetadata({
+      params: Promise.resolve({ categoria: "matematica" }),
+    });
+    expect(metadata.alternates?.canonical).toBe(
+      "/tools/calculadora-cientifica",
+    );
+    expect(metadata.robots).toMatchObject({ follow: false, index: false });
+    expect(categoryMetadata.robots).toMatchObject({
+      follow: false,
+      index: false,
+    });
+    expect(sitemap().map((entry) => entry.url)).not.toEqual(
+      expect.arrayContaining([
+        "https://nexact.com.br/tools/calculadora-cientifica",
+        "https://nexact.com.br/tools/categoria/matematica",
+      ]),
+    );
+  });
+
+  it("renderiza displays, modos, teclado e ajuda acessíveis", () => {
+    const html = renderToStaticMarkup(createElement(Calc01Tool));
+    expect(html).toContain('aria-label="Calculadora científica"');
+    expect(html).toContain('id="calc01-expression"');
+    expect(html).toContain('aria-label="Unidade angular"');
+    expect(html).toContain('aria-label="Modo de apresentação"');
+    expect(html).toContain("DEG");
+    expect(html).toContain("RAD");
+    expect(html).toContain("GRAD");
+    expect(html).toContain("SCI");
+    expect(html).toContain("ENG");
+    expect(html).toContain("ANS");
+    expect(html).toContain("IEEE 754");
+    expect(html).toContain("nunca como JavaScript");
+    expect(html).toContain("sm:grid-cols-5");
+  });
+});
+
+describe("CALC-01 bundle, arquitetura e privacidade", () => {
+  it("mantém engine atrás de import dinâmico e fora do catálogo/shell", async () => {
+    const [loader, component, catalog, shell] = await Promise.all([
+      readFile(
+        resolve(process.cwd(), "src/modules/tools/tools/calc-01/load.ts"),
+        "utf8",
+      ),
+      readFile(
+        resolve(
+          process.cwd(),
+          "src/modules/tools/tools/calc-01/Calc01Tool.tsx",
+        ),
+        "utf8",
+      ),
+      readFile(
+        resolve(process.cwd(), "src/modules/tools/catalog/registry.ts"),
+        "utf8",
+      ),
+      readFile(
+        resolve(process.cwd(), "src/modules/tools/catalog/ToolShell.tsx"),
+        "utf8",
+      ),
+    ]);
+    expect(loader).toContain('import("./engine")');
+    expect(component).toContain('from "./load"');
+    expect(component).not.toContain('from "./engine"');
+    expect(catalog).not.toMatch(/calc-01\/(?:engine|parser|evaluator)/);
+    expect(shell).not.toMatch(/calc-01\/(?:engine|parser|evaluator)/);
+  });
+
+  it("separa tokenização, parsing, AST, avaliação, formatação e UI", async () => {
+    await Promise.all(
+      [
+        "tokens.ts",
+        "parser.ts",
+        "types.ts",
+        "evaluator.ts",
+        "formatter.ts",
+        "Calc01Tool.tsx",
+      ].map((file) => accessFile(`src/modules/tools/tools/calc-01/${file}`)),
+    );
+  });
+
+  it("não executa JavaScript nem envia/persiste/registra expressões", async () => {
+    const directory = resolve(process.cwd(), "src/modules/tools/tools/calc-01");
+    const sources = await Promise.all(
+      [
+        "tokens.ts",
+        "parser.ts",
+        "evaluator.ts",
+        "engine.ts",
+        "Calc01Tool.tsx",
+      ].map((file) => readFile(resolve(directory, file), "utf8")),
+    );
+    const joined = sources.join("\n");
+    expect(joined).not.toMatch(/\beval\s*\(|\bFunction\s*\(/);
+    expect(joined).not.toMatch(
+      /fetch\(|XMLHttpRequest|FormData|sendBeacon|localStorage|sessionStorage|console\.(?:log|info|warn|error)/,
+    );
+  });
+});
+
+async function accessFile(path: string) {
+  await readFile(resolve(process.cwd(), path), "utf8");
+}
