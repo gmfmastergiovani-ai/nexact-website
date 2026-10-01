@@ -1,5 +1,6 @@
 export type AngleMode = "deg" | "rad" | "grad";
 export type DisplayMode = "normal" | "sci" | "eng";
+export type CalculatorMode = "alg" | "rpn";
 
 export type CalculatorErrorCode =
   | "ANS_UNAVAILABLE"
@@ -43,6 +44,39 @@ export type CalculatorFailure = {
 };
 
 export type CalculatorResult = CalculatorSuccess | CalculatorFailure;
+
+export type RpnStack = readonly [
+  x: number | null,
+  y: number | null,
+  z: number | null,
+  t: number | null,
+];
+
+export type RpnState = {
+  depth: 0 | 1 | 2 | 3 | 4;
+  liftOnNextEntry: boolean;
+  stack: RpnStack;
+};
+
+export const EMPTY_RPN_STATE: RpnState = {
+  depth: 0,
+  liftOnNextEntry: false,
+  stack: [null, null, null, null],
+};
+
+export type RpnSuccess = {
+  ok: true;
+  state: RpnState;
+  value: number | null;
+};
+
+export type RpnFailure = {
+  error: CalculatorError;
+  ok: false;
+  state: RpnState;
+};
+
+export type RpnResult = RpnSuccess | RpnFailure;
 
 export type NumberNode = { type: "number"; value: number };
 export type ConstantNode = { name: "e" | "pi"; type: "constant" };
