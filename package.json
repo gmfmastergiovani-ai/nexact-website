@@ -17,6 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "assets:validate": "node scripts/validate-assets.mjs",
+    "admin:bootstrap:first": "node scripts/nxt-first-admin-bootstrap.mjs",
     "db:generate": "prisma generate",
     "db:validate": "prisma validate",
     "db:migrate:dev": "prisma migrate dev",
