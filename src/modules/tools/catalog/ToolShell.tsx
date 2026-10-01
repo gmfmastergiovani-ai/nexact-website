@@ -39,6 +39,9 @@ const Ele01Tool = dynamic(() =>
 const Calc01Tool = dynamic(() =>
   import("../tools/calc-01/Calc01Tool").then((module) => module.Calc01Tool),
 );
+const Calc02Tool = dynamic(() =>
+  import("../tools/calc-02/Calc02Tool").then((module) => module.Calc02Tool),
+);
 
 export function ToolShell({ tool }: { tool: ToolDefinition }) {
   const category = getToolCategory(tool.category);
@@ -114,6 +117,8 @@ export function ToolShell({ tool }: { tool: ToolDefinition }) {
                 <Ele01Tool />
               ) : tool.id === "CALC-01" ? (
                 <Calc01Tool />
+              ) : tool.id === "CALC-02" ? (
+                <Calc02Tool />
               ) : (
                 <ToolFrameworkShell
                   actions={<ToolActionBar disabled />}

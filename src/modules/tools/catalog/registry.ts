@@ -94,6 +94,16 @@ const toolDrafts: readonly ToolDraft[] = [
     status: "available",
   },
   {
+    id: "CALC-02",
+    slug: "calculadora-grafica",
+    name: "Calculadora Gráfica NEXACT",
+    summary:
+      "Representa até seis funções explícitas, navega pelo plano cartesiano e gera inspeção e tabela de valores localmente.",
+    category: "matematica",
+    tags: ["calculadora gráfica", "funções", "plano cartesiano", "gráficos"],
+    status: "coming-soon",
+  },
+  {
     id: "CON-01",
     slug: "conversor-unidades-engenharia",
     name: "Conversor de unidades de engenharia",
