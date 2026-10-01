@@ -2,7 +2,7 @@
 
 import { useId, useRef, type KeyboardEvent, type PointerEvent } from "react";
 
-import type { GraphSeries, GraphViewport } from "./types";
+import type { GraphAnalysisPoint, GraphSeries, GraphViewport } from "./types";
 
 const WIDTH = 860;
 const HEIGHT = 500;
@@ -10,6 +10,12 @@ const MARGIN = { bottom: 46, left: 64, right: 24, top: 24 };
 const PLOT_WIDTH = WIDTH - MARGIN.left - MARGIN.right;
 const PLOT_HEIGHT = HEIGHT - MARGIN.top - MARGIN.bottom;
 const DASH_PATTERNS = ["", "10 5", "3 4", "12 4 3 4", "2 3", "16 5"];
+const MARKER_LABELS = {
+  intersection: "I",
+  maximum: "Máx",
+  minimum: "Mín",
+  zero: "Z",
+} as const;
 
 function niceStep(span: number) {
   const raw = span / 8;
@@ -42,19 +48,23 @@ function formatTick(value: number) {
 
 export type GraphPlotProps = {
   cursorX: number;
+  markers?: readonly GraphAnalysisPoint[];
   onCursorXChange: (x: number) => void;
   onPan: (deltaX: number, deltaY: number) => void;
   onZoom: (factor: number, anchor?: { x: number; y: number }) => void;
   series: readonly GraphSeries[];
+  selectedMarkerId?: string;
   viewport: GraphViewport;
 };
 
 export function GraphPlot({
   cursorX,
+  markers = [],
   onCursorXChange,
   onPan,
   onZoom,
   series,
+  selectedMarkerId,
   viewport,
 }: GraphPlotProps) {
   const clipId = useId();
@@ -229,6 +239,38 @@ export function GraphPlot({
               y2={MARGIN.top + PLOT_HEIGHT}
             />
           ) : null}
+          {markers.map((marker, index) => {
+            const visible =
+              marker.x >= viewport.xMin &&
+              marker.x <= viewport.xMax &&
+              marker.y >= viewport.yMin &&
+              marker.y <= viewport.yMax;
+            if (!visible) return null;
+            const selected = marker.id === selectedMarkerId;
+            const label = `${MARKER_LABELS[marker.kind]}${index + 1}`;
+            return (
+              <g key={marker.id} pointerEvents="none">
+                <circle
+                  cx={xToScreen(marker.x)}
+                  cy={yToScreen(marker.y)}
+                  fill={selected ? "#fef3c7" : "#ffffff"}
+                  r={selected ? 8 : 6}
+                  stroke="#0f172a"
+                  strokeWidth={selected ? 3 : 2}
+                  vectorEffect="non-scaling-stroke"
+                />
+                <text
+                  fill="#0f172a"
+                  fontSize="12"
+                  fontWeight="700"
+                  x={xToScreen(marker.x) + 10}
+                  y={yToScreen(marker.y) - 10}
+                >
+                  {label}
+                </text>
+              </g>
+            );
+          })}
         </g>
         {xTicks.map((tick) => (
           <text

@@ -14,18 +14,19 @@ import { ToolActionBar } from "@/modules/tools/framework/ui/ToolActionBar";
 import { ToolFrameworkShell } from "@/modules/tools/framework/ui/ToolFrameworkShell";
 
 import type { AngleMode } from "../calc-01/types";
+import { AnalysisPanel } from "./AnalysisPanel";
 import { GraphPlot } from "./GraphPlot";
 import { loadCalc02Engine } from "./load";
 import {
   clearCalc02State,
   DEFAULT_CALC_02_FUNCTIONS,
-  DEFAULT_CALC_02_STATE,
   loadCalc02State,
   saveCalc02State,
 } from "./persistence";
 import type {
   Calc02Engine,
   CompiledGraphFunction,
+  GraphAnalysisPoint,
   GraphFunctionInput,
   GraphSeries,
   GraphTableRow,
@@ -102,6 +103,11 @@ export function Calc02Tool() {
   const [tableStart, setTableStart] = useState("-5");
   const [tableStep, setTableStep] = useState("1");
   const [tableCount, setTableCount] = useState("11");
+  const [analysisDisplay, setAnalysisDisplay] = useState<{
+    key: string;
+    markers: readonly GraphAnalysisPoint[];
+    selectedMarkerId: string;
+  }>({ key: "", markers: [], selectedMarkerId: "" });
   const [persistenceReady, setPersistenceReady] = useState(false);
   const skipNextPersist = useRef(false);
   const deferredFunctions = useDeferredValue(functions);
@@ -109,6 +115,8 @@ export function Calc02Tool() {
 
   useEffect(() => {
     const stored = loadCalc02State(window.localStorage);
+    // Hydration-safe restoration of browser-only preferences.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFunctions(stored.functions);
     setAngleMode(stored.angleMode);
     setViewport(stored.viewport);
@@ -131,6 +139,8 @@ export function Calc02Tool() {
 
   useEffect(() => {
     let cancelled = false;
+    // The visible processing state intentionally follows the deferred workload.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setProcessing(true);
     void loadCalc02Engine().then((loadedEngine) => {
       if (cancelled) return;
@@ -181,6 +191,35 @@ export function Calc02Tool() {
       runtimes.flatMap((runtime) => (runtime.sample ? [runtime.sample] : [])),
     [runtimes],
   );
+  const analysisFunctions = useMemo(
+    () =>
+      runtimes.flatMap((runtime) =>
+        runtime.compiled
+          ? [
+              {
+                compiled: runtime.compiled,
+                id: runtime.id,
+                label: runtime.id.toUpperCase(),
+              },
+            ]
+          : [],
+      ),
+    [runtimes],
+  );
+  const analysisKey = useMemo(
+    () =>
+      JSON.stringify({
+        angleMode,
+        functions: deferredFunctions,
+        viewport: deferredViewport,
+      }),
+    [angleMode, deferredFunctions, deferredViewport],
+  );
+
+  const analysisMarkers =
+    analysisDisplay.key === analysisKey ? analysisDisplay.markers : [];
+  const selectedMarkerId =
+    analysisDisplay.key === analysisKey ? analysisDisplay.selectedMarkerId : "";
   const cursorValues = useMemo(() => {
     if (!engine) return [];
     return runtimes.map((runtime) => {
@@ -314,9 +353,10 @@ export function Calc02Tool() {
             </h2>
             <p className="mt-2">
               Até seis funções, 256 caracteres por função, 1.200 amostras por
-              curva e 100 linhas de tabela. Não encontra raízes, extremos ou
-              interseções automaticamente e não oferece derivada, integral, CAS,
-              gráficos polares, paramétricos ou 3D.
+              curva e 100 linhas de tabela. Zeros, interseções e extremos são
+              aproximações numéricas limitadas ao intervalo escolhido e exigem
+              ação explícita. Não oferece derivada, integral, CAS, gráficos
+              polares, paramétricos ou 3D.
             </p>
           </section>
           <section aria-labelledby="calc02-privacy">
@@ -396,6 +436,7 @@ export function Calc02Tool() {
             <div className="mt-4">
               <GraphPlot
                 cursorX={cursorX}
+                markers={analysisMarkers}
                 onCursorXChange={setCursorX}
                 onPan={(deltaX, deltaY) =>
                   setViewport((current) => panViewport(current, deltaX, deltaY))
@@ -406,6 +447,7 @@ export function Calc02Tool() {
                   )
                 }
                 series={series}
+                selectedMarkerId={selectedMarkerId}
                 viewport={viewport}
               />
             </div>
@@ -517,6 +559,38 @@ export function Calc02Tool() {
               ))}
             </dl>
           </section>
+
+          {engine ? (
+            <AnalysisPanel
+              angleMode={angleMode}
+              engine={engine}
+              functions={analysisFunctions}
+              key={analysisKey}
+              onMarkersChange={(markers) =>
+                setAnalysisDisplay((current) => ({
+                  key: analysisKey,
+                  markers,
+                  selectedMarkerId:
+                    current.key === analysisKey &&
+                    markers.some(
+                      (marker) => marker.id === current.selectedMarkerId,
+                    )
+                      ? current.selectedMarkerId
+                      : "",
+                }))
+              }
+              onPointSelect={(point) => setCursorX(point.x)}
+              onSelectedMarkerChange={(id) =>
+                setAnalysisDisplay((current) => ({
+                  key: analysisKey,
+                  markers: current.key === analysisKey ? current.markers : [],
+                  selectedMarkerId: id,
+                }))
+              }
+              selectedMarkerId={selectedMarkerId}
+              viewport={viewport}
+            />
+          ) : null}
 
           <section aria-labelledby="calc02-table-title">
             <h3

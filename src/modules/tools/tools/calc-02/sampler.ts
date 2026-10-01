@@ -11,6 +11,10 @@ import type { AngleMode } from "../calc-01/types";
 export const CALC_02_DEFAULT_SAMPLES = 420;
 const MIN_SAMPLES = 80;
 
+export type GraphPointEvaluator = (
+  x: number,
+) => { ok: true; value: number } | { ok: false };
+
 function boundedSampleCount(requested: number) {
   if (!Number.isFinite(requested)) return CALC_02_DEFAULT_SAMPLES;
   return Math.min(
@@ -19,7 +23,7 @@ function boundedSampleCount(requested: number) {
   );
 }
 
-function shouldBreakSegment(
+export function shouldBreakGraphSegment(
   left: GraphPoint,
   middle: GraphPoint,
   right: GraphPoint,
@@ -29,7 +33,8 @@ function shouldBreakSegment(
   const midpointDeviation = Math.abs(middle.y - (left.y + right.y) / 2);
   const oppositeLarge =
     Math.sign(left.y) !== Math.sign(right.y) &&
-    Math.min(Math.abs(left.y), Math.abs(right.y)) > ySpan * 1.5;
+    Math.min(Math.abs(left.y), Math.abs(right.y)) > ySpan * 1.5 &&
+    midpointDeviation > ySpan * 0.5;
   return (
     oppositeLarge ||
     (jump > ySpan * 8 && midpointDeviation > ySpan * 2) ||
@@ -41,6 +46,18 @@ export function sampleGraphFunction(
   compiled: CompiledGraphFunction,
   viewport: GraphViewport,
   angleMode: AngleMode,
+  requestedSamples = CALC_02_DEFAULT_SAMPLES,
+): GraphSample {
+  return sampleGraphEvaluator(
+    (x) => evaluateGraphExpression(compiled, x, angleMode),
+    viewport,
+    requestedSamples,
+  );
+}
+
+export function sampleGraphEvaluator(
+  evaluate: GraphPointEvaluator,
+  viewport: GraphViewport,
   requestedSamples = CALC_02_DEFAULT_SAMPLES,
 ): GraphSample {
   const xSpan = viewport.xMax - viewport.xMin;
@@ -74,7 +91,7 @@ export function sampleGraphFunction(
   let previous: GraphPoint | null = null;
   for (let index = 0; index <= sampleCount; index += 1) {
     const x = viewport.xMin + (xSpan * index) / sampleCount;
-    const evaluated = evaluateGraphExpression(compiled, x, angleMode);
+    const evaluated = evaluate(x);
     evaluationCount += 1;
     if (!evaluated.ok) {
       invalidCount += 1;
@@ -87,15 +104,11 @@ export function sampleGraphFunction(
     const point = { x, y: evaluated.value };
     if (previous) {
       const midpointX = (previous.x + point.x) / 2;
-      const midpointValue = evaluateGraphExpression(
-        compiled,
-        midpointX,
-        angleMode,
-      );
+      const midpointValue = evaluate(midpointX);
       evaluationCount += 1;
       if (
         !midpointValue.ok ||
-        shouldBreakSegment(
+        shouldBreakGraphSegment(
           previous,
           { x: midpointX, y: midpointValue.value },
           point,
