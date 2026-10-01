@@ -139,6 +139,19 @@ export default async function ToolPage({ params }: ToolPageProps) {
           path={`/tools/${tool.slug}`}
         />
       ) : null}
+      {tool.id === "CALC-01" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Modos algébrico e RPN com engine matemática compartilhada",
+            "Trigonometria, logaritmos, potências, raízes e combinatória",
+            "Memória e histórico limitados com persistência somente local",
+            "Apresentação normal, científica e de engenharia",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
       <ToolShell tool={tool} />
     </>
   );

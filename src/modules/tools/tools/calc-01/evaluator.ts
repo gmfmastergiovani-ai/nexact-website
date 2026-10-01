@@ -1,5 +1,8 @@
 import { CalculatorEngineError } from "./errors";
-import { applyScientificFunction } from "./functions";
+import {
+  applyBinaryScientificFunction,
+  applyScientificFunction,
+} from "./functions";
 import { MAX_AST_DEPTH } from "./parser";
 import type { EvaluationContext, ExpressionNode } from "./types";
 
@@ -67,7 +70,12 @@ export function evaluateAst(
     );
   }
   if (node.type === "number") return node.value;
-  if (node.type === "constant") return node.name === "pi" ? Math.PI : Math.E;
+  if (node.type === "constant") {
+    if (node.name === "pi") return Math.PI;
+    if (node.name === "e") return Math.E;
+    if (node.name === "tau") return 2 * Math.PI;
+    return (1 + Math.sqrt(5)) / 2;
+  }
   if (node.type === "ans") {
     if (context.ans === null || !Number.isFinite(context.ans)) {
       throw new CalculatorEngineError(
@@ -99,12 +107,27 @@ export function evaluateAst(
     );
   }
   if (node.type === "function") {
-    return ensureFinite(
-      applyScientificFunction(
-        node.name,
-        evaluateAst(node.argument, context, depth + 1),
-        context.angleMode,
-      ),
+    if (node.arguments.length === 1) {
+      return ensureFinite(
+        applyScientificFunction(
+          node.name,
+          evaluateAst(node.arguments[0], context, depth + 1),
+          context.angleMode,
+        ),
+      );
+    }
+    if (node.arguments.length === 2) {
+      return ensureFinite(
+        applyBinaryScientificFunction(
+          node.name,
+          evaluateAst(node.arguments[0], context, depth + 1),
+          evaluateAst(node.arguments[1], context, depth + 1),
+        ),
+      );
+    }
+    throw new CalculatorEngineError(
+      "ARITY_ERROR",
+      "A função exige um ou dois argumentos.",
     );
   }
   const value = evaluateAst(node.operand, context, depth + 1);

@@ -7,13 +7,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import sitemap from "@/app/sitemap";
 import { generateMetadata as generateToolMetadata } from "@/app/tools/[toolSlug]/page";
 import { generateMetadata as generateCategoryMetadata } from "@/app/tools/categoria/[categoria]/page";
+import { ToolSchema } from "@/components/seo/ToolSchema";
 import { getToolBySlug, tools } from "@/modules/tools/catalog/registry";
 import { Calc01Tool } from "@/modules/tools/tools/calc-01/Calc01Tool";
 
 afterEach(() => vi.unstubAllEnvs());
 
 describe("CALC-01 catálogo, SEO e UI", () => {
-  it("registra CALC-01 em Matemática como coming-soon e noindex", async () => {
+  it("publica CALC-01 em Matemática com canonical e indexação", async () => {
     const tool = getToolBySlug("calculadora-cientifica");
     expect(tools).toHaveLength(31);
     expect(tool).toMatchObject({
@@ -21,8 +22,8 @@ describe("CALC-01 catálogo, SEO e UI", () => {
       category: "matematica",
       executionMode: "client",
       id: "CALC-01",
-      seo: { indexable: false },
-      status: "coming-soon",
+      seo: { indexable: true },
+      status: "available",
     });
 
     vi.stubEnv("NXT_ENABLED", "true");
@@ -35,12 +36,12 @@ describe("CALC-01 catálogo, SEO e UI", () => {
     expect(metadata.alternates?.canonical).toBe(
       "/tools/calculadora-cientifica",
     );
-    expect(metadata.robots).toMatchObject({ follow: false, index: false });
+    expect(metadata.robots).toMatchObject({ follow: true, index: true });
     expect(categoryMetadata.robots).toMatchObject({
-      follow: false,
-      index: false,
+      follow: true,
+      index: true,
     });
-    expect(sitemap().map((entry) => entry.url)).not.toEqual(
+    expect(sitemap().map((entry) => entry.url)).toEqual(
       expect.arrayContaining([
         "https://nexact.com.br/tools/calculadora-cientifica",
         "https://nexact.com.br/tools/categoria/matematica",
@@ -69,6 +70,29 @@ describe("CALC-01 catálogo, SEO e UI", () => {
     expect(html).toContain("IEEE 754");
     expect(html).toContain("nunca como JavaScript");
     expect(html).toContain("RPN reutiliza exatamente");
+    expect(html).toContain("2nd");
+    expect(html).toContain("x²");
+    expect(html).toContain("root(3;27)");
+  });
+
+  it("gera JSON-LD próprio como aplicação web gratuita", () => {
+    const tool = getToolBySlug("calculadora-cientifica")!;
+    const html = renderToStaticMarkup(
+      createElement(ToolSchema, {
+        description: tool.summary,
+        features: [
+          "Modos algébrico e RPN com engine matemática compartilhada",
+          "Trigonometria, logaritmos, potências, raízes e combinatória",
+        ],
+        name: tool.name,
+        path: `/tools/${tool.slug}`,
+      }),
+    );
+    expect(html).toContain('"@type":"WebApplication"');
+    expect(html).toContain('"isAccessibleForFree":true');
+    expect(html).toContain(
+      "https://nexact.com.br/tools/calculadora-cientifica",
+    );
   });
 });
 

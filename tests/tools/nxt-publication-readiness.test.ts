@@ -14,6 +14,7 @@ const toolComponents = [
   "top-04/Top04Tool.tsx",
   "str-01/Str01Tool.tsx",
   "ele-01/Ele01Tool.tsx",
+  "calc-01/Calc01Tool.tsx",
 ] as const;
 
 describe("NXT-PUB-01 publicação fail-closed", () => {
@@ -25,9 +26,9 @@ describe("NXT-PUB-01 publicação fail-closed", () => {
     expect(isNexactToolsEnabled({ NXT_ENABLED: " TRUE " })).toBe(true);
   });
 
-  it("preserva a v1 e publica sete ferramentas locais e anônimas", () => {
-    expect(publishedTools).toHaveLength(7);
-    expect(tools.filter((tool) => tool.status === "available")).toHaveLength(7);
+  it("preserva a v1 e publica oito ferramentas locais e anônimas", () => {
+    expect(publishedTools).toHaveLength(8);
+    expect(tools.filter((tool) => tool.status === "available")).toHaveLength(8);
     expect(
       publishedTools.every(
         (tool) =>

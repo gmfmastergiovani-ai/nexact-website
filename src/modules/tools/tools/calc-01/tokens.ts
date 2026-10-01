@@ -4,7 +4,13 @@ export const MAX_EXPRESSION_LENGTH = 512;
 export const MAX_TOKEN_COUNT = 256;
 
 export type TokenType =
-  "number" | "identifier" | "operator" | "left-paren" | "right-paren" | "eof";
+  | "number"
+  | "identifier"
+  | "operator"
+  | "argument-separator"
+  | "left-paren"
+  | "right-paren"
+  | "eof";
 
 export type Token = {
   lexeme: string;
@@ -153,6 +159,11 @@ export function tokenizeExpression(source: string): readonly Token[] {
     }
     if (character === ")") {
       push({ lexeme: character, position: cursor, type: "right-paren" });
+      cursor += 1;
+      continue;
+    }
+    if (character === ";") {
+      push({ lexeme: character, position: cursor, type: "argument-separator" });
       cursor += 1;
       continue;
     }

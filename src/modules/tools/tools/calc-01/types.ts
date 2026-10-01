@@ -3,6 +3,7 @@ export type DisplayMode = "normal" | "sci" | "eng";
 export type CalculatorMode = "alg" | "rpn";
 
 export type CalculatorErrorCode =
+  | "ARITY_ERROR"
   | "ANS_UNAVAILABLE"
   | "DIVISION_BY_ZERO"
   | "DOMAIN_ERROR"
@@ -79,7 +80,10 @@ export type RpnFailure = {
 export type RpnResult = RpnSuccess | RpnFailure;
 
 export type NumberNode = { type: "number"; value: number };
-export type ConstantNode = { name: "e" | "pi"; type: "constant" };
+export type ConstantNode = {
+  name: "e" | "phi" | "pi" | "tau";
+  type: "constant";
+};
 export type AnsNode = { type: "ans" };
 export type VariableNode = { name: string; type: "variable" };
 export type UnaryNode = {
@@ -94,7 +98,7 @@ export type BinaryNode = {
   type: "binary";
 };
 export type FunctionNode = {
-  argument: ExpressionNode;
+  arguments: readonly ExpressionNode[];
   name: string;
   type: "function";
 };

@@ -47,17 +47,30 @@ const displayModes: readonly { label: string; value: DisplayMode }[] = [
   { label: "SCI", value: "sci" },
   { label: "ENG", value: "eng" },
 ];
-const scientificKeys = [
+const primaryScientificKeys = [
   ["sin", "sin"],
   ["cos", "cos"],
   ["tan", "tan"],
-  ["asin", "asin"],
-  ["acos", "acos"],
-  ["atan", "atan"],
   ["log₁₀", "log10"],
   ["ln", "ln"],
   ["√", "sqrt"],
+  ["x²", "square"],
+  ["1/x", "inverse"],
+] as const;
+const secondaryScientificKeys = [
+  ["asin", "asin"],
+  ["acos", "acos"],
+  ["atan", "atan"],
+  ["log₂", "log2"],
+  ["∛x", "cbrt"],
+  ["x³", "cube"],
+  ["10ˣ", "exp10"],
+  ["eˣ", "expE"],
+  ["2ˣ", "exp2"],
   ["|x|", "abs"],
+  ["trunc", "trunc"],
+  ["floor", "floor"],
+  ["ceil", "ceil"],
 ] as const;
 const keypadRows = [
   ["7", "8", "9", "÷"],
@@ -75,6 +88,10 @@ const binarySymbols = {
   "×": "*",
   "÷": "/",
   xʸ: "^",
+  "y√x": "root",
+  mod: "mod",
+  nPr: "npr",
+  nCr: "ncr",
 } as const;
 type RpnUnary = Parameters<
   Awaited<ReturnType<typeof loadCalc01RpnEngine>>["applyUnary"]
@@ -103,6 +120,7 @@ function parseRpnEntry(entry: string) {
 
 export function Calc01Tool() {
   const [mode, setMode] = useState<CalculatorMode>("alg");
+  const [secondLayer, setSecondLayer] = useState(false);
   const [expression, setExpression] = useState("");
   const [angleMode, setAngleMode] = useState<AngleMode>("deg");
   const [displayMode, setDisplayMode] = useState<DisplayMode>("normal");
@@ -181,8 +199,11 @@ export function Calc01Tool() {
   function append(value: string) {
     prepareEdit(`${expression}${value}`);
   }
-  function wrap(prefix: string) {
-    prepareEdit(expression.trim() ? `${prefix}(${expression})` : `${prefix}(`);
+  function applyAlgFunction(name: string) {
+    prepareEdit(expression.trim() ? `${name}(${expression})` : `${name}(`);
+  }
+  function startAlgBinaryFunction(name: string) {
+    prepareEdit(expression.trim() ? `${name}(${expression};` : `${name}(`);
   }
   function backspace() {
     prepareEdit(Array.from(expression).slice(0, -1).join(""));
@@ -415,7 +436,7 @@ export function Calc01Tool() {
       } else if (!isInput && event.key === "Delete") {
         event.preventDefault();
         clearCalculation();
-      } else if (!isInput && /^[0-9()+\-*/^!%,.]$/u.test(event.key)) {
+      } else if (!isInput && /^[0-9()+\-*/^!%,.;]$/u.test(event.key)) {
         event.preventDefault();
         append(event.key);
       }
@@ -504,6 +525,7 @@ export function Calc01Tool() {
         aria-label="Calculadora científica"
         className="min-w-0 space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 sm:p-5"
         onKeyDown={handleKeyboard}
+        role="group"
         tabIndex={0}
       >
         <div
@@ -554,6 +576,7 @@ export function Calc01Tool() {
         <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
           <ScientificPad
             mode={mode}
+            onSecondLayer={() => setSecondLayer((current) => !current)}
             onAlg={(label, value) => {
               if (
                 [
@@ -567,16 +590,29 @@ export function Calc01Tool() {
                   "ln",
                   "sqrt",
                   "abs",
+                  "square",
+                  "cube",
+                  "cbrt",
+                  "log2",
+                  "trunc",
+                  "floor",
+                  "ceil",
+                  "exp10",
+                  "expE",
+                  "exp2",
+                  "inverse",
+                  "negate",
                 ].includes(value)
               )
-                append(`${value}(`);
-              else if (label === "1/x") wrap("1/");
-              else if (label === "10ˣ") wrap("10^");
-              else if (label === "eˣ") wrap("e^");
+                applyAlgFunction(value === "expE" ? "exp" : value);
+              else if (["root", "mod", "npr", "ncr"].includes(value))
+                startAlgBinaryFunction(value);
               else append(value);
             }}
             onConstant={(value) => void pushRpnConstant(value)}
             onRpn={(operation, label) => void rpnUnary(operation, label)}
+            onRpnBinary={(symbol) => void rpnBinary(symbol)}
+            secondLayer={secondLayer}
           />
           {mode === "alg" ? (
             <AlgKeypad
@@ -703,7 +739,7 @@ function RpnDisplay({
   }));
   return (
     <div className="rounded-lg bg-navy-950 p-4 text-white shadow-inner">
-      <div aria-label="Pilha RPN" className="space-y-1 font-mono">
+      <div aria-label="Pilha RPN" className="space-y-1 font-mono" role="group">
         {rows.map((row) => (
           <div
             className="grid grid-cols-[2rem_1fr] gap-2 text-sm text-slate-400"
@@ -852,27 +888,47 @@ function ScientificPad({
   onAlg,
   onConstant,
   onRpn,
+  onRpnBinary,
+  onSecondLayer,
+  secondLayer,
 }: {
   mode: CalculatorMode;
   onAlg: (label: string, value: string) => void;
   onConstant: (value: number) => void;
   onRpn: (operation: RpnUnary, label: string) => void;
+  onRpnBinary: (symbol: keyof typeof binarySymbols) => void;
+  onSecondLayer: () => void;
+  secondLayer: boolean;
 }) {
-  const extra = [
+  const primaryExtra = [
     ["x!", "factorial", "!"],
     ["%", "percent", "%"],
-    ["1/x", "inverse", "1/"],
-    ["10ˣ", "exp10", "10^"],
-    ["eˣ", "expE", "e^"],
-    ["±", "negate", "-"],
+    ["±", "negate", "negate"],
   ] as const;
+  const secondaryBinary = [
+    ["y√x", "root"],
+    ["mod", "mod"],
+    ["nPr", "npr"],
+    ["nCr", "ncr"],
+  ] as const;
+  const keys = secondLayer ? secondaryScientificKeys : primaryScientificKeys;
   return (
     <div>
-      <p className="mb-2 text-sm font-semibold text-content-primary">
-        Funções científicas
-      </p>
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-content-primary">
+          Funções científicas
+        </p>
+        <Button
+          aria-pressed={secondLayer}
+          onClick={onSecondLayer}
+          size="sm"
+          variant={secondLayer ? "primary" : "outline"}
+        >
+          2nd
+        </Button>
+      </div>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-        {scientificKeys.map(([label, value]) => (
+        {keys.map(([label, value]) => (
           <Button
             key={label}
             onClick={() =>
@@ -884,18 +940,31 @@ function ScientificPad({
             {label}
           </Button>
         ))}
-        {extra.map(([label, operation, alg]) => (
-          <Button
-            key={label}
-            onClick={() =>
-              mode === "alg" ? onAlg(label, alg) : onRpn(operation, label)
-            }
-            size="sm"
-            variant="outline"
-          >
-            {label}
-          </Button>
-        ))}
+        {!secondLayer
+          ? primaryExtra.map(([label, operation, alg]) => (
+              <Button
+                key={label}
+                onClick={() =>
+                  mode === "alg" ? onAlg(label, alg) : onRpn(operation, label)
+                }
+                size="sm"
+                variant="outline"
+              >
+                {label}
+              </Button>
+            ))
+          : secondaryBinary.map(([label, operation]) => (
+              <Button
+                key={label}
+                onClick={() =>
+                  mode === "alg" ? onAlg(label, operation) : onRpnBinary(label)
+                }
+                size="sm"
+                variant="outline"
+              >
+                {label}
+              </Button>
+            ))}
         <Button
           onClick={() =>
             mode === "alg" ? onAlg("π", "π") : onConstant(Math.PI)
@@ -914,6 +983,40 @@ function ScientificPad({
         >
           e
         </Button>
+        {secondLayer ? (
+          <>
+            <Button
+              onClick={() =>
+                mode === "alg"
+                  ? onAlg("φ", "phi")
+                  : onConstant((1 + Math.sqrt(5)) / 2)
+              }
+              size="sm"
+              variant="outline"
+            >
+              φ
+            </Button>
+            <Button
+              onClick={() =>
+                mode === "alg" ? onAlg("τ", "tau") : onConstant(2 * Math.PI)
+              }
+              size="sm"
+              variant="outline"
+            >
+              τ
+            </Button>
+            {mode === "alg" ? (
+              <Button
+                aria-label="Separador de argumentos"
+                onClick={() => onAlg(";", ";")}
+                size="sm"
+                variant="outline"
+              >
+                ;
+              </Button>
+            ) : null}
+          </>
+        ) : null}
         {mode === "alg" ? (
           <Button onClick={() => onAlg("xʸ", "^")} size="sm" variant="outline">
             xʸ
@@ -1145,6 +1248,20 @@ function Calc01Help() {
           Alternar ALG/RPN mantém ANS, ângulo e apresentação, mas não converte
           implicitamente expressão e pilha. DEG, RAD e GRAD afetam as funções
           trigonométricas; Normal, SCI e ENG alteram somente a representação.
+          Use 2nd para acessar funções inversas, x³, ∛x, log₂, exponenciais,
+          arredondamentos, módulo e combinatória.
+        </p>
+      </section>
+      <section aria-labelledby="calc01-examples">
+        <h2 className="font-bold text-content-primary" id="calc01-examples">
+          Sintaxe e exemplos
+        </h2>
+        <p className="mt-3">
+          No modo ALG, funções de dois argumentos usam ponto e vírgula: por
+          exemplo, root(3;27), mod(10;3), nPr(5;2) e nCr(5;2). O separador evita
+          ambiguidade com a vírgula decimal brasileira. No modo RPN, essas
+          funções usam Y como primeiro argumento e X como segundo. As constantes
+          disponíveis são π, e, φ e τ.
         </p>
       </section>
       <section aria-labelledby="calc01-state">
@@ -1167,8 +1284,10 @@ function Calc01Help() {
           Expressões são dados processados por parser próprio, nunca como
           JavaScript. Permanecem os limites de 512 caracteres, 256 tokens e 48
           níveis. Os valores internos seguem IEEE 754; NaN e infinito não são
-          exibidos. RPN reutiliza exatamente as mesmas operações e validações do
-          engine ALG.
+          exibidos. Fatorial, nPr e nCr aceitam somente inteiros não negativos
+          dentro dos limites documentados; raízes pares de números negativos e
+          divisão ou módulo por zero são recusados. RPN reutiliza exatamente as
+          mesmas operações e validações do engine ALG.
         </p>
       </section>
       <section aria-labelledby="calc01-privacy">

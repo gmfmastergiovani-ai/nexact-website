@@ -127,6 +127,46 @@ describe("CALC-01 apresentação e precisão", () => {
   });
 });
 
+describe("CALC-01C funções finais e constantes", () => {
+  it.each([
+    ["square(5)", 25],
+    ["cube(3)", 27],
+    ["cbrt(-27)", -3],
+    ["root(3;27)", 3],
+    ["root(3;-8)", -2],
+    ["exp10(3)", 1000],
+    ["exp(1)", Math.E],
+    ["exp2(10)", 1024],
+    ["log2(8)", 3],
+    ["negate(12)", -12],
+    ["trunc(-2,9)", -2],
+    ["floor(-2,1)", -3],
+    ["ceil(-2,9)", -2],
+    ["mod(10;3)", 1],
+    ["mod(-10;3)", -1],
+    ["npr(5;2)", 20],
+    ["ncr(5;2)", 10],
+    ["tau", 2 * Math.PI],
+    ["phi", (1 + Math.sqrt(5)) / 2],
+  ])("avalia %s = %s", (expression, expected) => {
+    expectValue(expression, expected);
+  });
+
+  it.each([
+    ["root(0;9)", "DOMAIN_ERROR"],
+    ["root(2;-9)", "DOMAIN_ERROR"],
+    ["root(2,5;-9)", "DOMAIN_ERROR"],
+    ["mod(10;0)", "DIVISION_BY_ZERO"],
+    ["ncr(3;4)", "DOMAIN_ERROR"],
+    ["npr(5,5;2)", "DOMAIN_ERROR"],
+    ["ncr(171;1)", "DOMAIN_ERROR"],
+    ["exp10(400)", "NON_FINITE_RESULT"],
+    ["root(2;9;3)", "ARITY_ERROR"],
+  ])("recusa domínio/limite %s com %s", (expression, code) => {
+    expect(calculate(expression)).toMatchObject({ error: { code }, ok: false });
+  });
+});
+
 describe("CALC-01 erros matemáticos e entradas adversariais", () => {
   it.each([
     ["1/0", "DIVISION_BY_ZERO"],

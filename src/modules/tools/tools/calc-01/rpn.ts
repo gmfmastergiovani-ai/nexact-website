@@ -1,6 +1,9 @@
 import { asCalculatorError, CalculatorEngineError } from "./errors";
 import { applyBinaryOperator, applyFactorial } from "./evaluator";
-import { applyScientificFunction } from "./functions";
+import {
+  applyBinaryScientificFunction,
+  applyScientificFunction,
+} from "./functions";
 import type { AngleMode, RpnResult, RpnStack, RpnState } from "./types";
 export { EMPTY_RPN_STATE } from "./types";
 
@@ -70,7 +73,7 @@ export function enterRpn(state: RpnState): RpnResult {
 
 export function applyRpnBinary(
   state: RpnState,
-  operator: "+" | "-" | "*" | "/" | "^",
+  operator: "+" | "-" | "*" | "/" | "^" | "mod" | "ncr" | "npr" | "root",
 ): RpnResult {
   const [x, y, z, t] = state.stack;
   if (x === null || y === null) {
@@ -87,7 +90,14 @@ export function applyRpnBinary(
     return success({
       depth: Math.max(1, state.depth - 1) as RpnState["depth"],
       liftOnNextEntry: true,
-      stack: [applyBinaryOperator(operator, y, x), z, t, t],
+      stack: [
+        ["+", "-", "*", "/", "^"].includes(operator)
+          ? applyBinaryOperator(operator as "+" | "-" | "*" | "/" | "^", y, x)
+          : applyBinaryScientificFunction(operator, y, x),
+        z,
+        t,
+        t,
+      ],
     });
   } catch (error) {
     return failure(state, error);
@@ -103,16 +113,24 @@ export function applyRpnUnary(
     | "atan"
     | "cos"
     | "factorial"
+    | "cbrt"
+    | "ceil"
+    | "cube"
     | "exp10"
+    | "exp2"
     | "expE"
+    | "floor"
     | "inverse"
     | "ln"
     | "log10"
+    | "log2"
     | "sin"
     | "sqrt"
+    | "square"
     | "tan"
     | "negate"
-    | "percent",
+    | "percent"
+    | "trunc",
   angleMode: AngleMode,
 ): RpnResult {
   const [x, y, z, t] = state.stack;
@@ -129,17 +147,11 @@ export function applyRpnUnary(
     const value =
       operation === "factorial"
         ? applyFactorial(x)
-        : operation === "exp10"
-          ? applyBinaryOperator("^", 10, x)
-          : operation === "expE"
-            ? applyBinaryOperator("^", Math.E, x)
-            : operation === "inverse"
-              ? applyBinaryOperator("/", 1, x)
-              : operation === "negate"
-                ? applyBinaryOperator("*", -1, x)
-                : operation === "percent"
-                  ? applyBinaryOperator("/", x, 100)
-                  : applyScientificFunction(operation, x, angleMode);
+        : applyScientificFunction(
+            operation === "expE" ? "exp" : operation,
+            x,
+            angleMode,
+          );
     return success({
       ...state,
       liftOnNextEntry: true,

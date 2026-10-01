@@ -102,6 +102,56 @@ describe("CALC-01B contrato da pilha RPN", () => {
     expect(result.state.depth).toBe(1);
   });
 
+  it.each([
+    ["square", 5, 25],
+    ["cube", 3, 27],
+    ["cbrt", -27, -3],
+    ["exp2", 10, 1024],
+    ["log2", 8, 3],
+    ["trunc", -2.9, -2],
+    ["floor", -2.1, -3],
+    ["ceil", -2.9, -2],
+  ] as const)("aplica %s sobre X", (operation, input, expected) => {
+    const result = applyRpnUnary(
+      pushRpnValue(EMPTY_RPN_STATE, input),
+      operation,
+      "rad",
+    );
+    expectOk(result);
+    expect(result.value).toBeCloseTo(expected, 12);
+  });
+
+  it.each([
+    [3, 27, "root", 3],
+    [10, 3, "mod", 1],
+    [5, 2, "npr", 20],
+    [5, 2, "ncr", 10],
+  ] as const)(
+    "aplica %s ENTER %s %s = %s por Y/X",
+    (left, right, operation, expected) => {
+      const entered = enterRpn(pushRpnValue(EMPTY_RPN_STATE, left));
+      expectOk(entered);
+      const result = applyRpnBinary(
+        pushRpnValue(entered.state, right),
+        operation,
+      );
+      expectOk(result);
+      expect(result.value).toBeCloseTo(expected, 12);
+    },
+  );
+
+  it("preserva a pilha em erros das novas funções", () => {
+    const entered = enterRpn(pushRpnValue(EMPTY_RPN_STATE, 2));
+    expectOk(entered);
+    const state = pushRpnValue(entered.state, -9);
+    const invalidRoot = applyRpnBinary(state, "root");
+    expect(invalidRoot).toMatchObject({
+      error: { code: "DOMAIN_ERROR" },
+      ok: false,
+    });
+    expect(invalidRoot.state).toBe(state);
+  });
+
   it("formaliza ENTER, lift, drop, swap, R↓ e duplicação de T", () => {
     let state = pushRpnValue(EMPTY_RPN_STATE, 1);
     for (const value of [2, 3, 4]) {
