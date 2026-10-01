@@ -1,11 +1,12 @@
 {
   "milestone": "NXT-LIC-EA-01",
-  "capturedAt": "2026-09-30T23:55:00-03:00",
+  "capturedAt": "2026-10-01T14:19:37-03:00",
   "cases": [
     {
       "case": "authenticated eligible Early Access account with bound device",
       "expected": "HTTP 200 JSON, signed granted snapshot",
-      "localAutomated": "PASS"
+      "localAutomated": "PASS",
+      "production": "PASS"
     },
     {
       "case": "anonymous",
@@ -66,6 +67,8 @@
   },
   "secrets": {
     "tokenPrinted": false,
-    "privateKeyPrinted": false
+    "privateKeyPrinted": false,
+    "passwordRecorded": false,
+    "sessionLoggedOut": true
   }
 }

@@ -139,6 +139,14 @@
   "migration": {
     "file": "prisma/migrations/000015_nexactcad_early_access_entitlement/migration.sql",
     "sha256": "2de4fc1ec84ffb73aab5fff5ed97ee0b18de9441d3f53209c52b64294bba9e2",
-    "appliedToProduction": false
+    "appliedToProduction": true
+  },
+  "productionSnapshot": {
+    "verifiedAt": "2026-10-01T14:19:37-03:00",
+    "architecture": 36,
+    "topography": 51,
+    "total": 87,
+    "unknownOrFutureCapabilities": 0,
+    "result": "PASS"
   }
 }

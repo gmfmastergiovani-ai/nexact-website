@@ -1,50 +1,48 @@
 {
-  "milestone": "NXT-LIC-EA-01",
-  "status": "PARTIAL",
-  "localImplementation": "PASS",
-  "production": "BLOCKED",
-  "decision": "DESKTOP INTEGRATION REMAINS BLOCKED",
-  "endpoint": {
-    "routeImplemented": true,
-    "nextProductionBuild": "PASS",
-    "localBuiltAnonymousJson401": "PASS",
-    "productionAnonymousJson": "FAIL: HTTP 404 text/html"
+  "milestone": "NXT-ADMIN-BOOT-01",
+  "status": "PASS",
+  "bootstrap": {
+    "mechanism": "versioned one-shot administrative script",
+    "role": "ADMIN",
+    "auditId": "77e3b4eb-d57b-46e5-bd65-4bc773ad8ca9",
+    "oneTimeResult": "PROMOTED",
+    "secondExecution": "NOOP_AUTHORITY_EXISTS",
+    "disabledAfterward": true
   },
-  "cohort": {
-    "mechanism": "Canonical Plan/License grant architecture",
+  "operator": {
+    "normalAdministrativeAccess": "PASS"
+  },
+  "earlyAccessAssignment": {
+    "canonicalAdminFlow": "PASS",
     "planSlug": "nexactcad-early-access",
-    "internalCode": "NEXACTCAD_EARLY_ACCESS",
-    "hardcodedUser": false,
-    "homologationAccountEligible": false,
-    "requiredAdminAction": "After deployment and migration, an authorized admin must grant the nexactcad-early-access plan to the homologation user's organization through the audited admin licensing workflow."
+    "status": "ACTIVE",
+    "auditId": "cmupsu3z6000704jv8tor2py0"
   },
-  "capabilities": {
+  "productionEntitlement": {
+    "nexactId": "PASS",
+    "validate": "PASS",
+    "entitlement": "PASS",
+    "ed25519": "PASS",
     "architecture": 36,
     "topography": 51,
-    "combinedEarlyAccess": 87,
-    "futureCapabilitiesImplicitlyGranted": false
+    "total": 87,
+    "forbiddenCapabilities": 0
   },
-  "validation": {
-    "focusedEntitlementTests": "PASS: 19/19",
-    "lint": "PASS",
-    "typecheck": "PASS",
-    "build": "PASS",
-    "prismaValidate": "PASS",
-    "assetValidation": "PASS with pre-existing warnings",
-    "secretScan": "PASS",
-    "globalTests": "PARTIAL: 647 passed, 34 skipped, 1 failed in the unrelated Beyond Discovery legacy-entitlement environment case",
-    "formatCheck": "FAIL: 321 pre-existing dirty/historical files",
-    "dependencyAudit": "FAIL: 48 findings in the existing dependency tree (13 moderate, 34 high, 1 critical); not automatically mutated in this milestone"
+  "security": {
+    "permanentBypass": false,
+    "hardcodedIdentity": false,
+    "anonymousAdminAction": false,
+    "directEntitlementFabrication": false,
+    "failClosedPreserved": true,
+    "secretsRecorded": false
   },
-  "remainingProductionActions": [
-    "Authorize and deploy the reviewed Platform changes.",
-    "Apply migration 000015_nexactcad_early_access_entitlement.",
-    "Configure NEXACT_ENTITLEMENT_PRIVATE_KEY_BASE64 and matching NEXACT_ENTITLEMENT_KEY_ID through the production secret manager.",
-    "Grant the Early Access plan to the homologation account using the audited admin workflow.",
-    "Repeat anonymous and authenticated production verification without printing credentials."
+  "decisions": [
+    "NXT-LIC-EA-01 COMPLETE",
+    "NEXACTCAD_EARLY_ACCESS_ENTITLEMENT_BACKEND_READY",
+    "DESKTOP_ENTITLEMENT_REFRESH_READY",
+    "N3D-PUB-H4 READY"
   ],
-  "desktop": {
-    "changed": false,
-    "build76Published": false
-  }
+  "desktopChanged": false,
+  "build76Published": false,
+  "build77Published": false
 }
