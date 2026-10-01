@@ -252,7 +252,8 @@ const toolDrafts: readonly ToolDraft[] = [
       "Converte unidades elétricas e calcula relações fundamentais entre tensão, corrente, resistência e potência ativa.",
     category: "eletrica",
     tags: ["elétrica", "lei de Ohm", "potência", "unidades"],
-    status: "coming-soon",
+    indexable: true,
+    status: "available",
   },
   {
     id: "ARQ-01",

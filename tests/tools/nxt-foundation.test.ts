@@ -67,7 +67,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
     );
   });
 
-  it("preserva as cinco ferramentas da primeira onda e publica o STR-01 pós-v1", () => {
+  it("preserva a primeira onda e publica STR-01/ELE-01 pós-v1", () => {
     expect(publishedTools.map((tool) => tool.id)).toEqual([
       "CAL-01",
       "CON-01",
@@ -75,6 +75,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
       "TOP-01",
       "TOP-04",
       "STR-01",
+      "ELE-01",
     ]);
     expect(
       tools
@@ -87,6 +88,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
               "TOP-01",
               "TOP-04",
               "STR-01",
+              "ELE-01",
             ].includes(tool.id),
         )
         .every(
@@ -153,7 +155,7 @@ describe("SEO e descoberta protegidos por flag", () => {
     expect(surveyCategoryMetadata.robots).toMatchObject({ index: true });
     expect(cadCategoryMetadata.robots).toMatchObject({ index: true });
     expect(structuresCategoryMetadata.robots).toMatchObject({ index: true });
-    expect(electricalCategoryMetadata.robots).toMatchObject({ index: false });
+    expect(electricalCategoryMetadata.robots).toMatchObject({ index: true });
     expect(con01Metadata.alternates?.canonical).toBe(
       "/tools/conversor-unidades-engenharia",
     );
@@ -179,7 +181,7 @@ describe("SEO e descoberta protegidos por flag", () => {
     expect(ele01Metadata.alternates?.canonical).toBe(
       "/tools/calculadora-grandezas-eletricas",
     );
-    expect(ele01Metadata.robots).toMatchObject({ follow: false, index: false });
+    expect(ele01Metadata.robots).toMatchObject({ follow: true, index: true });
   });
 
   it("inclui somente rotas publicadas no sitemap e abre crawling com a flag ligada", () => {
@@ -195,10 +197,8 @@ describe("SEO e descoberta protegidos por flag", () => {
     );
     expect(urls).toContain("https://nexact.com.br/tools/categoria/cad");
     expect(urls).toContain("https://nexact.com.br/tools/categoria/estruturas");
-    expect(urls).not.toContain(
-      "https://nexact.com.br/tools/categoria/eletrica",
-    );
-    expect(urls).not.toContain(
+    expect(urls).toContain("https://nexact.com.br/tools/categoria/eletrica");
+    expect(urls).toContain(
       "https://nexact.com.br/tools/calculadora-grandezas-eletricas",
     );
     expect(urls).toContain(

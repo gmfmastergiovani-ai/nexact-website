@@ -117,6 +117,20 @@ describe("ELE-01 matriz de conversão", () => {
     expect(invalid).toMatchObject({ ok: false, stage: "validate" });
   });
 
+  it("resolve os casos auditáveis de conversão da publicação", async () => {
+    const [power, energy, resistance, current] = await Promise.all([
+      convert("active-power", "2500", "w", "kw"),
+      convert("energy", "2200", "wh", "kwh"),
+      convert("resistance", "2500", "ohm", "kohm"),
+      convert("current", "2500", "ma", "a"),
+    ]);
+
+    expect(power.ok && power.canonical.convertedValue).toBe(2.5);
+    expect(energy.ok && energy.canonical.convertedValue).toBe(2.2);
+    expect(resistance.ok && resistance.canonical.convertedValue).toBe(2.5);
+    expect(current.ok && current.canonical.convertedValue).toBe(2.5);
+  });
+
   it("mantém potência ativa, aparente, reativa e energia semanticamente separadas", () => {
     const dimensions = Object.fromEntries(
       ELECTRICAL_QUANTITIES.map((quantity) => [

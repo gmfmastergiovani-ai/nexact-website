@@ -2,11 +2,11 @@
 
 ## Estado
 
-- Marco: implementação e homologação técnica local concluídas; ativação bloqueada pelo gate de dependências.
+- Marco: implementação, homologação e integração para publicação concluídas.
 - Slug: `/tools/calculadora-grandezas-eletricas`.
 - Acesso: gratuito, anônimo e local-first.
-- Estado durante o desenvolvimento: `coming-soon`, `noindex` e ausente do sitemap.
-- Publicação/deploy: fora do escopo deste marco.
+- Estado aprovado: `available`, `index, follow` e presente no sitemap.
+- URL canônica: `https://nexact.com.br/tools/calculadora-grandezas-eletricas`.
 
 ## Escopo funcional
 
@@ -15,7 +15,7 @@ A ELE-01 tem dois modos deliberadamente distintos:
 1. **Converter unidades** muda somente a unidade dentro de uma mesma grandeza.
 2. **Calcular relações** aplica uma fórmula física explícita a magnitudes de tensão, corrente, resistência ou potência ativa.
 
-O catálogo passa a representar 30 ferramentas e nove categorias. A categoria pública proposta é **Elétrica**. A meta após todos os gates é 30 ferramentas registradas e sete disponíveis; enquanto qualquer gate permanecer pendente, ELE-01 continua indisponível e não indexável.
+O catálogo representa 30 ferramentas e nove categorias. A categoria pública **Elétrica** passa a integrar as seis categorias com ferramentas disponíveis, totalizando sete ferramentas publicadas.
 
 ### Matriz de conversão
 
@@ -133,8 +133,7 @@ Cobertura obrigatória:
 
 - Título, descrição e conteúdo são específicos para grandezas elétricas.
 - Não são criadas páginas programáticas por conversão.
-- Enquanto `coming-soon`, a ferramenta e a categoria Elétrica recebem `noindex, nofollow` e ficam fora do sitemap.
-- Após aprovação técnica, `available` habilita canonical, indexação, JSON-LD `WebApplication`, categoria e sitemap pelo fluxo existente, desde que `NXT_ENABLED=true` no ambiente de publicação.
+- O estado `available` habilita canonical, `index, follow`, JSON-LD `WebApplication`, categoria Elétrica e sitemap pelo fluxo existente quando `NXT_ENABLED=true`.
 
 ## Limitações aceitas e evolução
 
@@ -144,30 +143,31 @@ Fora da ELE-01: CA monofásica/trifásica, fator de potência, queda de tensão,
 
 Data da verificação local: 2026-09-30.
 
-| Verificação                | Resultado                                         |
-| -------------------------- | ------------------------------------------------- |
-| ELE-01 engine + integração | 28/28 PASS                                        |
-| Suíte NXT                  | 272/272 PASS em 23 arquivos                       |
-| Suíte global               | 348/348 PASS em 35 arquivos                       |
-| Integração global          | 76/76 PASS em 12 arquivos                         |
-| Lint                       | PASS, zero warnings                               |
-| Typecheck                  | PASS                                              |
-| Prettier do escopo         | PASS                                              |
-| Build `NXT_ENABLED=true`   | PASS, 143 páginas estáticas                       |
-| Gate NXT compilado         | PASS, três rotas NXT compiladas                   |
-| Security scan              | PASS, nenhum segredo em 815 arquivos rastreados   |
-| Audit de dependências      | **BLOCKED**: 48 vulnerabilidades, sendo 1 crítica |
+| Verificação                | Resultado                                       |
+| -------------------------- | ----------------------------------------------- |
+| ELE-01 engine + integração | 29/29 PASS                                      |
+| Suíte NXT                  | 273/273 PASS em 23 arquivos                     |
+| Suíte global               | 349/349 PASS em 35 arquivos                     |
+| Integração global          | 76/76 PASS em 12 arquivos                       |
+| Lint                       | PASS, zero warnings                             |
+| Typecheck                  | PASS                                            |
+| Prettier do escopo         | PASS                                            |
+| Build `NXT_ENABLED=true`   | PASS, 143 páginas estáticas                     |
+| Gate NXT compilado         | PASS, três rotas NXT compiladas                 |
+| Security scan              | PASS, nenhum segredo em 826 arquivos rastreados |
+| Audit de dependências      | PASS crítico: nenhuma vulnerabilidade crítica   |
 
-O blocker crítico é `next@16.3.3`, afetado por `GHSA-vcvr-r3jv-pc5j` (RCE em `next/og ImageResponse`; faixa reportada `>=16.2.0 <16.3.6`). A correção exige uma atualização de dependência transversal e regressão própria; ela não foi misturada à implementação da ELE-01.
+O blocker `GHSA-vcvr-r3jv-pc5j` foi removido pela atualização transversal para Next.js 16.3.8 em `NXT-SEC-01`. A ELE-01 permanece sem dependência de backend e sem alteração de suas engines durante a promoção.
 
 ### Browser smoke
 
 - Chromium automatizado: página carregada sem overlay ou erro de console.
-- Conversão: `1000 W → 1,00 kW`.
-- Relação: `220 V × 10 A → 2,20 kW`, com fórmula e hipótese visíveis.
+- Conversões: `2500 W → 2,50 kW`, `2200 Wh → 2,20 kWh`, `2500 Ω → 2,50 kΩ` e `2500 mA → 2,50 A`.
+- Lei de Ohm: `220 V ÷ 22 Ω → 10,00 A` e `12 V ÷ 2 A → 6,00 Ω`.
+- Potência: `220 V × 10 A → 2200,00 W` e verificação equivalente `220² ÷ 22 Ω → 2200,00 W`, com fórmula e hipótese visíveis.
 - Divisão por zero: bloqueada com mensagem associada ao campo.
 - Teclado: mudança de modo por foco e barra de espaço confirmada.
-- Desktop 1280 px: sem overflow global.
+- Desktop 1262 px: sem overflow global.
 - Mobile 390 px: sem overflow global, conteúdo e controles acessíveis, grids empilhados.
 
 ### Bundle
@@ -180,6 +180,6 @@ O blocker crítico é `next@16.3.3`, afetado por `GHSA-vcvr-r3jv-pc5j` (RCE em `
 
 - P0: nenhum.
 - P1 da ELE-01: nenhum defeito funcional conhecido.
-- P1 transversal: audit crítico do Next.js impede `available` e indexação.
-- Estado final deste marco: `coming-soon`, `noindex`, fora do sitemap; catálogo registrado em 30 ferramentas, seis disponíveis e 24 indisponíveis.
-- Próximo gate exato: atualizar o Next.js em marco de segurança dedicado para versão não afetada, executar regressão global/build/browser novamente e, somente então, promover ELE-01 para 30/7.
+- P1 transversal: nenhum; o audit crítico do Next.js foi resolvido em `NXT-SEC-01`.
+- Estado aprovado para publicação: `available`, indexável e presente no sitemap; catálogo com 30 ferramentas, sete disponíveis e 23 indisponíveis.
+- Próximo gate: regressão integrada, deployment canônico pela `main`, smoke público e release `nxt-v1.2.0`.

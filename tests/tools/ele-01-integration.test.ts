@@ -14,13 +14,13 @@ import {
 } from "@/modules/tools/tools/ele-01/share";
 
 describe("ELE-01 integração, conteúdo e compartilhamento", () => {
-  it("registra ELE-01 grátis, local e ainda não indexável durante o desenvolvimento", () => {
+  it("registra ELE-01 grátis, local, disponível e indexável", () => {
     expect(tools.find((tool) => tool.id === "ELE-01")).toMatchObject({
       access: "free-anonymous",
       category: "eletrica",
       executionMode: "client",
-      seo: { indexable: false },
-      status: "coming-soon",
+      seo: { indexable: true },
+      status: "available",
     });
   });
 

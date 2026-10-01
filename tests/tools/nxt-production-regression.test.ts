@@ -22,6 +22,7 @@ const postV1Tools = [
     "diagramas-esforco-cortante-momento-fletor",
     "str-01/Str01Tool.tsx",
   ],
+  ["ELE-01", "calculadora-grandezas-eletricas", "ele-01/Ele01Tool.tsx"],
 ] as const;
 
 const protectedTools = [...v1Tools, ...postV1Tools] as const;
@@ -29,8 +30,8 @@ const protectedTools = [...v1Tools, ...postV1Tools] as const;
 afterEach(() => vi.unstubAllEnvs());
 
 describe("NXT production anti-regression gate", () => {
-  it("mantém as cinco ferramentas v1 e o STR-01 na origem canônica", async () => {
-    expect(publishedTools).toHaveLength(6);
+  it("mantém as cinco ferramentas v1, STR-01 e ELE-01 na origem canônica", async () => {
+    expect(publishedTools).toHaveLength(7);
     expect(publishedTools.map(({ id, slug }) => [id, slug])).toEqual(
       expect.arrayContaining(protectedTools.map(([id, slug]) => [id, slug])),
     );
@@ -50,13 +51,14 @@ describe("NXT production anti-regression gate", () => {
     expect(ToolsPage()).toBeTruthy();
   });
 
-  it("mantém catálogo, seis ferramentas e Estruturas no sitemap", () => {
+  it("mantém catálogo, sete ferramentas, Estruturas e Elétrica no sitemap", () => {
     vi.stubEnv("NXT_ENABLED", "true");
 
     const urls = sitemap().map(({ url }) => url);
     const expectedUrls = [
       "https://nexact.com.br/tools",
       "https://nexact.com.br/tools/categoria/estruturas",
+      "https://nexact.com.br/tools/categoria/eletrica",
       ...protectedTools.map(
         ([, slug]) => `https://nexact.com.br/tools/${slug}`,
       ),
