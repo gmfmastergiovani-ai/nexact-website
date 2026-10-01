@@ -48,21 +48,27 @@ describe("CALC-01 catálogo, SEO e UI", () => {
     );
   });
 
-  it("renderiza displays, modos, teclado e ajuda acessíveis", () => {
+  it("renderiza ALG/RPN, memória, histórico, teclado e ajuda acessíveis", () => {
     const html = renderToStaticMarkup(createElement(Calc01Tool));
     expect(html).toContain('aria-label="Calculadora científica"');
     expect(html).toContain('id="calc01-expression"');
     expect(html).toContain('aria-label="Unidade angular"');
     expect(html).toContain('aria-label="Modo de apresentação"');
+    expect(html).toContain('aria-label="Modo de cálculo"');
     expect(html).toContain("DEG");
     expect(html).toContain("RAD");
     expect(html).toContain("GRAD");
     expect(html).toContain("SCI");
     expect(html).toContain("ENG");
     expect(html).toContain("ANS");
+    expect(html).toContain("RPN");
+    expect(html).toContain("STO");
+    expect(html).toContain("RCL");
+    expect(html).toContain("Histórico local");
+    expect(html).toContain("Limpar dados locais");
     expect(html).toContain("IEEE 754");
     expect(html).toContain("nunca como JavaScript");
-    expect(html).toContain("sm:grid-cols-5");
+    expect(html).toContain("RPN reutiliza exatamente");
   });
 });
 
@@ -90,10 +96,12 @@ describe("CALC-01 bundle, arquitetura e privacidade", () => {
       ),
     ]);
     expect(loader).toContain('import("./engine")');
+    expect(loader).toContain('import("./rpn")');
     expect(component).toContain('from "./load"');
     expect(component).not.toContain('from "./engine"');
-    expect(catalog).not.toMatch(/calc-01\/(?:engine|parser|evaluator)/);
-    expect(shell).not.toMatch(/calc-01\/(?:engine|parser|evaluator)/);
+    expect(component).not.toContain('from "./rpn"');
+    expect(catalog).not.toMatch(/calc-01\/(?:engine|parser|evaluator|rpn)/);
+    expect(shell).not.toMatch(/calc-01\/(?:engine|parser|evaluator|rpn)/);
   });
 
   it("separa tokenização, parsing, AST, avaliação, formatação e UI", async () => {
@@ -104,12 +112,15 @@ describe("CALC-01 bundle, arquitetura e privacidade", () => {
         "types.ts",
         "evaluator.ts",
         "formatter.ts",
+        "rpn.ts",
+        "memory-history.ts",
+        "persistence.ts",
         "Calc01Tool.tsx",
       ].map((file) => accessFile(`src/modules/tools/tools/calc-01/${file}`)),
     );
   });
 
-  it("não executa JavaScript nem envia/persiste/registra expressões", async () => {
+  it("não executa JavaScript nem envia/registra dados técnicos", async () => {
     const directory = resolve(process.cwd(), "src/modules/tools/tools/calc-01");
     const sources = await Promise.all(
       [
@@ -117,14 +128,20 @@ describe("CALC-01 bundle, arquitetura e privacidade", () => {
         "parser.ts",
         "evaluator.ts",
         "engine.ts",
+        "rpn.ts",
+        "memory-history.ts",
+        "persistence.ts",
         "Calc01Tool.tsx",
       ].map((file) => readFile(resolve(directory, file), "utf8")),
     );
     const joined = sources.join("\n");
     expect(joined).not.toMatch(/\beval\s*\(|\bFunction\s*\(/);
     expect(joined).not.toMatch(
-      /fetch\(|XMLHttpRequest|FormData|sendBeacon|localStorage|sessionStorage|console\.(?:log|info|warn|error)/,
+      /fetch\(|XMLHttpRequest|FormData|sendBeacon|sessionStorage|console\.(?:log|info|warn|error)/,
     );
+    expect(joined.match(/localStorage/g)).toHaveLength(1);
+    expect(joined).toContain("nexact.tools.calc-01.preferences.v1");
+    expect(joined).not.toMatch(/history\.pushState|location\.|URLSearchParams/);
   });
 });
 
