@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "build": 77,
+  "desktopChanged": false,
+  "cacheCleared": false,
+  "protectedStorageEdited": false,
+  "rollbackDisabled": false,
+  "attemptsAfterReconciliation": [
+    {
+      "timestamp": "2026-10-01T21:27:09.725Z",
+      "result": "NEXACT_ID_SERVICE_UNAVAILABLE_BEFORE_ENTITLEMENT"
+    },
+    {
+      "timestamp": "2026-10-01T21:40:49.506Z",
+      "result": "NEXACT_ID_SERVICE_UNAVAILABLE_BEFORE_ENTITLEMENT"
+    },
+    {
+      "timestamp": "2026-10-01T21:55:49.520Z",
+      "result": "NEXACT_ID_SERVICE_UNAVAILABLE_BEFORE_ENTITLEMENT"
+    },
+    {
+      "timestamp": "2026-10-01T22:05:56.836Z",
+      "result": "NEXACT_ID_SERVICE_UNAVAILABLE_BEFORE_ENTITLEMENT"
+    }
+  ],
+  "successfulRefreshes": [
+    "2026-10-01T22:11:02.240Z",
+    "2026-10-01T22:26:01.594Z",
+    "2026-10-01T22:41:03.037Z",
+    "2026-10-01T22:56:00.732Z",
+    "2026-10-01T23:06:15.497Z",
+    "2026-10-01T23:52:17.166Z",
+    "2026-10-01T23:52:26.232Z",
+    "2026-10-01T23:52:32.588Z",
+    "2026-10-02T00:07:11.429Z"
+  ],
+  "watermarkConflictAfterSuccessfulRefresh": false,
+  "capabilityCount": 87,
+  "visualEvidence": {
+    "architecture": "ACTIVE",
+    "topography": "EARLY_ACCESS_AVAILABLE_7_OF_7_GROUPS"
+  },
+  "status": "PASS"
+}

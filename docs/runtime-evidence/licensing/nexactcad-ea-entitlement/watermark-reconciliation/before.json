@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "capturedAt": "2026-10-01T20:56:02.444Z",
+  "subjectHash": "4ec44191700490a9",
+  "namespace": {
+    "productId": "nexactcad.desktop",
+    "audience": "nexactcad-desktop"
+  },
+  "client": {
+    "lastSignedKnown": {
+      "sequence": 1788693407870,
+      "revocationEpoch": 1788669427217
+    },
+    "protectedCurrentRead": "NOT_PERFORMED",
+    "reason": "Protected Desktop state was not modified or bypassed; exact signed historical evidence and authority history were used."
+  },
+  "selectedUnifiedLicenseAuthority": {
+    "sequence": 1790888162444,
+    "revocationEpoch": 0
+  },
+  "conflictDimension": "CLIENT_REVOCATION_EPOCH_AHEAD"
+}

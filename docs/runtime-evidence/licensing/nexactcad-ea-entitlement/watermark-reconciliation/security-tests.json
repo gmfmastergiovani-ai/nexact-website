@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "result": "PASS",
+  "tests": {
+    "focused": { "files": 4, "passed": 38, "failed": 0 },
+    "global": { "files": 41, "passed": 396, "failed": 0 },
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "prismaValidate": "PASS",
+    "secretScan": "PASS",
+    "criticalDependencyAudit": "PASS_NO_CRITICAL",
+    "maliciousClientCannotRaiseAuthority": "PASS",
+    "equalWatermarkAccepted": "PASS",
+    "sequenceConflictClassified": "PASS",
+    "revocationConflictClassified": "PASS",
+    "bothDimensionsConflictClassified": "PASS",
+    "atomicConcurrentHighWater": "PASS",
+    "crossSubjectIsolation": "PASS",
+    "companyLicenseIsolation": "PASS",
+    "revocationRegrantMonotonicity": "PASS",
+    "idempotentReconciliation": "PASS"
+  },
+  "knownRepositoryBaseline": {
+    "formatCheck": "FAIL_PREEXISTING_760_FILES",
+    "dependencyAudit": "16_NON_CRITICAL_EXISTING_ADVISORIES"
+  }
+}

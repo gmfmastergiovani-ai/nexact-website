@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "namespace": {
+    "subjectHash": "4ec44191700490a9",
+    "productId": "nexactcad.desktop",
+    "audience": "nexactcad-desktop"
+  },
+  "storageKey": ["subjectId", "productId", "audience"],
+  "deviceBinding": "Preserved in the signed entitlement snapshot and existing UserDevice binding.",
+  "licenseScope": {
+    "individual": "Only licenses whose userId equals the subject are included.",
+    "company": "Only company-wide licenses whose userId is null are included.",
+    "crossUserIsolation": true,
+    "adminIsolation": true
+  },
+  "productAndAudienceAreCanonical": true
+}
