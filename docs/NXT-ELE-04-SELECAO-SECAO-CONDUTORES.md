@@ -1,11 +1,11 @@
 # NXT-ELE-04 — Seleção Assistida de Seção de Condutores
 
-## Estado do marco
+## Estado para publicação
 
-- Implementação local concluída na branch `codex/nxt-ele-04`.
-- ELE-04 permanece `coming-soon`, `noindex` e fora do sitemap.
-- Nenhum push, deploy, tag ou release foi realizado.
-- Catálogo de desenvolvimento: 35 ferramentas, 11 disponíveis.
+- Implementação funcional aprovada no commit `fe1f55ec3ef42cd2b08c5218111faffcbd26bd63`.
+- Promoção canônica preparada como `available`, `index, follow` e rota de sitemap, sempre protegida por `NXT_ENABLED`.
+- Catálogo de publicação: 35 ferramentas, 12 disponíveis.
+- Release prevista após regressão integrada e smoke público: NEXACT Tools v1.7.0.
 
 ## Objetivo e limite do produto
 
@@ -60,6 +60,7 @@ Cada critério possui um dos estados `PASS`, `FAIL`, `NOT_CHECKED` ou `NOT_APPLI
 | Queda de tensão                           | Sim          | `PASS` / `FAIL`                    |
 | Seção mínima informada                    | Sim          | `PASS` / `FAIL` / `NOT_APPLICABLE` |
 | Capacidade de condução de corrente        | Não          | `NOT_CHECKED`                      |
+| Método de instalação e agrupamento        | Não          | `NOT_CHECKED`                      |
 | Suportabilidade térmica ao curto-circuito | Não          | `NOT_CHECKED`                      |
 | Coordenação com proteção                  | Não          | `NOT_CHECKED`                      |
 

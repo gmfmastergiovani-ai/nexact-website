@@ -327,7 +327,8 @@ const toolDrafts: readonly ToolDraft[] = [
       "cabos",
       "dimensionamento assistido",
     ],
-    status: "coming-soon",
+    indexable: true,
+    status: "available",
   },
   {
     id: "ARQ-01",

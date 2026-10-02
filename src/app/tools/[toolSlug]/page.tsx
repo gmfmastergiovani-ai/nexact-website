@@ -165,6 +165,19 @@ export default async function ToolPage({ params }: ToolPageProps) {
           path={`/tools/${tool.slug}`}
         />
       ) : null}
+      {tool.id === "ELE-04" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Seleção da menor seção cadastrada que atende à queda de tensão e à seção mínima configuradas",
+            "Comparação local de seções em cobre ou alumínio, com temperatura explícita",
+            "Corrente informada ou derivada pelo contrato elétrico compartilhado",
+            "Matriz transparente de critérios PASS, FAIL, N/A e NOT_CHECKED",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
       {tool.id === "CALC-01" && tool.status === "available" ? (
         <ToolSchema
           description={tool.summary}

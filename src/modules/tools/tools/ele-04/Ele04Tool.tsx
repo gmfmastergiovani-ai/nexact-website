@@ -206,7 +206,7 @@ export function Ele04Tool() {
           `I = ${result.formatted.current}`,
           `ΔV = ${selection.voltageDrop} (${selection.voltageDropPercent})`,
           `Tensão final = ${selection.loadVoltage}`,
-          "Ampacidade, curto-circuito e proteção: não verificados.",
+          "Ampacidade, método/agrupamento, curto-circuito e proteção: não verificados.",
         ].join(" | ")
       : `${result.formatted.primaryMessage} | Nenhuma seção cadastrada atende aos critérios suportados.`;
     const copied = await copyText(
@@ -328,6 +328,10 @@ export function Ele04Tool() {
               >
                 Matriz de verificação
               </h3>
+              <p className="mt-2 text-sm text-content-secondary">
+                NOT_CHECKED significa não verificado e nunca deve ser
+                interpretado como PASS.
+              </p>
               <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full min-w-[680px] border-collapse text-left text-sm">
                   <thead className="bg-slate-100">

@@ -6,7 +6,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import sitemap from "@/app/sitemap";
 import { generateMetadata } from "@/app/tools/[toolSlug]/page";
-import { tools } from "@/modules/tools/catalog/registry";
+import { ToolSchema } from "@/components/seo/ToolSchema";
+import { publishedTools, tools } from "@/modules/tools/catalog/registry";
 import { Ele04Tool } from "@/modules/tools/tools/ele-04/Ele04Tool";
 import { freshDefaultEle04State } from "@/modules/tools/tools/ele-04/model";
 import {
@@ -17,18 +18,16 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("ELE-04 catálogo, descoberta e UX", () => {
-  it("registra 35/11 e mantém ELE-04 coming-soon/noindex", async () => {
+  it("publica ELE-04 no catálogo 35/12 com descoberta protegida pela flag", async () => {
     expect(tools).toHaveLength(35);
-    expect(tools.filter((tool) => tool.status === "available")).toHaveLength(
-      11,
-    );
+    expect(publishedTools).toHaveLength(12);
     expect(tools.find((tool) => tool.id === "ELE-04")).toMatchObject({
       access: "free-anonymous",
       category: "eletrica",
       executionMode: "client",
-      seo: { indexable: false },
+      seo: { indexable: true },
       slug: "selecao-secao-condutores",
-      status: "coming-soon",
+      status: "available",
     });
 
     vi.stubEnv("NXT_ENABLED", "true");
@@ -38,8 +37,8 @@ describe("ELE-04 catálogo, descoberta e UX", () => {
     expect(metadata.alternates?.canonical).toBe(
       "/tools/selecao-secao-condutores",
     );
-    expect(metadata.robots).toMatchObject({ follow: false, index: false });
-    expect(sitemap().map((entry) => entry.url)).not.toContain(
+    expect(metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(sitemap().map((entry) => entry.url)).toContain(
       "https://nexact.com.br/tools/selecao-secao-condutores",
     );
   });
@@ -52,6 +51,8 @@ describe("ELE-04 catálogo, descoberta e UX", () => {
     expect(html).toContain(
       "Capacidade de condução de corrente: não verificada",
     );
+    expect(html).toContain("Método de instalação");
+    expect(html).toContain("agrupamento");
     expect(html).toContain(
       "Suportabilidade térmica ao curto-circuito: não verificada",
     );
@@ -65,6 +66,24 @@ describe("ELE-04 catálogo, descoberta e UX", () => {
     expect(html).toContain("NIST Handbook 100");
     expect(html).toContain('aria-live="polite"');
     expect(html).toContain("sm:grid-cols-2");
+  });
+
+  it("expõe JSON-LD de aplicação gratuita com a URL canônica", () => {
+    const html = renderToStaticMarkup(
+      createElement(ToolSchema, {
+        description:
+          "Seleção assistida e comparação de seções por critérios explícitos.",
+        features: ["Queda de tensão", "Matriz PASS, FAIL, N/A e NOT_CHECKED"],
+        name: "Seleção assistida de seção de condutores",
+        path: "/tools/selecao-secao-condutores",
+      }),
+    );
+    expect(html).toContain('type="application/ld+json"');
+    expect(html).toContain('"@type":"WebApplication"');
+    expect(html).toContain(
+      "https://nexact.com.br/tools/selecao-secao-condutores",
+    );
+    expect(html).toContain('"isAccessibleForFree":true');
   });
 
   it("compartilha somente estado escalar por ação explícita", () => {
@@ -112,6 +131,9 @@ describe("ELE-04 arquitetura, bundle e privacidade", () => {
     expect(loader).toContain('import("./engine")');
     expect(component).toContain('from "./load"');
     expect(component).not.toContain('from "./engine"');
+    expect(component).toContain(
+      "NOT_CHECKED significa não verificado e nunca deve ser",
+    );
     expect(catalog).not.toMatch(/ele-04\/(?:engine|physics)/);
     expect(shell).not.toMatch(/ele-04\/(?:engine|physics)/);
   });

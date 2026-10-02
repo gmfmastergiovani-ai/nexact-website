@@ -142,11 +142,15 @@ describe("ELE-04 seleção por critérios suportados", () => {
     });
   });
 
-  it("mantém ampacidade, curto-circuito e proteção como NOT_CHECKED", async () => {
+  it("mantém ampacidade, método/agrupamento, curto-circuito e proteção como NOT_CHECKED", async () => {
     const result = await run();
     expect(result.verificationMatrix).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ id: "ampacity", state: "NOT_CHECKED" }),
+        expect.objectContaining({
+          id: "installation-method",
+          state: "NOT_CHECKED",
+        }),
         expect.objectContaining({ id: "short-circuit", state: "NOT_CHECKED" }),
         expect.objectContaining({ id: "protection", state: "NOT_CHECKED" }),
       ]),

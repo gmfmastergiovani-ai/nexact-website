@@ -67,7 +67,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
     );
   });
 
-  it("preserva a primeira onda e publica seis expansões pós-v1", () => {
+  it("preserva a primeira onda e publica sete expansões pós-v1", () => {
     expect(publishedTools.map((tool) => tool.id)).toEqual([
       "CAL-01",
       "CALC-01",
@@ -80,6 +80,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
       "ELE-01",
       "ELE-02",
       "ELE-03",
+      "ELE-04",
     ]);
     expect(
       tools
@@ -95,6 +96,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
               "ELE-01",
               "ELE-02",
               "ELE-03",
+              "ELE-04",
               "CALC-01",
               "CALC-02",
             ].includes(tool.id),
@@ -155,6 +157,11 @@ describe("SEO e descoberta protegidos por flag", () => {
         toolSlug: "calculadora-grandezas-eletricas",
       }),
     });
+    const ele04Metadata = await generateToolMetadata({
+      params: Promise.resolve({
+        toolSlug: "selecao-secao-condutores",
+      }),
+    });
 
     expect(catalogMetadata.alternates?.canonical).toBe("/tools");
     expect(catalogMetadata.robots).toMatchObject({ index: true });
@@ -190,6 +197,10 @@ describe("SEO e descoberta protegidos por flag", () => {
       "/tools/calculadora-grandezas-eletricas",
     );
     expect(ele01Metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(ele04Metadata.alternates?.canonical).toBe(
+      "/tools/selecao-secao-condutores",
+    );
+    expect(ele04Metadata.robots).toMatchObject({ follow: true, index: true });
   });
 
   it("inclui somente rotas publicadas no sitemap e abre crawling com a flag ligada", () => {
@@ -222,6 +233,9 @@ describe("SEO e descoberta protegidos por flag", () => {
     expect(urls).toContain("https://nexact.com.br/tools/inspetor-dxf");
     expect(urls).toContain(
       "https://nexact.com.br/tools/diagramas-esforco-cortante-momento-fletor",
+    );
+    expect(urls).toContain(
+      "https://nexact.com.br/tools/selecao-secao-condutores",
     );
     const rules = robots().rules;
     expect(JSON.stringify(rules)).not.toContain('"/tools"');

@@ -157,10 +157,16 @@ function verificationMatrix(
       state: minimumState,
     },
     {
-      detail:
-        "Método de instalação, isolação, condutores carregados, agrupamento e ambiente não foram avaliados.",
+      detail: "Capacidade de condução de corrente não verificada.",
       id: "ampacity",
       label: "Capacidade de condução de corrente",
+      state: "NOT_CHECKED",
+    },
+    {
+      detail:
+        "Método de instalação, isolação, condutores carregados, agrupamento e ambiente não foram avaliados.",
+      id: "installation-method",
+      label: "Método de instalação e agrupamento",
       state: "NOT_CHECKED",
     },
     {

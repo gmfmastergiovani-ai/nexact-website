@@ -18,10 +18,10 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("ELE-02 integração, UI e catálogo", () => {
-  it("registra 35/11 e publica ELE-02 local, anônima e indexável", () => {
+  it("registra 35/12 e publica ELE-02 local, anônima e indexável", () => {
     expect(tools).toHaveLength(35);
     expect(tools.filter((tool) => tool.status === "available")).toHaveLength(
-      11,
+      12,
     );
     expect(tools.find((tool) => tool.id === "ELE-02")).toMatchObject({
       access: "free-anonymous",

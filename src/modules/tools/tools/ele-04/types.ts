@@ -43,6 +43,7 @@ export type Ele04Verification = {
   readonly detail: string;
   readonly id:
     | "ampacity"
+    | "installation-method"
     | "minimum-section"
     | "protection"
     | "short-circuit"
