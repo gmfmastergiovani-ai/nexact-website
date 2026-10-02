@@ -15,6 +15,7 @@ import { ToolFrameworkShell } from "@/modules/tools/framework/ui/ToolFrameworkSh
 
 import type { AngleMode } from "../calc-01/types";
 import { AnalysisPanel } from "./AnalysisPanel";
+import { CalculusPanel } from "./CalculusPanel";
 import { GraphPlot } from "./GraphPlot";
 import { loadCalc02Engine } from "./load";
 import {
@@ -28,9 +29,12 @@ import type {
   CompiledGraphFunction,
   GraphAnalysisPoint,
   GraphFunctionInput,
+  GraphIntegralRegion,
+  GraphPoint,
   GraphSeries,
   GraphTableRow,
   GraphViewport,
+  GraphTangentOverlay,
 } from "./types";
 import { CALC_02_MAX_EXPRESSION_LENGTH } from "./types";
 import {
@@ -108,6 +112,12 @@ export function Calc02Tool() {
     markers: readonly GraphAnalysisPoint[];
     selectedMarkerId: string;
   }>({ key: "", markers: [], selectedMarkerId: "" });
+  const [calculusDisplay, setCalculusDisplay] = useState<{
+    key: string;
+    point: GraphPoint | null;
+    regions: readonly GraphIntegralRegion[];
+    tangent: GraphTangentOverlay | null;
+  }>({ key: "", point: null, regions: [], tangent: null });
   const [persistenceReady, setPersistenceReady] = useState(false);
   const skipNextPersist = useRef(false);
   const deferredFunctions = useDeferredValue(functions);
@@ -220,6 +230,10 @@ export function Calc02Tool() {
     analysisDisplay.key === analysisKey ? analysisDisplay.markers : [];
   const selectedMarkerId =
     analysisDisplay.key === analysisKey ? analysisDisplay.selectedMarkerId : "";
+  const activeCalculusDisplay =
+    calculusDisplay.key === analysisKey
+      ? calculusDisplay
+      : { key: analysisKey, point: null, regions: [], tangent: null };
   const cursorValues = useMemo(() => {
     if (!engine) return [];
     return runtimes.map((runtime) => {
@@ -346,6 +360,13 @@ export function Calc02Tool() {
               segmentos em domínio inválido, resultados não finitos e saltos
               compatíveis com assíntotas.
             </p>
+            <p className="mt-2">
+              Derivadas usam diferenças centrais adaptativas, validação das
+              inclinações laterais e fallback unilateral explícito. Integrais
+              usam Simpson adaptativo com tolerâncias absoluta e relativa de
+              1e-8, pré-varredura de domínio e limites de tempo, avaliações e
+              subdivisões.
+            </p>
           </section>
           <section aria-labelledby="calc02-limits">
             <h2 className="font-bold text-content-primary" id="calc02-limits">
@@ -353,10 +374,10 @@ export function Calc02Tool() {
             </h2>
             <p className="mt-2">
               Até seis funções, 256 caracteres por função, 1.200 amostras por
-              curva e 100 linhas de tabela. Zeros, interseções e extremos são
-              aproximações numéricas limitadas ao intervalo escolhido e exigem
-              ação explícita. Não oferece derivada, integral, CAS, gráficos
-              polares, paramétricos ou 3D.
+              curva e 100 linhas de tabela. Zeros, interseções, extremos,
+              derivadas e integrais são aproximações numéricas limitadas ao
+              ponto ou intervalo escolhido e exigem ação explícita. Não oferece
+              CAS, cálculo simbólico, gráficos polares, paramétricos ou 3D.
             </p>
           </section>
           <section aria-labelledby="calc02-privacy">
@@ -435,7 +456,9 @@ export function Calc02Tool() {
             </div>
             <div className="mt-4">
               <GraphPlot
+                calculusPoint={activeCalculusDisplay.point}
                 cursorX={cursorX}
+                integralRegions={activeCalculusDisplay.regions}
                 markers={analysisMarkers}
                 onCursorXChange={setCursorX}
                 onPan={(deltaX, deltaY) =>
@@ -448,6 +471,7 @@ export function Calc02Tool() {
                 }
                 series={series}
                 selectedMarkerId={selectedMarkerId}
+                tangent={activeCalculusDisplay.tangent}
                 viewport={viewport}
               />
             </div>
@@ -561,35 +585,47 @@ export function Calc02Tool() {
           </section>
 
           {engine ? (
-            <AnalysisPanel
-              angleMode={angleMode}
-              engine={engine}
-              functions={analysisFunctions}
-              key={analysisKey}
-              onMarkersChange={(markers) =>
-                setAnalysisDisplay((current) => ({
-                  key: analysisKey,
-                  markers,
-                  selectedMarkerId:
-                    current.key === analysisKey &&
-                    markers.some(
-                      (marker) => marker.id === current.selectedMarkerId,
-                    )
-                      ? current.selectedMarkerId
-                      : "",
-                }))
-              }
-              onPointSelect={(point) => setCursorX(point.x)}
-              onSelectedMarkerChange={(id) =>
-                setAnalysisDisplay((current) => ({
-                  key: analysisKey,
-                  markers: current.key === analysisKey ? current.markers : [],
-                  selectedMarkerId: id,
-                }))
-              }
-              selectedMarkerId={selectedMarkerId}
-              viewport={viewport}
-            />
+            <div className="space-y-5">
+              <AnalysisPanel
+                angleMode={angleMode}
+                engine={engine}
+                functions={analysisFunctions}
+                key={`analysis-${analysisKey}`}
+                onMarkersChange={(markers) =>
+                  setAnalysisDisplay((current) => ({
+                    key: analysisKey,
+                    markers,
+                    selectedMarkerId:
+                      current.key === analysisKey &&
+                      markers.some(
+                        (marker) => marker.id === current.selectedMarkerId,
+                      )
+                        ? current.selectedMarkerId
+                        : "",
+                  }))
+                }
+                onPointSelect={(point) => setCursorX(point.x)}
+                onSelectedMarkerChange={(id) =>
+                  setAnalysisDisplay((current) => ({
+                    key: analysisKey,
+                    markers: current.key === analysisKey ? current.markers : [],
+                    selectedMarkerId: id,
+                  }))
+                }
+                selectedMarkerId={selectedMarkerId}
+                viewport={viewport}
+              />
+              <CalculusPanel
+                angleMode={angleMode}
+                engine={engine}
+                functions={analysisFunctions}
+                key={`calculus-${analysisKey}`}
+                onDisplayChange={(display) =>
+                  setCalculusDisplay({ key: analysisKey, ...display })
+                }
+                onPointSelect={setCursorX}
+              />
+            </div>
           ) : null}
 
           <section aria-labelledby="calc02-table-title">
@@ -654,7 +690,12 @@ export function Calc02Tool() {
               </p>
             ) : null}
             {tableRows.length > 0 ? (
-              <div className="mt-4 max-h-96 overflow-auto rounded-lg border border-slate-200">
+              <div
+                aria-label="Tabela de valores rolável"
+                className="mt-4 max-h-96 overflow-auto rounded-lg border border-slate-200"
+                role="region"
+                tabIndex={0}
+              >
                 <table className="min-w-full border-collapse text-sm">
                   <caption className="sr-only">
                     Valores das funções ativas para a sequência de x

@@ -2,7 +2,14 @@
 
 import { useId, useRef, type KeyboardEvent, type PointerEvent } from "react";
 
-import type { GraphAnalysisPoint, GraphSeries, GraphViewport } from "./types";
+import type {
+  GraphAnalysisPoint,
+  GraphIntegralRegion,
+  GraphPoint,
+  GraphSeries,
+  GraphTangentOverlay,
+  GraphViewport,
+} from "./types";
 
 const WIDTH = 860;
 const HEIGHT = 500;
@@ -47,27 +54,35 @@ function formatTick(value: number) {
 }
 
 export type GraphPlotProps = {
+  calculusPoint?: GraphPoint | null;
   cursorX: number;
+  integralRegions?: readonly GraphIntegralRegion[];
   markers?: readonly GraphAnalysisPoint[];
   onCursorXChange: (x: number) => void;
   onPan: (deltaX: number, deltaY: number) => void;
   onZoom: (factor: number, anchor?: { x: number; y: number }) => void;
   series: readonly GraphSeries[];
   selectedMarkerId?: string;
+  tangent?: GraphTangentOverlay | null;
   viewport: GraphViewport;
 };
 
 export function GraphPlot({
+  calculusPoint,
   cursorX,
+  integralRegions = [],
   markers = [],
   onCursorXChange,
   onPan,
   onZoom,
   series,
   selectedMarkerId,
+  tangent,
   viewport,
 }: GraphPlotProps) {
   const clipId = useId();
+  const positivePatternId = useId();
+  const negativePatternId = useId();
   const drag = useRef<{
     moved: boolean;
     pointerId: number;
@@ -183,6 +198,32 @@ export function GraphPlot({
               y={MARGIN.top}
             />
           </clipPath>
+          <pattern
+            height="8"
+            id={positivePatternId}
+            patternUnits="userSpaceOnUse"
+            width="8"
+          >
+            <rect fill="#dbeafe" height="8" width="8" />
+            <path
+              d="M-2 8 L8 -2 M2 10 L10 2"
+              stroke="#2563eb"
+              strokeWidth="1"
+            />
+          </pattern>
+          <pattern
+            height="8"
+            id={negativePatternId}
+            patternUnits="userSpaceOnUse"
+            width="8"
+          >
+            <rect fill="#fee2e2" height="8" width="8" />
+            <path
+              d="M-2 0 L8 10 M2 -2 L10 6"
+              stroke="#dc2626"
+              strokeWidth="1"
+            />
+          </pattern>
         </defs>
         <rect fill="#ffffff" height={HEIGHT} width={WIDTH} />
         <g clipPath={`url(#${clipId})`}>
@@ -208,6 +249,28 @@ export function GraphPlot({
               y2={yToScreen(tick)}
             />
           ))}
+          {integralRegions.map((region, regionIndex) => {
+            const first = region.points[0];
+            const last = region.points.at(-1);
+            if (!first || !last) return null;
+            const line = region.points
+              .map(
+                (point) =>
+                  `L${xToScreen(point.x).toFixed(2)},${yToScreen(point.y).toFixed(2)}`,
+              )
+              .join(" ");
+            return (
+              <path
+                aria-label={`Região de contribuição ${region.sign === "positive" ? "positiva" : "negativa"}`}
+                d={`M${xToScreen(first.x).toFixed(2)},${yToScreen(0).toFixed(2)} ${line} L${xToScreen(last.x).toFixed(2)},${yToScreen(0).toFixed(2)} Z`}
+                fill={`url(#${region.sign === "positive" ? positivePatternId : negativePatternId})`}
+                key={`${region.sign}-${regionIndex}`}
+                opacity={0.72}
+                stroke={region.sign === "positive" ? "#2563eb" : "#dc2626"}
+                strokeWidth={1}
+              />
+            );
+          })}
           {series.flatMap((item, seriesIndex) =>
             item.segments.map((segment, segmentIndex) => (
               <path
@@ -228,6 +291,19 @@ export function GraphPlot({
               />
             )),
           )}
+          {tangent ? (
+            <line
+              aria-label="Reta tangente"
+              stroke="#9333ea"
+              strokeDasharray="9 5"
+              strokeWidth={2.2}
+              vectorEffect="non-scaling-stroke"
+              x1={xToScreen(viewport.xMin)}
+              x2={xToScreen(viewport.xMax)}
+              y1={yToScreen(tangent.slope * viewport.xMin + tangent.intercept)}
+              y2={yToScreen(tangent.slope * viewport.xMax + tangent.intercept)}
+            />
+          ) : null}
           {cursorVisible ? (
             <line
               stroke="#0f172a"
@@ -271,6 +347,33 @@ export function GraphPlot({
               </g>
             );
           })}
+          {calculusPoint &&
+          calculusPoint.x >= viewport.xMin &&
+          calculusPoint.x <= viewport.xMax &&
+          calculusPoint.y >= viewport.yMin &&
+          calculusPoint.y <= viewport.yMax ? (
+            <g pointerEvents="none">
+              <rect
+                fill="#ffffff"
+                height={12}
+                stroke="#9333ea"
+                strokeWidth={2.5}
+                transform={`rotate(45 ${xToScreen(calculusPoint.x)} ${yToScreen(calculusPoint.y)})`}
+                width={12}
+                x={xToScreen(calculusPoint.x) - 6}
+                y={yToScreen(calculusPoint.y) - 6}
+              />
+              <text
+                fill="#6b21a8"
+                fontSize="12"
+                fontWeight="700"
+                x={xToScreen(calculusPoint.x) + 11}
+                y={yToScreen(calculusPoint.y) - 11}
+              >
+                D
+              </text>
+            </g>
+          ) : null}
         </g>
         {xTicks.map((tick) => (
           <text

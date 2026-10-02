@@ -14,6 +14,14 @@ import {
   analyzeGraphIntersection,
   analyzeGraphZeros,
 } from "@/modules/tools/tools/calc-02/analysis";
+import {
+  CALC_02_CALCULUS_ABSOLUTE_TOLERANCE,
+  CALC_02_CALCULUS_MAX_EVALUATIONS,
+  CALC_02_CALCULUS_MAX_SUBDIVISIONS,
+  CALC_02_CALCULUS_RELATIVE_TOLERANCE,
+  analyzeGraphDerivative,
+  integrateGraphFunction,
+} from "@/modules/tools/tools/calc-02/calculus";
 import { sampleGraphFunction } from "@/modules/tools/tools/calc-02/sampler";
 import { createGraphTable } from "@/modules/tools/tools/calc-02/table";
 import {
@@ -437,5 +445,117 @@ describe("CALC-02B extremos locais", () => {
       "maximum",
     );
     expect(performance.now() - started).toBeLessThan(150);
+  });
+});
+
+describe("CALC-02C derivada numérica e tangente", () => {
+  it.each([
+    ["x^2", 3, "rad" as const, 6],
+    ["sin(x)", 0, "rad" as const, 1],
+    ["sin(x)", 30, "deg" as const, (Math.cos(Math.PI / 6) * Math.PI) / 180],
+    ["7", 2, "rad" as const, 0],
+    ["4x-9", -2, "rad" as const, 4],
+    ["x^2", 1e6, "rad" as const, 2e6],
+  ])("deriva o golden case %s em x=%s", (expression, x, mode, expected) => {
+    const result = analyzeGraphDerivative(compile(expression), "f1", x, mode);
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error(result.message);
+    expect(
+      Math.abs(result.slope - expected) / Math.max(1, Math.abs(expected)),
+    ).toBeLessThan(1e-8);
+    expect(result.tangent.slope).toBe(result.slope);
+    expect(result.tangent.point).toEqual(result.point);
+    expect(result.evaluationCount).toBeLessThanOrEqual(
+      CALC_02_CALCULUS_MAX_EVALUATIONS,
+    );
+  });
+
+  it("mantém a equação da tangente coerente", () => {
+    const result = analyzeGraphDerivative(compile("x^2"), "f1", 3, "rad");
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error(result.message);
+    expect(result.point.y).toBeCloseTo(9, 10);
+    expect(result.tangent.intercept).toBeCloseTo(-9, 5);
+  });
+
+  it.each([
+    ["sqrt(x)", -1, "domain"],
+    ["abs(x)", 0, "non-differentiable"],
+    ["1/x", 0, "domain"],
+  ])("rejeita derivada enganosa para %s", (expression, x, code) => {
+    expect(
+      analyzeGraphDerivative(compile(expression), "f1", x, "rad"),
+    ).toMatchObject({ code, ok: false });
+  });
+});
+
+describe("CALC-02C integral algébrica e área geométrica", () => {
+  const integrate = (
+    expression: string,
+    xMin: number,
+    xMax: number,
+    mode: "geometric" | "signed" = "signed",
+  ) =>
+    integrateGraphFunction(
+      compile(expression),
+      "f1",
+      { xMax, xMin },
+      "rad",
+      mode,
+    );
+
+  it.each([
+    ["3", 0, 2, 6],
+    ["2x", 0, 3, 9],
+    ["x^2", 0, 3, 9],
+    ["sin(x)", 0, Math.PI, 2],
+    ["x", -1, 1, 0],
+    ["-2", 0, 3, -6],
+  ])("integra o golden case %s em [%s,%s]", (expression, a, b, expected) => {
+    const result = integrate(expression, a, b);
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error(result.message);
+    expect(result.value).toBeCloseTo(expected, 7);
+    expect(result.evaluationCount).toBeLessThanOrEqual(
+      CALC_02_CALCULUS_MAX_EVALUATIONS,
+    );
+    expect(result.subdivisions).toBeLessThanOrEqual(
+      CALC_02_CALCULUS_MAX_SUBDIVISIONS,
+    );
+  });
+
+  it("preserva o sinal no intervalo invertido", () => {
+    const result = integrate("x^2", 3, 0);
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.value).toBeCloseTo(-9, 7);
+  });
+
+  it("distingue integral algébrica de área geométrica e regiões visuais", () => {
+    const signed = integrate("x", -1, 1, "signed");
+    const geometric = integrate("x", -1, 1, "geometric");
+    expect(signed.ok && signed.value).toBeCloseTo(0, 8);
+    expect(geometric.ok && geometric.value).toBeCloseTo(1, 7);
+    if (!geometric.ok) throw new Error(geometric.message);
+    expect(geometric.regions.map((region) => region.sign)).toEqual([
+      "negative",
+      "positive",
+    ]);
+  });
+
+  it.each([
+    ["1/x", -1, 1],
+    ["tan(x)", -2, 2],
+    ["ln(x)", -1, 1],
+    ["sqrt(x)", -1, 1],
+  ])("recusa singularidade ou domínio parcial de %s", (expression, a, b) => {
+    expect(integrate(expression, a, b)).toMatchObject({
+      code: "discontinuity",
+      ok: false,
+    });
+  });
+
+  it("expõe tolerâncias independentes da apresentação", () => {
+    expect(CALC_02_CALCULUS_ABSOLUTE_TOLERANCE).toBe(1e-8);
+    expect(CALC_02_CALCULUS_RELATIVE_TOLERANCE).toBe(1e-8);
   });
 });

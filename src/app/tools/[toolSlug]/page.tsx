@@ -152,6 +152,20 @@ export default async function ToolPage({ params }: ToolPageProps) {
           path={`/tools/${tool.slug}`}
         />
       ) : null}
+      {tool.id === "CALC-02" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Gráficos locais de até seis funções explícitas com engine matemática compartilhada",
+            "Raízes, interseções, máximos e mínimos numéricos",
+            "Derivada numérica e reta tangente com validação de convergência",
+            "Integral algébrica e área geométrica com detecção de descontinuidades",
+            "Tabela de valores, cursor, zoom e pan acessíveis",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
       <ToolShell tool={tool} />
     </>
   );

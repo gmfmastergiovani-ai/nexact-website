@@ -11,6 +11,66 @@ export const CALC_02_MAX_SAMPLES_PER_FUNCTION = 1_200;
 export const CALC_02_MAX_TABLE_ROWS = 100;
 export const CALC_02_MAX_ANALYSIS_RESULTS = 64;
 
+export type GraphCalculusFailureCode =
+  | "budget"
+  | "discontinuity"
+  | "domain"
+  | "invalid-input"
+  | "non-convergence"
+  | "non-differentiable";
+
+export type GraphTangentOverlay = {
+  functionId: string;
+  intercept: number;
+  point: GraphPoint;
+  slope: number;
+};
+
+export type GraphDerivativeResult =
+  | {
+      evaluationCount: number;
+      functionId: string;
+      h: number;
+      method: "backward" | "central" | "forward";
+      ok: true;
+      point: GraphPoint;
+      slope: number;
+      tangent: GraphTangentOverlay;
+      tolerance: number;
+      warning?: string;
+    }
+  | {
+      code: GraphCalculusFailureCode;
+      evaluationCount: number;
+      message: string;
+      ok: false;
+    };
+
+export type GraphIntegralRegion = {
+  points: readonly GraphPoint[];
+  sign: "negative" | "positive";
+};
+
+export type GraphIntegralResult =
+  | {
+      absoluteTolerance: number;
+      evaluationCount: number;
+      functionId: string;
+      interval: GraphAnalysisInterval;
+      mode: "geometric" | "signed";
+      ok: true;
+      regions: readonly GraphIntegralRegion[];
+      relativeTolerance: number;
+      subdivisions: number;
+      value: number;
+    }
+  | {
+      code: GraphCalculusFailureCode;
+      evaluationCount: number;
+      message: string;
+      ok: false;
+    };
+
 export type GraphAnalysisOperation =
   "zero" | "intersection" | "minimum" | "maximum";
 
@@ -98,6 +158,12 @@ export type Calc02PersistedState = {
 };
 
 export type Calc02Engine = {
+  analyzeDerivative: (
+    compiled: CompiledGraphFunction,
+    functionId: string,
+    x: number,
+    angleMode: AngleMode,
+  ) => GraphDerivativeResult;
   analyzeExtrema: (
     compiled: CompiledGraphFunction,
     functionId: string,
@@ -119,6 +185,13 @@ export type Calc02Engine = {
     interval: GraphAnalysisInterval,
     angleMode: AngleMode,
   ) => GraphAnalysisResult;
+  integrate: (
+    compiled: CompiledGraphFunction,
+    functionId: string,
+    interval: GraphAnalysisInterval,
+    angleMode: AngleMode,
+    mode: "geometric" | "signed",
+  ) => GraphIntegralResult;
   compile: (expression: string) => GraphCompileResult;
   evaluate: (
     compiled: CompiledGraphFunction,

@@ -13,24 +13,25 @@ import {
 } from "@/modules/tools/catalog/registry";
 import { Calc02Tool } from "@/modules/tools/tools/calc-02/Calc02Tool";
 import { AnalysisPanel } from "@/modules/tools/tools/calc-02/AnalysisPanel";
+import { CalculusPanel } from "@/modules/tools/tools/calc-02/CalculusPanel";
 import { compileGraphExpression } from "@/modules/tools/tools/calc-02/compiler";
 import { calc02Engine } from "@/modules/tools/tools/calc-02/engine";
 import { GraphPlot } from "@/modules/tools/tools/calc-02/GraphPlot";
 
 afterEach(() => vi.unstubAllEnvs());
 
-describe("CALC-02 catálogo, noindex e UI", () => {
-  it("reserva slug em Matemática sem publicar a ferramenta", async () => {
+describe("CALC-02 catálogo, SEO e UI", () => {
+  it("publica slug em Matemática com indexação controlada pela flag", async () => {
     const tool = getToolBySlug("calculadora-grafica");
     expect(tools).toHaveLength(32);
-    expect(publishedTools).toHaveLength(8);
+    expect(publishedTools).toHaveLength(9);
     expect(tool).toMatchObject({
       access: "free-anonymous",
       category: "matematica",
       executionMode: "client",
       id: "CALC-02",
-      seo: { indexable: false },
-      status: "coming-soon",
+      seo: { indexable: true },
+      status: "available",
     });
 
     vi.stubEnv("NXT_ENABLED", "true");
@@ -38,8 +39,8 @@ describe("CALC-02 catálogo, noindex e UI", () => {
       params: Promise.resolve({ toolSlug: "calculadora-grafica" }),
     });
     expect(metadata.alternates?.canonical).toBe("/tools/calculadora-grafica");
-    expect(metadata.robots).toMatchObject({ follow: false, index: false });
-    expect(sitemap().map((entry) => entry.url)).not.toContain(
+    expect(metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(sitemap().map((entry) => entry.url)).toContain(
       "https://nexact.com.br/tools/calculadora-grafica",
     );
   });
@@ -101,6 +102,64 @@ describe("CALC-02 catálogo, noindex e UI", () => {
     expect(graph).toContain(">Z1<");
     expect(graph).toContain('fill="#fef3c7"');
   });
+
+  it("expõe as quatro ações de cálculo e overlays acessíveis", () => {
+    const compiled = compileGraphExpression("x^2");
+    expect(compiled.ok).toBe(true);
+    if (!compiled.ok) throw new Error(compiled.error.message);
+    const panel = renderToStaticMarkup(
+      createElement(CalculusPanel, {
+        angleMode: "rad",
+        engine: calc02Engine,
+        functions: [{ compiled: compiled.compiled, id: "f1", label: "F1" }],
+        onDisplayChange: () => undefined,
+        onPointSelect: () => undefined,
+      }),
+    );
+    expect(panel).toContain("Derivada");
+    expect(panel).toContain("Tangente");
+    expect(panel).toContain("Integral");
+    expect(panel).toContain("Área");
+    expect(panel).toContain("Calcular");
+
+    const graph = renderToStaticMarkup(
+      createElement(GraphPlot, {
+        calculusPoint: { x: 1, y: 1 },
+        cursorX: 0,
+        integralRegions: [
+          {
+            points: [
+              { x: 0, y: 0 },
+              { x: 1, y: 1 },
+            ],
+            sign: "positive",
+          },
+          {
+            points: [
+              { x: -1, y: -1 },
+              { x: 0, y: 0 },
+            ],
+            sign: "negative",
+          },
+        ],
+        onCursorXChange: () => undefined,
+        onPan: () => undefined,
+        onZoom: () => undefined,
+        series: [],
+        tangent: {
+          functionId: "f1",
+          intercept: -1,
+          point: { x: 1, y: 1 },
+          slope: 2,
+        },
+        viewport: { xMax: 10, xMin: -10, yMax: 10, yMin: -10 },
+      }),
+    );
+    expect(graph).toContain('aria-label="Reta tangente"');
+    expect(graph).toContain("Região de contribuição positiva");
+    expect(graph).toContain("Região de contribuição negativa");
+    expect(graph).toContain(">D<");
+  });
 });
 
 describe("CALC-02 arquitetura, bundle e privacidade", () => {
@@ -130,6 +189,9 @@ describe("CALC-02 arquitetura, bundle e privacidade", () => {
     expect(component).toContain('from "./load"');
     expect(component).not.toContain('from "./compiler"');
     expect(component).not.toContain('from "./sampler"');
+    expect(component).toContain('aria-label="Tabela de valores rolável"');
+    expect(component).toContain('role="region"');
+    expect(component).toContain("tabIndex={0}");
     expect(catalog).not.toMatch(/calc-02\/(?:engine|compiler|sampler)/);
     expect(shell).not.toMatch(/calc-02\/(?:engine|compiler|sampler)/);
   });
@@ -146,6 +208,8 @@ describe("CALC-02 arquitetura, bundle e privacidade", () => {
         "persistence.ts",
         "Calc02Tool.tsx",
         "AnalysisPanel.tsx",
+        "CalculusPanel.tsx",
+        "calculus.ts",
       ].map((file) => readFile(resolve(directory, file), "utf8")),
     );
     const joined = sources.join("\n");

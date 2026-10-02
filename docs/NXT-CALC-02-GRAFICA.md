@@ -2,11 +2,12 @@
 
 ## Estado
 
-- Marco: **CALC-02B — Raízes, Interseções e Extremos**.
-- Slug reservado: `/tools/calculadora-grafica`.
+- Marco: **CALC-02C — Derivada, Integral e Gate Final**.
+- URL canônica preparada: `/tools/calculadora-grafica`.
 - Categoria: **Matemática**.
-- Catálogo de desenvolvimento: 32 ferramentas, 8 disponíveis.
-- Estado: `coming-soon`, `noindex`; não entra no sitemap.
+- Catálogo integrado: 32 ferramentas, 9 disponíveis.
+- Estado: `available`, `index, follow`; entra no sitemap somente com
+  `NXT_ENABLED=true`.
 - Push, deploy, tag e release: fora deste marco.
 
 ## Arquitetura
@@ -32,12 +33,14 @@ expressão
 | Compiler gráfico     | `calc-02/compiler.ts`                                               | Habilita somente `x`, normaliza notação gráfica e converte erros          |
 | Sampling             | `calc-02/sampler.ts`                                                | Amostragem limitada, midpoint probe e separação de descontinuidades       |
 | Análise numérica     | `calc-02/analysis.ts`                                               | Candidatos, refinamento, validação e deduplicação limitados               |
+| Cálculo numérico     | `calc-02/calculus.ts`                                               | Derivada adaptativa, tangente e Simpson adaptativo com fail-safe          |
 | Viewport             | `calc-02/viewport.ts`                                               | Zoom, pan, reset, validação e ajuste robusto do eixo Y                    |
 | Tabela               | `calc-02/table.ts`                                                  | Sequência limitada e avaliação independente por função                    |
 | Persistência         | `calc-02/persistence.ts`                                            | Schema local v1, allowlist, limite e fallback                             |
 | Lazy boundary        | `calc-02/load.ts`                                                   | Importa engine/compiler/sampler somente no uso da ferramenta              |
 | Renderer             | `calc-02/GraphPlot.tsx`                                             | SVG leve, grid/ticks, curvas segmentadas e interação por ponteiro/teclado |
 | UI                   | `calc-02/Calc02Tool.tsx`                                            | Funções, modos angulares, viewport, cursor, tabela e acessibilidade       |
+| Painel de cálculo    | `calc-02/CalculusPanel.tsx`                                         | Fluxos explícitos de derivada, tangente, integral, área e cópia           |
 
 ## Renderer
 
@@ -153,6 +156,62 @@ são limitados, e a lista informa quando o teto de resultados foi atingido.
 Resultados da análise não entram no schema persistido e não são enviados à
 rede.
 
+## Derivada e reta tangente
+
+A derivada em `x₀` usa diferença central com `h` inicial proporcional à escala
+de `x₀` e redução sucessiva por dois. O valor só é aceito quando estimativas
+consecutivas convergem e as inclinações esquerda/direita concordam. Essa dupla
+validação impede apresentar uma derivada falsa em cantos como `abs(x)` em zero.
+
+Quando apenas um lado pertence ao domínio, o engine admite fallback unilateral
+somente após convergência repetida e devolve warning explícito. Ponto fora do
+domínio, resultado não finito, canto, assíntota, não convergência ou estouro de
+budget produzem falha tipada, não um número aparente.
+
+A tangente é derivada do mesmo resultado aceito:
+
+`y = f(x₀) + f′(x₀)(x − x₀)`
+
+Ela é um overlay tracejado no SVG e nunca altera expressão, AST ou série. O
+ponto analisado recebe marcador textual `D`. A apresentação arredonda somente
+ao formatar; slope, intercept e ponto mantêm a precisão interna.
+
+## Integral algébrica e área geométrica
+
+Antes de integrar, o engine executa uma pré-varredura de 1.000 intervalos com
+midpoint probe e exige um único segmento de domínio completo. Assim, `1/x`
+atravessando zero, `tan(x)` atravessando assíntota, `ln(x)` ou `sqrt(x)` em
+intervalo parcialmente inválido são recusados.
+
+Intervalos regulares usam Simpson adaptativo iterativo. Cada subdivisão compara
+a soma dos dois meios com a estimativa anterior e aplica correção de ordem;
+tolerâncias, profundidade, avaliações, subdivisões e tempo são limitados.
+
+- **Integral algébrica:** integra `f(x)` e preserva a orientação `[a,b]`; área
+  abaixo do eixo contribui negativamente.
+- **Área geométrica:** integra `|f(x)|`, sempre positiva, sem ser rotulada como
+  integral algébrica.
+
+O sombreado é derivado apenas após uma integração aceita. Regiões são separadas
+nos zeros e combinam texto, cor e hachuras distintas: azul `/` para contribuição
+positiva e vermelho `\\` para negativa. O resultado textual continua sendo a
+fonte acessível e auditável.
+
+### Tolerâncias e budgets do cálculo
+
+| Controle                           | Valor  |
+| ---------------------------------- | ------ |
+| Tolerância absoluta                | `1e-8` |
+| Tolerância relativa                | `1e-8` |
+| Iterações/profundidade máximas     | 20     |
+| Subdivisões máximas da integração  | 4.096  |
+| Avaliações máximas por ação        | 30.000 |
+| Fail-safe temporal por ação        | 500 ms |
+| Amostras do sombreado após sucesso | 180    |
+
+Derivada e integral só rodam no botão **Calcular**. Pan, zoom, função ou modo
+angular invalidam overlays/resultados anteriores e não disparam cálculo oculto.
+
 ## Limites e performance
 
 | Recurso             | Limite/budget                                           |
@@ -166,6 +225,7 @@ rede.
 | Viewport            | coordenadas até `±1e9`; span entre `1e-8` e `2e9`       |
 | Storage             | 32 KiB                                                  |
 | Análise             | 30.000 avaliações e 64 resultados por ação              |
+| Derivada/integração | 30.000 avaliações, 4.096 subdivisões e 500 ms por ação  |
 
 Meta de referência para o gate local: uma curva abaixo de 16 ms e seis curvas
 abaixo de 80 ms em máquina de desenvolvimento, sem cálculo ilimitado durante
@@ -197,12 +257,16 @@ logs de expressão ou chamadas de rede.
 - botões equivalentes para zoom/pan/reset/ajuste;
 - cursor com alternativa numérica;
 - tabela semântica, caption e scroll próprio;
+- painel de cálculo com grupo de operações, resultado em live region, warnings
+  e cópia explícita;
+- integral positiva/negativa identificada por texto e hachura, não só cor;
 - layout empilhado no mobile e sem dependência exclusiva de gesto ou cor.
 
 ## Fora do escopo
 
-Derivadas, retas tangentes, integrais, áreas, regressão, polar, paramétricas,
-inequações, 3D e CAS permanecem para CALC-02C ou ondas posteriores.
+Polar, paramétricas, inequações/regiões gerais, regressão, estatística, gráficos
+3D, superfícies, complexos no plano e CAS/cálculo simbólico permanecem fora da
+primeira versão. Derivação e integração são exclusivamente numéricas.
 
 ## Gate CALC-02A
 
@@ -344,3 +408,82 @@ continuam no baseline e não foram introduzidos por este marco.
 - A decisão anterior `CALC_02A_APPROVED` permanece como baseline histórico.
 - Próximo marco recomendado: CALC-02C — derivada, reta tangente, integral, área
   e gate final controlado de publicação.
+
+## Gate CALC-02C
+
+O gate final promove a ferramenta somente com golden cases analíticos de
+derivada e integral, recusa conservadora de singularidades, overlays coerentes
+com os resultados, regressão integral e acessibilidade verificada em browser.
+
+### Evidências CALC-02C
+
+Data: 2026-10-01.
+
+| Verificação                   | Resultado                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| CALC-02 A+B+C                 | 67/67 PASS em 3 arquivos                                                       |
+| Golden engine CALC-02         | 58/58 PASS                                                                     |
+| CALC-01 preservada            | 116/116 PASS                                                                   |
+| Suíte NXT                     | 456/456 PASS em 29 arquivos                                                    |
+| Suíte global                  | 560/560 PASS em 45 arquivos                                                    |
+| Integração global             | 104/104 PASS em 16 arquivos                                                    |
+| Quality Gate NXT              | 3/3 PASS; protege CALC-02, Matemática e as 9 disponíveis                       |
+| Lint/typecheck                | PASS, sem warnings ou erros                                                    |
+| Prettier do escopo/diff check | PASS                                                                           |
+| Security scan                 | PASS; nenhum segredo em 879 arquivos rastreados                                |
+| Audit                         | PASS no limiar crítico; 0 critical, 34 high e 14 moderate transitivos          |
+| Build NXT ON/OFF              | PASS nos dois modos; Next.js 16.3.8; 145/145 páginas                           |
+| Gate do artefato              | PASS; três rotas NXT compiladas com `NXT_ENABLED=true`                         |
+| Catálogo/SEO                  | 32/9; CALC-02 `available`, `index, follow`, canonical e sitemap                |
+| Bundle engine                 | 22.988 B em chunk lazy próprio; ausente dos manifests iniciais catálogo/rota   |
+| Bundle UI de ferramentas      | 188.665 B; sem engine/compiler no chunk inicial                                |
+| Browser desktop               | 1280 px; sem overflow, console/hidratação limpos, cálculo por Enter PASS       |
+| Browser mobile                | 390 px; `scrollWidth=390`, tabela rolável focalizável e controles utilizáveis  |
+| Axe                           | 0 violations WCAG A/AA no conteúdo principal; contraste indeterminado em 2 nós |
+
+Golden cases adicionais cobrem:
+
+- `d(x²)/dx` em 3, seno RAD/DEG, constante, linear e escala `x=1e6`;
+- equação da tangente e preservação do ponto matemático;
+- recusa de domínio, canto em `abs(x)` e assíntota em `1/x`;
+- integral de constante, linear, `x²`, seno, intervalo invertido, resultado
+  zero e região negativa;
+- distinção `∫[-1,1]x dx = 0` versus `∫[-1,1]|x| dx = 1`;
+- recusa de `1/x`, `tan(x)`, `ln(x)` e `sqrt(x)` quando o intervalo atravessa
+  singularidade ou domínio inválido.
+
+Smoke de browser da build de produção:
+
+- tangente de `x²` em 3 retornou slope `6` e equação `y=6x−9`, com linha
+  tracejada e marcador `D` no SVG;
+- integral de `x²` em `[0,3]` retornou `9` e região positiva hachurada;
+- área geométrica de `x` em `[-1,1]` retornou `1`, com regiões positiva e
+  negativa separadas e identificadas por texto/hachura;
+- `1/x` em `[-1,1]` foi recusada com aviso de domínio/descontinuidade;
+- botão **Calcular** foi focalizado e ativado por Enter;
+- canonical `https://nexact.com.br/tools/calculadora-grafica`, `index, follow`,
+  dois JSON-LD, breadcrumb completo, categoria Matemática e rota no sitemap;
+- sitemap não contém ferramentas planejadas verificadas;
+- nenhuma requisição com expressão, ponto, intervalo ou resultado foi criada.
+
+O axe inicialmente encontrou a tabela rolável sem acesso por teclado. O gate
+foi corrigido com região nomeada e `tabIndex=0`; a repetição encerrou com zero
+violations no conteúdo principal. A varredura da página completa ainda aponta
+contraste global preexistente no texto institucional do Footer, fora do módulo
+CALC-02. O check global do Prettier também permanece no baseline conhecido de
+normalização CRLF/LF (787 arquivos); todos os arquivos deste marco passam no
+check direcionado. Nenhuma dependência foi adicionada.
+
+### Decisão CALC-02C
+
+`CALC_02_READY_FOR_INTEGRATION`
+
+- Marco CALC-02C: 100%.
+- CALC-02: 100% funcional e preparada para integração/publicação controlada.
+- P0: nenhum.
+- P1: nenhum no escopo CALC-02.
+- P2 externo: contraste institucional do Footer detectado pelo axe completo;
+  advisories transitivos sem critical; baseline global CRLF/LF.
+- Push, deploy, tag e release não foram executados.
+- Próximo passo: integrar o commit local sobre a `main` canônica, repetir os
+  gates no HEAD integrado e somente então solicitar autorização de publicação.

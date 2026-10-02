@@ -98,10 +98,18 @@ const toolDrafts: readonly ToolDraft[] = [
     slug: "calculadora-grafica",
     name: "Calculadora Gráfica NEXACT",
     summary:
-      "Representa até seis funções explícitas, navega pelo plano cartesiano e gera inspeção e tabela de valores localmente.",
+      "Plota até seis funções e calcula raízes, interseções, extremos, derivadas, tangentes, integrais e áreas localmente.",
     category: "matematica",
-    tags: ["calculadora gráfica", "funções", "plano cartesiano", "gráficos"],
-    status: "coming-soon",
+    tags: [
+      "calculadora gráfica",
+      "funções",
+      "raízes",
+      "derivada",
+      "integral",
+      "reta tangente",
+    ],
+    indexable: true,
+    status: "available",
   },
   {
     id: "CON-01",
