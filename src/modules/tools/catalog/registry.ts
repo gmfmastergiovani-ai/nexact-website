@@ -314,6 +314,22 @@ const toolDrafts: readonly ToolDraft[] = [
     status: "available",
   },
   {
+    id: "ELE-04",
+    slug: "selecao-secao-condutores",
+    name: "Seleção assistida de seção de condutores",
+    summary:
+      "Seleciona e compara seções candidatas por queda de tensão, distinguindo critérios verificados das verificações normativas pendentes.",
+    category: "eletrica",
+    tags: [
+      "elétrica",
+      "seção de condutores",
+      "queda de tensão",
+      "cabos",
+      "dimensionamento assistido",
+    ],
+    status: "coming-soon",
+  },
+  {
     id: "ARQ-01",
     slug: "escada-preliminar",
     name: "Escada preliminar",

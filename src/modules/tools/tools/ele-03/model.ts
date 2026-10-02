@@ -1,25 +1,9 @@
+import { NXT_COMMERCIAL_CONDUCTOR_SECTIONS_MM2 } from "../../integrations/electrical/conductor-sections";
 import type { Ele03FormState } from "./types";
 
-export const ELE03_COMMON_SECTIONS = [
-  "0,5",
-  "0,75",
-  "1",
-  "1,5",
-  "2,5",
-  "4",
-  "6",
-  "10",
-  "16",
-  "25",
-  "35",
-  "50",
-  "70",
-  "95",
-  "120",
-  "150",
-  "185",
-  "240",
-] as const;
+export const ELE03_COMMON_SECTIONS = NXT_COMMERCIAL_CONDUCTOR_SECTIONS_MM2.map(
+  (section) => String(section).replace(".", ","),
+);
 
 export const defaultEle03State: Ele03FormState = {
   activePower: { unitId: "kw", value: "3,3" },

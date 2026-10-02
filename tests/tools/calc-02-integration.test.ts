@@ -23,7 +23,7 @@ afterEach(() => vi.unstubAllEnvs());
 describe("CALC-02 catálogo, SEO e UI", () => {
   it("publica slug em Matemática com indexação controlada pela flag", async () => {
     const tool = getToolBySlug("calculadora-grafica");
-    expect(tools).toHaveLength(34);
+    expect(tools).toHaveLength(35);
     expect(publishedTools).toHaveLength(11);
     expect(tool).toMatchObject({
       access: "free-anonymous",
