@@ -17,18 +17,18 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("ELE-03 catálogo, SEO e UI", () => {
-  it("registra 34/10 e mantém ELE-03 coming-soon/noindex", async () => {
+  it("registra 34/11 e publica ELE-03 anônima e indexável", async () => {
     expect(tools).toHaveLength(34);
     expect(tools.filter((tool) => tool.status === "available")).toHaveLength(
-      10,
+      11,
     );
     expect(tools.find((tool) => tool.id === "ELE-03")).toMatchObject({
       access: "free-anonymous",
       category: "eletrica",
       executionMode: "client",
-      seo: { indexable: false },
+      seo: { indexable: true },
       slug: "queda-de-tensao",
-      status: "coming-soon",
+      status: "available",
     });
 
     vi.stubEnv("NXT_ENABLED", "true");
@@ -36,10 +36,20 @@ describe("ELE-03 catálogo, SEO e UI", () => {
       params: Promise.resolve({ toolSlug: "queda-de-tensao" }),
     });
     expect(metadata.alternates?.canonical).toBe("/tools/queda-de-tensao");
-    expect(metadata.robots).toMatchObject({ follow: false, index: false });
-    expect(sitemap().map((entry) => entry.url)).not.toContain(
+    expect(metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(sitemap().map((entry) => entry.url)).toContain(
       "https://nexact.com.br/tools/queda-de-tensao",
     );
+  });
+
+  it("publica JSON-LD específico somente quando ELE-03 está disponível", async () => {
+    const source = await readFile(
+      resolve(process.cwd(), "src/app/tools/[toolSlug]/page.tsx"),
+      "utf8",
+    );
+    expect(source).toContain('tool.id === "ELE-03"');
+    expect(source).toContain("Queda de tensão resistiva em CC");
+    expect(source).toContain('tool.status === "available"');
   });
 
   it("explicita modelos, comprimento, materiais, reatância e segurança", () => {

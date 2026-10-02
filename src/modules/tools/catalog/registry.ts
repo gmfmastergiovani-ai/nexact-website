@@ -310,7 +310,8 @@ const toolDrafts: readonly ToolDraft[] = [
       "Calcula queda em volts e percentual para circuitos CC, CA monofásicos e trifásicos equilibrados com material e temperatura explícitos.",
     category: "eletrica",
     tags: ["elétrica", "queda de tensão", "condutores", "cobre", "alumínio"],
-    status: "coming-soon",
+    indexable: true,
+    status: "available",
   },
   {
     id: "ARQ-01",

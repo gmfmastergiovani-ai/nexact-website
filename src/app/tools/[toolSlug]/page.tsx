@@ -152,6 +152,19 @@ export default async function ToolPage({ params }: ToolPageProps) {
           path={`/tools/${tool.slug}`}
         />
       ) : null}
+      {tool.id === "ELE-03" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Queda de tensão resistiva em CC, CA monofásica e CA trifásica equilibrada",
+            "Cobre e alumínio com correção explícita pela temperatura do condutor",
+            "Corrente informada ou derivada de potência ativa pelo contrato elétrico compartilhado",
+            "Diagrama acessível e compartilhamento explícito de estado escalar",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
       {tool.id === "CALC-01" && tool.status === "available" ? (
         <ToolSchema
           description={tool.summary}

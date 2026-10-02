@@ -2,14 +2,15 @@
 
 ## Estado do marco
 
-ELE-03 implementada localmente e mantida como `coming-soon`/`noindex`. O marco
-não autoriza push, deployment, promoção para `available`, tag ou release.
+ELE-03 implementada e promovida para `available`/`indexable` no ciclo
+NXT-ELE-03-PUB. A publicação continua condicionada aos gates automatizados, ao
+deployment canônico originado de `main` e ao smoke público antes da release.
 
 - rota reservada: `/tools/queda-de-tensao`;
 - categoria: Elétrica;
 - acesso planejado: gratuito e sem login;
 - execução: exclusivamente client-side;
-- catálogo de desenvolvimento: 34 ferramentas, 10 disponíveis;
+- catálogo preparado para publicação: 34 ferramentas, 11 disponíveis;
 - seleção normativa de seção: deliberadamente fora do escopo.
 
 ## Modelos e convenções
@@ -124,7 +125,7 @@ Os golden cases são independentes da engine e cobrem:
 - tensão, corrente, comprimento, seção, FP e temperatura inválidos;
 - contrato reutilizável da ELE-04;
 - ausência de `NaN`/`Infinity`;
-- catálogo 34/10, `coming-soon`, `noindex` e exclusão do sitemap;
+- catálogo 34/11, `available`, `index, follow` e presença no sitemap;
 - lazy loading, privacidade, share e conteúdo acessível.
 
 Gate local concluído:
@@ -152,7 +153,7 @@ Gate local concluído:
 
 ## Pendências deliberadas
 
-- promoção para `available` e indexação;
+- expansão futura do modelo elétrico além do escopo resistivo;
 - reatância com dados explícitos de cabo/instalação;
 - seleção normativa de seção, capacidade de corrente e proteção (ELE-04);
-- publicação, tag e release.
+- avaliação normativa de ampacidade, proteção e conformidade da instalação.
