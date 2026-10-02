@@ -18,8 +18,8 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("FLU-01 catálogo, descoberta e UX", () => {
-  it("publica FLU-01 no catálogo 36/13 e na categoria de fluidos", async () => {
-    expect(tools).toHaveLength(36);
+  it("publica FLU-01 no catálogo 37/13 e na categoria de fluidos", async () => {
+    expect(tools).toHaveLength(37);
     expect(publishedTools).toHaveLength(13);
     expect(tools.find((tool) => tool.id === "FLU-01")).toMatchObject({
       category: "hidraulica-fluidos",

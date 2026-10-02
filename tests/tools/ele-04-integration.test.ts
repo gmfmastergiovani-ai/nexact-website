@@ -18,8 +18,8 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("ELE-04 catálogo, descoberta e UX", () => {
-  it("preserva ELE-04 no catálogo 36/13 com descoberta protegida pela flag", async () => {
-    expect(tools).toHaveLength(36);
+  it("preserva ELE-04 no catálogo 37/13 com descoberta protegida pela flag", async () => {
+    expect(tools).toHaveLength(37);
     expect(publishedTools).toHaveLength(13);
     expect(tools.find((tool) => tool.id === "ELE-04")).toMatchObject({
       access: "free-anonymous",

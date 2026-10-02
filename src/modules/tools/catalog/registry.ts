@@ -342,6 +342,22 @@ const toolDrafts: readonly ToolDraft[] = [
     status: "available",
   },
   {
+    id: "FLU-02",
+    slug: "perda-de-carga-reynolds",
+    name: "Reynolds e perda de carga",
+    summary:
+      "Calcula Reynolds, regime, fator de atrito de Darcy e perdas distribuídas e localizadas com propriedades e rugosidade explícitas.",
+    category: "hidraulica-fluidos",
+    tags: [
+      "hidráulica",
+      "Reynolds",
+      "Darcy-Weisbach",
+      "Colebrook-White",
+      "perda de carga",
+    ],
+    status: "coming-soon",
+  },
+  {
     id: "ARQ-01",
     slug: "escada-preliminar",
     name: "Escada preliminar",
