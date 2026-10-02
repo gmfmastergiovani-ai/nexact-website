@@ -139,6 +139,19 @@ export default async function ToolPage({ params }: ToolPageProps) {
           path={`/tools/${tool.slug}`}
         />
       ) : null}
+      {tool.id === "ELE-02" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Potência CA monofásica e trifásica equilibrada",
+            "Potências ativa, aparente e reativa com fator de potência",
+            "Corrente de linha calculada com unidades normalizadas",
+            "Triângulo de potências acessível e compartilhamento explícito",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
       {tool.id === "CALC-01" && tool.status === "available" ? (
         <ToolSchema
           description={tool.summary}

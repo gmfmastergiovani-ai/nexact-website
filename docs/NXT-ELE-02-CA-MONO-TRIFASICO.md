@@ -3,8 +3,8 @@
 ## Estado do marco
 
 - Ferramenta implementada localmente e reservada em `/tools/potencia-corrente-monofasica-trifasica`.
-- Catálogo: 33 ferramentas, 9 disponíveis.
-- Estado público: `coming-soon`, `noindex`; nenhuma publicação faz parte deste marco.
+- Catálogo: 33 ferramentas, 10 disponíveis.
+- Estado promovido: `available`, `index, follow`, condicionado a `NXT_ENABLED=true`.
 - Execução: client-side, sem login, sem backend e com engine carregada somente ao calcular.
 
 ## Modelos e convenções
@@ -132,28 +132,28 @@ ou capacidade de circuito.
 O gate exige engine e golden cases verdes, regressão ELE-01/NXT/global,
 Quality Gate, segurança, lint, typecheck, Prettier, build NXT ON, inspeção de
 bundle e smoke responsivo/teclado. O resultado dessas verificações deve ser
-registrado no commit local do marco; push, deploy e release permanecem fora do
-escopo.
+registrado no commit local do marco. A publicação controlada ocorre pelo fluxo
+canônico da `main`, com smoke público antes da tag/release.
 
 ## Evidências de validação
 
-| Gate | Resultado |
-| --- | --- |
-| ELE-02 | 21/21 testes PASS |
-| ELE-01 + ELE-02 focado | 50/50 testes PASS |
-| NXT | 477/477 testes PASS |
-| Global | 600/600 testes PASS |
-| Integração | 123/123 testes PASS |
-| Quality Gate | 3/3 testes PASS |
-| Typecheck / ESLint | PASS |
-| Prettier do escopo | PASS |
-| Security scan | PASS; nenhum segredo em 897 arquivos rastreados |
-| Audit crítico | PASS; zero vulnerabilidades críticas; 34 altas e 14 moderadas transitivas preexistentes |
-| Build NXT ON | PASS; Next.js 16.3.8; 145 páginas estáticas |
-| Artifact gate | PASS; três rotas compiladas com `NXT_ENABLED=true` |
-| Bundle | engine lazy em chunk isolado de 6.949 bytes; marcador da engine ausente do chunk de catálogo |
-| Browser desktop | 1.262 px; mono/trifásico, teclado, foco e console PASS; sem overflow horizontal |
-| Browser mobile | 390 px; conteúdo, controles, resultados e SVG PASS; sem overflow horizontal |
+| Gate                   | Resultado                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| ELE-02                 | 22/22 testes PASS                                                                            |
+| ELE-01 + ELE-02 focado | 51/51 testes PASS                                                                            |
+| NXT                    | 478/478 testes PASS                                                                          |
+| Global                 | 601/601 testes PASS                                                                          |
+| Integração             | 123/123 testes PASS                                                                          |
+| Quality Gate           | 3/3 testes PASS                                                                              |
+| Typecheck / ESLint     | PASS                                                                                         |
+| Prettier do escopo     | PASS                                                                                         |
+| Security scan          | PASS; nenhum segredo em 907 arquivos rastreados                                              |
+| Audit crítico          | PASS; zero vulnerabilidades críticas; 34 altas e 14 moderadas transitivas preexistentes      |
+| Build NXT ON           | PASS; Next.js 16.3.8; 145 páginas estáticas                                                  |
+| Artifact gate          | PASS; três rotas compiladas com `NXT_ENABLED=true`                                           |
+| Bundle                 | engine lazy em chunk isolado de 6.949 bytes; marcador da engine ausente do chunk de catálogo |
+| Browser desktop        | 1.262 px; mono/trifásico, teclado, foco e console PASS; sem overflow horizontal              |
+| Browser mobile         | 390 px; conteúdo, controles, resultados e SVG PASS; sem overflow horizontal                  |
 
 O `prettier --check .` continua apontando a baseline ampla de arquivos legados
 fora deste marco. Todos os arquivos criados ou alterados pela ELE-02 passam no

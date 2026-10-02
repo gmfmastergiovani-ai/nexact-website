@@ -18,20 +18,22 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("ELE-02 integração, UI e catálogo", () => {
-  it("registra 33/9 e mantém ELE-02 local em coming-soon/noindex", () => {
+  it("registra 33/10 e publica ELE-02 local, anônima e indexável", () => {
     expect(tools).toHaveLength(33);
-    expect(tools.filter((tool) => tool.status === "available")).toHaveLength(9);
+    expect(tools.filter((tool) => tool.status === "available")).toHaveLength(
+      10,
+    );
     expect(tools.find((tool) => tool.id === "ELE-02")).toMatchObject({
       access: "free-anonymous",
       category: "eletrica",
       executionMode: "client",
-      seo: { indexable: false },
+      seo: { indexable: true },
       slug: "potencia-corrente-monofasica-trifasica",
-      status: "coming-soon",
+      status: "available",
     });
   });
 
-  it("mantém canonical reservado, noindex e fora do sitemap", async () => {
+  it("publica canonical, index/follow e rota no sitemap", async () => {
     vi.stubEnv("NXT_ENABLED", "true");
     const path = "/tools/potencia-corrente-monofasica-trifasica";
     const metadata = await generateMetadata({
@@ -40,10 +42,20 @@ describe("ELE-02 integração, UI e catálogo", () => {
       }),
     });
     expect(metadata.alternates?.canonical).toBe(path);
-    expect(metadata.robots).toMatchObject({ follow: false, index: false });
-    expect(sitemap().map((entry) => entry.url)).not.toContain(
+    expect(metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(sitemap().map((entry) => entry.url)).toContain(
       `https://nexact.com.br${path}`,
     );
+  });
+
+  it("publica JSON-LD específico somente para a ferramenta disponível", async () => {
+    const source = await readFile(
+      resolve(process.cwd(), "src/app/tools/[toolSlug]/page.tsx"),
+      "utf8",
+    );
+    expect(source).toContain('tool.id === "ELE-02"');
+    expect(source).toContain("Potência CA monofásica e trifásica equilibrada");
+    expect(source).toContain('tool.status === "available"');
   });
 
   it("explicita trifásico equilibrado, grandezas de linha e segurança", () => {

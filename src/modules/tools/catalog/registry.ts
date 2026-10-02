@@ -299,8 +299,8 @@ const toolDrafts: readonly ToolDraft[] = [
       "Calcula P, S, Q, fator de potência, ângulo e corrente em sistemas CA monofásicos ou trifásicos equilibrados.",
     category: "eletrica",
     tags: ["elétrica", "corrente alternada", "fator de potência", "trifásico"],
-    indexable: false,
-    status: "coming-soon",
+    indexable: true,
+    status: "available",
   },
   {
     id: "ARQ-01",

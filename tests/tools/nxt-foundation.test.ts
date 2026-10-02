@@ -67,7 +67,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
     );
   });
 
-  it("preserva a primeira onda e publica quatro expansões pós-v1", () => {
+  it("preserva a primeira onda e publica cinco expansões pós-v1", () => {
     expect(publishedTools.map((tool) => tool.id)).toEqual([
       "CAL-01",
       "CALC-01",
@@ -78,6 +78,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
       "TOP-04",
       "STR-01",
       "ELE-01",
+      "ELE-02",
     ]);
     expect(
       tools
@@ -91,6 +92,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
               "TOP-04",
               "STR-01",
               "ELE-01",
+              "ELE-02",
               "CALC-01",
               "CALC-02",
             ].includes(tool.id),
