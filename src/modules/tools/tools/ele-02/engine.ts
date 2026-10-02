@@ -7,6 +7,7 @@ import {
   formatEngineeringNumber,
 } from "../../framework/precision";
 import { fromCanonicalUnit, toCanonicalUnit } from "../../framework/units";
+import { calculateCurrentFromActivePower } from "../../integrations/electrical/current";
 import { getElectricalQuantity, getElectricalUnit } from "../ele-01/matrix";
 import { getEle02KnownSet } from "./model";
 import type {
@@ -248,8 +249,12 @@ export const ele02Engine = createToolEngine<
         voltageVolts = requiredValue(input, "voltage");
         powerFactor = requiredValue(input, "powerFactor");
         apparentPowerVoltAmperes = activePowerWatts / powerFactor;
-        currentAmperes =
-          apparentPowerVoltAmperes / (phaseFactor * voltageVolts);
+        currentAmperes = calculateCurrentFromActivePower({
+          activePowerWatts,
+          powerFactor,
+          system: input.system,
+          voltageVolts,
+        });
         formula =
           input.system === "three-phase-balanced"
             ? "S = P ÷ FP; Iₗ = S ÷ (√3 × Vₗ)"

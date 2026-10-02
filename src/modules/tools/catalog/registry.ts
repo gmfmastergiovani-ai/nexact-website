@@ -303,6 +303,16 @@ const toolDrafts: readonly ToolDraft[] = [
     status: "available",
   },
   {
+    id: "ELE-03",
+    slug: "queda-de-tensao",
+    name: "Queda de tensão",
+    summary:
+      "Calcula queda em volts e percentual para circuitos CC, CA monofásicos e trifásicos equilibrados com material e temperatura explícitos.",
+    category: "eletrica",
+    tags: ["elétrica", "queda de tensão", "condutores", "cobre", "alumínio"],
+    status: "coming-soon",
+  },
+  {
     id: "ARQ-01",
     slug: "escada-preliminar",
     name: "Escada preliminar",
