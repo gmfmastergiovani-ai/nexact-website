@@ -272,12 +272,18 @@ export const ele02Engine = createToolEngine<
     const reactiveMagnitude =
       apparentPowerVoltAmperes * Math.sqrt(Math.max(0, 1 - powerFactor ** 2));
     const reactivePowerVars =
-      input.loadNature === "capacitive"
-        ? -reactiveMagnitude
-        : reactiveMagnitude;
+      reactiveMagnitude === 0
+        ? 0
+        : input.loadNature === "capacitive"
+          ? -reactiveMagnitude
+          : reactiveMagnitude;
     const unsignedAngle = (Math.acos(powerFactor) * 180) / Math.PI;
     const phaseAngleDegrees =
-      input.loadNature === "capacitive" ? -unsignedAngle : unsignedAngle;
+      unsignedAngle === 0
+        ? 0
+        : input.loadNature === "capacitive"
+          ? -unsignedAngle
+          : unsignedAngle;
     const outputs = [
       activePowerWatts,
       apparentPowerVoltAmperes,

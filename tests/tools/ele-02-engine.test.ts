@@ -153,6 +153,26 @@ describe("ELE-02 coerência, unidades e natureza da carga", () => {
     expect(result.ok && result.canonical.phaseAngleDegrees).toBe(0);
   });
 
+  it("não apresenta zero assinado para carga capacitiva com FP unitário", async () => {
+    const result = await ele02Engine.run(
+      input(
+        "apparent-pf",
+        {
+          apparentPower: { unitId: "kva", value: "2,2" },
+          powerFactor: { value: "1" },
+        },
+        { loadNature: "capacitive" },
+      ),
+    );
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(Object.is(result.canonical.reactivePowerVars, -0)).toBe(false);
+    expect(Object.is(result.canonical.phaseAngleDegrees, -0)).toBe(false);
+    expect(result.formatted.values.reactivePower.text).toBe("0,00000000 var");
+    expect(result.formatted.values.phaseAngle.text).toBe("0,00000000 °");
+  });
+
   it("normaliza kV, kA, kW e kVA antes de calcular", async () => {
     const forward = await ele02Engine.run(
       input("voltage-current-pf", {
