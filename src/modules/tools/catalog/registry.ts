@@ -331,6 +331,16 @@ const toolDrafts: readonly ToolDraft[] = [
     status: "available",
   },
   {
+    id: "FLU-01",
+    slug: "vazao-velocidade-pressao",
+    name: "Vazão, velocidade e pressão",
+    summary:
+      "Relaciona vazão, velocidade, geometria, vazão mássica, pressão e carga com propriedades e unidades explícitas.",
+    category: "hidraulica-fluidos",
+    tags: ["hidráulica", "vazão", "velocidade", "pressão", "carga hidráulica"],
+    status: "coming-soon",
+  },
+  {
     id: "ARQ-01",
     slug: "escada-preliminar",
     name: "Escada preliminar",

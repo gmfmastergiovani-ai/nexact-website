@@ -47,6 +47,12 @@ export const toolCategories = [
       "Cálculo numérico e científico com expressões, convenções e precisão explícitas.",
   },
   {
+    slug: "hidraulica-fluidos",
+    label: "Hidráulica e Fluidos",
+    description:
+      "Relações fundamentais de escoamento e propriedades com hipóteses, referências e unidades explícitas.",
+  },
+  {
     slug: "arquitetura-building",
     label: "Arquitetura e Building",
     description: "Estudos preliminares, áreas e estimativas para edificações.",

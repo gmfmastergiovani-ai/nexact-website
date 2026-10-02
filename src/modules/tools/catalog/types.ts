@@ -7,6 +7,7 @@ export const toolCategorySlugs = [
   "estruturas",
   "eletrica",
   "matematica",
+  "hidraulica-fluidos",
   "arquitetura-building",
   "arquivos-processamento",
 ] as const;
