@@ -28,6 +28,7 @@ const postV1Tools = [
   ["ELE-04", "selecao-secao-condutores", "ele-04/Ele04Tool.tsx"],
   ["CALC-01", "calculadora-cientifica", "calc-01/Calc01Tool.tsx"],
   ["CALC-02", "calculadora-grafica", "calc-02/Calc02Tool.tsx"],
+  ["FLU-01", "vazao-velocidade-pressao", "flu-01/Flu01Tool.tsx"],
 ] as const;
 
 const protectedTools = [...v1Tools, ...postV1Tools] as const;
@@ -35,8 +36,8 @@ const protectedTools = [...v1Tools, ...postV1Tools] as const;
 afterEach(() => vi.unstubAllEnvs());
 
 describe("NXT production anti-regression gate", () => {
-  it("mantém as cinco ferramentas v1 e sete expansões na origem canônica", async () => {
-    expect(publishedTools).toHaveLength(12);
+  it("mantém as cinco ferramentas v1 e oito expansões na origem canônica", async () => {
+    expect(publishedTools).toHaveLength(13);
     expect(publishedTools.map(({ id, slug }) => [id, slug])).toEqual(
       expect.arrayContaining(protectedTools.map(([id, slug]) => [id, slug])),
     );
@@ -56,7 +57,7 @@ describe("NXT production anti-regression gate", () => {
     expect(ToolsPage()).toBeTruthy();
   });
 
-  it("mantém catálogo, doze ferramentas e categorias publicadas no sitemap", () => {
+  it("mantém catálogo, treze ferramentas e categorias publicadas no sitemap", () => {
     vi.stubEnv("NXT_ENABLED", "true");
 
     const urls = sitemap().map(({ url }) => url);
@@ -65,6 +66,7 @@ describe("NXT production anti-regression gate", () => {
       "https://nexact.com.br/tools/categoria/estruturas",
       "https://nexact.com.br/tools/categoria/eletrica",
       "https://nexact.com.br/tools/categoria/matematica",
+      "https://nexact.com.br/tools/categoria/hidraulica-fluidos",
       ...protectedTools.map(
         ([, slug]) => `https://nexact.com.br/tools/${slug}`,
       ),

@@ -2,11 +2,11 @@
 
 ## Estado e escopo
 
-FLU-01 inaugura a família **Hidráulica e Fluidos** do NEXACT Tools. Neste marco a ferramenta é implementada e homologada localmente, mas permanece `coming-soon`, `noindex` e fora do sitemap. Não houve push, deploy, tag ou release.
+FLU-01 inaugura a família **Hidráulica e Fluidos** do NEXACT Tools. A ferramenta foi homologada localmente e está preparada para promoção `available`, `index, follow` pelo fluxo canônico da `main`.
 
 URL preparada: `/tools/vazao-velocidade-pressao`.
 
-O catálogo passa a conter 36 ferramentas, das quais as mesmas 12 anteriores continuam publicáveis. A nova categoria também permanece `noindex` enquanto não contiver ferramenta `available`.
+O catálogo contém 36 ferramentas, 13 publicáveis. A categoria Hidráulica e Fluidos passa a ser pública com a FLU-01.
 
 ## Módulos e equações
 
@@ -149,7 +149,7 @@ Os testes independentes cobrem:
 
 ## Gate de publicação
 
-FLU-01 só deve ser promovida para `available/index,follow` em marco separado, após integração canônica, regressão completa, inspeção de bundle, smoke real desktop/mobile e autorização explícita de publicação. Este marco não altera a release pública vigente.
+A promoção para `available/index,follow` pertence ao marco NXT-FLU-01-I1/PUB e exige integração canônica, regressão completa, inspeção de bundle e smoke real desktop/mobile antes da release v1.8.0.
 
 ## Evidências do marco local
 

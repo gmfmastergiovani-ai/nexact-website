@@ -18,15 +18,15 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("FLU-01 catálogo, descoberta e UX", () => {
-  it("registra catálogo 36/12 e mantém FLU-01 coming-soon/noindex", async () => {
+  it("publica FLU-01 no catálogo 36/13 e na categoria de fluidos", async () => {
     expect(tools).toHaveLength(36);
-    expect(publishedTools).toHaveLength(12);
+    expect(publishedTools).toHaveLength(13);
     expect(tools.find((tool) => tool.id === "FLU-01")).toMatchObject({
       category: "hidraulica-fluidos",
       executionMode: "client",
-      seo: { indexable: false },
+      seo: { indexable: true },
       slug: "vazao-velocidade-pressao",
-      status: "coming-soon",
+      status: "available",
     });
     vi.stubEnv("NXT_ENABLED", "true");
     const metadata = await generateToolMetadata({
@@ -35,21 +35,18 @@ describe("FLU-01 catálogo, descoberta e UX", () => {
     expect(metadata.alternates?.canonical).toBe(
       "/tools/vazao-velocidade-pressao",
     );
-    expect(metadata.robots).toMatchObject({ follow: false, index: false });
+    expect(metadata.robots).toMatchObject({ follow: true, index: true });
     const category = await generateCategoryMetadata({
       params: Promise.resolve({ categoria: "hidraulica-fluidos" }),
     });
-    expect(category.robots).toMatchObject({ index: false });
-    expect(
-      sitemap()
-        .map((entry) => entry.url)
-        .join("\n"),
-    ).not.toContain("vazao-velocidade-pressao");
-    expect(
-      sitemap()
-        .map((entry) => entry.url)
-        .join("\n"),
-    ).not.toContain("hidraulica-fluidos");
+    expect(category.robots).toMatchObject({ follow: true, index: true });
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls).toContain(
+      "https://nexact.com.br/tools/vazao-velocidade-pressao",
+    );
+    expect(urls).toContain(
+      "https://nexact.com.br/tools/categoria/hidraulica-fluidos",
+    );
   });
 
   it("renderiza os três módulos, segurança, referências e acessibilidade", () => {
@@ -63,6 +60,10 @@ describe("FLU-01 catálogo, descoberta e UX", () => {
     expect(html).toContain("Reynolds");
     expect(html).toContain("BIPM");
     expect(html).toContain("EPANET 2.2");
+    expect(html).toContain("Rugosidade de referência");
+    expect(html.match(/<tr/g)).toHaveLength(12);
+    expect(html).toContain("0,001524 mm");
+    expect(html).toContain("Definir conforme produto e condição");
     expect(html).toContain('aria-live="polite"');
     expect(html).toContain("sm:grid-cols-2");
   });

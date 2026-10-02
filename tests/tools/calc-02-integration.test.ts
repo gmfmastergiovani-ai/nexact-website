@@ -24,7 +24,7 @@ describe("CALC-02 catálogo, SEO e UI", () => {
   it("publica slug em Matemática com indexação controlada pela flag", async () => {
     const tool = getToolBySlug("calculadora-grafica");
     expect(tools).toHaveLength(36);
-    expect(publishedTools).toHaveLength(12);
+    expect(publishedTools).toHaveLength(13);
     expect(tool).toMatchObject({
       access: "free-anonymous",
       category: "matematica",

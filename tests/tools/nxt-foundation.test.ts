@@ -67,7 +67,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
     );
   });
 
-  it("preserva a primeira onda e publica sete expansões pós-v1", () => {
+  it("preserva a primeira onda e publica oito expansões pós-v1", () => {
     expect(publishedTools.map((tool) => tool.id)).toEqual([
       "CAL-01",
       "CALC-01",
@@ -81,6 +81,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
       "ELE-02",
       "ELE-03",
       "ELE-04",
+      "FLU-01",
     ]);
     expect(
       tools
@@ -99,6 +100,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
               "ELE-04",
               "CALC-01",
               "CALC-02",
+              "FLU-01",
             ].includes(tool.id),
         )
         .every(
@@ -129,6 +131,9 @@ describe("SEO e descoberta protegidos por flag", () => {
     });
     const electricalCategoryMetadata = await generateCategoryMetadata({
       params: Promise.resolve({ categoria: "eletrica" }),
+    });
+    const fluidsCategoryMetadata = await generateCategoryMetadata({
+      params: Promise.resolve({ categoria: "hidraulica-fluidos" }),
     });
     const con01Metadata = await generateToolMetadata({
       params: Promise.resolve({
@@ -162,6 +167,9 @@ describe("SEO e descoberta protegidos por flag", () => {
         toolSlug: "selecao-secao-condutores",
       }),
     });
+    const flu01Metadata = await generateToolMetadata({
+      params: Promise.resolve({ toolSlug: "vazao-velocidade-pressao" }),
+    });
 
     expect(catalogMetadata.alternates?.canonical).toBe("/tools");
     expect(catalogMetadata.robots).toMatchObject({ index: true });
@@ -171,6 +179,7 @@ describe("SEO e descoberta protegidos por flag", () => {
     expect(cadCategoryMetadata.robots).toMatchObject({ index: true });
     expect(structuresCategoryMetadata.robots).toMatchObject({ index: true });
     expect(electricalCategoryMetadata.robots).toMatchObject({ index: true });
+    expect(fluidsCategoryMetadata.robots).toMatchObject({ index: true });
     expect(con01Metadata.alternates?.canonical).toBe(
       "/tools/conversor-unidades-engenharia",
     );
@@ -201,6 +210,10 @@ describe("SEO e descoberta protegidos por flag", () => {
       "/tools/selecao-secao-condutores",
     );
     expect(ele04Metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(flu01Metadata.alternates?.canonical).toBe(
+      "/tools/vazao-velocidade-pressao",
+    );
+    expect(flu01Metadata.robots).toMatchObject({ follow: true, index: true });
   });
 
   it("inclui somente rotas publicadas no sitemap e abre crawling com a flag ligada", () => {
@@ -217,6 +230,9 @@ describe("SEO e descoberta protegidos por flag", () => {
     expect(urls).toContain("https://nexact.com.br/tools/categoria/cad");
     expect(urls).toContain("https://nexact.com.br/tools/categoria/estruturas");
     expect(urls).toContain("https://nexact.com.br/tools/categoria/eletrica");
+    expect(urls).toContain(
+      "https://nexact.com.br/tools/categoria/hidraulica-fluidos",
+    );
     expect(urls).toContain(
       "https://nexact.com.br/tools/calculadora-grandezas-eletricas",
     );
@@ -236,6 +252,9 @@ describe("SEO e descoberta protegidos por flag", () => {
     );
     expect(urls).toContain(
       "https://nexact.com.br/tools/selecao-secao-condutores",
+    );
+    expect(urls).toContain(
+      "https://nexact.com.br/tools/vazao-velocidade-pressao",
     );
     const rules = robots().rules;
     expect(JSON.stringify(rules)).not.toContain('"/tools"');

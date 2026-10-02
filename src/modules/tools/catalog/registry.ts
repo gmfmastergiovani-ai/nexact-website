@@ -338,7 +338,8 @@ const toolDrafts: readonly ToolDraft[] = [
       "Relaciona vazão, velocidade, geometria, vazão mássica, pressão e carga com propriedades e unidades explícitas.",
     category: "hidraulica-fluidos",
     tags: ["hidráulica", "vazão", "velocidade", "pressão", "carga hidráulica"],
-    status: "coming-soon",
+    indexable: true,
+    status: "available",
   },
   {
     id: "ARQ-01",

@@ -24,6 +24,7 @@ import {
 import {
   PIPE_MATERIAL_CATALOG_VERSION,
   pipeMaterialCatalog,
+  type PipeMaterial,
 } from "../../integrations/fluids/pipe-materials";
 import { FlowDiagram } from "./FlowDiagram";
 import { loadFlu01Engine } from "./load";
@@ -53,6 +54,16 @@ type RawKey =
   | "massFlow"
   | "pressure"
   | "velocity";
+
+function formatRoughnessMetres(roughness?: PipeMaterial["roughnessMetres"]) {
+  if (!roughness) return "Definir conforme produto e condição";
+  const minimumMillimetres = roughness.minimum * 1_000;
+  const maximumMillimetres = roughness.maximum * 1_000;
+  if (minimumMillimetres === maximumMillimetres) {
+    return `${minimumMillimetres.toLocaleString("pt-BR", { maximumFractionDigits: 6 })} mm`;
+  }
+  return `${minimumMillimetres.toLocaleString("pt-BR", { maximumFractionDigits: 6 })}–${maximumMillimetres.toLocaleString("pt-BR", { maximumFractionDigits: 6 })} mm`;
+}
 
 function ValueField({
   error,
@@ -745,10 +756,45 @@ function Flu01Help() {
           apenas referência de preparação: não entra em nenhuma fórmula,
           resultado ou recomendação do FLU-01.
         </p>
-        <p className="mt-3 text-sm text-content-secondary">
-          Materiais:{" "}
-          {pipeMaterialCatalog.map((material) => material.label).join(", ")}.
-        </p>
+        <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
+          <table className="min-w-[42rem] border-collapse text-left text-sm">
+            <caption className="sr-only">
+              Materiais e rugosidades de referência preparados para FLU-02
+            </caption>
+            <thead className="bg-slate-50 text-content-primary">
+              <tr>
+                <th className="px-4 py-3 font-semibold" scope="col">
+                  Material
+                </th>
+                <th className="px-4 py-3 font-semibold" scope="col">
+                  Rugosidade de referência
+                </th>
+                <th className="px-4 py-3 font-semibold" scope="col">
+                  Condição
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {pipeMaterialCatalog.map((material) => (
+                <tr className="border-t border-slate-200" key={material.id}>
+                  <th className="px-4 py-3 font-semibold" scope="row">
+                    {material.label}
+                  </th>
+                  <td className="px-4 py-3">
+                    {formatRoughnessMetres(
+                      "roughnessMetres" in material
+                        ? material.roughnessMetres
+                        : undefined,
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-content-secondary">
+                    {material.condition}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
       <section>
         <h2 className="font-bold text-content-primary">

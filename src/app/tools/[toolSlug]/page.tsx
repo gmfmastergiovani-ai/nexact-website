@@ -205,6 +205,19 @@ export default async function ToolPage({ params }: ToolPageProps) {
           path={`/tools/${tool.slug}`}
         />
       ) : null}
+      {tool.id === "FLU-01" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Continuidade Q = A × v com área e diâmetro interno explícitos",
+            "Vazão mássica pela relação ṁ = ρQ",
+            "Conversão entre pressão e carga estática por p = ρgh",
+            "Propriedades de referência documentadas e processamento local",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
       <ToolShell tool={tool} />
     </>
   );
