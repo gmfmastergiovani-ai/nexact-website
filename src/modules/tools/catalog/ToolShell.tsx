@@ -36,6 +36,9 @@ const Str01Tool = dynamic(() =>
 const Ele01Tool = dynamic(() =>
   import("../tools/ele-01/Ele01Tool").then((module) => module.Ele01Tool),
 );
+const Ele02Tool = dynamic(() =>
+  import("../tools/ele-02/Ele02Tool").then((module) => module.Ele02Tool),
+);
 const Calc01Tool = dynamic(() =>
   import("../tools/calc-01/Calc01Tool").then((module) => module.Calc01Tool),
 );
@@ -115,6 +118,8 @@ export function ToolShell({ tool }: { tool: ToolDefinition }) {
                 <Str01Tool />
               ) : tool.id === "ELE-01" ? (
                 <Ele01Tool />
+              ) : tool.id === "ELE-02" ? (
+                <Ele02Tool />
               ) : tool.id === "CALC-01" ? (
                 <Calc01Tool />
               ) : tool.id === "CALC-02" ? (

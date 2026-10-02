@@ -292,6 +292,17 @@ const toolDrafts: readonly ToolDraft[] = [
     status: "available",
   },
   {
+    id: "ELE-02",
+    slug: "potencia-corrente-monofasica-trifasica",
+    name: "Potência e corrente CA monofásica/trifásica",
+    summary:
+      "Calcula P, S, Q, fator de potência, ângulo e corrente em sistemas CA monofásicos ou trifásicos equilibrados.",
+    category: "eletrica",
+    tags: ["elétrica", "corrente alternada", "fator de potência", "trifásico"],
+    indexable: false,
+    status: "coming-soon",
+  },
+  {
     id: "ARQ-01",
     slug: "escada-preliminar",
     name: "Escada preliminar",

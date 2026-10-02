@@ -23,7 +23,7 @@ describe("NXT-03G catálogo e descoberta da primeira onda", () => {
       tools.filter(
         (tool) => tool.status !== "available" && !tool.seo.indexable,
       ),
-    ).toHaveLength(23);
+    ).toHaveLength(24);
   });
 
   it("distingue a ação de cards disponíveis e planejados", () => {

@@ -47,8 +47,8 @@ describe("NXT runtime feature flag", () => {
 });
 
 describe("catálogo tipado do NEXACT Tools", () => {
-  it("registra 32 ferramentas, dez categorias e preserva os cinco shells da primeira onda", () => {
-    expect(tools).toHaveLength(32);
+  it("registra 33 ferramentas, dez categorias e preserva os cinco shells da primeira onda", () => {
+    expect(tools).toHaveLength(33);
     expect(toolCategories).toHaveLength(10);
     expect(firstWaveTools.map((tool) => tool.id).sort()).toEqual(
       ["CAD-01", "CAL-01", "CON-01", "TOP-01", "TOP-04"].sort(),
@@ -58,7 +58,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
   it("mantém ids e slugs únicos e contratos válidos", () => {
     expect(new Set(tools.map((tool) => tool.id)).size).toBe(tools.length);
     expect(new Set(tools.map((tool) => tool.slug)).size).toBe(tools.length);
-    expect(validateToolRegistry(tools)).toHaveLength(32);
+    expect(validateToolRegistry(tools)).toHaveLength(33);
   });
 
   it("rejeita duplicidade de id e slug", () => {
