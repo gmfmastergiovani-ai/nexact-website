@@ -377,6 +377,22 @@ const toolDrafts: readonly ToolDraft[] = [
     status: "available",
   },
   {
+    id: "FLU-04",
+    slug: "bombas-ponto-operacao",
+    name: "Bombas, curva do sistema e ponto de operação",
+    summary:
+      "Cruza a curva informada da bomba com o modelo hidráulico FLU-03 para localizar pontos de operação e estimar potência.",
+    category: "hidraulica-fluidos",
+    tags: [
+      "hidráulica",
+      "bombas",
+      "curva do sistema",
+      "ponto de operação",
+      "potência hidráulica",
+    ],
+    status: "coming-soon",
+  },
+  {
     id: "ARQ-01",
     slug: "escada-preliminar",
     name: "Escada preliminar",

@@ -12,8 +12,8 @@ import { Flu03Tool } from "@/modules/tools/tools/flu-03/Flu03Tool";
 afterEach(() => vi.unstubAllEnvs());
 
 describe("FLU-03 catálogo, descoberta e UX", () => {
-  it("publica FLU-03 com index/follow no catálogo 38/15", async () => {
-    expect(tools).toHaveLength(38);
+  it("publica FLU-03 com index/follow no catálogo 39/15", async () => {
+    expect(tools).toHaveLength(39);
     expect(publishedTools).toHaveLength(15);
     expect(tools.find((tool) => tool.id === "FLU-03")).toMatchObject({
       access: "free-anonymous",

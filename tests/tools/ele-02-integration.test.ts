@@ -18,8 +18,8 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("ELE-02 integração, UI e catálogo", () => {
-  it("registra 38/15 e preserva ELE-02 local, anônima e indexável", () => {
-    expect(tools).toHaveLength(38);
+  it("registra 39/15 e preserva ELE-02 local, anônima e indexável", () => {
+    expect(tools).toHaveLength(39);
     expect(tools.filter((tool) => tool.status === "available")).toHaveLength(
       15,
     );
