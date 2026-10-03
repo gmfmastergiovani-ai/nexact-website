@@ -12,16 +12,16 @@ import { Flu03Tool } from "@/modules/tools/tools/flu-03/Flu03Tool";
 afterEach(() => vi.unstubAllEnvs());
 
 describe("FLU-03 catálogo, descoberta e UX", () => {
-  it("registra FLU-03 como coming-soon/noindex no catálogo 38/14", async () => {
+  it("publica FLU-03 com index/follow no catálogo 38/15", async () => {
     expect(tools).toHaveLength(38);
-    expect(publishedTools).toHaveLength(14);
+    expect(publishedTools).toHaveLength(15);
     expect(tools.find((tool) => tool.id === "FLU-03")).toMatchObject({
       access: "free-anonymous",
       category: "hidraulica-fluidos",
       executionMode: "client",
-      seo: { indexable: false },
+      seo: { indexable: true },
       slug: "tubulacoes-diametros-acessorios",
-      status: "coming-soon",
+      status: "available",
     });
 
     vi.stubEnv("NXT_ENABLED", "true");
@@ -33,8 +33,8 @@ describe("FLU-03 catálogo, descoberta e UX", () => {
     expect(metadata.alternates?.canonical).toBe(
       "/tools/tubulacoes-diametros-acessorios",
     );
-    expect(metadata.robots).toMatchObject({ follow: false, index: false });
-    expect(sitemap().map((entry) => entry.url)).not.toContain(
+    expect(metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(sitemap().map((entry) => entry.url)).toContain(
       "https://nexact.com.br/tools/tubulacoes-diametros-acessorios",
     );
   });

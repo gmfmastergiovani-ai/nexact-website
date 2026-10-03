@@ -18,9 +18,9 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("FLU-01 catálogo, descoberta e UX", () => {
-  it("preserva FLU-01 no catálogo 38/14 e na categoria de fluidos", async () => {
+  it("preserva FLU-01 no catálogo 38/15 e na categoria de fluidos", async () => {
     expect(tools).toHaveLength(38);
-    expect(publishedTools).toHaveLength(14);
+    expect(publishedTools).toHaveLength(15);
     expect(tools.find((tool) => tool.id === "FLU-01")).toMatchObject({
       category: "hidraulica-fluidos",
       executionMode: "client",

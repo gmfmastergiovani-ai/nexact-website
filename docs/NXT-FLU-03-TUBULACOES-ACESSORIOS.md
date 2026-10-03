@@ -2,15 +2,15 @@
 
 ## Status e escopo
 
-FLU-03 implementa, sem publicação, o fluxo local:
+FLU-03 implementa o fluxo client-side:
 
 `material → sistema dimensional → nominal → Schedule/DR → ID hidráulico → fluido/escoamento → acessórios → perdas`
 
-Rota preparada: `/tools/tubulacoes-diametros-acessorios`.
+Rota canônica: `/tools/tubulacoes-diametros-acessorios`.
 
-No catálogo NXT a ferramenta permanece `coming-soon`, `noindex`, gratuita e
-sem login. O estado esperado é 38 ferramentas, 14 disponíveis. Não há push,
-deploy ou release neste marco.
+No catálogo NXT a ferramenta está promovida para `available`, `index, follow`,
+gratuita e sem login. O estado esperado é 38 ferramentas, 15 disponíveis. A
+publicação continua condicionada aos gates integrados e ao smoke de produção.
 
 ## Decisão arquitetural
 
@@ -194,7 +194,8 @@ material, produto ou tubulação.
 
 ## Verificação do marco
 
-Status: `NXT_FLU_03_APPROVED_LOCAL`, com zero P0/P1 e sem publicação.
+Status de implementação: `NXT_FLU_03_APPROVED_LOCAL`, com zero P0/P1. A
+promoção para publicação é feita pelo marco NXT-FLU-03-I1/PUB.
 
 ### Regressão automatizada
 

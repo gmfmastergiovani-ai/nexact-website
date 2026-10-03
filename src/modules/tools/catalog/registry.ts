@@ -373,7 +373,8 @@ const toolDrafts: readonly ToolDraft[] = [
       "SDR",
       "acessórios",
     ],
-    status: "coming-soon",
+    indexable: true,
+    status: "available",
   },
   {
     id: "ARQ-01",
