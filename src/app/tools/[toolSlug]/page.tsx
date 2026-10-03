@@ -218,6 +218,19 @@ export default async function ToolPage({ params }: ToolPageProps) {
           path={`/tools/${tool.slug}`}
         />
       ) : null}
+      {tool.id === "FLU-02" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Número de Reynolds e classificação explícita do regime de escoamento",
+            "Fator de atrito Darcy por 64/Re ou Colebrook-White",
+            "Perdas distribuída, localizada e total com queda de pressão equivalente",
+            "Fluidos, rugosidades e propriedades de referência documentados",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
       <ToolShell tool={tool} />
     </>
   );

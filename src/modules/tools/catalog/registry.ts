@@ -355,7 +355,8 @@ const toolDrafts: readonly ToolDraft[] = [
       "Colebrook-White",
       "perda de carga",
     ],
-    status: "coming-soon",
+    indexable: true,
+    status: "available",
   },
   {
     id: "ARQ-01",

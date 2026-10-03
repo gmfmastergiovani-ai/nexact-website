@@ -17,10 +17,10 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("ELE-03 catálogo, SEO e UI", () => {
-  it("registra 37/13 e preserva ELE-03 anônima e indexável", async () => {
+  it("registra 37/14 e preserva ELE-03 anônima e indexável", async () => {
     expect(tools).toHaveLength(37);
     expect(tools.filter((tool) => tool.status === "available")).toHaveLength(
-      13,
+      14,
     );
     expect(tools.find((tool) => tool.id === "ELE-03")).toMatchObject({
       access: "free-anonymous",

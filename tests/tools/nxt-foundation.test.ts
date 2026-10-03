@@ -67,7 +67,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
     );
   });
 
-  it("preserva a primeira onda e publica oito expansões pós-v1", () => {
+  it("preserva a primeira onda e publica nove expansões pós-v1", () => {
     expect(publishedTools.map((tool) => tool.id)).toEqual([
       "CAL-01",
       "CALC-01",
@@ -82,6 +82,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
       "ELE-03",
       "ELE-04",
       "FLU-01",
+      "FLU-02",
     ]);
     expect(
       tools
@@ -101,6 +102,7 @@ describe("catálogo tipado do NEXACT Tools", () => {
               "CALC-01",
               "CALC-02",
               "FLU-01",
+              "FLU-02",
             ].includes(tool.id),
         )
         .every(
@@ -170,6 +172,9 @@ describe("SEO e descoberta protegidos por flag", () => {
     const flu01Metadata = await generateToolMetadata({
       params: Promise.resolve({ toolSlug: "vazao-velocidade-pressao" }),
     });
+    const flu02Metadata = await generateToolMetadata({
+      params: Promise.resolve({ toolSlug: "perda-de-carga-reynolds" }),
+    });
 
     expect(catalogMetadata.alternates?.canonical).toBe("/tools");
     expect(catalogMetadata.robots).toMatchObject({ index: true });
@@ -214,6 +219,10 @@ describe("SEO e descoberta protegidos por flag", () => {
       "/tools/vazao-velocidade-pressao",
     );
     expect(flu01Metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(flu02Metadata.alternates?.canonical).toBe(
+      "/tools/perda-de-carga-reynolds",
+    );
+    expect(flu02Metadata.robots).toMatchObject({ follow: true, index: true });
   });
 
   it("inclui somente rotas publicadas no sitemap e abre crawling com a flag ligada", () => {
@@ -255,6 +264,9 @@ describe("SEO e descoberta protegidos por flag", () => {
     );
     expect(urls).toContain(
       "https://nexact.com.br/tools/vazao-velocidade-pressao",
+    );
+    expect(urls).toContain(
+      "https://nexact.com.br/tools/perda-de-carga-reynolds",
     );
     const rules = robots().rules;
     expect(JSON.stringify(rules)).not.toContain('"/tools"');

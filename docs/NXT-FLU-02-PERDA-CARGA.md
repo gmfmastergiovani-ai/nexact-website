@@ -2,9 +2,9 @@
 
 ## Estado do marco
 
-FLU-02 implementa localmente a segunda ferramenta da família **Hidráulica e Fluidos**. A rota prevista é `/tools/perda-de-carga-reynolds`, mas o catálogo a mantém como `coming-soon`, `noindex` e fora do sitemap. O catálogo passa a ter 37 ferramentas, das quais 13 continuam publicáveis.
+FLU-02 é a segunda ferramenta da família **Hidráulica e Fluidos**. A rota canônica é `/tools/perda-de-carga-reynolds`; a integração de publicação promove a ferramenta para `available`, `index, follow` e inclusão no sitemap. O catálogo passa a ter 37 ferramentas, das quais 14 são publicáveis.
 
-Nenhum push, deploy, promoção, tag ou release faz parte deste marco.
+A publicação segue exclusivamente o fluxo canônico da `main`: regressão local completa, push sem força, deployment automático de Production, smoke público e, somente após PASS, tag/release `nxt-v1.9.0`.
 
 ## Escopo físico
 
@@ -187,11 +187,11 @@ O gate exige:
 - suíte NXT, suíte global, integração e Quality Gate verdes;
 - lint, typecheck e Prettier do escopo;
 - build com NXT ativo;
-- inspeção de rota, `noindex`, sitemap e chunk lazy;
+- inspeção de rota, `index, follow`, sitemap e chunk lazy;
 - smoke desktop e mobile sem overflow, erros de console ou falha de teclado/foco;
-- catálogo final `37/13`.
+- catálogo final `37/14`.
 
-Promoção e publicação pertencem a um marco futuro `NXT-FLU-02-I1/PUB`.
+O marco `NXT-FLU-02-I1/PUB` somente fecha após smoke público dos regimes, fatores de Darcy, perdas, fluidos, rugosidades, UX, privacidade e SEO.
 
 ## Evidências executadas
 

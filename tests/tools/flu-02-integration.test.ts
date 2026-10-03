@@ -17,16 +17,16 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("FLU-02 catálogo, descoberta e UX", () => {
-  it("registra 37/13 e mantém FLU-02 coming-soon/noindex", async () => {
+  it("publica FLU-02 no catálogo 37/14 e na categoria de fluidos", async () => {
     expect(tools).toHaveLength(37);
-    expect(publishedTools).toHaveLength(13);
+    expect(publishedTools).toHaveLength(14);
     expect(tools.find((tool) => tool.id === "FLU-02")).toMatchObject({
       access: "free-anonymous",
       category: "hidraulica-fluidos",
       executionMode: "client",
-      seo: { indexable: false },
+      seo: { indexable: true },
       slug: "perda-de-carga-reynolds",
-      status: "coming-soon",
+      status: "available",
     });
 
     vi.stubEnv("NXT_ENABLED", "true");
@@ -36,8 +36,8 @@ describe("FLU-02 catálogo, descoberta e UX", () => {
     expect(metadata.alternates?.canonical).toBe(
       "/tools/perda-de-carga-reynolds",
     );
-    expect(metadata.robots).toMatchObject({ follow: false, index: false });
-    expect(sitemap().map((entry) => entry.url)).not.toContain(
+    expect(metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(sitemap().map((entry) => entry.url)).toContain(
       "https://nexact.com.br/tools/perda-de-carga-reynolds",
     );
   });
