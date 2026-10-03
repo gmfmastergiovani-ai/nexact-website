@@ -16,7 +16,7 @@ import { nexactCadDownload } from "@/data/downloads";
 import { nexactCadPaidEarlyAccess, nexactCadProduct } from "@/data/nexactcad";
 
 const description =
-  "Conheça o NexactCAD 0.4.0 Build 74 com Architecture integrado ao Workspace 3D Early Access e o fluxo CAD 2D preservado.";
+  "Conheça o NexactCAD 0.4.0 Build 81 integrado com CAD 2D/PRO, 3D Early Access, Architecture, Topography/Terrain e interoperabilidade DWG.";
 
 export const metadata: Metadata = {
   title: "NexactCAD — 3D Early Access",
@@ -90,8 +90,8 @@ export default function NexactCadPage() {
           </div>
         }
         breadcrumbs={[{ label: "NexactCAD" }]}
-        description="Uma base CAD autoral que preserva o fluxo técnico 2D e acrescenta visualização, navegação, seleção, inferências e inspeção em um Workspace 3D Early Access."
-        eyebrow="NexactCAD · 3D Early Access"
+        description="Uma base CAD autoral integrada com CAD 2D/PRO, Architecture, Topography/Terrain, interoperabilidade DWG e um Workspace 3D Early Access."
+        eyebrow="NexactCAD · Integrated Early Access"
         illustration={
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-navy-950">
             <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
@@ -136,8 +136,9 @@ export default function NexactCadPage() {
                 O NexactCAD é um aplicativo desktop para criar e editar desenhos
                 técnicos 2D e visualizar modelos espaciais compatíveis. O Early
                 Access reúne desenho, precisão, organização, sistemas
-                profissionais, Architecture e um Workspace 3D em evolução,
-                disponíveis conforme o módulo e a capability da conta.
+                profissionais, Architecture, Topography/Terrain,
+                interoperabilidade DWG e um Workspace 3D em evolução,
+                disponíveis conforme a capability da conta.
               </Paragraph>
               <Paragraph className="mt-4">
                 <strong className="text-content-primary">Para quem:</strong>{" "}

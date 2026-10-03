@@ -29,12 +29,17 @@ export const nexactCadProduct = {
     {
       title: "Arquivos e saída",
       description:
-        "Formato DNX, Nexact Converter DNX ⇄ DXF, Compatibility Bridge DWG assistido, AUDIT, PURGE e exportação PDF e raster.",
+        "Formato DNX, intercâmbio DXF, abertura/exportação DWG no perfil homologado, AUDIT, PURGE e exportação PDF e raster.",
     },
     {
       title: "Architecture Early Access",
       description:
         "Walls, Doors, Windows, Rooms, Columns, Floors, Ceilings, Stairs, Ramps, Roofs, Sections, Elevations, Schedules, Styles e Templates com documentação associativa.",
+    },
+    {
+      title: "Topography/Terrain Early Access",
+      description:
+        "Importação e organização de pontos, códigos, superfícies TIN, breaklines, boundaries, contornos, perfis, comparação de superfícies, traverse e nivelamento.",
     },
     {
       title: "Workspace 3D Early Access",
@@ -95,7 +100,7 @@ export const nexactCadProduct = {
     {
       question: "O software é gratuito?",
       answer:
-        "O Build 74 preserva os modos Free, PRO e Architecture existentes e integra o Architecture ao Workspace 3D Early Access. Uma política comercial específica para 3D ainda não foi anunciada; os recursos comerciais atuais dependem do entitlement correspondente.",
+        "O Build 81 preserva os modos Free e PRO e reúne Architecture e Topography/Terrain no catálogo Early Access, além do Workspace 3D e da interoperabilidade DWG homologada. Os recursos protegidos dependem do entitlement correspondente.",
     },
     {
       question: "Como funciona o PRO Early Access pago?",

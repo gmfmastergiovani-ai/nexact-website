@@ -1,9 +1,9 @@
 export const landingContent = {
   hero: {
-    eyebrow: "NexactCAD 3D Early Access já disponível",
+    eyebrow: "NexactCAD Integrated Early Access",
     title: "Projetos técnicos com a precisão que o trabalho exige.",
     description:
-      "Conheça o NexactCAD 0.4.0 Build 74 para desenho técnico 2D e Architecture integrado ao Workspace 3D Early Access. Baixe a versão atual e compartilhe seu feedback.",
+      "Conheça o NexactCAD 0.4.0 Build 81 com CAD 2D/PRO, Architecture, Topography/Terrain, interoperabilidade DWG e Workspace 3D Early Access.",
     primaryAction: {
       href: "/downloads/nexactcad",
       label: "Download do NexactCAD",
@@ -55,7 +55,7 @@ export const landingContent = {
       icon: "ruler",
       title: "NexactCAD",
       description:
-        "CAD desktop com fluxo 2D preservado e Workspace 3D Early Access para visualização, navegação e inspeção espacial.",
+        "CAD desktop integrado com fluxo 2D/PRO, Architecture, Topography/Terrain, DWG e Workspace 3D Early Access.",
       status: "EARLY ACCESS",
       tag: "Desktop",
     },

@@ -60,13 +60,13 @@ export async function GET(_request: Request, context: RouteContext) {
   } as const;
 
   const earlyAccessRelease = {
-    releaseId: "0.4.0-early-access.74",
+    releaseId: "0.4.0-early-access.81",
     version: "0.4.0",
-    build: "74",
+    build: "81",
     channel: "early-access",
-    publishedAt: "2026-09-28T00:00:00.000Z",
+    publishedAt: "2026-10-02T00:00:00.000Z",
     summary:
-      "NexactCAD Architecture integrado ao Workspace 3D Early Access, preservando o fluxo CAD 2D.",
+      "NexactCAD integrado com CAD 2D/PRO, 3D, Architecture, Topography/Terrain e interoperabilidade DWG em Early Access.",
     critical: false,
     notes: {
       improvements: [
@@ -74,24 +74,26 @@ export async function GET(_request: Request, context: RouteContext) {
         "Documentação associativa com Sections, Elevations, Schedules, Styles e Templates.",
         "Workspace 3D Early Access com Orbit/Pan/Zoom, vistas padrão, seleção, picking e inferências espaciais.",
         "Wireframe, Hidden Line, Shaded, Shaded + Edges, Hide/Isolate/Transparency, Section Plane e Section Box.",
+        "Topography/Terrain Early Access com importação de pontos, classificação, superfícies TIN, contornos, perfis, comparação, traverse e nivelamento.",
+        "Abertura e exportação DWG pelo worker offline ACadSharp no perfil de entidades homologado.",
       ],
       fixes: [
-        "Preservação semântica DNX e interoperabilidade DXF/PDF validadas no package público.",
+        "Preservação semântica DNX, autorização fail-closed e upgrade in-place validados no pacote final.",
       ],
       knownIssues: [
         "Esta versão ainda não possui assinatura digital Authenticode; faça o download exclusivamente pelo site oficial NEXACT.",
       ],
       changes: [
-        "A atualização do Build 73 para o Build 74 permanece manual e preserva configurações, documentos e entitlement.",
+        "A atualização para o Build 81 usa o mesmo canal Setup e preserva configurações, documentos, NEXACT ID e entitlement.",
       ],
     },
     artifact: {
       platform: "windows-x64",
-      fileName: "NexactCAD-Setup-0.4.0-Build74-x64.exe",
+      fileName: "NexactCAD-Setup-0.4.0-Build81-x64.exe",
       downloadUrl: "https://www.nexact.com.br/downloads/nexactcad/windows",
-      bytes: 119258378,
+      bytes: 143110330,
       sha256:
-        "5d4c94c28b638d768f696015c9e09e5f43b3bf33be7aa19f2c397bc15873c08e",
+        "5c7cf11d75d5c93b9a901c3177067442d5ea9d7bfb26ef65aeb11f510c3bceb2",
       signatureSubject: null,
       deliveryMode: "manual",
       signed: false,

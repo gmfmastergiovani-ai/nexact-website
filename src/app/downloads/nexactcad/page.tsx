@@ -16,7 +16,7 @@ import {
 } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Baixe o NexactCAD 0.4.0 Build 74 com Architecture integrado ao Workspace 3D Early Access para Windows x64.";
+  "Baixe o NexactCAD 0.4.0 Build 81 integrado com CAD 2D/PRO, 3D, Architecture, Topography/Terrain e interoperabilidade DWG para Windows x64.";
 
 export const metadata: Metadata = {
   title: "Download do NexactCAD 3D Early Access",
@@ -249,9 +249,9 @@ export default async function NexactCadDownloadPage() {
                   ],
                   [
                     "DWG",
-                    "Assistido",
-                    "Assistido",
-                    "Compatibility Bridge Beta",
+                    "Sim",
+                    "Sim",
+                    "Perfil homologado; objetos não suportados são bloqueados ou diagnosticados",
                   ],
                 ].map((row) => (
                   <tr key={row[0]}>
@@ -273,7 +273,7 @@ export default async function NexactCadDownloadPage() {
             href="/compatibilidade/dwg"
             variant="outline"
           >
-            Entender o fluxo DWG assistido
+            Entender a interoperabilidade DWG
           </LinkButton>
         </PageContainer>
       </Section>

@@ -3,37 +3,38 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 describe("Página pública de compatibilidade DWG", () => {
-  it("explica o fluxo assistido sem prometer suporte nativo ou automático", async () => {
+  it("explica o fluxo direto sem prometer compatibilidade universal", async () => {
     const source = await readFile(
       resolve(process.cwd(), "src/app/compatibilidade/dwg/page.tsx"),
       "utf8",
     );
 
-    expect(source).toContain("DWG → conversor → DXF → NexactCAD");
-    expect(source).toContain("NexactCAD → DXF → conversor → DWG");
-    expect(source).toContain("Compatibility Pack em planejamento");
+    expect(source).toContain("DWG → worker offline → NexactCAD");
+    expect(source).toContain("NexactCAD → preflight → DWG AC1032");
+    expect(source).toContain("Perfil homologado em evolução");
+    expect(source).toContain(
+      "não promete round-trip perfeito para todo objeto DWG",
+    );
     expect(source).not.toMatch(
-      /suporte DWG nativo disponível|conversão DWG automática disponível/i,
+      /round-trip perfeito garantido|compatibilidade universal garantida/i,
     );
   });
 
-  it("documenta limites do perfil certificado e a responsabilidade de terceiros", async () => {
+  it("documenta limites do perfil certificado e o fail-safe", async () => {
     const source = await readFile(
       resolve(process.cwd(), "src/app/compatibilidade/dwg/page.tsx"),
       "utf8",
     );
 
     for (const limitation of [
-      "INSERT",
-      "HATCH",
-      "SPLINE",
-      "3DSOLID",
+      "sólidos 3D",
       "tubulação de processo",
       "anotações especializadas",
+      "AC1032",
     ]) {
       expect(source).toContain(limitation);
     }
-    expect(source).toContain("não redistribui");
-    expect(source).toContain("não declara parceria");
+    expect(source).toContain("nunca sobrescreve silenciosamente");
+    expect(source).toContain("sem corromper o documento de origem");
   });
 });

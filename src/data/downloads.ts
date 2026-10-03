@@ -17,45 +17,51 @@ export const nexactCadDownload = {
   architecture: "x64",
   artifacts: [
     {
-      fileName: "NexactCAD-Setup-0.4.0-Build74-x64.exe",
+      fileName: "NexactCAD-Setup-0.4.0-Build81-x64.exe",
       href: "/downloads/nexactcad/windows",
       label: "Setup EXE",
       recommended: true,
       sha256:
-        "5D4C94C28B638D768F696015C9E09E5F43B3BF33BE7AA19F2C397BC15873C08E",
-      size: "113,73 MiB",
+        "5C7CF11D75D5C93B9A901C3177067442D5EA9D7BFB26EF65AEB11F510C3BCEB2",
+      size: "136,48 MiB",
     },
     {
-      fileName: "NexactCAD-Setup-0.4.0-Build74-x64.msi",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-architecture-3d-early-access-build74/NexactCAD-Setup-0.4.0-Build74-x64.msi",
+      fileName: "NexactCAD-Setup-0.4.0-Build81-x64.msi",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-integrated-early-access-build81/NexactCAD-Setup-0.4.0-Build81-x64.msi",
       label: "Setup MSI",
       recommended: false,
       sha256:
-        "F7B0A8D7BA9626DCC2A0AE4E440920ADB37C169E8917BC598BCA19D0D3CEF31E",
-      size: "127,22 MiB",
+        "766282A9F16C2E8C1E88EA7E2347B0EDA9109DFF2FFD35B94344F3F8D0365EDF",
+      size: "136,92 MiB",
     },
     {
-      fileName: "NexactCAD-Portable-0.4.0-Build74-x64.exe",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-architecture-3d-early-access-build74/NexactCAD-Portable-0.4.0-Build74-x64.exe",
+      fileName: "NexactCAD-Portable-0.4.0-Build81-x64.exe",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-integrated-early-access-build81/NexactCAD-Portable-0.4.0-Build81-x64.exe",
       label: "Portable EXE",
       recommended: false,
       sha256:
-        "D3601F71AD393FDA4FE34E1391EBC0DF4C197875224C9BE9C5AA6AAAB6F6DBBD",
-      size: "113,40 MiB",
+        "9F05AB71B875CA0C9DFBBE7D7331DBBD97B1F443CE7E8EF488ED6750C7729DC2",
+      size: "136,15 MiB",
     },
   ],
   betaNotice:
-    "O Build 74 integra o NexactCAD Architecture ao Workspace 3D Early Access no aplicativo principal e preserva integralmente o fluxo 2D. O 3D permanece em evolução; preserve cópias de segurança dos seus arquivos e envie feedback pelo canal oficial.",
-  build: "74",
+    "O Build 81 reúne CAD 2D/PRO, Architecture, Topography/Terrain, Workspace 3D e interoperabilidade DWG no aplicativo principal. O 3D permanece Early Access; preserve cópias de segurança dos seus arquivos e envie feedback pelo canal oficial.",
+  build: "81",
   downloadHistoryHref: "/downloads/nexactcad#historico-downloads",
   downloadStats: {
     fallbackTotal: 0,
     githubOwner: "gmfmastergiovani-ai",
     githubRepo: "nexact-releases",
     installerExtensions: [".exe", ".msi"],
-    tag: "nexactcad-v0.4.0-architecture-3d-early-access-build74",
+    tag: "nexactcad-v0.4.0-integrated-early-access-build81",
   },
   changelog: [
+    {
+      date: "2 de outubro de 2026",
+      summary:
+        "Release integrada com CAD 2D/PRO, 3D Early Access, Architecture Early Access, Topography/Terrain Early Access e abertura/exportação DWG no perfil homologado.",
+      version: "0.4.0 Integrated Early Access · Build 81",
+    },
     {
       date: "28 de setembro de 2026",
       summary:
@@ -141,7 +147,7 @@ export const nexactCadDownload = {
       version: "0.1.0 Preview · Build 49",
     },
   ],
-  fileName: "NexactCAD-Setup-0.4.0-Build74-x64.exe",
+  fileName: "NexactCAD-Setup-0.4.0-Build81-x64.exe",
   downloadAvailable: true,
   href: officialInstallerUrl,
   minimumRequirements: [
@@ -152,18 +158,18 @@ export const nexactCadDownload = {
     "500 MB livres para instalação e dados locais",
   ],
   platform: "Windows 10 e 11",
-  publishedAt: "28 de setembro de 2026",
-  sha256: "5D4C94C28B638D768F696015C9E09E5F43B3BF33BE7AA19F2C397BC15873C08E",
+  publishedAt: "2 de outubro de 2026",
+  sha256: "5C7CF11D75D5C93B9A901C3177067442D5EA9D7BFB26EF65AEB11F510C3BCEB2",
   signatureNotice:
     "Esta versão Early Access ainda não possui assinatura digital Authenticode. Faça o download exclusivamente pelo site oficial NEXACT e confira o SHA-256 publicado. O Windows pode exibir SmartScreen; a instalação permanece manual.",
-  size: "113,73 MiB",
-  version: "0.4.0 Architecture 3D Early Access",
+  size: "136,48 MiB",
+  version: "0.4.0 Integrated Early Access",
 } as const;
 
 export const downloadProducts: readonly DownloadProduct[] = [
   {
     description:
-      "Aplicativo CAD desktop com fluxo 2D preservado e Workspace 3D Early Access para visualização, navegação, seleção, inferências e inspeção espacial.",
+      "Aplicativo CAD desktop integrado com CAD 2D/PRO, Architecture, Topography/Terrain, Workspace 3D Early Access e interoperabilidade DWG.",
     name: "NexactCAD",
     href: "/downloads/nexactcad",
     status: "🟣 Early Access",

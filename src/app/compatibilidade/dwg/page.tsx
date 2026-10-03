@@ -11,7 +11,7 @@ import { Paragraph } from "@/components/ui/Paragraph";
 import { Section } from "@/components/ui/Section";
 
 const description =
-  "Entenda o fluxo assistido de compatibilidade DWG do NexactCAD Beta, suas etapas, limites e cuidados de conversão.";
+  "Entenda a interoperabilidade DWG direta do NexactCAD Early Access, o perfil homologado, os diagnósticos e os limites de segurança.";
 
 export const metadata: Metadata = {
   title: "Compatibilidade DWG — NexactCAD Beta",
@@ -26,22 +26,21 @@ export const metadata: Metadata = {
 };
 
 const importSteps = [
-  "Abra o arquivo DWG no conversor de sua escolha.",
-  "Exporte ou salve uma cópia em DXF compatível, preservando o DWG original.",
-  "No assistente DWG do NexactCAD, selecione o DXF gerado ou ative o monitoramento da pasta indicada.",
-  "Revise o relatório de conversão e confirme o desenho importado antes de editar.",
+  "Abra o arquivo DWG diretamente no NexactCAD e preserve o original.",
+  "O worker offline valida a versão, os limites de tamanho e o inventário de entidades.",
+  "Revise o relatório de compatibilidade antes de editar ou salvar o documento em DNX.",
 ] as const;
 
 const exportSteps = [
-  "Exporte o desenho do NexactCAD para DXF.",
-  "Abra o DXF no conversor escolhido pelo usuário.",
-  "Salve uma nova cópia em DWG e valide o resultado no aplicativo de destino.",
+  "Escolha Exportar DWG e grave uma nova cópia AC1032.",
+  "O NexactCAD executa o preflight e bloqueia objetos fora do perfil seguro de escrita.",
+  "O arquivo gerado é reaberto e verificado antes do commit no destino.",
 ] as const;
 
 const limitations = [
-  "O fluxo não oferece leitura ou gravação DWG nativa.",
-  "Conversores de terceiros podem interpretar fontes, estilos, blocos, hachuras e objetos proprietários de maneiras diferentes.",
-  "INSERT, HATCH, SPLINE, 3DSOLID, tubulação de processo e anotações especializadas estão fora do perfil certificado atual.",
+  "A interoperabilidade é implementada por um worker offline empacotado e não promete round-trip perfeito para todo objeto DWG.",
+  "Objetos proprietários, sólidos 3D, tubulação de processo e anotações especializadas permanecem fora do perfil certificado atual.",
+  "A exportação é limitada ao AC1032 e nunca sobrescreve silenciosamente o DWG de origem.",
   "A ausência de certificação para um objeto não significa necessariamente defeito, mas exige validação antes do uso em produção.",
 ] as const;
 
@@ -68,9 +67,9 @@ export default function DwgCompatibilityPage() {
           { href: "/nexactcad", label: "NexactCAD" },
           { label: "Compatibilidade DWG" },
         ]}
-        description="O NexactCAD usa DNX como formato nativo. No Beta gratuito, arquivos DWG passam por um conversor escolhido pelo usuário e entram ou saem do aplicativo por meio de DXF."
-        eyebrow="Compatibility Bridge · Beta"
-        title="Compatibilidade DWG assistida, com limites transparentes"
+        description="O DNX continua sendo o formato documental nativo. O Build 81 abre e exporta DWG diretamente por um worker offline, com validação, diagnósticos e bloqueio seguro fora do perfil homologado."
+        eyebrow="DWG interoperability · Early Access"
+        title="Interoperabilidade DWG direta, com limites transparentes"
       />
 
       <Section id="fluxo" spacing="spacious">
@@ -79,12 +78,12 @@ export default function DwgCompatibilityPage() {
             <Card className="p-7" variant="primary">
               <Badge>Importação</Badge>
               <Heading as="h2" className="mt-4" size="sm">
-                DWG → conversor → DXF → NexactCAD
+                DWG → worker offline → NexactCAD
               </Heading>
               <Paragraph className="mt-4">
-                A conversão é necessária porque o formato nativo do NexactCAD é
-                o DNX e esta versão não contém um motor DWG. O arquivo DXF atua
-                como formato de intercâmbio aberto no perfil 2D suportado.
+                O componente empacotado lê as versões homologadas e converte o
+                conteúdo suportado para o modelo neutro antes da composição no
+                documento NexactCAD.
               </Paragraph>
               <ol className="mt-6 space-y-4 text-sm text-content-secondary">
                 {importSteps.map((step, index) => (
@@ -101,11 +100,12 @@ export default function DwgCompatibilityPage() {
             <Card className="p-7">
               <Badge>Exportação</Badge>
               <Heading as="h2" className="mt-4" size="sm">
-                NexactCAD → DXF → conversor → DWG
+                NexactCAD → preflight → DWG AC1032
               </Heading>
               <Paragraph className="mt-4">
-                O NexactCAD gera o DXF; a etapa final para DWG ocorre fora do
-                produto, sob controle do usuário e da ferramenta selecionada.
+                A escrita usa uma cópia nova, reabre o resultado e só conclui o
+                commit quando a verificação estrutural do perfil suportado
+                passa.
               </Paragraph>
               <ol className="mt-6 space-y-4 text-sm text-content-secondary">
                 {exportSteps.map((step, index) => (
@@ -122,31 +122,28 @@ export default function DwgCompatibilityPage() {
         </PageContainer>
       </Section>
 
-      <Section className="bg-white" id="monitoramento" spacing="spacious">
+      <Section className="bg-white" id="worker" spacing="spacious">
         <PageContainer>
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-700">
-                Assistente DWG
+                Worker DWG
               </p>
-              <Heading className="mt-3">Seleção e monitoramento do DXF</Heading>
+              <Heading className="mt-3">Processamento local e offline</Heading>
               <Paragraph className="mt-4">
-                Depois de iniciar o fluxo assistido, escolha o DXF convertido
-                diretamente. Se preferir, mantenha o assistente aberto enquanto
-                o conversor grava o arquivo na pasta indicada: o NexactCAD
-                detectará o novo DXF e permitirá revisá-lo antes da importação.
+                O worker ACadSharp acompanha o aplicativo e processa os arquivos
+                localmente. O fluxo não depende de upload do desenho nem de um
+                serviço de conversão remoto.
               </Paragraph>
             </div>
             <Card className="border-brand-200 bg-brand-50 p-7">
               <Heading as="h2" size="sm">
-                Escolha do conversor
+                Política de segurança
               </Heading>
               <Paragraph className="mt-4">
-                Use uma ferramenta obtida no canal oficial do respectivo
-                fornecedor, confira a licença aplicável e mantenha os links e o
-                executável fora do NexactCAD. A NEXACT não redistribui esses
-                programas, não declara parceria e não garante o comportamento
-                jurídico ou técnico de software de terceiros.
+                Versões, tamanho, quantidade de entidades e saída do processo
+                possuem limites. Falhas, timeouts e objetos não suportados
+                encerram a operação sem corromper o documento de origem.
               </Paragraph>
             </Card>
           </div>
@@ -181,15 +178,15 @@ export default function DwgCompatibilityPage() {
       <Section className="bg-navy-950 text-white" spacing="spacious">
         <PageContainer>
           <Badge className="border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
-            Evolução futura
+            Early Access responsável
           </Badge>
           <Heading className="mt-5 text-white">
-            Compatibility Pack em planejamento
+            Perfil homologado em evolução
           </Heading>
           <Paragraph className="mt-4 max-w-3xl text-slate-300" size="lg">
-            A arquitetura reserva espaço para ampliar a experiência de
-            compatibilidade no futuro. Nenhum Compatibility Pack está disponível
-            nesta versão e nenhuma conversão DWG automática é anunciada.
+            O Build 81 expõe somente o perfil já validado. A cobertura poderá
+            ser ampliada em versões futuras, sempre com diagnóstico explícito e
+            sem prometer compatibilidade universal ou round-trip perfeito.
           </Paragraph>
         </PageContainer>
       </Section>

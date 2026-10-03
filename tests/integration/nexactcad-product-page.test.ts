@@ -27,6 +27,7 @@ describe("Página oficial do NexactCAD", () => {
       "Precisão",
       "Arquivos e saída",
       "Architecture Early Access",
+      "Topography/Terrain Early Access",
       "Workspace 3D Early Access",
       "Inspeção espacial",
     ]);
@@ -36,18 +37,18 @@ describe("Página oficial do NexactCAD", () => {
   });
 
   it("reutiliza a versão oficial definida pela Central de Downloads", () => {
-    expect(nexactCadDownload.version).toBe("0.4.0 Architecture 3D Early Access");
-    expect(nexactCadDownload.build).toBe("74");
+    expect(nexactCadDownload.version).toBe("0.4.0 Integrated Early Access");
+    expect(nexactCadDownload.build).toBe("81");
     expect(nexactCadDownload.href).toBe("/downloads/nexactcad/windows");
   });
 
-  it("preserva a oferta PRO existente e promove o Build 74", () => {
+  it("preserva a oferta PRO existente e promove o Build 81", () => {
     expect(nexactCadPaidEarlyAccess.offers).toMatchObject([
       { label: "Mensal", price: "R$ 49,90", period: "por mês" },
       { label: "Anual", price: "R$ 499,00", period: "por ano" },
     ]);
     expect(nexactCadPaidEarlyAccess.cta.href).toMatch(/^mailto:/);
     expect(nexactCadPaidEarlyAccess.capabilities).toHaveLength(8);
-    expect(nexactCadDownload.build).toBe("74");
+    expect(nexactCadDownload.build).toBe("81");
   });
 });

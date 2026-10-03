@@ -6,12 +6,12 @@ import { formatDownloadCount } from "@/server/downloads/public-download-stats";
 
 describe("Central pública de Downloads", () => {
   it("publica metadados oficiais do Early Access sem versionar binários grandes", () => {
-    expect(nexactCadDownload.size).toBe("113,73 MiB");
+    expect(nexactCadDownload.size).toBe("136,48 MiB");
     expect(nexactCadDownload.sha256).toBe(
-      "5D4C94C28B638D768F696015C9E09E5F43B3BF33BE7AA19F2C397BC15873C08E",
+      "5C7CF11D75D5C93B9A901C3177067442D5EA9D7BFB26EF65AEB11F510C3BCEB2",
     );
     expect(nexactCadDownload.fileName).toBe(
-      "NexactCAD-Setup-0.4.0-Build74-x64.exe",
+      "NexactCAD-Setup-0.4.0-Build81-x64.exe",
     );
     expect(nexactCadDownload.artifacts).toHaveLength(3);
   });
@@ -21,18 +21,18 @@ describe("Central pública de Downloads", () => {
     expect(typeof nexactCadDownload.downloadAvailable).toBe("boolean");
   });
 
-  it("redireciona o CTA principal ao Setup canônico do Build 74", () => {
+  it("redireciona o CTA principal ao Setup canônico do Build 81", () => {
     const response = getNexactCadWindowsDownload();
 
     expect(response.status).toBe(302);
     expect(response.headers.get("location")).toBe(
-      "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-architecture-3d-early-access-build74/NexactCAD-Setup-0.4.0-Build74-x64.exe",
+      "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-integrated-early-access-build81/NexactCAD-Setup-0.4.0-Build81-x64.exe",
     );
   });
 
   it("prepara contador público e histórico de downloads por versão", () => {
     expect(nexactCadDownload.downloadStats.tag).toBe(
-      "nexactcad-v0.4.0-architecture-3d-early-access-build74",
+      "nexactcad-v0.4.0-integrated-early-access-build81",
     );
     expect(nexactCadDownload.downloadStats.installerExtensions).toEqual([
       ".exe",
