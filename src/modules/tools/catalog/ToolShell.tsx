@@ -119,9 +119,7 @@ export function ToolShell({ tool }: { tool: ToolDefinition }) {
                 <Badge variant="outline">
                   {tool.status === "available"
                     ? `Ferramenta ${tool.id}`
-                    : tool.id === "FLU-02" ||
-                        tool.id === "FLU-03" ||
-                        tool.id === "FLU-04"
+                    : tool.id === "FLU-02" || tool.id === "FLU-03"
                       ? "Homologação local"
                       : "Framework NXT-02"}
                 </Badge>

@@ -390,7 +390,8 @@ const toolDrafts: readonly ToolDraft[] = [
       "ponto de operação",
       "potência hidráulica",
     ],
-    status: "coming-soon",
+    indexable: true,
+    status: "available",
   },
   {
     id: "ARQ-01",

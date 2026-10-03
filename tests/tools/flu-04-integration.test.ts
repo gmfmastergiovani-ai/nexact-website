@@ -12,16 +12,16 @@ import { Flu04Tool } from "@/modules/tools/tools/flu-04/Flu04Tool";
 afterEach(() => vi.unstubAllEnvs());
 
 describe("FLU-04 catálogo, UX e segurança conceitual", () => {
-  it("registra 39/15 como coming-soon/noindex e fora do sitemap", async () => {
+  it("publica 39/16 com index/follow e sitemap", async () => {
     expect(tools).toHaveLength(39);
-    expect(publishedTools).toHaveLength(15);
+    expect(publishedTools).toHaveLength(16);
     expect(tools.find((tool) => tool.id === "FLU-04")).toMatchObject({
       access: "free-anonymous",
       category: "hidraulica-fluidos",
       executionMode: "client",
-      seo: { indexable: false },
+      seo: { indexable: true },
       slug: "bombas-ponto-operacao",
-      status: "coming-soon",
+      status: "available",
     });
 
     vi.stubEnv("NXT_ENABLED", "true");
@@ -29,10 +29,16 @@ describe("FLU-04 catálogo, UX e segurança conceitual", () => {
       params: Promise.resolve({ toolSlug: "bombas-ponto-operacao" }),
     });
     expect(metadata.alternates?.canonical).toBe("/tools/bombas-ponto-operacao");
-    expect(metadata.robots).toMatchObject({ follow: false, index: false });
-    expect(sitemap().map((entry) => entry.url)).not.toContain(
+    expect(metadata.robots).toMatchObject({ follow: true, index: true });
+    expect(sitemap().map((entry) => entry.url)).toContain(
       "https://nexact.com.br/tools/bombas-ponto-operacao",
     );
+    expect(
+      await readFile(
+        resolve(process.cwd(), "src/app/tools/[toolSlug]/page.tsx"),
+        "utf8",
+      ),
+    ).toContain('tool.id === "FLU-04"');
   });
 
   it("renderiza fluxo, gráfico acessível, limites e avisos obrigatórios", () => {

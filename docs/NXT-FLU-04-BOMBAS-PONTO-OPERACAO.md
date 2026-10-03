@@ -2,10 +2,10 @@
 
 ## Estado
 
-FLU-04 implementada para homologação local, sem publicação. O catálogo passa a
-conter 39 ferramentas, mantendo 15 disponíveis. A rota prevista é
-`/tools/bombas-ponto-operacao`, com `coming-soon` e `noindex` até um marco de
-integração/publicação explicitamente autorizado.
+FLU-04 implementada, homologada e promovida no catálogo canônico. O catálogo
+passa a conter 39 ferramentas, com 16 disponíveis. A rota canônica é
+`/tools/bombas-ponto-operacao`, com `available`, `index, follow`, JSON-LD e
+sitemap protegidos por `NXT_ENABLED`.
 
 ## Escopo entregue
 
@@ -163,7 +163,8 @@ Os testes cobrem:
 - efeito de ΣK, diâmetro, rugosidade e viscosidade;
 - potência hidráulica e potência de eixo com η conhecida;
 - transição FLU-02 sem fator inventado;
-- catálogo 39/15, noindex, lazy loading, privacidade e conteúdo acessível.
+- catálogo 39/16, indexação, sitemap, lazy loading, privacidade e conteúdo
+  acessível.
 
 O golden principal usa tubo de 0,1 m, 10 m de comprimento, fluido com
 `ρ = 1.000 kg/m³` e `μ = 0,1 Pa·s`, e bomba linear de `1 m` em `Q = 0` a
@@ -180,10 +181,11 @@ Resultado consolidado do gate local:
 - Quality Gate: 3/3;
 - lint, typecheck, Prettier do escopo, security scan, build NXT ON com 148 páginas
   e artifact gate: PASS;
-- `npm audit --audit-level=critical`: 0 críticas; 39 altas e 13 moderadas
+- `npm audit --audit-level=critical`: 0 críticas; 16 altas e 7 moderadas
   transitivas permanecem no baseline e não foram ampliadas neste marco.
 
-## Pendências deliberadas para publicação
+## Evoluções deliberadamente futuras
 
 - decidir se compartilhamento de curvas terá contrato explícito e limite de URL;
-- manter `coming-soon/noindex` até regressão integrada e autorização de publicação.
+- importação CSV, bombas em série/paralelo, leis de afinidade e NPSH permanecem
+  fora desta versão.

@@ -19,13 +19,13 @@ describe("NXT-03G catálogo e descoberta da primeira onda", () => {
       publishedTools.filter((tool) => tool.firstWave).map((tool) => tool.id),
     ).toEqual(waveOneIds);
     expect(tools.filter((tool) => tool.status === "available")).toHaveLength(
-      15,
+      16,
     );
     expect(
       tools.filter(
         (tool) => tool.status !== "available" && !tool.seo.indexable,
       ),
-    ).toHaveLength(24);
+    ).toHaveLength(23);
   });
 
   it("distingue a ação de cards disponíveis e planejados", () => {
@@ -39,15 +39,15 @@ describe("NXT-03G catálogo e descoberta da primeira onda", () => {
     ).toContain("Ver escopo e preparação");
   });
 
-  it("publica catálogo, oito categorias e quinze ferramentas", () => {
+  it("publica catálogo, oito categorias e dezesseis ferramentas", () => {
     vi.stubEnv("NXT_ENABLED", "true");
     const urls = sitemap()
       .map((entry) => entry.url)
       .filter((url) => url.includes("/tools"));
-    expect(urls).toHaveLength(24);
+    expect(urls).toHaveLength(25);
     expect(urls.filter((url) => url.includes("/categoria/"))).toHaveLength(8);
     expect(urls.some((url) => /fixture|test|internal/i.test(url))).toBe(false);
-    expect(urls.filter((url) => /\/tools\/[^/]+$/.test(url))).toHaveLength(15);
+    expect(urls.filter((url) => /\/tools\/[^/]+$/.test(url))).toHaveLength(16);
   });
 });
 

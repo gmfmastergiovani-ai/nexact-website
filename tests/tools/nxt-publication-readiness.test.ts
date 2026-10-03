@@ -22,6 +22,7 @@ const toolComponents = [
   "flu-01/Flu01Tool.tsx",
   "flu-02/Flu02Tool.tsx",
   "flu-03/Flu03Tool.tsx",
+  "flu-04/Flu04Tool.tsx",
 ] as const;
 
 describe("NXT-PUB-01 publicação fail-closed", () => {
@@ -33,10 +34,10 @@ describe("NXT-PUB-01 publicação fail-closed", () => {
     expect(isNexactToolsEnabled({ NXT_ENABLED: " TRUE " })).toBe(true);
   });
 
-  it("preserva a v1 e publica quinze ferramentas locais e anônimas", () => {
-    expect(publishedTools).toHaveLength(15);
+  it("preserva a v1 e publica dezesseis ferramentas locais e anônimas", () => {
+    expect(publishedTools).toHaveLength(16);
     expect(tools.filter((tool) => tool.status === "available")).toHaveLength(
-      15,
+      16,
     );
     expect(
       publishedTools.every(

@@ -231,6 +231,20 @@ export default async function ToolPage({ params }: ToolPageProps) {
           path={`/tools/${tool.slug}`}
         />
       ) : null}
+      {tool.id === "FLU-04" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Curva da bomba Q × H por interpolação linear sem extrapolação",
+            "Curva do sistema calculada pelos contratos hidráulicos FLU-01, FLU-02 e FLU-03",
+            "Uma, nenhuma ou múltiplas interseções tratadas explicitamente",
+            "Potência hidráulica e potência de eixo com eficiência opcional informada",
+            "Gráfico acessível com curvas da bomba, do sistema e pontos de operação",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
       <ToolShell tool={tool} />
     </>
   );
