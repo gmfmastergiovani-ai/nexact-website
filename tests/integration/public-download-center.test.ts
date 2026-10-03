@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import { GET as getNexactCadWindowsDownload } from "@/app/downloads/nexactcad/windows/route";
-import { downloadProducts, nexactCadDownload } from "@/data/downloads";
+import {
+  downloadProducts,
+  nexactCadDownload,
+  nexactStorageDownload,
+} from "@/data/downloads";
 import { formatDownloadCount } from "@/server/downloads/public-download-stats";
 
 describe("Central pública de Downloads", () => {
@@ -55,5 +59,16 @@ describe("Central pública de Downloads", () => {
     expect(available[2]?.name).toBe("NEXACT Storage");
     expect(available[3]?.name).toBe("NexactCAD Vectorizer");
     expect(downloadProducts).toHaveLength(11);
+  });
+
+  it("mantém o CTA do Storage no domínio oficial", () => {
+    const storage = downloadProducts.find(
+      (product) => product.name === "NEXACT Storage",
+    );
+
+    expect(storage?.downloadHref).toBe(
+      `/downloads/nexact-storage/${nexactStorageDownload.fileName}`,
+    );
+    expect(storage?.downloadHref).not.toMatch(/^https?:\/\//);
   });
 });

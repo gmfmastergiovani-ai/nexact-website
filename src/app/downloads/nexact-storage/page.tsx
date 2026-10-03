@@ -76,7 +76,7 @@ export default function NexactStorageDownloadPage() {
         title="Entenda seu armazenamento antes de decidir o que remover."
       />
 
-      <Section spacing="spacious">
+      <Section id="recursos" spacing="spacious">
         <PageContainer>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {facts.map(([label, value]) => (
@@ -142,7 +142,8 @@ export default function NexactStorageDownloadPage() {
                 Pacote publicado
               </Heading>
               <Paragraph className="mt-3" size="sm">
-                {nexactStorageDownload.fileName} · {nexactStorageDownload.size}
+                {nexactStorageDownload.fileName} · {nexactStorageDownload.size}{" "}
+                · {nexactStorageDownload.bytes.toLocaleString("pt-BR")} bytes
               </Paragraph>
               <p className="mt-5 text-xs font-bold uppercase tracking-[0.15em] text-content-muted">
                 SHA-256
@@ -152,10 +153,29 @@ export default function NexactStorageDownloadPage() {
               </code>
               <LinkButton
                 className="mt-5 w-full"
+                download={nexactStorageDownload.fileName}
                 href={nexactStorageDownload.publicDownloadUrl}
               >
-                Abrir download verificado
+                Baixar NEXACT Storage
               </LinkButton>
+              <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                <LinkButton
+                  className="w-full"
+                  href={nexactStorageDownload.sha256SumsUrl}
+                  size="sm"
+                  variant="outline"
+                >
+                  SHA256SUMS
+                </LinkButton>
+                <LinkButton
+                  className="w-full"
+                  href={nexactStorageDownload.releaseNotesUrl}
+                  size="sm"
+                  variant="outline"
+                >
+                  Release notes
+                </LinkButton>
+              </div>
             </Card>
           </div>
         </PageContainer>

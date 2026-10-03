@@ -3,13 +3,19 @@ import { nexactPdfDownload } from "@/data/nexact-pdf";
 
 export const nexactStorageDownload = {
   architecture: "x64",
+  bytes: 112642004,
   channel: "EARLY ACCESS" as const,
   fileName: "NEXACT-Storage-0.2.0-Early-Access-Windows-x64.exe",
   href: "/downloads/nexact-storage",
-  publicDownloadUrl: "https://nexact-storage.giovani-mf.chatgpt.site/#download",
-  publicProductUrl: "https://nexact-storage.giovani-mf.chatgpt.site",
+  physicalDownloadUrl:
+    "https://dcliika7dkcxohkq.public.blob.vercel-storage.com/releases/nexact-storage/0.2.0/NEXACT-Storage-0.2.0-Early-Access-Windows-x64.exe",
+  publicDownloadUrl:
+    "/downloads/nexact-storage/NEXACT-Storage-0.2.0-Early-Access-Windows-x64.exe",
+  publicProductUrl: "/downloads/nexact-storage#recursos",
   publishedAt: "2 de outubro de 2026",
+  releaseNotesUrl: "/downloads/nexact-storage/release-notes",
   sha256: "3218F884BDC42DA200016E1A797E049045F758AA9C0FEB3F8EB7A110BA08D9CF",
+  sha256SumsUrl: "/downloads/nexact-storage/SHA256SUMS",
   size: "107,42 MiB",
   version: "0.2.0 Early Access",
 } as const;
