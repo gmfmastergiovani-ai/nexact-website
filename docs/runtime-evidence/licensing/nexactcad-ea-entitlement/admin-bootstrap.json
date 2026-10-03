@@ -1,0 +1,30 @@
+{
+  "milestone": "NXT-ADMIN-BOOT-01",
+  "environment": "production",
+  "method": "versioned one-shot administrative script",
+  "preconditions": {
+    "targetExists": true,
+    "targetStatus": "ACTIVE",
+    "roleBefore": "CLIENT",
+    "existingAdministrativeAuthority": false,
+    "firstBootstrapPreviouslyExecuted": false
+  },
+  "execution": {
+    "actor": "SYSTEM_BOOTSTRAP",
+    "reason": "FIRST_PLATFORM_ADMIN_BOOTSTRAP",
+    "roleAfter": "ADMIN",
+    "auditId": "77e3b4eb-d57b-46e5-bd65-4bc773ad8ca9",
+    "result": "PROMOTED"
+  },
+  "closure": {
+    "secondExecution": "NOOP_AUTHORITY_EXISTS",
+    "bootstrapClosed": true,
+    "additionalUserPromoted": false,
+    "permanentBypass": false
+  },
+  "privacy": {
+    "targetEmailRecorded": false,
+    "targetUserIdRecorded": false,
+    "credentialRecorded": false
+  }
+}

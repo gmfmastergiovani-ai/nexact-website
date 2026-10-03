@@ -79,6 +79,7 @@ export const centralApiModules: readonly PlatformApiModule[] = [
     endpoints: [
       "/api/v1/plans",
       "/api/v1/licensing/licenses",
+      "/api/v1/licensing/entitlement",
       "/api/v1/licensing/validate",
       "/api/v1/licenses",
       "/api/admin/plans",

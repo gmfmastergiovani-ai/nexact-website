@@ -1,0 +1,64 @@
+{
+  "milestone": "NXT-ADMIN-BOOT-01",
+  "verifiedAt": "2026-10-01T14:19:37-03:00",
+  "endpoint": "https://www.nexact.com.br/api/v1/licensing/entitlement",
+  "deployment": {
+    "backendCommit": "d860c0c1ac69a52ccc0b8755252faac47545e5c6",
+    "registrationCommit": "d67a9b2",
+    "status": "READY",
+    "migrationApplied": true
+  },
+  "anonymous": {
+    "status": 401,
+    "contentType": "application/json",
+    "errorCode": "UNAUTHORIZED",
+    "html": false,
+    "result": "PASS"
+  },
+  "operator": {
+    "normalNexactIdAuthentication": true,
+    "role": "ADMIN",
+    "bootstrapSessionUsedForAssignment": false
+  },
+  "assignment": {
+    "flow": "POST /api/admin/licenses with authenticated ADMIN session",
+    "planSlug": "nexactcad-early-access",
+    "appSlug": "nexactcad",
+    "source": "ADMIN_EARLY_ACCESS",
+    "status": "ACTIVE",
+    "created": true,
+    "auditId": "cmupsu3z6000704jv8tor2py0",
+    "subjectPiiRecorded": false,
+    "result": "PASS"
+  },
+  "authenticatedChain": {
+    "steps": [
+      "NEXACT ID",
+      "POST /api/v1/licensing/validate",
+      "POST /api/v1/licensing/entitlement",
+      "Ed25519 verification"
+    ],
+    "validate": {
+      "allowed": true,
+      "reason": "VALID"
+    },
+    "entitlement": "granted",
+    "signatureVerified": true,
+    "result": "PASS"
+  },
+  "grants": {
+    "architecture": 36,
+    "topography": 51,
+    "total": 87,
+    "forbiddenOrFuture": 0,
+    "result": "PASS"
+  },
+  "secrets": {
+    "passwordRecorded": false,
+    "tokenRecorded": false,
+    "cookieRecorded": false,
+    "privateKeyRecorded": false
+  },
+  "productionOperational": true,
+  "decision": "NEXACTCAD_EARLY_ACCESS_ENTITLEMENT_BACKEND_READY"
+}

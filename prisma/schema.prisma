@@ -287,6 +287,7 @@ model User {
   devices                     UserDevice[]
   sessions                    UserSession[]
   licenses                    License[]
+  entitlementWatermarks       EntitlementWatermark[]
   feedbacks                   Feedback[]
   notifications               Notification[]
   auditLogs                   AuditLog[]
@@ -1004,6 +1005,24 @@ model LicenseHistory {
   @@index([licenseId])
   @@index([actorId])
   @@index([action])
+}
+
+model EntitlementWatermark {
+  id                String   @id @default(cuid())
+  subjectId         String
+  productId         String
+  audience          String
+  sequence          BigInt   @default(0)
+  revocationEpoch   BigInt   @default(0)
+  lastTrustedAt     DateTime
+  sourceLicenseId   String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  subject           User     @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@unique([subjectId, productId, audience])
+  @@index([subjectId])
+  @@index([productId, audience])
 }
 
 model Subscription {

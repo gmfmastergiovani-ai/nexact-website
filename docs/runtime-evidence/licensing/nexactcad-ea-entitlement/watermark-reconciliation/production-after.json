@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedAt": "2026-10-02T00:19:28.199Z",
+  "deployment": {
+    "project": "nexact-platform-xhz7",
+    "commit": "318d745",
+    "status": "READY",
+    "url": "https://nexact-platform-xhz7-1mlmhgw1c-nexact.vercel.app"
+  },
+  "endpoint": {
+    "route": "POST https://nexact.com.br/api/v1/licensing/entitlement",
+    "anonymousStatus": 401,
+    "contentType": "application/json",
+    "htmlReturned": false
+  },
+  "watermark": {
+    "subjectHash": "4ec44191700490a9",
+    "productId": "nexactcad.desktop",
+    "audience": "nexactcad-desktop",
+    "sequence": 1790900368081,
+    "revocationEpoch": 1788669427217,
+    "lastTrustedAt": "2026-10-02T00:19:28.199Z"
+  },
+  "reconciliation": "PASS",
+  "idempotency": "PASS",
+  "build77AuthenticatedRefresh": {
+    "status": "PASS",
+    "capabilityCount": 87,
+    "lastObservedAt": "2026-10-02T00:07:11.429Z"
+  }
+}

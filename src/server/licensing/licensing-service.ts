@@ -9,6 +9,7 @@ import { prisma } from "@/server/database/prisma";
 import { catalogService } from "@/server/catalog";
 import { serviceError, serviceOk } from "@/server/services/service-result";
 
+import { NEXACTCAD_EARLY_ACCESS_PLAN_SLUG } from "./capability-catalog";
 import { signLicensePayload } from "./signing";
 import type { LicenseSummary, LicenseValidationDecision } from "./types";
 
@@ -66,6 +67,7 @@ const serializeLicense = (
     planId: license.planId,
     status: license.status,
     type: license.type,
+    updatedAt: license.updatedAt.toISOString(),
     userId: license.userId,
     validFrom: license.validFrom.toISOString(),
     validUntil: license.validUntil?.toISOString() ?? null,
@@ -87,6 +89,7 @@ const serializeLicense = (
     status: license.status,
     suspendedAt: license.suspendedAt?.toISOString() ?? null,
     type: license.type,
+    updatedAt: license.updatedAt.toISOString(),
     userId: license.userId,
     validFrom: license.validFrom.toISOString(),
     validUntil: license.validUntil?.toISOString() ?? null,
@@ -176,10 +179,16 @@ export const licensingService = {
     },
     user: Pick<User, "companyId" | "id">,
   ) {
-    if (!user.companyId) {
+    const licenseOwner = input.userId
+      ? await prisma.user.findFirst({
+          select: { companyId: true, id: true },
+          where: { deletedAt: null, id: input.userId, status: "ACTIVE" },
+        })
+      : user;
+    if (!licenseOwner?.companyId) {
       return serviceError(
         "VALIDATION_ERROR",
-        "Usuário precisa estar associado a uma organização para receber licença.",
+        "A conta elegível precisa estar ativa e associada a uma organização.",
       );
     }
 
@@ -209,7 +218,7 @@ export const licensingService = {
       data: {
         activatedAt: new Date(),
         appId,
-        companyId: user.companyId,
+        companyId: licenseOwner.companyId,
         deviceLimit: input.deviceLimit,
         features: catalogFeatures,
         graceUntil,
@@ -218,7 +227,7 @@ export const licensingService = {
         source: input.source ?? "SYSTEM",
         status,
         type: input.type ?? "FREE",
-        userId: input.userId ?? user.id,
+        userId: licenseOwner.id,
         validFrom,
         validUntil,
       },
@@ -242,13 +251,112 @@ export const licensingService = {
       data: {
         action: "license.created_automatically",
         actorId: user.id,
-        companyId: user.companyId,
+        companyId: licenseOwner.companyId,
         entityId: license.id,
         entityType: "License",
       },
     });
 
     return serviceOk(serializeLicense(license));
+  },
+
+  async createSelfService(
+    input: {
+      appId?: string;
+      appSlug?: string;
+      deviceLimit?: null | number;
+      graceDays?: number;
+      planId?: string;
+      planSlug?: string;
+      seats?: number;
+      type?: string;
+      validFrom?: string;
+      validUntil?: null | string;
+    },
+    user: Pick<User, "companyId" | "id">,
+  ) {
+    const plan = input.planId
+      ? await prisma.plan.findUnique({
+          select: { id: true, slug: true },
+          where: { id: input.planId },
+        })
+      : input.planSlug
+        ? await prisma.plan.findUnique({
+            select: { id: true, slug: true },
+            where: { slug: input.planSlug },
+          })
+        : null;
+    if (plan?.slug === NEXACTCAD_EARLY_ACCESS_PLAN_SLUG) {
+      return serviceError(
+        "FORBIDDEN",
+        "A coorte NEXACTCAD_EARLY_ACCESS exige concessão administrativa.",
+      );
+    }
+    return this.createAutomatic(
+      { ...input, source: "SELF_SERVICE", userId: user.id },
+      user,
+    );
+  },
+
+  async setFeatures(
+    licenseId: string,
+    features: string[],
+    actor: Pick<User, "id">,
+    reason: string,
+  ) {
+    const license = await prisma.license.findFirst({
+      include: licenseInclude,
+      where: { deletedAt: null, id: licenseId },
+    });
+    if (!license) return serviceError("NOT_FOUND", "Licença não encontrada.");
+    const normalized = Array.from(new Set(features)).sort();
+    const updated = await prisma.license.update({
+      data: { features: normalized },
+      include: licenseInclude,
+      where: { id: license.id },
+    });
+    await appendHistory({
+      action: "license.entitlement_features_updated",
+      actorId: actor.id,
+      licenseId: license.id,
+      metadata: {
+        architectureAfter: normalized.filter((item) =>
+          item.startsWith("architecture."),
+        ).length,
+        architectureBefore: license.features.filter((item) =>
+          item.startsWith("architecture."),
+        ).length,
+        featuresAfter: normalized.length,
+        featuresBefore: license.features.length,
+        topographyAfter: normalized.filter((item) =>
+          item.startsWith("topography."),
+        ).length,
+        topographyBefore: license.features.filter((item) =>
+          item.startsWith("topography."),
+        ).length,
+      },
+      notes: reason,
+      statusFrom: license.status,
+      statusTo: updated.status,
+    });
+    await prisma.auditLog.create({
+      data: {
+        action: "license.entitlement_features_updated",
+        actorId: actor.id,
+        companyId: license.companyId,
+        entityId: license.id,
+        entityType: "License",
+        metadata: toJsonInput({
+          architectureCapabilities: normalized.filter((item) =>
+            item.startsWith("architecture."),
+          ).length,
+          topographyCapabilities: normalized.filter((item) =>
+            item.startsWith("topography."),
+          ).length,
+        }),
+      },
+    });
+    return serviceOk(serializeLicense(updated));
   },
 
   async listForUser(
@@ -271,7 +379,10 @@ export const licensingService = {
           : { status: { notIn: ["EXPIRED", "REVOKED"] } }),
         ...(filters.status ? { status: filters.status } : {}),
         deletedAt: null,
-        OR: [{ userId: user.id }, { companyId: user.companyId ?? "__none__" }],
+        OR: [
+          { userId: user.id },
+          { companyId: user.companyId ?? "__none__", userId: null },
+        ],
       },
     });
 
@@ -332,13 +443,17 @@ export const licensingService = {
         ...(input.licenseId ? { id: input.licenseId } : {}),
         ...(appId ? { appId } : {}),
         deletedAt: null,
-        OR: [{ userId: user.id }, { companyId: user.companyId ?? "__none__" }],
+        OR: [
+          { userId: user.id },
+          { companyId: user.companyId ?? "__none__", userId: null },
+        ],
       },
     });
 
     const device = input.deviceFingerprint
       ? await prisma.userDevice.findUnique({
           select: {
+            appId: true,
             fingerprint: true,
             id: true,
             licenseId: true,
@@ -377,7 +492,13 @@ export const licensingService = {
 
     let reason: LicenseValidationDecision["reason"] = "VALID";
     let allowed = true;
-    if (refreshed.status === "PENDING") {
+    if (
+      input.deviceFingerprint &&
+      (!device || device.userId !== user.id || device.appId !== refreshed.appId)
+    ) {
+      allowed = false;
+      reason = "DEVICE_NOT_BOUND";
+    } else if (refreshed.status === "PENDING") {
       allowed = false;
       reason = "PENDING";
     } else if (refreshed.status === "EXPIRED") {
@@ -465,7 +586,7 @@ export const licensingService = {
         id: licenseId,
         OR: [
           { userId: actor.id },
-          { companyId: actor.companyId ?? "__none__" },
+          { companyId: actor.companyId ?? "__none__", userId: null },
         ],
       },
     });

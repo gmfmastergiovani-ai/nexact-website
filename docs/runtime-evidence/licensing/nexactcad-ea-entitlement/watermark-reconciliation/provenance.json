@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "source": "CANONICAL_LICENSE_HISTORY",
+  "subjectHash": "4ec44191700490a9",
+  "evidence": {
+    "legacySignedSnapshot": {
+      "sequence": 1788693407870,
+      "revocationEpoch": 1788669427217,
+      "signatureAlgorithm": "Ed25519"
+    },
+    "legacyLicense": {
+      "plan": "architecture-early-access-homologation",
+      "revokedAt": "2026-09-06T04:37:07.217Z",
+      "history": ["created", "revoked", "regranted"]
+    },
+    "unifiedLicense": {
+      "plan": "nexactcad-early-access",
+      "status": "ACTIVE",
+      "capabilityCount": 87,
+      "sequenceAtReconciliation": 1790888162444
+    }
+  },
+  "clientSuppliedValuesTrusted": false,
+  "rootCause": "Replacing the legacy Architecture license with the unified Early Access license reset the selected license revocationEpoch to zero even though the same signed entitlement namespace had already observed a revocation."
+}

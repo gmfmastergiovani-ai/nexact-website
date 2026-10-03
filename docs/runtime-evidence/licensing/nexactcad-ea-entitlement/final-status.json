@@ -1,0 +1,48 @@
+{
+  "milestone": "NXT-ADMIN-BOOT-01",
+  "status": "PASS",
+  "bootstrap": {
+    "mechanism": "versioned one-shot administrative script",
+    "role": "ADMIN",
+    "auditId": "77e3b4eb-d57b-46e5-bd65-4bc773ad8ca9",
+    "oneTimeResult": "PROMOTED",
+    "secondExecution": "NOOP_AUTHORITY_EXISTS",
+    "disabledAfterward": true
+  },
+  "operator": {
+    "normalAdministrativeAccess": "PASS"
+  },
+  "earlyAccessAssignment": {
+    "canonicalAdminFlow": "PASS",
+    "planSlug": "nexactcad-early-access",
+    "status": "ACTIVE",
+    "auditId": "cmupsu3z6000704jv8tor2py0"
+  },
+  "productionEntitlement": {
+    "nexactId": "PASS",
+    "validate": "PASS",
+    "entitlement": "PASS",
+    "ed25519": "PASS",
+    "architecture": 36,
+    "topography": 51,
+    "total": 87,
+    "forbiddenCapabilities": 0
+  },
+  "security": {
+    "permanentBypass": false,
+    "hardcodedIdentity": false,
+    "anonymousAdminAction": false,
+    "directEntitlementFabrication": false,
+    "failClosedPreserved": true,
+    "secretsRecorded": false
+  },
+  "decisions": [
+    "NXT-LIC-EA-01 COMPLETE",
+    "NEXACTCAD_EARLY_ACCESS_ENTITLEMENT_BACKEND_READY",
+    "DESKTOP_ENTITLEMENT_REFRESH_READY",
+    "N3D-PUB-H4 READY"
+  ],
+  "desktopChanged": false,
+  "build76Published": false,
+  "build77Published": false
+}

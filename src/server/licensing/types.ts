@@ -11,6 +11,7 @@ export type LicenseType =
   | "TRIAL";
 
 export type LicenseDecisionReason =
+  | "DEVICE_NOT_BOUND"
   | "DEVICE_LIMIT_REACHED"
   | "EXPIRED"
   | "LICENSE_NOT_FOUND"
@@ -43,6 +44,7 @@ export type LicenseSummary = {
   status: LicenseStatus;
   suspendedAt: null | string;
   type: string;
+  updatedAt: string;
   userId: null | string;
   validFrom: string;
   validUntil: null | string;

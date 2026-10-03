@@ -234,6 +234,39 @@ o sistema sincroniza dispositivos vinculados à licença:
 - `trusted = false`
 - `revokedAt = now`
 
+## Entitlement assinado do NexactCAD Early Access
+
+`POST /api/v1/licensing/entitlement` reutiliza NEXACT ID, `License`, `Plan` e o
+catálogo central. O plano `nexactcad-early-access`, identificado internamente
+como `NEXACTCAD_EARLY_ACCESS`, custa zero e só pode ser concedido por operador
+com `admin:write`; o fluxo self-service recusa esse plano.
+
+O contrato preserva a compatibilidade do Desktop:
+
+- product ID comercial: `nexactcad.desktop`;
+- campo `product` do snapshot v1: `nexactcad`;
+- audience: `nexactcad-desktop`;
+- assinatura: Ed25519;
+- catálogo Architecture: `nca-15.1`, 36 capabilities;
+- baseline Topography: `nct-14b`, 51 capabilities;
+- catálogo combinado Early Access: `nexactcad-ea-1`, 87 capabilities.
+
+O catálogo é negociado para que versões atuais do Desktop recebam somente os
+IDs que reconhecem. A licença da coorte precisa conter o catálogo completo e
+nenhuma capability desconhecida; qualquer divergência produz um snapshot
+assinado vazio. Revogação, expiração, plano inelegível e dispositivo não
+vinculado também falham fechados.
+
+Para tornar uma conta de homologação elegível, um administrador deve primeiro
+associá-la a uma organização e então chamar `POST /api/admin/licenses` com o ID
+do usuário, `appSlug: "nexactcad"`, `planSlug: "nexactcad-early-access"`,
+`type: "BETA"` e `source: "ADMIN_EARLY_ACCESS"`. Não há exceção por e-mail.
+
+As variáveis `NEXACT_ENTITLEMENT_PRIVATE_KEY_BASE64` (PKCS#8 DER em Base64) e
+`NEXACT_ENTITLEMENT_KEY_ID` são obrigatórias para emissão. O key ID deve ser o
+fingerprint SHA-256 da chave pública correspondente; a chave privada nunca é
+retornada ou registrada em log.
+
 ## Integração com NexactCAD
 
 Fluxo recomendado:

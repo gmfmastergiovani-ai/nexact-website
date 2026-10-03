@@ -1,10 +1,37 @@
 import { PrismaClient } from "@prisma/client";
+import earlyAccessCatalog from "../config/licensing/nexactcad-early-access-capabilities.json" with { type: "json" };
 
 const prisma = new PrismaClient();
 
 const now = new Date();
+const earlyAccessCapabilities = [
+  ...earlyAccessCatalog.catalogs.architecture.capabilities,
+  ...earlyAccessCatalog.catalogs.topography.capabilities,
+];
 
 const plans = [
+  {
+    description:
+      "Coorte administrada para os catálogos homologados de Architecture e Topography.",
+    deviceLimit: 2,
+    eligibility: {
+      cohort: "NEXACTCAD_EARLY_ACCESS",
+      requiresAdministrativeGrant: true,
+    },
+    features: earlyAccessCapabilities,
+    internalCode: "NEXACTCAD_EARLY_ACCESS",
+    metadata: {
+      architectureCatalog: "nca-15.1",
+      audience: "nexactcad-desktop",
+      productId: "nexactcad.desktop",
+      topographyBaseline: "nct-14b",
+    },
+    name: "NexactCAD Early Access",
+    priceCents: 0,
+    seats: 1,
+    slug: "nexactcad-early-access",
+    type: "BETA",
+  },
   {
     description: "Plano inicial para validação da plataforma.",
     features: ["Acesso básico", "Feedback beta"],
