@@ -17,8 +17,8 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("FLU-02 catálogo, descoberta e UX", () => {
-  it("publica FLU-02 no catálogo 37/14 e na categoria de fluidos", async () => {
-    expect(tools).toHaveLength(37);
+  it("publica FLU-02 no catálogo 38/14 e na categoria de fluidos", async () => {
+    expect(tools).toHaveLength(38);
     expect(publishedTools).toHaveLength(14);
     expect(tools.find((tool) => tool.id === "FLU-02")).toMatchObject({
       access: "free-anonymous",

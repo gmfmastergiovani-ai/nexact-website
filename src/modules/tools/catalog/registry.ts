@@ -359,6 +359,23 @@ const toolDrafts: readonly ToolDraft[] = [
     status: "available",
   },
   {
+    id: "FLU-03",
+    slug: "tubulacoes-diametros-acessorios",
+    name: "Tubulações, diâmetros e acessórios",
+    summary:
+      "Resolve dimensões reais de tubos e acessórios documentados para calcular continuidade, Reynolds e perdas sem confundir DN/NPS com diâmetro interno.",
+    category: "hidraulica-fluidos",
+    tags: [
+      "hidráulica",
+      "tubulações",
+      "diâmetro interno",
+      "Schedule",
+      "SDR",
+      "acessórios",
+    ],
+    status: "coming-soon",
+  },
+  {
     id: "ARQ-01",
     slug: "escada-preliminar",
     name: "Escada preliminar",

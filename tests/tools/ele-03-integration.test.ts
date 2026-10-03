@@ -17,8 +17,8 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("ELE-03 catálogo, SEO e UI", () => {
-  it("registra 37/14 e preserva ELE-03 anônima e indexável", async () => {
-    expect(tools).toHaveLength(37);
+  it("registra 38/14 e preserva ELE-03 anônima e indexável", async () => {
+    expect(tools).toHaveLength(38);
     expect(tools.filter((tool) => tool.status === "available")).toHaveLength(
       14,
     );

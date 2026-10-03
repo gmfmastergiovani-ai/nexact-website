@@ -16,7 +16,7 @@ afterEach(() => vi.unstubAllEnvs());
 describe("CALC-01 catálogo, SEO e UI", () => {
   it("publica CALC-01 em Matemática com canonical e indexação", async () => {
     const tool = getToolBySlug("calculadora-cientifica");
-    expect(tools).toHaveLength(37);
+    expect(tools).toHaveLength(38);
     expect(tool).toMatchObject({
       access: "free-anonymous",
       category: "matematica",

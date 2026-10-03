@@ -57,6 +57,9 @@ const Flu01Tool = dynamic(() =>
 const Flu02Tool = dynamic(() =>
   import("../tools/flu-02/Flu02Tool").then((module) => module.Flu02Tool),
 );
+const Flu03Tool = dynamic(() =>
+  import("../tools/flu-03/Flu03Tool").then((module) => module.Flu03Tool),
+);
 
 export function ToolShell({ tool }: { tool: ToolDefinition }) {
   const category = getToolCategory(tool.category);
@@ -113,7 +116,7 @@ export function ToolShell({ tool }: { tool: ToolDefinition }) {
                 <Badge variant="outline">
                   {tool.status === "available"
                     ? `Ferramenta ${tool.id}`
-                    : tool.id === "FLU-02"
+                    : tool.id === "FLU-02" || tool.id === "FLU-03"
                       ? "Homologação local"
                       : "Framework NXT-02"}
                 </Badge>
@@ -146,6 +149,8 @@ export function ToolShell({ tool }: { tool: ToolDefinition }) {
                 <Flu01Tool />
               ) : tool.id === "FLU-02" ? (
                 <Flu02Tool />
+              ) : tool.id === "FLU-03" ? (
+                <Flu03Tool />
               ) : (
                 <ToolFrameworkShell
                   actions={<ToolActionBar disabled />}
