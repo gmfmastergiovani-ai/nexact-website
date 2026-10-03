@@ -1,4 +1,5 @@
 import { vectorizerDownload } from "@/data/vectorizer-download";
+import { nexactPdfDownload } from "@/data/nexact-pdf";
 
 export const nexactStorageDownload = {
   architecture: "x64",
@@ -168,6 +169,16 @@ export const nexactCadDownload = {
 } as const;
 
 export const downloadProducts: readonly DownloadProduct[] = [
+  {
+    description: nexactPdfDownload.description,
+    name: nexactPdfDownload.name,
+    status: nexactPdfDownload.channel,
+    version: nexactPdfDownload.version,
+    platform: "Windows x64",
+    href: nexactPdfDownload.detailsHref,
+    downloadHref: nexactPdfDownload.href,
+    fileName: nexactPdfDownload.fileName,
+  },
   {
     description:
       "Aplicativo CAD desktop com fluxo 2D preservado e Workspace 3D Early Access para visualização, navegação, seleção, inferências e inspeção espacial.",
