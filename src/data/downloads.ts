@@ -1,5 +1,18 @@
 import { vectorizerDownload } from "@/data/vectorizer-download";
 
+export const nexactStorageDownload = {
+  architecture: "x64",
+  channel: "EARLY ACCESS" as const,
+  fileName: "NEXACT-Storage-0.2.0-Early-Access-Windows-x64.exe",
+  href: "/downloads/nexact-storage",
+  publicDownloadUrl: "https://nexact-storage.giovani-mf.chatgpt.site/#download",
+  publicProductUrl: "https://nexact-storage.giovani-mf.chatgpt.site",
+  publishedAt: "2 de outubro de 2026",
+  sha256: "3218F884BDC42DA200016E1A797E049045F758AA9C0FEB3F8EB7A110BA08D9CF",
+  size: "107,42 MiB",
+  version: "0.2.0 Early Access",
+} as const;
+
 export type DownloadProduct = {
   href?: string;
   downloadHref?: string;
@@ -162,6 +175,16 @@ export const downloadProducts: readonly DownloadProduct[] = [
     href: "/downloads/nexactcad",
     status: "🟣 Early Access",
     version: nexactCadDownload.version,
+  },
+  {
+    description:
+      "Entenda o que ocupa espaço, inspecione itens e receba orientação local antes de decidir o que remover.",
+    name: "NEXACT Storage",
+    href: nexactStorageDownload.href,
+    downloadHref: nexactStorageDownload.publicDownloadUrl,
+    platform: "Windows x64 · processamento local",
+    status: nexactStorageDownload.channel,
+    version: nexactStorageDownload.version,
   },
   {
     name: vectorizerDownload.name,

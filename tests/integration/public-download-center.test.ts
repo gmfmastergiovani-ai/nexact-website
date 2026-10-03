@@ -44,14 +44,15 @@ describe("Central pública de Downloads", () => {
     expect(formatDownloadCount(1234)).toBe("1.234");
   });
 
-  it("preserva o Desktop e adiciona o download específico do Vectorizer", () => {
+  it("preserva o Desktop e publica Storage e Vectorizer", () => {
     const available = downloadProducts.filter((product) =>
       Boolean(product.href),
     );
 
-    expect(available).toHaveLength(2);
+    expect(available).toHaveLength(3);
     expect(available[0]?.name).toBe("NexactCAD");
-    expect(available[1]?.name).toBe("NexactCAD Vectorizer");
-    expect(downloadProducts).toHaveLength(9);
+    expect(available[1]?.name).toBe("NEXACT Storage");
+    expect(available[2]?.name).toBe("NexactCAD Vectorizer");
+    expect(downloadProducts).toHaveLength(10);
   });
 });
