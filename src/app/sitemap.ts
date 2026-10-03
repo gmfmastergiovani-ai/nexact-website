@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/produtos",
     "/downloads",
+    "/downloads/nexact-pdf",
     "/downloads/nexactcad",
     "/downloads/nexactcad-vectorizer",
     "/compatibilidade/dwg",
