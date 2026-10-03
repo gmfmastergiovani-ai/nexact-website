@@ -25,6 +25,11 @@ export type DownloadProduct = {
   downloadHref?: string;
   fileName?: string;
   platform?: string;
+  distribution?: {
+    apkHref?: string;
+    googlePlayHref?: string;
+    packageName?: string;
+  };
   description: string;
   name: string;
   status: "🟣 Early Access" | "EARLY ACCESS" | "Em preparação";
@@ -226,14 +231,13 @@ export const downloadProducts: readonly DownloadProduct[] = [
     fileName: vectorizerDownload.fileName,
   },
   {
-    description: "Aplicativo de agenda e compromissos do Ecossistema Fácil.",
+    description:
+      "Aplicativo Android da linha Fácil que reúne agenda, organização de rotinas, produtividade, relatórios e Assistente Fácil em uma única experiência.",
     name: "Agenda Fácil",
-    status: "Em preparação",
-    version: null,
-  },
-  {
-    description: "Organização de atividades e processos recorrentes.",
-    name: "Rotina Fácil",
+    platform: "Android · com.nexact.facilapps",
+    distribution: {
+      packageName: "com.nexact.facilapps",
+    },
     status: "Em preparação",
     version: null,
   },

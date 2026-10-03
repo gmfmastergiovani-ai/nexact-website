@@ -58,7 +58,29 @@ describe("Central pública de Downloads", () => {
     expect(available[1]?.name).toBe("NexactCAD");
     expect(available[2]?.name).toBe("NEXACT Storage");
     expect(available[3]?.name).toBe("NexactCAD Vectorizer");
-    expect(downloadProducts).toHaveLength(11);
+    expect(downloadProducts).toHaveLength(10);
+  });
+
+  it("consolida Rotina Fácil como módulo do Agenda Fácil sem download independente", () => {
+    const agendaFacil = downloadProducts.find(
+      (product) => product.name === "Agenda Fácil",
+    );
+
+    expect(
+      downloadProducts.some((product) => product.name === "Rotina Fácil"),
+    ).toBe(false);
+    expect(agendaFacil).toMatchObject({
+      distribution: { packageName: "com.nexact.facilapps" },
+      name: "Agenda Fácil",
+      platform: "Android · com.nexact.facilapps",
+      version: null,
+    });
+    expect(agendaFacil?.href).toBeUndefined();
+    expect(agendaFacil?.downloadHref).toBeUndefined();
+    expect(agendaFacil?.description).toContain("organização de rotinas");
+    expect(agendaFacil?.description).toContain("Assistente Fácil");
+    expect(agendaFacil?.distribution?.googlePlayHref).toBeUndefined();
+    expect(agendaFacil?.distribution?.apkHref).toBeUndefined();
   });
 
   it("mantém o CTA do Storage no domínio oficial", () => {
