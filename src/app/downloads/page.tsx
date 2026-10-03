@@ -12,7 +12,7 @@ import { downloadProducts, nexactCadDownload } from "@/data/downloads";
 import { getNexactCadPublicDownloadStats } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Central oficial de Downloads da NEXACT: NexactCAD e Vectorizer Early Access para Windows. Confira versões, capacidades e limitações.";
+  "Central oficial de Downloads da NEXACT: NEXACT PDF, NexactCAD, NEXACT Storage e Vectorizer Early Access para Windows. Confira versões, capacidades e limitações.";
 
 export const metadata: Metadata = {
   title: "Central de Downloads",
@@ -60,9 +60,9 @@ export default async function DownloadsPage() {
                 Localize seu produto em segundos.
               </Heading>
               <Paragraph className="mt-3 max-w-2xl">
-                Baixe o NexactCAD ou conheça o instalador específico do
-                Vectorizer Early Access. Confira o escopo e as limitações de
-                cada versão.
+                Baixe o NEXACT PDF e o NexactCAD, conheça o NEXACT Storage ou
+                acesse o instalador específico do Vectorizer Early Access.
+                Confira o escopo e as limitações de cada versão.
               </Paragraph>
             </div>
             <p className="rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">
