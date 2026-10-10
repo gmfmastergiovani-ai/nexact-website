@@ -5,7 +5,7 @@ export const nexactPdfDownload = {
   assetUrl: `https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/${releaseTag}/NEXACT-PDF-0.9.1-beta.2-x64.exe`,
   channel: "EARLY ACCESS",
   description:
-    "Visualize, organize e anote PDFs localmente em uma experiência desktop rápida e profissional para Windows.",
+    "Visualize e edite PDFs localmente, organize páginas e annotations, trabalhe com múltiplos documentos em abas, Comments & Review e zoom com Ctrl + Scroll — com processamento local por padrão.",
   detailsHref: "/downloads/nexact-pdf",
   feedbackHref: "/feedback-beta?product=nexact-pdf&version=0.9.1-beta.2",
   features: [

@@ -29,16 +29,30 @@ describe("NEXACT PDF Early Access — superfície oficial", () => {
     const html = renderToStaticMarkup(
       createElement(DownloadProductCard, { product }),
     );
+    expect(product).toMatchObject({
+      description: release.description,
+      downloadHref: release.href,
+      fileName: release.fileName,
+      href: release.detailsHref,
+      version: release.version,
+    });
     for (const text of [
       release.name,
       "EARLY ACCESS",
       release.version,
       "Windows x64",
+      "Visualize e edite PDFs localmente",
+      "organize páginas e annotations",
+      "múltiplos documentos em abas",
+      "Comments &amp; Review",
+      "Ctrl + Scroll",
+      "processamento local por padrão",
       "Baixar",
       "Saiba mais",
     ]) {
       expect(html).toContain(text);
     }
+    expect(html).not.toContain("0.9.0-beta.1");
   });
 
   it("apresenta escopo, privacidade, limitações e integridade", async () => {
