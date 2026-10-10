@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: release.description,
   alternates: { canonical: release.detailsHref },
   openGraph: {
-    title: "NEXACT PDF 0.9.0-beta.1 — Early Access",
+    title: `NEXACT PDF ${release.version} — Early Access`,
     description: release.description,
     type: "website",
     url: release.detailsHref,

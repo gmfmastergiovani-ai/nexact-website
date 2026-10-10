@@ -13,11 +13,11 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("NEXACT PDF Early Access — superfície oficial", () => {
   it("publica somente a candidata homologada", () => {
-    expect(release.version).toBe("0.9.0-beta.1");
-    expect(release.fileName).toBe("NEXACT-PDF-0.9.0-beta.1-x64.exe");
-    expect(release.sizeBytes).toBe(125319481);
+    expect(release.version).toBe("0.9.1-beta.2");
+    expect(release.fileName).toBe("NEXACT-PDF-0.9.1-beta.2-x64.exe");
+    expect(release.sizeBytes).toBe(125345510);
     expect(release.sha256).toBe(
-      "38C0626CAF482FB476FAAA8F5BEBE72A288DADF0BC76E95E480275CB0449955E",
+      "DF6C94D5AB95939A559BD0DB0BA0FBA25D1262691B0816EEAA4DD6C9165BBC7B",
     );
     expect(release.assetUrl).toContain(release.releaseTag);
   });
@@ -46,10 +46,13 @@ describe("NEXACT PDF Early Access — superfície oficial", () => {
       await Page({ searchParams: Promise.resolve({}) }),
     );
     for (const text of [
+      "Múltiplos documentos",
+      "Ctrl+roda",
       "thumbnails",
       "PDFs protegidos",
       "reorder",
       "Undo/Redo",
+      "Comentários e Revisão",
       "Annotations",
       "Adobe Acrobat",
       "Microsoft Edge",
