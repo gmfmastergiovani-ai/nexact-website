@@ -8,11 +8,17 @@ type LegalSection = { body: string; title: string };
 
 type LegalPageProps = {
   description: string;
+  lastUpdated?: string;
   sections: readonly LegalSection[];
   title: string;
 };
 
-export function LegalPage({ description, sections, title }: LegalPageProps) {
+export function LegalPage({
+  description,
+  lastUpdated = "2 de julho de 2026",
+  sections,
+  title,
+}: LegalPageProps) {
   return (
     <>
       <PageHeader
@@ -24,7 +30,7 @@ export function LegalPage({ description, sections, title }: LegalPageProps) {
       <Section spacing="spacious">
         <PageContainer size="narrow">
           <p className="mb-10 text-sm font-medium text-content-muted">
-            Última atualização: 2 de julho de 2026
+            Última atualização: {lastUpdated}
           </p>
           <div className="space-y-10">
             {sections.map((section) => (
