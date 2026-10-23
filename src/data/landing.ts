@@ -3,7 +3,7 @@ export const landingContent = {
     eyebrow: "NexactCAD Integrated Early Access",
     title: "Projetos técnicos com a precisão que o trabalho exige.",
     description:
-      "Conheça o NexactCAD 0.4.0 Build 81 com CAD 2D/PRO, Architecture, Topography/Terrain, interoperabilidade DWG e Workspace 3D Early Access.",
+      "Conheça o NexactCAD 0.4.0 Build 82 Maintenance Release com CAD 2D/PRO, Architecture, Topography/Terrain, interoperabilidade DWG e Workspace 3D Early Access.",
     primaryAction: {
       href: "/downloads/nexactcad",
       label: "Download do NexactCAD",

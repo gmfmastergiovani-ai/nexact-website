@@ -42,45 +42,51 @@ export const nexactCadDownload = {
   architecture: "x64",
   artifacts: [
     {
-      fileName: "NexactCAD-Setup-0.4.0-Build81-x64.exe",
+      fileName: "NexactCAD-Setup-0.4.0-Build82-x64.exe",
       href: "/downloads/nexactcad/windows",
       label: "Setup EXE",
       recommended: true,
       sha256:
-        "5C7CF11D75D5C93B9A901C3177067442D5EA9D7BFB26EF65AEB11F510C3BCEB2",
+        "CE05ECBBE8247C4F71DFE24358755E71195B6E668E1F5EC8CD3827A7A54EECE0",
       size: "136,48 MiB",
     },
     {
-      fileName: "NexactCAD-Setup-0.4.0-Build81-x64.msi",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-integrated-early-access-build81/NexactCAD-Setup-0.4.0-Build81-x64.msi",
+      fileName: "NexactCAD-Setup-0.4.0-Build82-x64.msi",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-maintenance-build82/NexactCAD-Setup-0.4.0-Build82-x64.msi",
       label: "Setup MSI",
       recommended: false,
       sha256:
-        "766282A9F16C2E8C1E88EA7E2347B0EDA9109DFF2FFD35B94344F3F8D0365EDF",
+        "BA87A1D840DAF3EA0265ABEEC1727DEC4CB8FE3B91B872364511D2859F1A4882",
       size: "136,92 MiB",
     },
     {
-      fileName: "NexactCAD-Portable-0.4.0-Build81-x64.exe",
-      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-integrated-early-access-build81/NexactCAD-Portable-0.4.0-Build81-x64.exe",
+      fileName: "NexactCAD-Portable-0.4.0-Build82-x64.exe",
+      href: "https://github.com/gmfmastergiovani-ai/nexact-releases/releases/download/nexactcad-v0.4.0-maintenance-build82/NexactCAD-Portable-0.4.0-Build82-x64.exe",
       label: "Portable EXE",
       recommended: false,
       sha256:
-        "9F05AB71B875CA0C9DFBBE7D7331DBBD97B1F443CE7E8EF488ED6750C7729DC2",
+        "1834B12FFDC81E1D9C5A5D43D796F0AE3A0AE4C1712D18E9D1AE8E74A4BD48BC",
       size: "136,15 MiB",
     },
   ],
   betaNotice:
-    "O Build 81 reúne CAD 2D/PRO, Architecture, Topography/Terrain, Workspace 3D e interoperabilidade DWG no aplicativo principal. O 3D permanece Early Access; preserve cópias de segurança dos seus arquivos e envie feedback pelo canal oficial.",
-  build: "81",
+    "O Build 82 é uma manutenção do aplicativo integrado. Ele recupera linhas degeneradas com rastreabilidade, corrige o salvamento DNX após importação DWG e melhora a exportação AC1032. A importação direta de DWG AC1014 ainda não está disponível; preserve cópias de segurança e consulte os diagnósticos de adaptação.",
+  build: "82",
   downloadHistoryHref: "/downloads/nexactcad#historico-downloads",
   downloadStats: {
     fallbackTotal: 0,
     githubOwner: "gmfmastergiovani-ai",
     githubRepo: "nexact-releases",
     installerExtensions: [".exe", ".msi"],
-    tag: "nexactcad-v0.4.0-integrated-early-access-build81",
+    tag: "nexactcad-v0.4.0-maintenance-build82",
   },
   changelog: [
+    {
+      date: "23 de outubro de 2026",
+      summary:
+        "Maintenance Release com recuperação rastreável de linhas degeneradas, correção do salvamento DNX após importação DWG, preservação documental na reabertura, melhorias na exportação AC1032 e diagnósticos explícitos de adaptações. DWG AC1014 permanece sem importação direta.",
+      version: "0.4.0 Maintenance Release · Build 82",
+    },
     {
       date: "2 de outubro de 2026",
       summary:
@@ -172,7 +178,7 @@ export const nexactCadDownload = {
       version: "0.1.0 Preview · Build 49",
     },
   ],
-  fileName: "NexactCAD-Setup-0.4.0-Build81-x64.exe",
+  fileName: "NexactCAD-Setup-0.4.0-Build82-x64.exe",
   downloadAvailable: true,
   href: officialInstallerUrl,
   minimumRequirements: [
@@ -183,12 +189,12 @@ export const nexactCadDownload = {
     "500 MB livres para instalação e dados locais",
   ],
   platform: "Windows 10 e 11",
-  publishedAt: "2 de outubro de 2026",
-  sha256: "5C7CF11D75D5C93B9A901C3177067442D5EA9D7BFB26EF65AEB11F510C3BCEB2",
+  publishedAt: "23 de outubro de 2026",
+  sha256: "CE05ECBBE8247C4F71DFE24358755E71195B6E668E1F5EC8CD3827A7A54EECE0",
   signatureNotice:
     "Esta versão Early Access ainda não possui assinatura digital Authenticode. Faça o download exclusivamente pelo site oficial NEXACT e confira o SHA-256 publicado. O Windows pode exibir SmartScreen; a instalação permanece manual.",
   size: "136,48 MiB",
-  version: "0.4.0 Integrated Early Access",
+  version: "0.4.0 Maintenance Release",
 } as const;
 
 export const downloadProducts: readonly DownloadProduct[] = [

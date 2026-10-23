@@ -16,7 +16,7 @@ import {
 } from "@/server/downloads/public-download-stats";
 
 const description =
-  "Baixe o NexactCAD 0.4.0 Build 81 integrado com CAD 2D/PRO, 3D, Architecture, Topography/Terrain e interoperabilidade DWG para Windows x64.";
+  "Baixe o NexactCAD 0.4.0 Build 82 Maintenance Release com CAD 2D/PRO, 3D, Architecture, Topography/Terrain e interoperabilidade DWG para Windows x64.";
 
 export const metadata: Metadata = {
   title: "Download do NexactCAD 3D Early Access",
@@ -249,9 +249,9 @@ export default async function NexactCadDownloadPage() {
                   ],
                   [
                     "DWG",
+                    "Sim (AC1015+)",
                     "Sim",
-                    "Sim",
-                    "Perfil homologado; objetos não suportados são bloqueados ou diagnosticados",
+                    "Perfil homologado a partir de AC1015; AC1014 sem importação direta; objetos não suportados são bloqueados ou diagnosticados",
                   ],
                 ].map((row) => (
                   <tr key={row[0]}>

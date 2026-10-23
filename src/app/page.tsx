@@ -16,7 +16,7 @@ const homeOgImage = resolveMetadataImage(brandAssetIds.openGraph.home);
 export const metadata: Metadata = {
   title: "NexactCAD 3D Early Access — Download oficial",
   description:
-    "Conheça e baixe o NexactCAD 0.4.0 Build 81 com CAD 2D/PRO, 3D, Architecture, Topography/Terrain e interoperabilidade DWG no portal oficial da NEXACT.",
+    "Conheça e baixe o NexactCAD 0.4.0 Build 82 Maintenance Release com CAD 2D/PRO, 3D, Architecture, Topography/Terrain e interoperabilidade DWG no portal oficial da NEXACT.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "NexactCAD 3D Early Access — Portal oficial NEXACT",

@@ -16,7 +16,7 @@ import { nexactCadDownload } from "@/data/downloads";
 import { nexactCadPaidEarlyAccess, nexactCadProduct } from "@/data/nexactcad";
 
 const description =
-  "Conheça o NexactCAD 0.4.0 Build 81 integrado com CAD 2D/PRO, 3D Early Access, Architecture, Topography/Terrain e interoperabilidade DWG.";
+  "Conheça o NexactCAD 0.4.0 Build 82 Maintenance Release com CAD 2D/PRO, 3D Early Access, Architecture, Topography/Terrain e interoperabilidade DWG.";
 
 export const metadata: Metadata = {
   title: "NexactCAD — 3D Early Access",

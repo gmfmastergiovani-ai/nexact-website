@@ -67,7 +67,7 @@ export default function DwgCompatibilityPage() {
           { href: "/nexactcad", label: "NexactCAD" },
           { label: "Compatibilidade DWG" },
         ]}
-        description="O DNX continua sendo o formato documental nativo. O Build 81 abre e exporta DWG diretamente por um worker offline, com validação, diagnósticos e bloqueio seguro fora do perfil homologado."
+        description="O DNX continua sendo o formato documental nativo. O Build 82 abre DWG AC1015 e posteriores no perfil homologado e exporta AC1032 por um worker offline, com validação, diagnósticos e bloqueio seguro. DWG AC1014 não possui importação direta."
         eyebrow="DWG interoperability · Early Access"
         title="Interoperabilidade DWG direta, com limites transparentes"
       />
@@ -184,9 +184,10 @@ export default function DwgCompatibilityPage() {
             Perfil homologado em evolução
           </Heading>
           <Paragraph className="mt-4 max-w-3xl text-slate-300" size="lg">
-            O Build 81 expõe somente o perfil já validado. A cobertura poderá
-            ser ampliada em versões futuras, sempre com diagnóstico explícito e
-            sem prometer compatibilidade universal ou round-trip perfeito.
+            O Build 82 expõe somente o perfil já validado. DWG AC1014 não tem
+            importação direta. A cobertura poderá ser ampliada em versões
+            futuras, sempre com diagnóstico explícito e sem prometer
+            compatibilidade universal ou round-trip perfeito.
           </Paragraph>
         </PageContainer>
       </Section>

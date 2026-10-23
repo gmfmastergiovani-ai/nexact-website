@@ -37,18 +37,18 @@ describe("Página oficial do NexactCAD", () => {
   });
 
   it("reutiliza a versão oficial definida pela Central de Downloads", () => {
-    expect(nexactCadDownload.version).toBe("0.4.0 Integrated Early Access");
-    expect(nexactCadDownload.build).toBe("81");
+    expect(nexactCadDownload.version).toBe("0.4.0 Maintenance Release");
+    expect(nexactCadDownload.build).toBe("82");
     expect(nexactCadDownload.href).toBe("/downloads/nexactcad/windows");
   });
 
-  it("preserva a oferta PRO existente e promove o Build 81", () => {
+  it("preserva a oferta PRO existente e promove o Build 82", () => {
     expect(nexactCadPaidEarlyAccess.offers).toMatchObject([
       { label: "Mensal", price: "R$ 49,90", period: "por mês" },
       { label: "Anual", price: "R$ 499,00", period: "por ano" },
     ]);
     expect(nexactCadPaidEarlyAccess.cta.href).toMatch(/^mailto:/);
     expect(nexactCadPaidEarlyAccess.capabilities).toHaveLength(8);
-    expect(nexactCadDownload.build).toBe("81");
+    expect(nexactCadDownload.build).toBe("82");
   });
 });

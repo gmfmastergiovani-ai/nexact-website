@@ -100,7 +100,7 @@ export const nexactCadProduct = {
     {
       question: "O software é gratuito?",
       answer:
-        "O Build 81 preserva os modos Free e PRO e reúne Architecture e Topography/Terrain no catálogo Early Access, além do Workspace 3D e da interoperabilidade DWG homologada. Os recursos protegidos dependem do entitlement correspondente.",
+        "O Build 82 preserva os modos Free e PRO e reúne Architecture e Topography/Terrain no catálogo Early Access, além do Workspace 3D e da interoperabilidade DWG homologada. Os recursos protegidos dependem do entitlement correspondente.",
     },
     {
       question: "Como funciona o PRO Early Access pago?",

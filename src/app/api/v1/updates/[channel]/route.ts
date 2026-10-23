@@ -60,13 +60,13 @@ export async function GET(_request: Request, context: RouteContext) {
   } as const;
 
   const earlyAccessRelease = {
-    releaseId: "0.4.0-early-access.81",
+    releaseId: "0.4.0-early-access.82",
     version: "0.4.0",
-    build: "81",
+    build: "82",
     channel: "early-access",
-    publishedAt: "2026-10-02T00:00:00.000Z",
+    publishedAt: "2026-10-23T00:00:00.000Z",
     summary:
-      "NexactCAD integrado com CAD 2D/PRO, 3D, Architecture, Topography/Terrain e interoperabilidade DWG em Early Access.",
+      "Maintenance Release do NexactCAD integrado, com correções de preservação DNX e interoperabilidade DWG.",
     critical: false,
     notes: {
       improvements: [
@@ -78,22 +78,26 @@ export async function GET(_request: Request, context: RouteContext) {
         "Abertura e exportação DWG pelo worker offline ACadSharp no perfil de entidades homologado.",
       ],
       fixes: [
-        "Preservação semântica DNX, autorização fail-closed e upgrade in-place validados no pacote final.",
+        "Recuperação rastreável de linhas degeneradas.",
+        "Salvamento DNX corrigido após importação DWG e preservação documental validada na reabertura.",
+        "Exportação DWG AC1032 aprimorada, com diagnósticos explícitos para adaptações.",
       ],
       knownIssues: [
         "Esta versão ainda não possui assinatura digital Authenticode; faça o download exclusivamente pelo site oficial NEXACT.",
+        "DWG AC1014 não possui importação direta.",
+        "Alguns objetos DWG podem exigir adaptação; a exportação não garante equivalência integral para todos os tipos de entidades.",
       ],
       changes: [
-        "A atualização para o Build 81 usa o mesmo canal Setup e preserva configurações, documentos, NEXACT ID e entitlement.",
+        "A atualização para o Build 82 usa o mesmo canal Setup e preserva configurações, documentos, NEXACT ID e entitlement.",
       ],
     },
     artifact: {
       platform: "windows-x64",
-      fileName: "NexactCAD-Setup-0.4.0-Build81-x64.exe",
+      fileName: "NexactCAD-Setup-0.4.0-Build82-x64.exe",
       downloadUrl: "https://www.nexact.com.br/downloads/nexactcad/windows",
-      bytes: 143110330,
+      bytes: 143109090,
       sha256:
-        "5c7cf11d75d5c93b9a901c3177067442d5ea9d7bfb26ef65aeb11f510c3bceb2",
+        "ce05ecbbe8247c4f71dfe24358755e71195b6e668e1f5ec8cd3827a7a54eece0",
       signatureSubject: null,
       deliveryMode: "manual",
       signed: false,
