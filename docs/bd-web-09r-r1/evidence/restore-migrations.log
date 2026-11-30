@@ -1,0 +1,56 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "bd_web09r_r1_restore_20260911", schema "public" at "127.0.0.1:55432"
+
+14 migrations found in prisma/migrations
+
+Applying migration `000001_init`
+Applying migration `000002_device_management`
+Applying migration `000003_central_licensing`
+Applying migration `000004_feedback_center`
+Applying migration `000005_identity_organizations`
+Applying migration `000006_central_catalog`
+Applying migration `000007_iam_rbac`
+Applying migration `000008_observability_monitoring`
+Applying migration `000009_feature_flags_remote_config`
+Applying migration `000010_intelligent_sync`
+Applying migration `000011_bd_durable_progress`
+Applying migration `000012_bd_account_licensing`
+Applying migration `000013_bd_playtest`
+Applying migration `000014_bd_scene_observation`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 000001_init/
+    └─ migration.sql
+  └─ 000002_device_management/
+    └─ migration.sql
+  └─ 000003_central_licensing/
+    └─ migration.sql
+  └─ 000004_feedback_center/
+    └─ migration.sql
+  └─ 000005_identity_organizations/
+    └─ migration.sql
+  └─ 000006_central_catalog/
+    └─ migration.sql
+  └─ 000007_iam_rbac/
+    └─ migration.sql
+  └─ 000008_observability_monitoring/
+    └─ migration.sql
+  └─ 000009_feature_flags_remote_config/
+    └─ migration.sql
+  └─ 000010_intelligent_sync/
+    └─ migration.sql
+  └─ 000011_bd_durable_progress/
+    └─ migration.sql
+  └─ 000012_bd_account_licensing/
+    └─ migration.sql
+  └─ 000013_bd_playtest/
+    └─ migration.sql
+  └─ 000014_bd_scene_observation/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+R1 isolated restore schema ready; other databases untouched.

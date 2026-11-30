@@ -1,0 +1,56 @@
+{
+  "date": "2026-09-07T00:44:04.056Z",
+  "results": [
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "routes": 4,
+      "flow": "landing navigation > archive > shell > mobile hints link > audio playback > stage transitions > incorrect > hints 1/2/3 > reload > correct > unlock > ending > reload > cancel reset > reset > reload",
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "routes": 4,
+      "flow": "landing navigation > archive > shell > mobile hints link > audio playback > stage transitions > incorrect > hints 1/2/3 > reload > correct > unlock > ending > reload > cancel reset > reset > reload",
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "routes": 4,
+      "flow": "landing navigation > archive > shell > mobile hints link > audio playback > stage transitions > incorrect > hints 1/2/3 > reload > correct > unlock > ending > reload > cancel reset > reset > reload",
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": [],
+      "status": "PASS"
+    },
+    {
+      "test": "offline validation recovery",
+      "status": "PASS"
+    },
+    {
+      "test": "storage unavailable",
+      "status": "PASS"
+    },
+    {
+      "test": "NEXACT home chrome preserved",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "copies": [
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D07_BD09.png",
+      "to": "D07_BD09.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D07_BD09R.png",
+      "to": "D07_BD09R.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D07_R1.png",
+      "to": "D07_R1.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r2/evidence/photo-match/D07_R2_SURFACE.png",
+      "to": "D07_R2.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/photo-match/D07_REFERENCE.png",
+      "to": "D07_REFERENCE.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D08_BD09.png",
+      "to": "D08_BD09.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D08_BD09R.png",
+      "to": "D08_BD09R.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D08_R1.png",
+      "to": "D08_R1.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r2/evidence/photo-match/D08_R2_SURFACE.png",
+      "to": "D08_R2.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/photo-match/D08_REFERENCE.png",
+      "to": "D08_REFERENCE.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D09_BD09.png",
+      "to": "D09_BD09.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D09_BD09R.png",
+      "to": "D09_BD09R.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D09_R1.png",
+      "to": "D09_R1.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r2/evidence/photo-match/D09_R2_SURFACE.png",
+      "to": "D09_R2.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/photo-match/D09_REFERENCE.png",
+      "to": "D09_REFERENCE.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r/evidence/before/general.png",
+      "to": "GENERAL_BD09.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r/evidence/preview/1440-general.png",
+      "to": "GENERAL_BD09R.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/preview/1440-interior-entrance.png",
+      "to": "GENERAL_R1.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r2/evidence/preview/1440-interior-entrance.png",
+      "to": "GENERAL_R2.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r/evidence/photo-match/D09_BASELINE_MATCH.png",
+      "to": "SARCOPHAGUS_BD09_CONTEXT.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r/evidence/preview/1440-sarcophagus.png",
+      "to": "SARCOPHAGUS_BD09R.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/preview/1440-interior-sarcophagus.png",
+      "to": "SARCOPHAGUS_R1.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r2/evidence/photo-match/CLOSEUP-SARCOPHAGUS_R2_SURFACE.png",
+      "to": "SARCOPHAGUS_R2.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D08_BD09.png",
+      "to": "WALL_BD09_CONTEXT.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D08_BD09R.png",
+      "to": "WALL_BD09R_CONTEXT.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r1/evidence/visual-comparison/D08_R1.png",
+      "to": "WALL_R1_CONTEXT.png",
+      "status": "COPIED_UNEDITED"
+    },
+    {
+      "from": "docs/bd-web-09r-r2/evidence/photo-match/CLOSEUP-D08-WALL_R2_SURFACE.png",
+      "to": "WALL_R2_CLOSEUP.png",
+      "status": "COPIED_UNEDITED"
+    }
+  ],
+  "note": "Historical views copied without retouching. Older versions do not have equivalent 1–2m close-ups; context captures explicitly labelled, no fabricated historical evidence."
+}

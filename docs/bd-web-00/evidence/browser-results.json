@@ -1,0 +1,56 @@
+{
+  "date": "2026-09-06T21:27:33.160Z",
+  "results": [
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "routes": 4,
+      "flow": "incorrect > hints 1/2/3 > reload > correct > unlock > ending > reload > cancel reset > reset > reload",
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "routes": 4,
+      "flow": "incorrect > hints 1/2/3 > reload > correct > unlock > ending > reload > cancel reset > reset > reload",
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "routes": 4,
+      "flow": "incorrect > hints 1/2/3 > reload > correct > unlock > ending > reload > cancel reset > reset > reload",
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": [],
+      "status": "PASS"
+    },
+    {
+      "test": "offline validation recovery",
+      "status": "PASS"
+    },
+    {
+      "test": "storage unavailable",
+      "status": "PASS"
+    },
+    {
+      "test": "NEXACT home chrome preserved",
+      "status": "PASS"
+    }
+  ]
+}

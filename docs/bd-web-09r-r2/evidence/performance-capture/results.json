@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "privateEphemeralLoopbackOnly": true,
+  "playerViewsUnchanged": true,
+  "privateCameraPoses": {
+    "D08": {
+      "position": [
+        0.2,
+        1.6,
+        -1.12
+      ],
+      "target": [
+        1.425,
+        1.25,
+        2.05
+      ]
+    }
+  },
+  "privateFov": {
+    "D07": 58,
+    "D08": 58,
+    "D09": 60
+  },
+  "results": [
+    {
+      "id": "D08",
+      "version": "after",
+      "metrics": {
+        "engine": "three.js r186",
+        "mode": "INTERIOR",
+        "fidelity": "STANDARD",
+        "detailStatus": "ready",
+        "textureBytes": "3736626",
+        "drawCalls": "35",
+        "triangles": "102294",
+        "reliefStatus": "ready",
+        "station": "entrance",
+        "quality": "DESKTOP",
+        "textureMemory": "47742976",
+        "materialCount": "14",
+        "textureCount": "11",
+        "surfaceGeometryCount": "39",
+        "reliefReadyMs": "3196",
+        "detailReadyMs": "3196"
+      }
+    }
+  ],
+  "cadence": {
+    "medianFrameMs": 9.699999995529652,
+    "approxFps": 103.09278355266605,
+    "environment": "headless Edge + SwiftShader; not physical GPU certification"
+  }
+}

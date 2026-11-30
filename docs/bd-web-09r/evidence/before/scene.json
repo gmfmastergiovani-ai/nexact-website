@@ -1,0 +1,594 @@
+{
+  "sceneId": "site17-main",
+  "epoch": "372be84d-7e19-4e9d-9164-e52159dbaaf1",
+  "revision": 2,
+  "state": "AVAILABLE",
+  "volumes": [
+    {
+      "id": "v001",
+      "position": [
+        0,
+        -0.12,
+        -5.2
+      ],
+      "size": [
+        1.45,
+        0.24,
+        6.8
+      ],
+      "material": "floor",
+      "source": "D05",
+      "classification": "DOCUMENTED"
+    },
+    {
+      "id": "v002",
+      "position": [
+        -0.85,
+        1.3,
+        -5.2
+      ],
+      "size": [
+        0.25,
+        2.6,
+        6.8
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v003",
+      "position": [
+        0.85,
+        1.3,
+        -5.2
+      ],
+      "size": [
+        0.25,
+        2.6,
+        6.8
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v004",
+      "position": [
+        0,
+        -0.12,
+        0
+      ],
+      "size": [
+        4.2,
+        0.24,
+        3.6
+      ],
+      "material": "floor",
+      "source": "D05",
+      "classification": "DOCUMENTED"
+    },
+    {
+      "id": "v005",
+      "position": [
+        -2.225,
+        1.3,
+        0
+      ],
+      "size": [
+        0.25,
+        2.6,
+        3.6
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v006",
+      "position": [
+        2.225,
+        1.3,
+        0
+      ],
+      "size": [
+        0.25,
+        2.6,
+        3.6
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v007",
+      "position": [
+        -1.4125,
+        1.3,
+        -1.8
+      ],
+      "size": [
+        1.375,
+        2.6,
+        0.25
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v008",
+      "position": [
+        1.4125,
+        1.3,
+        -1.8
+      ],
+      "size": [
+        1.375,
+        2.6,
+        0.25
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v009",
+      "position": [
+        -0.675,
+        1.3,
+        1.8
+      ],
+      "size": [
+        2.85,
+        2.6,
+        0.25
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v010",
+      "position": [
+        -4.25,
+        -0.12,
+        0
+      ],
+      "size": [
+        3.2,
+        0.24,
+        2.65
+      ],
+      "material": "floor",
+      "source": "D05",
+      "classification": "DOCUMENTED"
+    },
+    {
+      "id": "v011",
+      "position": [
+        -5.975,
+        1.3,
+        0
+      ],
+      "size": [
+        0.25,
+        2.6,
+        2.65
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v012",
+      "position": [
+        -2.525,
+        1.3,
+        0
+      ],
+      "size": [
+        0.25,
+        2.6,
+        2.65
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v013",
+      "position": [
+        -4.25,
+        1.3,
+        -1.325
+      ],
+      "size": [
+        3.2,
+        2.6,
+        0.25
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v014",
+      "position": [
+        -4.25,
+        1.3,
+        1.325
+      ],
+      "size": [
+        3.2,
+        2.6,
+        0.25
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v015",
+      "position": [
+        1.425,
+        -0.12,
+        4.225
+      ],
+      "size": [
+        1.35,
+        0.24,
+        4.85
+      ],
+      "material": "floor",
+      "source": "D05",
+      "classification": "DOCUMENTED"
+    },
+    {
+      "id": "v016",
+      "position": [
+        0.625,
+        1.3,
+        4.225
+      ],
+      "size": [
+        0.25,
+        2.6,
+        4.85
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v017",
+      "position": [
+        2.225,
+        1.3,
+        4.225
+      ],
+      "size": [
+        0.25,
+        2.6,
+        4.85
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v018",
+      "position": [
+        1.425,
+        -0.12,
+        8.85
+      ],
+      "size": [
+        5.1,
+        0.24,
+        4.4
+      ],
+      "material": "floor",
+      "source": "D05",
+      "classification": "DOCUMENTED"
+    },
+    {
+      "id": "v019",
+      "position": [
+        -1.2499999999999998,
+        1.3,
+        8.85
+      ],
+      "size": [
+        0.25,
+        2.6,
+        4.4
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v020",
+      "position": [
+        4.1,
+        1.3,
+        8.85
+      ],
+      "size": [
+        0.25,
+        2.6,
+        4.4
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v021",
+      "position": [
+        -0.1874999999999999,
+        1.3,
+        6.6499999999999995
+      ],
+      "size": [
+        1.8749999999999998,
+        2.6,
+        0.25
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v022",
+      "position": [
+        3.0374999999999996,
+        1.3,
+        6.6499999999999995
+      ],
+      "size": [
+        1.8749999999999996,
+        2.6,
+        0.25
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v023",
+      "position": [
+        1.425,
+        1.3,
+        11.05
+      ],
+      "size": [
+        5.1,
+        2.6,
+        0.25
+      ],
+      "material": "stone",
+      "source": "D05",
+      "classification": "NEUTRAL_RECONSTRUCTION"
+    },
+    {
+      "id": "v024",
+      "position": [
+        1.425,
+        0.14,
+        9.25
+      ],
+      "size": [
+        2.6,
+        0.28,
+        1.5
+      ],
+      "material": "dark",
+      "source": "D09",
+      "classification": "SUPPORTED_INFERENCE"
+    },
+    {
+      "id": "v025",
+      "position": [
+        1.425,
+        0.65,
+        8.6
+      ],
+      "size": [
+        2.6,
+        1.02,
+        0.2
+      ],
+      "material": "stone",
+      "source": "D09",
+      "classification": "SUPPORTED_INFERENCE"
+    },
+    {
+      "id": "v026",
+      "position": [
+        1.425,
+        0.65,
+        9.9
+      ],
+      "size": [
+        2.6,
+        1.02,
+        0.2
+      ],
+      "material": "stone",
+      "source": "D09",
+      "classification": "SUPPORTED_INFERENCE"
+    },
+    {
+      "id": "v027",
+      "position": [
+        0.225,
+        0.65,
+        9.25
+      ],
+      "size": [
+        0.2,
+        1.02,
+        1.1
+      ],
+      "material": "stone",
+      "source": "D09",
+      "classification": "SUPPORTED_INFERENCE"
+    },
+    {
+      "id": "v028",
+      "position": [
+        2.625,
+        0.65,
+        9.25
+      ],
+      "size": [
+        0.2,
+        1.02,
+        1.1
+      ],
+      "material": "stone",
+      "source": "D09",
+      "classification": "SUPPORTED_INFERENCE"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "h01",
+      "position": [
+        0,
+        0.4,
+        -7.8
+      ],
+      "label": "Entrada",
+      "description": "O registro de entrada mostra a passagem para a antecâmara. A disposição do modelo segue a planta de campo.",
+      "reference": "D05 · D07"
+    },
+    {
+      "id": "h02",
+      "position": [
+        0,
+        0.4,
+        0
+      ],
+      "label": "Antecâmara",
+      "description": "A antecâmara articula o percurso representado na planta. A fotografia registra superfícies pétreas e blocos deslocados; seus detalhes não foram reproduzidos individualmente.",
+      "reference": "D05 · D08"
+    },
+    {
+      "id": "h03",
+      "position": [
+        -4.25,
+        0.4,
+        0
+      ],
+      "label": "Câmara lateral",
+      "description": "Volume registrado na planta de campo. A altura é interpretativa; a conexão com os outros espaços não foi detalhada por falta de documentação suficiente.",
+      "reference": "D05"
+    },
+    {
+      "id": "h04",
+      "position": [
+        1.425,
+        1.2,
+        9.25
+      ],
+      "label": "Sarcófago",
+      "description": "A fotografia documenta um sarcófago aberto e vazio. O modelo conserva essa condição e simplifica sua superfície.",
+      "reference": "D09 · D10"
+    },
+    {
+      "id": "h05",
+      "position": [
+        -1.1,
+        1.2,
+        8.85
+      ],
+      "label": "Parede oeste",
+      "description": "A elevação de campo registra esta face da câmara funerária. As inscrições permanecem nos documentos físicos; aqui a superfície recebe tratamento neutro.",
+      "reference": "D13"
+    }
+  ],
+  "views": [
+    {
+      "id": "general",
+      "label": "Visão geral",
+      "target": [
+        -1,
+        0,
+        1.2
+      ],
+      "position": [
+        15,
+        19,
+        21
+      ]
+    },
+    {
+      "id": "entrance",
+      "label": "Entrada",
+      "target": [
+        0,
+        0,
+        -5.2
+      ],
+      "position": [
+        8,
+        12,
+        -15
+      ]
+    },
+    {
+      "id": "antechamber",
+      "label": "Antecâmara",
+      "target": [
+        -1,
+        0,
+        0
+      ],
+      "position": [
+        10,
+        13,
+        11
+      ]
+    },
+    {
+      "id": "burial",
+      "label": "Câmara funerária",
+      "target": [
+        1.425,
+        0,
+        8.85
+      ],
+      "position": [
+        10,
+        12,
+        18
+      ]
+    }
+  ],
+  "camera": {
+    "minDistance": 8,
+    "maxDistance": 42,
+    "minPolarAngle": 0.2,
+    "maxPolarAngle": 1,
+    "panMin": [
+      -5,
+      0,
+      -7
+    ],
+    "panMax": [
+      3,
+      0,
+      10
+    ]
+  },
+  "environment": {
+    "background": "#242823",
+    "stone": "#a18e70",
+    "floor": "#776d58",
+    "light": 3
+  },
+  "disclosure": "O modelo combina registros documentais e reconstrução interpretativa. Áreas sem documentação suficiente receberam tratamento conservador. Alturas, superfícies e iluminação são interpretativas; a cobertura foi omitida para facilitar a observação. O 3D não substitui os documentos físicos e não deve ser utilizado como instrumento de medição."
+}

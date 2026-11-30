@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "reason": "VISUAL_DIFFERENCE_GATE",
+  "technicalVisualGate": "FAIL",
+  "rectangularPhotosVisible": true,
+  "photoMatch": {
+    "D07": "PARTIAL",
+    "D08": "PARTIAL",
+    "D09": "PARTIAL"
+  },
+  "regressions": "PASS",
+  "gateCount": 21,
+  "tests": 423,
+  "humanReview": "NOT_TESTED",
+  "bdWeb10": "NOT_EXECUTED",
+  "preview": "http://127.0.0.1:3108/beyonddiscovery/archive/bd-101/record/fa-04"
+}

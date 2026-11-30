@@ -1,0 +1,120 @@
+{
+  "date": "2026-09-10T16:24:25.782Z",
+  "database": "bd_web04_test",
+  "schema": "public",
+  "starts": [
+    {
+      "port": 3111,
+      "pid": 28940
+    },
+    {
+      "port": 3112,
+      "pid": 32396
+    },
+    {
+      "port": 3111,
+      "pid": 32932
+    },
+    {
+      "port": 3111,
+      "pid": 6424
+    },
+    {
+      "port": 3111,
+      "pid": 6704
+    },
+    {
+      "port": 3111,
+      "pid": 32572
+    },
+    {
+      "port": 3111,
+      "pid": 33424
+    },
+    {
+      "port": 3111,
+      "pid": 17764
+    },
+    {
+      "port": 3111,
+      "pid": 29684
+    }
+  ],
+  "results": [
+    {
+      "test": "Hint A/B duplicate",
+      "status": "PASS"
+    },
+    {
+      "test": "CP01 committed; process killed before client response; identical request replayed on B",
+      "status": "PASS",
+      "oldPid": 28940,
+      "newPid": 32932
+    },
+    {
+      "test": "Recovery CP01 + hint",
+      "status": "PASS",
+      "receipts": 2,
+      "oldPid": 32932,
+      "newPid": 6424
+    },
+    {
+      "test": "Recovery Envelope II milestone, concurrent A/B duplicate",
+      "status": "PASS",
+      "receipts": 3,
+      "oldPid": 6424,
+      "newPid": 6704
+    },
+    {
+      "test": "Recovery CP02",
+      "status": "PASS",
+      "receipts": 4,
+      "oldPid": 6704,
+      "newPid": 32572
+    },
+    {
+      "test": "Recovery completion, D39 and D40",
+      "status": "PASS",
+      "receipts": 8,
+      "oldPid": 32572,
+      "newPid": 33424
+    },
+    {
+      "test": "Logical backup to clean isolated database, restore and full recovery",
+      "status": "PASS",
+      "sessions": 1
+    },
+    {
+      "test": "Recovery after reset",
+      "status": "PASS",
+      "receipts": 1,
+      "oldPid": 33424,
+      "newPid": 17764
+    },
+    {
+      "test": "Old epoch HTTP replay after reset and restart",
+      "status": "PASS"
+    },
+    {
+      "test": "Reset versus CP01 on independent HTTP instances",
+      "status": "PASS"
+    },
+    {
+      "test": "Concurrent identical CP01 HTTP requests on A/B",
+      "status": "PASS"
+    },
+    {
+      "test": "Rate limit shared across HTTP A/B and restart",
+      "status": "PASS"
+    }
+  ],
+  "audit": {
+    "mode": "read-only",
+    "ok": true,
+    "sessions": 1,
+    "epochs": 4,
+    "receipts": 12,
+    "operations": 16,
+    "issues": []
+  }
+}

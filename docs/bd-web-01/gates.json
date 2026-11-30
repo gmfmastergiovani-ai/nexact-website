@@ -1,0 +1,60 @@
+{
+  "milestone": "BD-WEB-01",
+  "branch": "codex/bd-web-01",
+  "head": "04a01d269759aa299a10c05f04fc87a535e0af2a",
+  "tests": {
+    "status": "PASS",
+    "files": 13,
+    "tests": 100,
+    "priorTestsPreserved": 87,
+    "newTests": 13
+  },
+  "integration": "PASS",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "build": {
+    "status": "PASS",
+    "migrations": false,
+    "staticPagesGenerated": 143
+  },
+  "scopeFormat": "PASS",
+  "globalFormat": {
+    "status": "FAIL_PREEXISTING",
+    "files": 29,
+    "additionalPreexistingFile": "docs/bd-web-00/evidence/browser-results.json",
+    "paths": [
+      ".github/workflows/quality.yml",
+      "docs/DOWNLOAD-CENTER.md",
+      "docs/NEXACTCAD-PRODUCT-PAGE.md",
+      "public/assets/ASSET_REGISTRY.md",
+      "public/assets/asset-checklist.md",
+      "public/assets/asset-matrix.md",
+      "public/assets/asset-registry.json",
+      "public/assets/downloads/nexactcad/README.md",
+      "scripts/validate-assets.mjs",
+      "src/app/api/v1/updates/[channel]/route.ts",
+      "src/app/compatibilidade/dwg/page.tsx",
+      "src/app/downloads/nexactcad/page.tsx",
+      "src/app/downloads/nexactcad/windows/route.ts",
+      "src/app/nexactcad/page.tsx",
+      "src/app/produtos/page.tsx",
+      "src/app/sitemap.ts",
+      "src/data/brand-assets.ts",
+      "src/data/downloads.ts",
+      "src/data/navigation.ts",
+      "src/data/nexactcad.ts",
+      "src/server/distribution/distribution-service.ts",
+      "src/server/downloads/public-download-stats.ts",
+      "src/server/mock/platform-data.ts",
+      "tests/integration/intelligent-sync.test.ts",
+      "tests/integration/nexactcad-dwg-compatibility-page.test.ts",
+      "tests/integration/nexactcad-product-page.test.ts",
+      "tests/integration/nexactcad-update-feed.test.ts",
+      "tests/integration/public-download-center.test.ts",
+      "docs/bd-web-00/evidence/browser-results.json"
+    ]
+  },
+  "browser": "PASS",
+  "preview": "http://127.0.0.1:3107/beyonddiscovery",
+  "decision": "PARTIAL — preexisting formatting gate"
+}

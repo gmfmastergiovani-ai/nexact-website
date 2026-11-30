@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "mode": "standalone",
+  "results": [
+    {
+      "width": 390,
+      "status": "PASS",
+      "metrics": {
+        "initMs": 329,
+        "drawCalls": 7,
+        "triangles": 2904,
+        "quality": "MOBILE"
+      },
+      "chunkGzip": 143880,
+      "sceneBytes": 6219,
+      "requestsBeforeOpen": 74,
+      "sceneRequestsBeforeOpen": 0,
+      "newRequestsAfterOpen": 35,
+      "runtimeChunks": [
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/747.e7961065bf13a3f1.js",
+          "raw": 23535,
+          "gzip": 5969
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/615d495a.aa1cf441f01e27b1.js",
+          "raw": 197254,
+          "gzip": 53097
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/69880e7e.514893974e4fd603.js",
+          "raw": 356577,
+          "gzip": 84814
+        }
+      ],
+      "hotspots": 5,
+      "expandedHotspots": 6,
+      "sceneWithoutProgress": true,
+      "contextLoss": "PASS",
+      "webglUnavailable": "PASS",
+      "mouse": "N/A",
+      "touch": "PASS",
+      "ptSessionId": "4a010598-9b6d-4224-869e-bf7883e22584"
+    },
+    {
+      "width": 768,
+      "status": "PASS",
+      "metrics": {
+        "initMs": 198,
+        "drawCalls": 7,
+        "triangles": 2904,
+        "quality": "MOBILE"
+      },
+      "chunkGzip": 143880,
+      "sceneBytes": 6219,
+      "requestsBeforeOpen": 75,
+      "sceneRequestsBeforeOpen": 0,
+      "newRequestsAfterOpen": 33,
+      "runtimeChunks": [
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/747.e7961065bf13a3f1.js",
+          "raw": 23535,
+          "gzip": 5969
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/615d495a.aa1cf441f01e27b1.js",
+          "raw": 197254,
+          "gzip": 53097
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/69880e7e.514893974e4fd603.js",
+          "raw": 356577,
+          "gzip": 84814
+        }
+      ],
+      "hotspots": 5,
+      "expandedHotspots": 6,
+      "sceneWithoutProgress": true,
+      "contextLoss": "PASS",
+      "webglUnavailable": "PASS",
+      "mouse": "N/A",
+      "touch": "PASS",
+      "ptSessionId": "5ff52ea4-cc0a-4c6a-a142-d5566bf272c7"
+    },
+    {
+      "width": 1440,
+      "status": "PASS",
+      "metrics": {
+        "initMs": 278,
+        "drawCalls": 7,
+        "triangles": 2904,
+        "quality": "DESKTOP"
+      },
+      "chunkGzip": 143880,
+      "sceneBytes": 6219,
+      "requestsBeforeOpen": 77,
+      "sceneRequestsBeforeOpen": 0,
+      "newRequestsAfterOpen": 34,
+      "runtimeChunks": [
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/747.e7961065bf13a3f1.js",
+          "raw": 23535,
+          "gzip": 5969
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/615d495a.aa1cf441f01e27b1.js",
+          "raw": 197254,
+          "gzip": 53097
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/69880e7e.514893974e4fd603.js",
+          "raw": 356577,
+          "gzip": 84814
+        }
+      ],
+      "hotspots": 5,
+      "expandedHotspots": 6,
+      "sceneWithoutProgress": true,
+      "contextLoss": "PASS",
+      "webglUnavailable": "PASS",
+      "mouse": "PASS",
+      "touch": "N/A",
+      "ptSessionId": "8d1f2df8-b7c4-4fa6-b24f-2886c9f7e2f3"
+    }
+  ]
+}

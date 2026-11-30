@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "packedAssetFailures": [
+    {
+      "asset": "t01",
+      "status": "PASS",
+      "interiorNavigable": true,
+      "archiveRecovered": true
+    },
+    {
+      "asset": "t02",
+      "status": "PASS",
+      "interiorNavigable": true,
+      "archiveRecovered": true
+    },
+    {
+      "asset": "t03",
+      "status": "PASS",
+      "interiorNavigable": true,
+      "archiveRecovered": true
+    },
+    {
+      "asset": "t04",
+      "status": "PASS",
+      "interiorNavigable": true,
+      "archiveRecovered": true
+    },
+    {
+      "asset": "t05",
+      "status": "PASS",
+      "interiorNavigable": true,
+      "archiveRecovered": true
+    },
+    {
+      "asset": "t06",
+      "status": "PASS",
+      "interiorNavigable": true,
+      "archiveRecovered": true
+    },
+    {
+      "asset": "t07",
+      "status": "PASS",
+      "interiorNavigable": true,
+      "archiveRecovered": true
+    },
+    {
+      "asset": "t08",
+      "status": "PASS",
+      "interiorNavigable": true,
+      "archiveRecovered": true
+    }
+  ],
+  "progressUnchanged": true,
+  "channels": "Packed height, localized photo and support fail together per asset; independent material feature faults are in the private visual harness."
+}

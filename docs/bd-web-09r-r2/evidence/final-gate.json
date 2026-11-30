@@ -1,0 +1,28 @@
+{
+  "status": "FAIL",
+  "reason": "VISUAL_DIFFERENCE_GATE",
+  "failedLayers": [
+    "SURFACE",
+    "RELIEF",
+    "SARCOFAGO"
+  ],
+  "rectangularPhotoBoundaryVisible": "NO",
+  "photoBoundary": "PASS",
+  "surfaceContinuity": "FAIL",
+  "reliefDepth": "FAIL",
+  "photoDetailOff": "FAIL",
+  "closeup": "FAIL",
+  "sarcophagusCloseup": "FAIL",
+  "human": "NOT_TESTED",
+  "physicalDevice": "NOT_TESTED",
+  "web10": "NOT_EXECUTED",
+  "visualRetry": "STOPPED_PER_SECTION_94",
+  "functionalRegression": "PASS",
+  "regressionGates": 22,
+  "tests": 449,
+  "newTests": 26,
+  "baseline": "PASS",
+  "preview": "http://127.0.0.1:3108/beyonddiscovery/archive/bd-101/record/fa-04",
+  "head": "04a01d269759aa299a10c05f04fc87a535e0af2a",
+  "commits": 0
+}

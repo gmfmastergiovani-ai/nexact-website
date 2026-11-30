@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "modes": [
+    {
+      "mode": "host",
+      "files": 54,
+      "identical": true,
+      "buildId": "Y8eMziJ6JEtJwmND4E5U3",
+      "routes": [
+        "/_not-found/page",
+        "/_global-error/page",
+        "/page",
+        "/beyonddiscovery/[...unknown]/page",
+        "/beyonddiscovery/account/[view]/page",
+        "/beyonddiscovery/account/page",
+        "/beyonddiscovery/archive/[expedition]/checkpoint/[checkpoint]/page",
+        "/beyonddiscovery/archive/[expedition]/page",
+        "/beyonddiscovery/archive/[expedition]/record/[record]/page",
+        "/beyonddiscovery/archive/page",
+        "/beyonddiscovery/page",
+        "/beyonddiscovery/archive/[expedition]/media/[record]/route"
+      ]
+    },
+    {
+      "mode": "standalone",
+      "files": 54,
+      "identical": true,
+      "buildId": "Cuh9Puqvw6GFJskTS9MfJ",
+      "routes": [
+        "/_not-found/page",
+        "/_global-error/page",
+        "/[...unknown]/page",
+        "/account/[view]/page",
+        "/account/page",
+        "/archive/[expedition]/checkpoint/[checkpoint]/page",
+        "/archive/[expedition]/page",
+        "/archive/[expedition]/record/[record]/page",
+        "/archive/page",
+        "/page",
+        "/archive/[expedition]/media/[record]/route"
+      ]
+    }
+  ],
+  "baselineFiles": 612,
+  "protectedFilesUnchanged": 534,
+  "changed": [
+    "src/features/beyond-discovery/ProductLayout.tsx",
+    "src/features/beyond-discovery/actions.ts",
+    "src/features/beyond-discovery/persistent-repository.server.ts",
+    "src/features/beyond-discovery/route-map.ts",
+    "src/features/beyond-discovery/routes/CheckpointPage.tsx",
+    "src/features/beyond-discovery/routes/ExpeditionPage.tsx",
+    "src/features/beyond-discovery/routes/RecordPage.tsx",
+    "prisma/schema.prisma"
+  ],
+  "missing": []
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "name": "integration",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 23310
+  },
+  {
+    "name": "scene-host",
+    "status": "FAIL",
+    "exitCode": 1,
+    "elapsedMs": 8262
+  },
+  {
+    "name": "scene-standalone",
+    "status": "FAIL",
+    "exitCode": 1,
+    "elapsedMs": 7821
+  },
+  {
+    "name": "guidance",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 100667
+  },
+  {
+    "name": "account",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 21764
+  },
+  {
+    "name": "security",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 17582
+  },
+  {
+    "name": "regression-browser",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 212999
+  },
+  {
+    "name": "regression-hardening",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 23899
+  },
+  {
+    "name": "regression-restart",
+    "status": "FAIL",
+    "exitCode": 1,
+    "elapsedMs": 28037
+  },
+  {
+    "name": "regression-migration",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 284
+  },
+  {
+    "name": "playtest",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 35752
+  },
+  {
+    "name": "maintenance",
+    "status": "FAIL",
+    "exitCode": 1,
+    "elapsedMs": 1069
+  },
+  {
+    "name": "integrity-test",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 893
+  },
+  {
+    "name": "health-test",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 856
+  },
+  {
+    "name": "account-integrity-test",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 214
+  },
+  {
+    "name": "integrity-restore",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 857
+  },
+  {
+    "name": "health-restore",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 786
+  },
+  {
+    "name": "account-integrity-restore",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 183
+  },
+  {
+    "name": "integrity-preview",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 804
+  },
+  {
+    "name": "health-preview",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 808
+  },
+  {
+    "name": "account-integrity-preview",
+    "status": "PASS",
+    "exitCode": 0,
+    "elapsedMs": 201
+  }
+]

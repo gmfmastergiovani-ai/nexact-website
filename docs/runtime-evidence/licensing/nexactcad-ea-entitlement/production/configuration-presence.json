@@ -1,0 +1,15 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "environment": "Production",
+  "valuesRecorded": false,
+  "variables": {
+    "DATABASE_URL": "PRESENT",
+    "NEXACT_ID_JWT_SECRET": "PRESENT",
+    "LICENSE_SIGNING_SECRET": "PRESENT",
+    "NEXACT_ENTITLEMENT_KEY_ID": "PRESENT",
+    "NEXACT_ENTITLEMENT_PRIVATE_KEY_BASE64": "PRESENT"
+  },
+  "productValidation": "PRESENT",
+  "audienceValidation": "PRESENT",
+  "signingConfigurationGate": "PASS"
+}

@@ -1,0 +1,21 @@
+{
+  "cp01PlayerBlind": "NOT_TESTED",
+  "cp02PhysicalOverlay": "NOT_TESTED",
+  "cp03PlayerBlind": "NOT_TESTED",
+  "overallDecision": "NOT_TESTED",
+  "checklist": {
+    "D22_PRINTED_100_PERCENT": "NOT_CHECKED",
+    "D26_TRANSPARENCY": "NOT_CHECKED",
+    "FIT_TO_PAGE_DISABLED": "NOT_CHECKED",
+    "MAP_FRAME_ALIGNED": "NOT_CHECKED",
+    "R4_ALIGNED": "NOT_CHECKED",
+    "P12_ALIGNED": "NOT_CHECKED",
+    "TRANSFER_LINE_UNAMBIGUOUS": "NOT_CHECKED",
+    "H3_INTERCEPTED": "NOT_CHECKED",
+    "DISTANCE_APPROX_125M": "NOT_CHECKED",
+    "PRINTER_RECORDED": "NOT_CHECKED",
+    "MECHANICAL_DIFFICULTY": "NOT_CHECKED"
+  },
+  "printer": "",
+  "notes": ""
+}

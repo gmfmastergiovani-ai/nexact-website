@@ -1,0 +1,17 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "migration": "000015_nexactcad_early_access_entitlement",
+  "mechanism": "prisma migrate deploy with Vercel Production environment injection",
+  "result": "APPLIED",
+  "pendingAfterApply": false,
+  "plan": {
+    "slug": "nexactcad-early-access",
+    "cohort": "NEXACTCAD_EARLY_ACCESS",
+    "type": "BETA",
+    "priceCents": 0,
+    "status": "ACTIVE",
+    "featureCount": 87
+  },
+  "hardcodedUser": false,
+  "automaticGlobalGrant": false
+}

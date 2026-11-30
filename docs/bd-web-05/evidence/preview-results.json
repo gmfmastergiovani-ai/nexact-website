@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-10T16:28:00.397Z",
+  "origin": "http://127.0.0.1:3108",
+  "status": "PASS",
+  "authorityReady": true,
+  "mediaOpened": true,
+  "checkpointUnlock": true,
+  "refreshPreserved": true,
+  "initialPosts": 2,
+  "idleRequests": 0,
+  "consoleErrors": [],
+  "externalRequests": []
+}

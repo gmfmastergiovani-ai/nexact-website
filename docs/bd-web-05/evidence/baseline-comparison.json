@@ -1,0 +1,11 @@
+{
+  "head": "04a01d269759aa299a10c05f04fc87a535e0af2a",
+  "changed": [
+    "src/app/beyonddiscovery/layout.tsx",
+    "src/features/beyond-discovery/Experience.tsx",
+    "src/features/beyond-discovery/FieldArchive.tsx",
+    "src/features/beyond-discovery/use-authority.ts"
+  ],
+  "branch": "codex/bd-web-05-field-archive-media",
+  "compared": 249
+}

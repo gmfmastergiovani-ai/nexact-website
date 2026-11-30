@@ -1,0 +1,38 @@
+{
+  "date": "2026-09-10T19:25:17.141Z",
+  "origin": "http://127.0.0.1:3111",
+  "results": [
+    {
+      "test": "forged v2 and v3 cache cannot unlock",
+      "status": "PASS"
+    },
+    {
+      "test": "duplicate HTTP action emits one receipt; second tab reconciles",
+      "status": "PASS"
+    },
+    {
+      "test": "missing receipt cache recovers from server",
+      "status": "PASS"
+    },
+    {
+      "test": "old HTTP request rejected after reset epoch",
+      "status": "PASS"
+    },
+    {
+      "test": "hint and reset in different tabs: reset wins",
+      "status": "PASS"
+    },
+    {
+      "test": "lost response recovers accepted checkpoint without duplicate",
+      "status": "PASS"
+    },
+    {
+      "test": "reload during submission recovers server acceptance",
+      "status": "PASS"
+    },
+    {
+      "test": "anonymous session cookie is HttpOnly and SameSite",
+      "status": "PASS"
+    }
+  ]
+}

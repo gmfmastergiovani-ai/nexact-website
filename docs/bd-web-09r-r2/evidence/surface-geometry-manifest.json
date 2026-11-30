@@ -1,0 +1,587 @@
+[
+  {
+    "id": "macro-v002",
+    "parentSurface": "v002",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v003",
+    "parentSurface": "v003",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v005",
+    "parentSurface": "v005",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v006",
+    "parentSurface": "v006",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v007",
+    "parentSurface": "v007",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v008",
+    "parentSurface": "v008",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v009",
+    "parentSurface": "v009",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v011",
+    "parentSurface": "v011",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v012",
+    "parentSurface": "v012",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v013",
+    "parentSurface": "v013",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v014",
+    "parentSurface": "v014",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v016",
+    "parentSurface": "v016",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v017",
+    "parentSurface": "v017",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v019",
+    "parentSurface": "v019",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v020",
+    "parentSurface": "v020",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v021",
+    "parentSurface": "v021",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v022",
+    "parentSurface": "v022",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v023",
+    "parentSurface": "v023",
+    "source": "D07/D08/D09 general stone",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v024",
+    "parentSurface": "v024",
+    "source": "D09",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.026,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v025",
+    "parentSurface": "v025",
+    "source": "D09",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.026,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v026",
+    "parentSurface": "v026",
+    "source": "D09",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.026,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v027",
+    "parentSurface": "v027",
+    "source": "D09",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.026,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-v028",
+    "parentSurface": "v028",
+    "source": "D09",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "inset rounded solid with bounded irregular wear",
+    "maxDepthApproxVisual": 0.026,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Graphics parameter, NOT archaeological depth; horizontal envelope and original structural module unchanged"
+  },
+  {
+    "id": "macro-e1",
+    "parentSurface": "e1",
+    "source": "D07/D08/D09",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "same R1 envelope with inset wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "No additional architecture"
+  },
+  {
+    "id": "macro-e2",
+    "parentSurface": "e2",
+    "source": "D07/D08/D09",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "same R1 envelope with inset wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "No additional architecture"
+  },
+  {
+    "id": "macro-e3",
+    "parentSurface": "e3",
+    "source": "D07/D08/D09",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "same R1 envelope with inset wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "No additional architecture"
+  },
+  {
+    "id": "macro-e4",
+    "parentSurface": "e4",
+    "source": "D07/D08/D09",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "same R1 envelope with inset wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "No additional architecture"
+  },
+  {
+    "id": "macro-e5",
+    "parentSurface": "e5",
+    "source": "D07/D08/D09",
+    "classification": "NEUTRAL_RECONSTRUCTION",
+    "method": "same R1 envelope with inset wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "No additional architecture"
+  },
+  {
+    "id": "macro-e6",
+    "parentSurface": "e6",
+    "source": "D05/D07/D08",
+    "classification": "SUPPORTED_INFERENCE",
+    "method": "same R1 envelope with inset wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "No additional architecture"
+  },
+  {
+    "id": "macro-e7",
+    "parentSurface": "e7",
+    "source": "D05/D07/D08",
+    "classification": "SUPPORTED_INFERENCE",
+    "method": "same R1 envelope with inset wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "No additional architecture"
+  },
+  {
+    "id": "macro-e8",
+    "parentSurface": "e8",
+    "source": "D05/D07/D08",
+    "classification": "SUPPORTED_INFERENCE",
+    "method": "same R1 envelope with inset wear",
+    "maxDepthApproxVisual": 0.01,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "No additional architecture"
+  },
+  {
+    "id": "relief-s01",
+    "parentSurface": "v002",
+    "source": "D07/D08/D09 via t01",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "method": "bounded de-lit height proxy, quality-dependent shallow mesh and bump response on full architectural face",
+    "maxDepthApproxVisual": 0.018,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Not metric depth. One original source region once; no completed/mirrored/repeated inscriptions."
+  },
+  {
+    "id": "relief-s02",
+    "parentSurface": "v003",
+    "source": "D07/D08/D09 via t02",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "method": "bounded de-lit height proxy, quality-dependent shallow mesh and bump response on full architectural face",
+    "maxDepthApproxVisual": 0.018,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Not metric depth. One original source region once; no completed/mirrored/repeated inscriptions."
+  },
+  {
+    "id": "relief-s03",
+    "parentSurface": "v005",
+    "source": "D07/D08/D09 via t03",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "method": "bounded de-lit height proxy, quality-dependent shallow mesh and bump response on full architectural face",
+    "maxDepthApproxVisual": 0.018,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Not metric depth. One original source region once; no completed/mirrored/repeated inscriptions."
+  },
+  {
+    "id": "relief-s04",
+    "parentSurface": "v006",
+    "source": "D07/D08/D09 via t04",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "method": "bounded de-lit height proxy, quality-dependent shallow mesh and bump response on full architectural face",
+    "maxDepthApproxVisual": 0.018,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Not metric depth. One original source region once; no completed/mirrored/repeated inscriptions."
+  },
+  {
+    "id": "relief-s05",
+    "parentSurface": "v023",
+    "source": "D07/D08/D09 via t05",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "method": "bounded de-lit height proxy, quality-dependent shallow mesh and bump response on full architectural face",
+    "maxDepthApproxVisual": 0.018,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Not metric depth. One original source region once; no completed/mirrored/repeated inscriptions."
+  },
+  {
+    "id": "relief-s06",
+    "parentSurface": "v020",
+    "source": "D07/D08/D09 via t06",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "method": "bounded de-lit height proxy, quality-dependent shallow mesh and bump response on full architectural face",
+    "maxDepthApproxVisual": 0.018,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Not metric depth. One original source region once; no completed/mirrored/repeated inscriptions."
+  },
+  {
+    "id": "relief-s07",
+    "parentSurface": "v025",
+    "source": "D07/D08/D09 via t07",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "method": "bounded de-lit height proxy, quality-dependent shallow mesh and bump response on full architectural face",
+    "maxDepthApproxVisual": 0.018,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Not metric depth. One original source region once; no completed/mirrored/repeated inscriptions."
+  },
+  {
+    "id": "relief-s08",
+    "parentSurface": "v009",
+    "source": "D07/D08/D09 via t08",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "method": "bounded de-lit height proxy, quality-dependent shallow mesh and bump response on full architectural face",
+    "maxDepthApproxVisual": 0.018,
+    "playerVisible": "INTERIOR",
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "Not metric depth. One original source region once; no completed/mirrored/repeated inscriptions."
+  }
+]

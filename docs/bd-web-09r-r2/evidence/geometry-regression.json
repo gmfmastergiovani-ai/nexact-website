@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "baselineSceneHash": "82e63f4aed59c2019862b387435328c91f849548e4ed982c78d13b93f593898b",
+  "structuralModuleUnchanged": true,
+  "volumeCount": 28,
+  "hotspotCount": 5,
+  "dimensionsPositionsScaleOriginAxesUnchanged": true,
+  "cameraBoundsAndViewsUnchanged": true,
+  "unlockUnchanged": true,
+  "detailOnly": [
+    "inset rounded masonry",
+    "sarcophagus worn-edge shading",
+    "photo surface panels",
+    "photograph-supported edge objects"
+  ],
+  "oneUnitOneMeter": true
+}

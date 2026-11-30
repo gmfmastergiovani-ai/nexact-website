@@ -1,0 +1,2 @@
+/* Compatibility adapter: product styles live in the BD boundary. */
+@import "../../features/beyond-discovery/styles/beyond.css";

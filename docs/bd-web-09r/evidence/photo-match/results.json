@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "privateEphemeralLoopbackOnly": true,
+  "playerViewsUnchanged": true,
+  "results": [
+    {
+      "id": "D07",
+      "version": "before",
+      "metrics": {
+        "engine": "three.js r186",
+        "drawCalls": "7",
+        "triangles": "2904",
+        "quality": "DESKTOP"
+      }
+    },
+    {
+      "id": "D08",
+      "version": "before",
+      "metrics": {
+        "engine": "three.js r186",
+        "drawCalls": "6",
+        "triangles": "2892",
+        "quality": "DESKTOP"
+      }
+    },
+    {
+      "id": "D09",
+      "version": "before",
+      "metrics": {
+        "engine": "three.js r186",
+        "drawCalls": "4",
+        "triangles": "2868",
+        "quality": "DESKTOP"
+      }
+    },
+    {
+      "id": "D07",
+      "version": "after",
+      "metrics": {
+        "engine": "three.js r186",
+        "fidelity": "STANDARD",
+        "detailStatus": "ready",
+        "textureBytes": "562106",
+        "drawCalls": "40",
+        "triangles": "65782",
+        "quality": "DESKTOP",
+        "textureMemory": "42150571",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "1144"
+      }
+    },
+    {
+      "id": "D08",
+      "version": "after",
+      "metrics": {
+        "engine": "three.js r186",
+        "fidelity": "STANDARD",
+        "detailStatus": "ready",
+        "textureBytes": "562106",
+        "drawCalls": "36",
+        "triangles": "65366",
+        "quality": "DESKTOP",
+        "textureMemory": "42150571",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "722"
+      }
+    },
+    {
+      "id": "D09",
+      "version": "after",
+      "metrics": {
+        "engine": "three.js r186",
+        "fidelity": "STANDARD",
+        "detailStatus": "ready",
+        "textureBytes": "562106",
+        "drawCalls": "31",
+        "triangles": "64938",
+        "quality": "DESKTOP",
+        "textureMemory": "42150571",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "676"
+      }
+    }
+  ],
+  "cadence": {
+    "medianFrameMs": 8.100000001490116,
+    "approxFps": 123.45679010074507,
+    "environment": "headless Edge + SwiftShader; not physical GPU certification"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "source": "FICTIONAL BROWSER FIXTURES ONLY",
+  "before": {
+    "accounts": 44,
+    "licenses": 43,
+    "receipts": 13
+  },
+  "after": {
+    "accounts": 44,
+    "licenses": 43,
+    "receipts": 13
+  },
+  "outputs": [
+    {
+      "mode": "DRY_RUN",
+      "matched": 13,
+      "commercialTablesTouched": false
+    },
+    {
+      "mode": "APPLY_PLAYTEST_ONLY",
+      "matched": 13,
+      "commercialTablesTouched": false
+    }
+  ],
+  "humanGates": "NOT_TESTED"
+}

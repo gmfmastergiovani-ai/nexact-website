@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "mode": "host",
+  "origin": "http://127.0.0.1:3114",
+  "basePath": "/beyonddiscovery",
+  "starts": [
+    20828,
+    23460
+  ],
+  "tests": [
+    "independent shell",
+    "metadata origin",
+    "route links",
+    "host-only secure cookie path",
+    "receipt v1 fields unchanged and domain free",
+    "actual process restart preserves receipts",
+    "full BD05 browser flow at three viewports"
+  ],
+  "note": "Ports are not separate cookie domains; contexts isolated. No cross-domain cookie migration is claimed."
+}

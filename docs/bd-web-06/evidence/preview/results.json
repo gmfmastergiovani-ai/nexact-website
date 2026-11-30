@@ -1,0 +1,40 @@
+{
+  "origin": "http://127.0.0.1:3108",
+  "status": "PASS",
+  "note": "Navigation/media only, fresh contexts; no reset, fixture deletion, answer submission or restore against preview database.",
+  "results": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "PASS",
+      "media": true,
+      "refresh": true,
+      "hostHomepage": true,
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "status": "PASS",
+      "media": true,
+      "refresh": true,
+      "hostHomepage": true,
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "status": "PASS",
+      "media": true,
+      "refresh": true,
+      "hostHomepage": true,
+      "consoleErrors": []
+    }
+  ]
+}

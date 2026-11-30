@@ -1,0 +1,107 @@
+{
+  "milestone": "BD-WEB-00",
+  "baseline": {
+    "branch": "main",
+    "head": "04a01d269759aa299a10c05f04fc87a535e0af2a",
+    "status": "clean"
+  },
+  "branch": "codex/bd-web-00",
+  "gates": [
+    {
+      "command": "npm run test",
+      "status": "PASS",
+      "files": 12,
+      "tests": 87,
+      "newTests": 20
+    },
+    {
+      "command": "npm run test:integration",
+      "status": "PASS",
+      "tests": 87
+    },
+    {
+      "command": "npm run lint",
+      "status": "PASS"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "PASS"
+    },
+    {
+      "command": "prettier --check (milestone files)",
+      "status": "PASS"
+    },
+    {
+      "command": "npm run format:check",
+      "status": "FAIL_PREEXISTING",
+      "files": 28
+    },
+    {
+      "command": "npm run db:validate",
+      "status": "PASS"
+    },
+    {
+      "command": "npm run assets:validate",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 27,
+      "info": 26
+    },
+    {
+      "command": "npm run security:scan",
+      "status": "PASS",
+      "limitation": "Existing scanner only scans tracked files."
+    },
+    {
+      "command": "npm run security:audit",
+      "status": "PASS_AT_EXISTING_CRITICAL_THRESHOLD",
+      "moderate": 4,
+      "high": 12,
+      "critical": 0
+    },
+    {
+      "command": "npm run build",
+      "status": "PASS",
+      "databaseMigrations": false
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "unchangedBDOPSFiles": true,
+  "deployments": 0,
+  "tags": 0,
+  "releases": 0,
+  "decision": "PARTIAL: preexisting global formatting gate failure",
+  "preexistingFormattingFiles": [
+    ".github/workflows/quality.yml",
+    "docs/DOWNLOAD-CENTER.md",
+    "docs/NEXACTCAD-PRODUCT-PAGE.md",
+    "public/assets/ASSET_REGISTRY.md",
+    "public/assets/asset-checklist.md",
+    "public/assets/asset-matrix.md",
+    "public/assets/asset-registry.json",
+    "public/assets/downloads/nexactcad/README.md",
+    "scripts/validate-assets.mjs",
+    "src/app/api/v1/updates/[channel]/route.ts",
+    "src/app/compatibilidade/dwg/page.tsx",
+    "src/app/downloads/nexactcad/page.tsx",
+    "src/app/downloads/nexactcad/windows/route.ts",
+    "src/app/nexactcad/page.tsx",
+    "src/app/produtos/page.tsx",
+    "src/app/sitemap.ts",
+    "src/data/brand-assets.ts",
+    "src/data/downloads.ts",
+    "src/data/navigation.ts",
+    "src/data/nexactcad.ts",
+    "src/server/distribution/distribution-service.ts",
+    "src/server/downloads/public-download-stats.ts",
+    "src/server/mock/platform-data.ts",
+    "tests/integration/intelligent-sync.test.ts",
+    "tests/integration/nexactcad-dwg-compatibility-page.test.ts",
+    "tests/integration/nexactcad-product-page.test.ts",
+    "tests/integration/nexactcad-update-feed.test.ts",
+    "tests/integration/public-download-center.test.ts"
+  ]
+}

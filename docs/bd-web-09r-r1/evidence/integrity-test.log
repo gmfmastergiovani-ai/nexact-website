@@ -1,0 +1,10 @@
+{
+  "date": "2026-09-11T16:32:02.276Z",
+  "mode": "read-only",
+  "ok": true,
+  "sessions": 22,
+  "epochs": 41,
+  "receipts": 265,
+  "operations": 281,
+  "issues": []
+}

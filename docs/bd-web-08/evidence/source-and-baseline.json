@@ -1,0 +1,61 @@
+{
+  "canonicalAnswerFunctionsUnchanged": true,
+  "status": "PASS",
+  "modes": [
+    {
+      "mode": "host",
+      "files": 66,
+      "identical": true,
+      "buildId": "o_02YZw0RljKdWo6opx5z",
+      "routes": [
+        "/_not-found/page",
+        "/_global-error/page",
+        "/page",
+        "/beyonddiscovery/[...unknown]/page",
+        "/beyonddiscovery/account/[view]/page",
+        "/beyonddiscovery/account/page",
+        "/beyonddiscovery/archive/[expedition]/checkpoint/[checkpoint]/page",
+        "/beyonddiscovery/archive/[expedition]/page",
+        "/beyonddiscovery/archive/[expedition]/record/[record]/page",
+        "/beyonddiscovery/archive/page",
+        "/beyonddiscovery/page",
+        "/beyonddiscovery/archive/[expedition]/media/[record]/route"
+      ]
+    },
+    {
+      "mode": "standalone",
+      "files": 66,
+      "identical": true,
+      "buildId": "JibXJPfKtjrq4OXw0qM0b",
+      "routes": [
+        "/_not-found/page",
+        "/_global-error/page",
+        "/[...unknown]/page",
+        "/account/[view]/page",
+        "/account/page",
+        "/archive/[expedition]/checkpoint/[checkpoint]/page",
+        "/archive/[expedition]/page",
+        "/archive/[expedition]/record/[record]/page",
+        "/archive/page",
+        "/page",
+        "/archive/[expedition]/media/[record]/route"
+      ]
+    }
+  ],
+  "baselineFiles": 737,
+  "protectedFilesUnchanged": 667,
+  "changed": [
+    "prisma/schema.prisma",
+    "src/features/beyond-discovery/actions.ts",
+    "src/features/beyond-discovery/answer-policy.server.ts",
+    "src/features/beyond-discovery/ArchiveRoom.tsx",
+    "src/features/beyond-discovery/Experience.tsx",
+    "src/features/beyond-discovery/ProductLayout.tsx",
+    "src/features/beyond-discovery/RecordExperience.tsx",
+    "src/features/beyond-discovery/registry.ts",
+    "src/features/beyond-discovery/routes/CheckpointPage.tsx",
+    "src/features/beyond-discovery/routes/ExpeditionPage.tsx",
+    "src/features/beyond-discovery/routes/RecordPage.tsx"
+  ],
+  "missing": []
+}

@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "mode": "standalone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "playtest": false,
+      "noHints": false,
+      "status": "PASS",
+      "accessibility": {
+        "contrast": 6.366701897237928,
+        "guidanceWidth": 296,
+        "inputWidth": 296,
+        "reduced": true,
+        "tinyButtons": 0
+      },
+      "keyboard": true,
+      "focus": true,
+      "reducedMotion": true,
+      "externalRequests": 0,
+      "noHeartbeat": true,
+      "requests": 321
+    },
+    {
+      "mode": "standalone",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "playtest": false,
+      "noHints": false,
+      "status": "PASS",
+      "accessibility": {
+        "contrast": 6.366701897237928,
+        "guidanceWidth": 629.84375,
+        "inputWidth": 629.84375,
+        "reduced": true,
+        "tinyButtons": 0
+      },
+      "keyboard": true,
+      "focus": true,
+      "reducedMotion": true,
+      "externalRequests": 0,
+      "noHeartbeat": true,
+      "requests": 315
+    },
+    {
+      "mode": "standalone",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "playtest": false,
+      "noHints": false,
+      "status": "PASS",
+      "accessibility": {
+        "contrast": 6.366701897237928,
+        "guidanceWidth": 760.140625,
+        "inputWidth": 760.140625,
+        "reduced": true,
+        "tinyButtons": 0
+      },
+      "keyboard": true,
+      "focus": true,
+      "reducedMotion": true,
+      "externalRequests": 0,
+      "noHeartbeat": true,
+      "requests": 346
+    }
+  ]
+}

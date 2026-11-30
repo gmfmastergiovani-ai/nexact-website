@@ -43,3 +43,8 @@ next-env.d.ts
 public/assets/downloads/**/*.exe
 public/assets/downloads/**/*.msi
 public/assets/downloads/**/*.zip
+
+# R1 generated Next output; previous cache remains preserved.
+/.next-r1
+
+/.next-r2

@@ -1,0 +1,21 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "productionSnapshotAcquired": false,
+  "status": "BLOCKED",
+  "productionReason": "Canonical Early Access assignment and authenticated acquisition are pending.",
+  "localAuthorityRegression": {
+    "status": "PASS",
+    "algorithm": "Ed25519",
+    "subjectBinding": true,
+    "deviceBinding": true,
+    "product": "nexactcad",
+    "audience": "nexactcad-desktop",
+    "issuedAt": true,
+    "expiresAt": true,
+    "sequence": true,
+    "revocationEpoch": true,
+    "offlinePolicy": true,
+    "catalogNegotiation": true
+  },
+  "productionVerificationRequired": true
+}

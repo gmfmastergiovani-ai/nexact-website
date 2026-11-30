@@ -1,0 +1,68 @@
+[
+  {
+    "id": "CLOSEUP-D07-WALL",
+    "photoEdgeVisible": "NO",
+    "surfaceContinuous": "NO — archaeological materiality not achieved",
+    "reliefConvincing": "NO",
+    "roughnessCoherent": "PARTIAL — neutral family, weak observable response",
+    "geometryArtifact": "YES — overly smooth geometry",
+    "materialRepetition": "YES — broad patterned tonal variation",
+    "status": "FAIL",
+    "screenshot": "evidence/photo-match/CLOSEUP-D07-WALL_R2_SURFACE.png"
+  },
+  {
+    "id": "CLOSEUP-D08-WALL",
+    "photoEdgeVisible": "NO",
+    "surfaceContinuous": "NO — archaeological materiality not achieved",
+    "reliefConvincing": "NO",
+    "roughnessCoherent": "PARTIAL — neutral family, weak observable response",
+    "geometryArtifact": "YES — overly smooth geometry",
+    "materialRepetition": "YES — broad patterned tonal variation",
+    "status": "FAIL",
+    "screenshot": "evidence/photo-match/CLOSEUP-D08-WALL_R2_SURFACE.png"
+  },
+  {
+    "id": "CLOSEUP-D09-WALL",
+    "photoEdgeVisible": "NO",
+    "surfaceContinuous": "NO — archaeological materiality not achieved",
+    "reliefConvincing": "NO",
+    "roughnessCoherent": "PARTIAL — neutral family, weak observable response",
+    "geometryArtifact": "YES — overly smooth geometry",
+    "materialRepetition": "YES — broad patterned tonal variation",
+    "status": "FAIL",
+    "screenshot": "evidence/photo-match/CLOSEUP-D09-WALL_R2_SURFACE.png"
+  },
+  {
+    "id": "CLOSEUP-SARCOPHAGUS",
+    "photoEdgeVisible": "NO",
+    "surfaceContinuous": "NO — archaeological materiality not achieved",
+    "reliefConvincing": "NO",
+    "roughnessCoherent": "PARTIAL — neutral family, weak observable response",
+    "geometryArtifact": "YES — prism/edge junction",
+    "materialRepetition": "YES — broad patterned tonal variation",
+    "status": "FAIL",
+    "screenshot": "evidence/photo-match/CLOSEUP-SARCOPHAGUS_R2_SURFACE.png"
+  },
+  {
+    "id": "CLOSEUP-WALL-FLOOR",
+    "photoEdgeVisible": "NO",
+    "surfaceContinuous": "NO — archaeological materiality not achieved",
+    "reliefConvincing": "NO",
+    "roughnessCoherent": "PARTIAL — neutral family, weak observable response",
+    "geometryArtifact": "YES — prism/edge junction",
+    "materialRepetition": "YES — broad patterned tonal variation",
+    "status": "FAIL",
+    "screenshot": "evidence/photo-match/CLOSEUP-WALL-FLOOR_R2_SURFACE.png"
+  },
+  {
+    "id": "CLOSEUP-WALL-CEILING",
+    "photoEdgeVisible": "NO",
+    "surfaceContinuous": "NO — archaeological materiality not achieved",
+    "reliefConvincing": "NO",
+    "roughnessCoherent": "PARTIAL — neutral family, weak observable response",
+    "geometryArtifact": "YES — prism/edge junction",
+    "materialRepetition": "YES — broad patterned tonal variation",
+    "status": "FAIL",
+    "screenshot": "evidence/photo-match/CLOSEUP-WALL-CEILING_R2_SURFACE.png"
+  }
+]

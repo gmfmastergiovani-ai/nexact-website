@@ -1,0 +1,5 @@
+production rejects isolated entitlement flag: PASS
+missing signing secret: PASS
+missing database: PASS
+unreachable database: PASS
+production memory denied: PASS

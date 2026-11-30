@@ -1,0 +1,13 @@
+
+> nexact-website@0.1.0 test
+> vitest run --maxWorkers=2 --testTimeout=30000
+
+
+ RUN  v4.1.10 C:/Users/giova/OneDrive/Documentos/NEXACT Website
+
+
+ Test Files  21 passed (21)
+      Tests  363 passed (363)
+   Start at  22:14:36
+   Duration  18.39s (transform 2.36s, setup 0ms, import 4.64s, tests 25.78s, environment 2ms)
+

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "mode": "standalone",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "playtest": true,
+      "noHints": false,
+      "status": "PASS",
+      "accessibility": {
+        "contrast": 6.366701897237928,
+        "guidanceWidth": 760.140625,
+        "inputWidth": 760.140625,
+        "reduced": true,
+        "tinyButtons": 0
+      },
+      "keyboard": true,
+      "focus": true,
+      "reducedMotion": true,
+      "externalRequests": 0,
+      "noHeartbeat": true,
+      "requests": 364
+    }
+  ]
+}

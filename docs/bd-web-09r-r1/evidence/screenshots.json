@@ -1,0 +1,62 @@
+[
+  {
+    "id": "A",
+    "file": "preview/1440-interior-entrance.png",
+    "exists": true
+  },
+  {
+    "id": "B",
+    "file": "preview/1440-interior-antechamber.png",
+    "exists": true
+  },
+  {
+    "id": "C",
+    "file": "preview/1440-interior-burial.png",
+    "exists": true
+  },
+  {
+    "id": "D",
+    "file": "preview/1440-interior-sarcophagus.png",
+    "exists": true
+  },
+  {
+    "id": "E",
+    "file": "preview/1440-interior-west-wall.png",
+    "exists": true
+  },
+  {
+    "id": "F",
+    "file": "preview/1440-archive-general.png",
+    "exists": true
+  },
+  {
+    "id": "G",
+    "file": "preview/1440-archive-burial.png",
+    "exists": true
+  },
+  {
+    "id": "H",
+    "file": "preview/390-interior-entrance.png",
+    "exists": true
+  },
+  {
+    "id": "I",
+    "file": "preview/768-interior-entrance.png",
+    "exists": true
+  },
+  {
+    "id": "J",
+    "file": "preview/1440-interior-entrance.png",
+    "exists": true
+  },
+  {
+    "id": "K",
+    "file": "preview/1440-LOW-interior.png",
+    "exists": true
+  },
+  {
+    "id": "L",
+    "file": "preview/1440-HIGH-interior.png",
+    "exists": true
+  }
+]

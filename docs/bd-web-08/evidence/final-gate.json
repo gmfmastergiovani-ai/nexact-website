@@ -1,0 +1,25 @@
+{
+  "milestone": "BD-WEB-08",
+  "status": "PASS",
+  "meaning": "SYSTEM READY FOR PLAYTEST, NOT PHYSICAL PLAYTEST APPROVAL",
+  "tests": 329,
+  "testFiles": 20,
+  "previousTestsPreserved": 313,
+  "newTests": 16,
+  "host": "PASS",
+  "standalone": "PASS",
+  "accountRegressionScenarios": 11,
+  "hardeningScenarios": 8,
+  "securityScenarios": 5,
+  "restartScenarios": 12,
+  "processStarts": 9,
+  "physicalOverlayValidated": "HUMAN DECISION",
+  "humanGates": {
+    "CP01_PLAYER_BLIND": "NOT_TESTED",
+    "CP02_PHYSICAL_OVERLAY": "NOT_TESTED",
+    "CP03_PLAYER_BLIND": "NOT_TESTED"
+  },
+  "preview": "http://127.0.0.1:3108/beyonddiscovery/",
+  "published": false,
+  "commits": 0
+}

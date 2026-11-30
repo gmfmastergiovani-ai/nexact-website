@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "test": "Unlicensed premium HTML and media denied",
+      "status": "PASS"
+    },
+    {
+      "test": "Registration, verification, login and host-only secure account cookie",
+      "status": "PASS"
+    },
+    {
+      "test": "Activation and explicit anonymous claim preserve original receipt chain",
+      "status": "PASS"
+    },
+    {
+      "test": "Licensed full canonical progression through D40",
+      "status": "PASS"
+    },
+    {
+      "test": "Fresh standalone login recovers licenses and progress without copying account cookies",
+      "status": "PASS"
+    },
+    {
+      "test": "Authenticated standalone restart retains receipt chain and completion",
+      "status": "PASS"
+    },
+    {
+      "test": "Account library, licensed archive and media at three viewports",
+      "status": "PASS"
+    },
+    {
+      "test": "Reset reconciles account progress across host and standalone",
+      "status": "PASS"
+    },
+    {
+      "test": "Logout revokes server session and denies premium content",
+      "status": "PASS"
+    },
+    {
+      "test": "Password reset uses isolated delivery, invalidates old sessions and preserves license/progress",
+      "status": "PASS"
+    },
+    {
+      "test": "License revocation removes content and media access; no secrets in localStorage",
+      "status": "PASS"
+    }
+  ],
+  "starts": [
+    {
+      "mode": "host",
+      "pid": 25928
+    },
+    {
+      "mode": "standalone",
+      "pid": 24436
+    },
+    {
+      "mode": "standalone",
+      "pid": 29772
+    }
+  ],
+  "consoleErrors": [],
+  "cookieMigration": "No cookies copied; fresh authentication used. Ports themselves are not separate cookie domains.",
+  "emailProvider": "isolated development file; no email sent externally"
+}

@@ -1,0 +1,42 @@
+
+> nexact-website@0.1.0 test:integration
+> vitest run tests/integration --maxWorkers=2 --reporter=default --reporter=json --outputFile=docs/bd-web-05/evidence/integration-results.json
+
+
+ RUN  v4.1.10 C:/Users/giova/OneDrive/Documentos/NEXACT Website
+
+ ✓ tests/integration/beyond-discovery-canonical.test.ts (66 tests) 592ms
+ ✓ tests/integration/backend-architecture.test.ts (23 tests) 196ms
+stdout | tests/integration/nexact-id.test.ts > NEXACT ID > keeps transactional email safe when no provider key is configured
+[email:disabled] Teste -> usuario@nexact.com.br. Configure RESEND_API_KEY para envio real.
+
+ ✓ tests/integration/nexact-id.test.ts (5 tests) 249ms
+ ✓ tests/integration/nexact-sdk.test.ts (5 tests) 84ms
+ ✓ tests/integration/beyond-discovery-archive.test.ts (14 tests) 121ms
+ ✓ tests/integration/beyond-discovery-hardening.test.ts (73 tests) 46ms
+ ✓ tests/integration/beyond-discovery-visual.test.ts (13 tests) 151ms
+ ✓ tests/integration/remote-config.test.ts (4 tests) 47ms
+ ✓ tests/integration/beyond-discovery.test.ts (20 tests) 334ms
+ ✓ tests/integration/public-download-center.test.ts (4 tests) 50ms
+ ✓ tests/integration/marketing-center-product-page.test.ts (9 tests) 49ms
+ ✓ tests/integration/intelligent-sync.test.ts (5 tests) 50ms
+ ✓ tests/integration/nexactcad-update-feed.test.ts (3 tests) 36ms
+ ✓ tests/integration/beyond-discovery-durable.test.ts (24 tests) 24293ms
+     ✓ checks migration and read/write health with rollback  3432ms
+     ✓ persists complete progression, hints, reset and history across connections  2273ms
+     ✓ serializes milestone duplicates across clients  317ms
+     ✓ keeps the eight-attempt window across connections and reset  669ms
+     ✓ looks up durable idempotency older than the in-memory window  13279ms
+     ✓ enforces sequence uniqueness, epoch uniqueness, foreign keys and CAS  656ms
+     ✓ preserves exact signed timestamps across different connection time zones  736ms
+     ✓ retention rechecks an expired candidate after a concurrent session renewal  352ms
+ ✓ tests/integration/nexactcad-product-page.test.ts (3 tests) 127ms
+ ✓ tests/integration/telemetry.test.ts (4 tests) 12ms
+ ✓ tests/integration/nexactcad-dwg-compatibility-page.test.ts (2 tests) 109ms
+
+ Test Files  17 passed (17)
+      Tests  277 passed (277)
+   Start at  13:20:10
+   Duration  35.27s (transform 13.50s, setup 0ms, import 22.00s, tests 26.55s, environment 8ms)
+
+JSON report written to C:/Users/giova/OneDrive/Documentos/NEXACT Website/docs/bd-web-05/evidence/integration-results.json

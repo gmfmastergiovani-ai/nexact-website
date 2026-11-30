@@ -1,0 +1,418 @@
+{
+  "version": 1,
+  "classification": "MODERATOR / SPOILER-SENSITIVE",
+  "mode": "READ ONLY",
+  "sessions": {
+    "total": 5,
+    "completed": 4,
+    "abandoned": 1,
+    "active": 0,
+    "partial": 0
+  },
+  "duration": {
+    "unit": "minutes",
+    "samples": 4,
+    "median": 135,
+    "average": 133.75,
+    "min": 75,
+    "max": 190,
+    "distribution": {
+      "under90": 1,
+      "90toUnder120": 0,
+      "120to150": 2,
+      "over150to180": 0,
+      "over180": 1
+    },
+    "target": "120–150 minutes",
+    "scope": "completed, non-partial observations only"
+  },
+  "checkpoints": {
+    "01": {
+      "viewed": 5,
+      "completed": 5,
+      "completionPercent": 100,
+      "attempts": {
+        "samples": 5,
+        "median": 3,
+        "average": 3.4,
+        "min": 1,
+        "max": 6
+      },
+      "elapsedMinutes": {
+        "samples": 5,
+        "median": 27.5,
+        "average": 26.75,
+        "min": 13.75,
+        "max": 42.5
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 1,
+          "percent": 20
+        },
+        "1": {
+          "count": 1,
+          "percent": 20
+        },
+        "2": {
+          "count": 1,
+          "percent": 20
+        },
+        "3": {
+          "count": 2,
+          "percent": 40
+        }
+      },
+      "abandoned": 0,
+      "humanGates": {
+        "NOT_TESTED": 5,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "YELLOW",
+        "reasons": [
+          "Elevated Hint 2/3, elapsed duration or light clarification"
+        ]
+      }
+    },
+    "02": {
+      "viewed": 5,
+      "completed": 4,
+      "completionPercent": 80,
+      "attempts": {
+        "samples": 5,
+        "median": 3,
+        "average": 3.4,
+        "min": 1,
+        "max": 6
+      },
+      "elapsedMinutes": {
+        "samples": 4,
+        "median": 33.75,
+        "average": 33.4375,
+        "min": 18.75,
+        "max": 47.5
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 1,
+          "percent": 20
+        },
+        "1": {
+          "count": 1,
+          "percent": 20
+        },
+        "2": {
+          "count": 1,
+          "percent": 20
+        },
+        "3": {
+          "count": 2,
+          "percent": 40
+        }
+      },
+      "abandoned": 1,
+      "humanGates": {
+        "NOT_TESTED": 5,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "YELLOW",
+        "reasons": [
+          "Elevated Hint 2/3, elapsed duration or light clarification"
+        ]
+      }
+    },
+    "03": {
+      "viewed": 4,
+      "completed": 4,
+      "completionPercent": 100,
+      "attempts": {
+        "samples": 4,
+        "median": 2.5,
+        "average": 2.75,
+        "min": 1,
+        "max": 5
+      },
+      "elapsedMinutes": {
+        "samples": 4,
+        "median": 27,
+        "average": 26.75,
+        "min": 15,
+        "max": 38
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 1,
+          "percent": 25
+        },
+        "1": {
+          "count": 1,
+          "percent": 25
+        },
+        "2": {
+          "count": 1,
+          "percent": 25
+        },
+        "3": {
+          "count": 1,
+          "percent": 25
+        }
+      },
+      "abandoned": 0,
+      "humanGates": {
+        "NOT_TESTED": 4,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "YELLOW",
+        "reasons": [
+          "Elevated Hint 2/3, elapsed duration or light clarification"
+        ]
+      }
+    }
+  },
+  "assistance": {
+    "NO_INTERVENTION": 2,
+    "LIGHT_CLARIFICATION": 2,
+    "DIRECT_ASSISTANCE": 1,
+    "NOT_REVIEWED": 0
+  },
+  "physicalChecklist": {},
+  "PHYSICAL_OVERLAY_VALIDATED": "HUMAN DECISION",
+  "thresholds": {
+    "minimumSessions": 3,
+    "majority": 0.5,
+    "strongHintShare": 0.4,
+    "highAssistanceShare": 0.4,
+    "checkpointMinutes": 45,
+    "longGapMinutes": 15
+  },
+  "limitations": [
+    "Wall time between events includes off-screen work and breaks; active interaction time is unknown.",
+    "Long gaps are observations, not evidence of inactivity or difficulty.",
+    "Missing telemetry cannot be reconstructed as an observed interaction. No raw responses are captured; recurring semantic errors require human review.",
+    "Fairness is a configurable diagnostic, never automatic homologation. Sessions without a view event are excluded from that checkpoint denominator."
+  ],
+  "rows": [
+    {
+      "id": "fixture-1",
+      "label": "PT-FICTITIOUS-fast-no-hints",
+      "source": "FIXTURE",
+      "status": "COMPLETED",
+      "partial": false,
+      "elapsedMinutes": 75,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 18.75,
+        "conference": 7.5,
+        "external": 22.5,
+        "interpretation": 18.75,
+        "closing": 7.5
+      },
+      "timeUntilCP01Minutes": 5,
+      "postSolutionMinutes": 7.5,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 1,
+          "hintMax": 0,
+          "elapsedMinutes": 13.75
+        },
+        "02": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 1,
+          "hintMax": 0,
+          "elapsedMinutes": 18.75
+        },
+        "03": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 1,
+          "hintMax": 0,
+          "elapsedMinutes": 15
+        }
+      },
+      "intervention": "NO_INTERVENTION"
+    },
+    {
+      "id": "fixture-2",
+      "label": "PT-FICTITIOUS-average-hint1",
+      "source": "FIXTURE",
+      "status": "COMPLETED",
+      "partial": false,
+      "elapsedMinutes": 130,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 32.5,
+        "conference": 13,
+        "external": 39,
+        "interpretation": 32.5,
+        "closing": 13
+      },
+      "timeUntilCP01Minutes": 5,
+      "postSolutionMinutes": 13,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 1,
+          "elapsedMinutes": 27.5
+        },
+        "02": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 1,
+          "elapsedMinutes": 32.5
+        },
+        "03": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 1,
+          "elapsedMinutes": 26
+        }
+      },
+      "intervention": "NO_INTERVENTION"
+    },
+    {
+      "id": "fixture-3",
+      "label": "PT-FICTITIOUS-stuck-hint3",
+      "source": "FIXTURE",
+      "status": "COMPLETED",
+      "partial": false,
+      "elapsedMinutes": 190,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 47.5,
+        "conference": 19,
+        "external": 57,
+        "interpretation": 47.5,
+        "closing": 19
+      },
+      "timeUntilCP01Minutes": 5,
+      "postSolutionMinutes": 19,
+      "longEventGapsMinutes": [19, 19],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 5,
+          "hintMax": 3,
+          "elapsedMinutes": 42.5
+        },
+        "02": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 5,
+          "hintMax": 3,
+          "elapsedMinutes": 47.5
+        },
+        "03": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 5,
+          "hintMax": 3,
+          "elapsedMinutes": 38
+        }
+      },
+      "intervention": "LIGHT_CLARIFICATION"
+    },
+    {
+      "id": "fixture-4",
+      "label": "PT-FICTITIOUS-abandoned-cp02",
+      "source": "FIXTURE",
+      "status": "ABANDONED",
+      "partial": false,
+      "elapsedMinutes": 100,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 25,
+        "conference": 10,
+        "external": 65
+      },
+      "timeUntilCP01Minutes": 5,
+      "postSolutionMinutes": null,
+      "longEventGapsMinutes": [38.57143333333333],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 6,
+          "hintMax": 3,
+          "elapsedMinutes": 20
+        },
+        "02": {
+          "viewed": true,
+          "completed": false,
+          "attempts": 6,
+          "hintMax": 3,
+          "elapsedMinutes": null
+        },
+        "03": {
+          "viewed": false,
+          "completed": false,
+          "attempts": 0,
+          "hintMax": 0,
+          "elapsedMinutes": null
+        }
+      },
+      "intervention": "LIGHT_CLARIFICATION"
+    },
+    {
+      "id": "fixture-5",
+      "label": "PT-FICTITIOUS-completed-assisted",
+      "source": "FIXTURE",
+      "status": "COMPLETED",
+      "partial": false,
+      "elapsedMinutes": 140,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 35,
+        "conference": 14,
+        "external": 42,
+        "interpretation": 35,
+        "closing": 14
+      },
+      "timeUntilCP01Minutes": 5,
+      "postSolutionMinutes": 14,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 3,
+          "hintMax": 2,
+          "elapsedMinutes": 30
+        },
+        "02": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 3,
+          "hintMax": 2,
+          "elapsedMinutes": 35
+        },
+        "03": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 3,
+          "hintMax": 2,
+          "elapsedMinutes": 28
+        }
+      },
+      "intervention": "DIRECT_ASSISTANCE"
+    }
+  ]
+}

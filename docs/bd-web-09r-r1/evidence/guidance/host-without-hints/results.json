@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "mode": "host",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "playtest": false,
+      "noHints": true,
+      "status": "PASS",
+      "accessibility": {
+        "contrast": 6.366701897237928,
+        "guidanceWidth": 296,
+        "inputWidth": 296,
+        "reduced": true,
+        "tinyButtons": 0
+      },
+      "keyboard": true,
+      "focus": true,
+      "reducedMotion": true,
+      "externalRequests": 0,
+      "noHeartbeat": true,
+      "requests": 185
+    }
+  ]
+}

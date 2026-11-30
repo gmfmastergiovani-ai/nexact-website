@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-10T20:04:58.080Z",
+  "mode": "read-only",
+  "status": "PASS",
+  "migrations": 12,
+  "checksums": "match",
+  "constraints": 17,
+  "requiredIndexes": "present",
+  "database": "bd_web04_test",
+  "schema": "public"
+}

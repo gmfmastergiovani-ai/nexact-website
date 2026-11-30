@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "meaning": "SITE 17 INTERACTIVE 3D READY",
+  "date": "2026-09-11T01:32:20.079Z",
+  "branch": "codex/bd-web-09-site17-3d",
+  "initialHead": "04a01d269759aa299a10c05f04fc87a535e0af2a",
+  "finalHead": "04a01d269759aa299a10c05f04fc87a535e0af2a",
+  "commits": 0,
+  "runtime": {
+    "engine": "Three.js",
+    "version": "0.186.0",
+    "sceneId": "site17-main"
+  },
+  "tests": 363,
+  "integrationTests": 363,
+  "browser3D": {
+    "host": [
+      390,
+      768,
+      1440
+    ],
+    "standalone": [
+      390,
+      768,
+      1440
+    ]
+  },
+  "optionalCompletion": "PASS",
+  "sourceMatrix": {
+    "DOCUMENTED": 10,
+    "SUPPORTED_INFERENCE": 3,
+    "NEUTRAL_RECONSTRUCTION": 4
+  },
+  "technicalVisual": "PASS_WITH_OBSERVATION",
+  "humanGates": {
+    "SITE17_3D_VISUAL_REVIEW": "NOT_TESTED",
+    "CP01_PLAYER_BLIND": "NOT_TESTED",
+    "CP02_PHYSICAL_OVERLAY": "NOT_TESTED",
+    "CP03_PLAYER_BLIND": "NOT_TESTED"
+  },
+  "preview": "http://127.0.0.1:3108/beyonddiscovery/archive/bd-101/record/fa-04",
+  "source": {
+    "status": "PASS",
+    "baselineFiles": 1911,
+    "unchanged": 1901,
+    "changed": [
+      "scripts/bd-web-06-portability-check.mjs",
+      "src/features/beyond-discovery/ArchiveViewer.tsx",
+      "src/features/beyond-discovery/ProductLayout.tsx",
+      "src/features/beyond-discovery/archive-catalog.server.ts",
+      "src/features/beyond-discovery/playtest/actions.ts",
+      "src/features/beyond-discovery/playtest/model.ts",
+      "src/features/beyond-discovery/playtest/service.server.ts",
+      "package-lock.json",
+      "package.json",
+      "prisma/schema.prisma"
+    ],
+    "physicalSourcesUnchanged": 7,
+    "canonicalPolicyUnchanged": true,
+    "modes": [
+      {
+        "mode": "host",
+        "files": 72,
+        "identical": true
+      },
+      {
+        "mode": "standalone",
+        "files": 72,
+        "identical": true
+      }
+    ],
+    "publicChunks": 24,
+    "sourceMaps": 0,
+    "spoilerFindings": [],
+    "assets": "Procedural volume data returned only by licensed CP01 route; no GLB/textures/public scene asset."
+  }
+}

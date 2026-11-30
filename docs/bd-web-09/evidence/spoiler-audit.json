@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "hints": 9,
+  "clientChunks": 24,
+  "violations": [],
+  "scope": "Exact hint copy and quoted canonical answer literals in public client chunks; browser separately checks authorized stages and HTML."
+}

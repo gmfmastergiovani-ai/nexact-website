@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "reason": "VISUAL_DIFFERENCE_GATE",
+  "failedLayers": [
+    "SURFACE",
+    "RELIEF",
+    "SARCOFAGO"
+  ],
+  "rectangularPhotoBoundaryVisible": "NO",
+  "photoBoundary": "PASS",
+  "surfaceContinuity": "FAIL",
+  "reliefDepth": "FAIL",
+  "photoDetailOff": "FAIL",
+  "closeup": "FAIL",
+  "sarcophagusCloseup": "FAIL",
+  "human": "NOT_TESTED",
+  "physicalDevice": "NOT_TESTED",
+  "web10": "NOT_EXECUTED",
+  "visualRetry": "STOPPED_PER_SECTION_94"
+}

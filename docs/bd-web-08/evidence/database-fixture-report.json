@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "classification": "MODERATOR / SPOILER-SENSITIVE",
+  "mode": "READ ONLY",
+  "sessions": {
+    "total": 6,
+    "completed": 4,
+    "abandoned": 2,
+    "active": 0,
+    "partial": 0
+  },
+  "duration": {
+    "unit": "minutes",
+    "samples": 4,
+    "median": 0.15361666666666668,
+    "average": 0.15435,
+    "min": 0.14735,
+    "max": 0.16281666666666667,
+    "distribution": {
+      "under90": 4,
+      "90toUnder120": 0,
+      "120to150": 0,
+      "over150to180": 0,
+      "over180": 0
+    },
+    "target": "120–150 minutes",
+    "scope": "completed, non-partial observations only"
+  },
+  "checkpoints": {
+    "01": {
+      "viewed": 6,
+      "completed": 4,
+      "completionPercent": 66.66666666666667,
+      "attempts": {
+        "samples": 6,
+        "median": 2,
+        "average": 1.3333333333333333,
+        "min": 0,
+        "max": 2
+      },
+      "elapsedMinutes": {
+        "samples": 4,
+        "median": 0.06388333333333333,
+        "average": 0.06352916666666666,
+        "min": 0.06191666666666667,
+        "max": 0.06443333333333333
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 2,
+          "percent": 33.333333333333336
+        },
+        "1": {
+          "count": 0,
+          "percent": 0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0
+        },
+        "3": {
+          "count": 4,
+          "percent": 66.66666666666667
+        }
+      },
+      "abandoned": 2,
+      "humanGates": {
+        "NOT_TESTED": 6,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "YELLOW",
+        "reasons": [
+          "Elevated Hint 2/3, elapsed duration or light clarification"
+        ]
+      }
+    },
+    "02": {
+      "viewed": 4,
+      "completed": 4,
+      "completionPercent": 100,
+      "attempts": {
+        "samples": 4,
+        "median": 2,
+        "average": 2,
+        "min": 2,
+        "max": 2
+      },
+      "elapsedMinutes": {
+        "samples": 4,
+        "median": 0.030066666666666665,
+        "average": 0.0301875,
+        "min": 0.02723333333333333,
+        "max": 0.033383333333333334
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 0,
+          "percent": 0
+        },
+        "1": {
+          "count": 0,
+          "percent": 0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0
+        },
+        "3": {
+          "count": 4,
+          "percent": 100
+        }
+      },
+      "abandoned": 0,
+      "humanGates": {
+        "NOT_TESTED": 4,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "YELLOW",
+        "reasons": [
+          "Elevated Hint 2/3, elapsed duration or light clarification"
+        ]
+      }
+    },
+    "03": {
+      "viewed": 4,
+      "completed": 4,
+      "completionPercent": 100,
+      "attempts": {
+        "samples": 4,
+        "median": 2,
+        "average": 2,
+        "min": 2,
+        "max": 2
+      },
+      "elapsedMinutes": {
+        "samples": 4,
+        "median": 0.02855833333333333,
+        "average": 0.028841666666666665,
+        "min": 0.0276,
+        "max": 0.03065
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 0,
+          "percent": 0
+        },
+        "1": {
+          "count": 0,
+          "percent": 0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0
+        },
+        "3": {
+          "count": 4,
+          "percent": 100
+        }
+      },
+      "abandoned": 0,
+      "humanGates": {
+        "NOT_TESTED": 4,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "YELLOW",
+        "reasons": [
+          "Elevated Hint 2/3, elapsed duration or light clarification"
+        ]
+      }
+    }
+  },
+  "assistance": {
+    "NO_INTERVENTION": 2,
+    "LIGHT_CLARIFICATION": 2,
+    "DIRECT_ASSISTANCE": 0,
+    "NOT_REVIEWED": 2
+  },
+  "physicalChecklist": {},
+  "PHYSICAL_OVERLAY_VALIDATED": "HUMAN DECISION",
+  "thresholds": {
+    "minimumSessions": 3,
+    "majority": 0.5,
+    "strongHintShare": 0.4,
+    "highAssistanceShare": 0.4,
+    "checkpointMinutes": 45,
+    "longGapMinutes": 15
+  },
+  "limitations": [
+    "Wall time between events includes off-screen work and breaks; active interaction time is unknown.",
+    "Long gaps are observations, not evidence of inactivity or difficulty.",
+    "Missing telemetry cannot be reconstructed as an observed interaction. No raw responses are captured; recurring semantic errors require human review.",
+    "Fairness is a configurable diagnostic, never automatic homologation. Sessions without a view event are excluded from that checkpoint denominator."
+  ],
+  "rows": [
+    {
+      "id": "a582ca8c-18fb-4b7e-ba5a-b56ad3c81752",
+      "label": "PT-785752722550",
+      "source": "FIXTURE",
+      "status": "COMPLETED",
+      "partial": false,
+      "elapsedMinutes": 0.15578333333333333,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 0.06383333333333334,
+        "conference": 0.007783333333333333,
+        "external": 0.03796666666666667,
+        "interpretation": 0.036783333333333335,
+        "closing": 0.008783333333333334
+      },
+      "timeUntilCP01Minutes": 0.0011,
+      "postSolutionMinutes": 0.00885,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.06335
+        },
+        "02": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.031
+        },
+        "03": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.029016666666666666
+        }
+      },
+      "intervention": "LIGHT_CLARIFICATION"
+    },
+    {
+      "id": "af439962-aef3-4800-9417-a12f8239d777",
+      "label": "PT-341CA36B004D",
+      "source": "FIXTURE",
+      "status": "ABANDONED",
+      "partial": false,
+      "elapsedMinutes": 0.0029333333333333334,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 0.0028166666666666665
+      },
+      "timeUntilCP01Minutes": 0.0003333333333333333,
+      "postSolutionMinutes": null,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": false,
+          "attempts": 0,
+          "hintMax": 0,
+          "elapsedMinutes": null
+        },
+        "02": {
+          "viewed": false,
+          "completed": false,
+          "attempts": 0,
+          "hintMax": 0,
+          "elapsedMinutes": null
+        },
+        "03": {
+          "viewed": false,
+          "completed": false,
+          "attempts": 0,
+          "hintMax": 0,
+          "elapsedMinutes": null
+        }
+      },
+      "intervention": "NO_INTERVENTION"
+    },
+    {
+      "id": "9e52a669-090f-4ace-9b17-490459eaefc3",
+      "label": "PT-16B9C7BA541D",
+      "source": "FIXTURE",
+      "status": "COMPLETED",
+      "partial": false,
+      "elapsedMinutes": 0.14735,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 0.06235,
+        "conference": 0.005333333333333333,
+        "external": 0.03676666666666667,
+        "interpretation": 0.03505,
+        "closing": 0.0073
+      },
+      "timeUntilCP01Minutes": 0.0009333333333333333,
+      "postSolutionMinutes": 0.00735,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.06191666666666667
+        },
+        "02": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.029133333333333334
+        },
+        "03": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.0276
+        }
+      },
+      "intervention": "NOT_REVIEWED"
+    },
+    {
+      "id": "16852c2d-be20-4dd0-950f-01fd3e7ff7ad",
+      "label": "PT-1452913929F5",
+      "source": "FIXTURE",
+      "status": "COMPLETED",
+      "partial": false,
+      "elapsedMinutes": 0.16281666666666667,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 0.06506666666666666,
+        "conference": 0.006883333333333333,
+        "external": 0.04015,
+        "interpretation": 0.041133333333333334,
+        "closing": 0.00905
+      },
+      "timeUntilCP01Minutes": 0.0009,
+      "postSolutionMinutes": 0.0091,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.06441666666666666
+        },
+        "02": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.033383333333333334
+        },
+        "03": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.03065
+        }
+      },
+      "intervention": "NOT_REVIEWED"
+    },
+    {
+      "id": "96ef8faa-df52-47f0-8a4c-3634014ffb94",
+      "label": "PT-1F11D33C6297",
+      "source": "FIXTURE",
+      "status": "COMPLETED",
+      "partial": false,
+      "elapsedMinutes": 0.15145,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 0.06493333333333333,
+        "conference": 0.0067666666666666665,
+        "external": 0.033933333333333336,
+        "interpretation": 0.037233333333333334,
+        "closing": 0.008133333333333333
+      },
+      "timeUntilCP01Minutes": 0.0008666666666666666,
+      "postSolutionMinutes": 0.008183333333333334,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.06443333333333333
+        },
+        "02": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.02723333333333333
+        },
+        "03": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.0281
+        }
+      },
+      "intervention": "LIGHT_CLARIFICATION"
+    },
+    {
+      "id": "220042bc-11ce-4248-833b-ca06d7086e78",
+      "label": "PT-AC648CA6F1BD",
+      "source": "FIXTURE",
+      "status": "ABANDONED",
+      "partial": false,
+      "elapsedMinutes": 0.00365,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 0.0035833333333333333
+      },
+      "timeUntilCP01Minutes": 0.0002,
+      "postSolutionMinutes": null,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": false,
+          "attempts": 0,
+          "hintMax": 0,
+          "elapsedMinutes": null
+        },
+        "02": {
+          "viewed": false,
+          "completed": false,
+          "attempts": 0,
+          "hintMax": 0,
+          "elapsedMinutes": null
+        },
+        "03": {
+          "viewed": false,
+          "completed": false,
+          "attempts": 0,
+          "hintMax": 0,
+          "elapsedMinutes": null
+        }
+      },
+      "intervention": "NO_INTERVENTION"
+    }
+  ]
+}

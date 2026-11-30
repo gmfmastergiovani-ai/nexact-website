@@ -1,0 +1,8 @@
+{
+  "tool": "Native ImageGen",
+  "skill": "imagegen",
+  "prompt": "Create a premium editorial photograph for the background of a physical-first exploration brand website. Landscape 16:9. Overhead angled view of an expedition archivist's wooden table in very dark charcoal and warm desaturated sand tones, a small antique brass compass, rolled plain survey paper, several loose off-white paper sheets with faint abstract contour lines (not an actual location), a closed kraft envelope, a linen-covered field journal, a soft archaeological brush and a few unmarked pale stone fragments. Dramatic soft daylight from upper right, delicate tactile paper texture, refined understated museum/editorial photography, almost monochromatic warm black and bronze palette, realistic materials. Arrange objects on right two-thirds; left third very dark quiet negative space. No people, no skulls, no weapons, no horror, no neon, no screens. No readable text, no numbers, no letters, no logos, no titles, no ruins with identifiable lore, no floor plan or puzzle. This is generic concept imagery, not a game document or canonical archaeological evidence. Image only; no webpage/UI/mockup frame. Save as a project asset.",
+  "asset": "public/beyond-discovery/expedition-table.png",
+  "canonical": false,
+  "transform": "No edits; copied generated PNG; rendered with Next/Image"
+}

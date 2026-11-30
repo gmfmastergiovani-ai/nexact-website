@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "pairs": [
+    {
+      "label": "text",
+      "fg": "#252c26",
+      "bg": "#f3ebd9",
+      "ratio": 12.06348902427077
+    },
+    {
+      "label": "overlay",
+      "fg": "#f4ebdc",
+      "bg": "#242823",
+      "ratio": 12.662825028553309
+    },
+    {
+      "label": "selected",
+      "fg": "#fff3df",
+      "bg": "#30392e",
+      "ratio": 10.933512313325785
+    }
+  ]
+}

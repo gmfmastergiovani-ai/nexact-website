@@ -1,0 +1,49 @@
+
+> nexact-website@0.1.0 test
+> vitest run --maxWorkers=2 --reporter=default --reporter=json --outputFile=docs/bd-web-05/evidence/test-results.json
+
+
+ RUN  v4.1.10 C:/Users/giova/OneDrive/Documentos/NEXACT Website
+
+ ✓ tests/integration/beyond-discovery-archive.test.ts (14 tests) 241ms
+ ✓ tests/integration/beyond-discovery-canonical.test.ts (66 tests) 602ms
+stdout | tests/integration/nexact-id.test.ts > NEXACT ID > keeps transactional email safe when no provider key is configured
+[email:disabled] Teste -> usuario@nexact.com.br. Configure RESEND_API_KEY para envio real.
+
+ ✓ tests/integration/nexact-id.test.ts (5 tests) 583ms
+     ✓ hashes and verifies passwords without storing plaintext  433ms
+ ✓ tests/integration/nexact-sdk.test.ts (5 tests) 394ms
+ ✓ tests/integration/beyond-discovery-hardening.test.ts (73 tests) 115ms
+ ✓ tests/integration/remote-config.test.ts (4 tests) 100ms
+ ✓ tests/integration/backend-architecture.test.ts (23 tests) 601ms
+ ✓ tests/integration/public-download-center.test.ts (4 tests) 58ms
+ ✓ tests/integration/beyond-discovery-durable.test.ts (24 tests) 29741ms
+     ✓ checks migration and read/write health with rollback  1289ms
+     ✓ persists complete progression, hints, reset and history across connections  4205ms
+     ✓ serializes concurrent first session creation  371ms
+     ✓ serializes checkpoint duplicates across clients  795ms
+     ✓ serializes hint duplicates across clients  799ms
+     ✓ serializes milestone duplicates across clients  448ms
+     ✓ keeps the eight-attempt window across connections and reset  670ms
+     ✓ looks up durable idempotency older than the in-memory window  16393ms
+     ✓ fails closed on corrupted sequence  430ms
+     ✓ fails closed on corrupted previousReceiptHash  386ms
+     ✓ fails closed on corrupted signature  515ms
+     ✓ audits closed epochs and detects truncation of the active chain  931ms
+     ✓ enforces sequence uniqueness, epoch uniqueness, foreign keys and CAS  722ms
+     ✓ preserves exact signed timestamps across different connection time zones  335ms
+ ✓ tests/integration/beyond-discovery.test.ts (20 tests) 60ms
+ ✓ tests/integration/beyond-discovery-visual.test.ts (13 tests) 107ms
+ ✓ tests/integration/marketing-center-product-page.test.ts (9 tests) 42ms
+ ✓ tests/integration/intelligent-sync.test.ts (5 tests) 41ms
+ ✓ tests/integration/nexactcad-dwg-compatibility-page.test.ts (2 tests) 19ms
+ ✓ tests/integration/nexactcad-update-feed.test.ts (3 tests) 27ms
+ ✓ tests/integration/nexactcad-product-page.test.ts (3 tests) 24ms
+ ✓ tests/integration/telemetry.test.ts (4 tests) 20ms
+
+ Test Files  17 passed (17)
+      Tests  277 passed (277)
+   Start at  13:19:13
+   Duration  47.26s (transform 17.08s, setup 0ms, import 30.41s, tests 32.78s, environment 4ms)
+
+JSON report written to C:/Users/giova/OneDrive/Documentos/NEXACT Website/docs/bd-web-05/evidence/test-results.json

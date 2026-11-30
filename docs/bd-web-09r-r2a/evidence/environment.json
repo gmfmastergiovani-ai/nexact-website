@@ -1,0 +1,26 @@
+{
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "next": "16.2.10",
+  "three": "0.186.0",
+  "prisma": "7.8.0",
+  "freeBytes": 25647558656,
+  "components": {
+    "sceneGraph": "site17/scene.server.ts",
+    "structural": "site17/scene.server.ts",
+    "appearance": "site17/appearance.server.ts",
+    "runtime": "site17/runtime.ts",
+    "quality": "site17/fidelity.ts",
+    "protected": "site17/protected-scene.server.ts",
+    "textureManifest": "docs/bd-web-09r/evidence/texture-manifest.json",
+    "objectManifest": "docs/bd-web-09r/evidence/object-manifest.json",
+    "account": "src/features/beyond-discovery/account",
+    "progress": "src/features/beyond-discovery/authority.server.ts",
+    "hintsPlaytest": "src/features/beyond-discovery/playtest",
+    "portability": "scripts/bd-web-06-portability-check.mjs"
+  },
+  "preview": "http://127.0.0.1:3108/beyonddiscovery/archive/bd-101/record/fa-04",
+  "previewHttp": 200,
+  "postgres": "PostgreSQL 18.4 on x86_64-windows, compiled by msvc-19.44.35226, 64-bit",
+  "migrations": 14
+}

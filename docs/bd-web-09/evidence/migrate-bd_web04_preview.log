@@ -1,0 +1,16 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "bd_web04_preview", schema "public" at "127.0.0.1:55432"
+
+14 migrations found in prisma/migrations
+
+Applying migration `000014_bd_scene_observation`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 000014_bd_scene_observation/
+    └─ migration.sql
+
+All migrations have been successfully applied.

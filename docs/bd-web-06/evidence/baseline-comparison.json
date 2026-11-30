@@ -1,0 +1,98 @@
+{
+  "missing": 0,
+  "baselineCount": 359,
+  "changed": [
+    {
+      "path": "src/app/beyonddiscovery/[...unknown]/page.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/archive.css",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/archive/[expedition]/checkpoint/[checkpoint]/page.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/archive/[expedition]/media/[record]/route.ts",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/archive/[expedition]/page.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/archive/[expedition]/record/[record]/page.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/archive/page.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/beyond.css",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/error.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/layout.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/not-found.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/page.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/beyonddiscovery/visual.css",
+      "status": "modified"
+    },
+    {
+      "path": "src/components/layout/SiteChrome.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/features/beyond-discovery/ArchiveViewer.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "src/features/beyond-discovery/actions.ts",
+      "status": "modified"
+    },
+    {
+      "path": "src/features/beyond-discovery/archive-catalog.server.ts",
+      "status": "modified"
+    },
+    {
+      "path": "src/features/beyond-discovery/database.server.ts",
+      "status": "modified"
+    },
+    {
+      "path": "src/features/beyond-discovery/registry.ts",
+      "status": "modified"
+    },
+    {
+      "path": "tests/integration/beyond-discovery-archive.test.ts",
+      "status": "modified"
+    },
+    {
+      "path": "tests/integration/beyond-discovery-visual.test.ts",
+      "status": "modified"
+    },
+    {
+      "path": "next.config.ts",
+      "status": "modified"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "status": "modified"
+    }
+  ]
+}

@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 
 import { blogPosts } from "@/data/blog";
 import { products } from "@/data/products";
+import { toolCategories } from "@/modules/tools/catalog/categories";
+import { publishedTools } from "@/modules/tools/catalog/registry";
+import { isNexactToolsEnabled } from "@/server/config/feature-flags";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://nexact.com.br";
@@ -25,6 +28,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/desenvolvedores/guias",
     "/desenvolvedores/arquitetura",
   ];
+  const toolsEnabled = isNexactToolsEnabled();
+  const publishedCategories = new Set(
+    publishedTools.map((tool) => tool.category),
+  );
+  const toolRoutes =
+    toolsEnabled && publishedTools.length > 0
+      ? [
+          {
+            url: `${baseUrl}/tools`,
+            lastModified: new Date(),
+            changeFrequency: "weekly" as const,
+            priority: 0.85,
+          },
+          ...toolCategories
+            .filter((category) => publishedCategories.has(category.slug))
+            .map((category) => ({
+              url: `${baseUrl}/tools/categoria/${category.slug}`,
+              lastModified: new Date(),
+              changeFrequency: "monthly" as const,
+              priority: 0.75,
+            })),
+          ...publishedTools.map((tool) => ({
+            url: `${baseUrl}/tools/${tool.slug}`,
+            lastModified: new Date(),
+            changeFrequency: "monthly" as const,
+            priority: 0.8,
+          })),
+        ]
+      : [];
+
   return [
     ...routes.map((route) => ({
       url: `${baseUrl}${route}`,
@@ -45,5 +78,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: product.featured ? 0.85 : 0.75,
     })),
+    ...toolRoutes,
   ];
 }

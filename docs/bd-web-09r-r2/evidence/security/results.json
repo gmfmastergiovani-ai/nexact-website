@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "test": "production rejects isolated entitlement flag",
+      "status": "PASS",
+      "landing": true,
+      "premium": false,
+      "media": false,
+      "csrfRejected": true
+    },
+    {
+      "test": "missing signing secret",
+      "status": "PASS",
+      "landing": true,
+      "premium": false,
+      "media": false,
+      "csrfRejected": true
+    },
+    {
+      "test": "missing database",
+      "status": "PASS",
+      "landing": true,
+      "premium": false,
+      "media": false,
+      "csrfRejected": true
+    },
+    {
+      "test": "unreachable database",
+      "status": "PASS",
+      "landing": true,
+      "premium": false,
+      "media": false,
+      "csrfRejected": true
+    },
+    {
+      "test": "production memory denied",
+      "status": "PASS",
+      "landing": true,
+      "premium": false,
+      "media": false,
+      "csrfRejected": true
+    }
+  ]
+}

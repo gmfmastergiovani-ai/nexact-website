@@ -1,0 +1,80 @@
+.bd-root .bd-system-guidance {
+  font-size: 0.95rem;
+  color: var(--bd-ink-muted, #595a50);
+}
+.bd-root .bd-hints {
+  margin-top: 2rem;
+  border-top: 1px solid #b7b4a6;
+  padding-top: 1.25rem;
+}
+.bd-root .bd-hints li {
+  margin-block: 1rem;
+}
+.bd-root .bd-hints li:focus {
+  outline: 2px solid #3e584b;
+  outline-offset: 8px;
+}
+.bd-root .bd-hints p {
+  overflow-wrap: anywhere;
+}
+.bd-root .bd-hint-dialog {
+  background: #f2f0e6;
+  color: #252e27;
+  border: 1px solid #6c7569;
+  padding: 1.75rem;
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+.bd-root .bd-hint-dialog::backdrop {
+  background: #18221c99;
+}
+.bd-root .bd-hint-dialog button {
+  display: block;
+  margin-top: 1rem;
+  min-height: 44px;
+}
+.bd-root .bd-playtest {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px dashed #6c7569;
+  font-size: 0.9rem;
+}
+.bd-root .bd-playtest label,
+.bd-root .bd-playtest textarea,
+.bd-root .bd-playtest select {
+  display: block;
+  width: 100%;
+  margin-block: 0.7rem;
+}
+.bd-root .bd-playtest textarea,
+.bd-root .bd-playtest select {
+  min-height: 44px;
+  border: 1px solid #7b8075;
+  background: #fffdf3;
+  color: #252e27;
+  padding: 0.6rem;
+}
+.bd-root .bd-playtest summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bd-root .bd-hints,
+  .bd-root .bd-hint-dialog,
+  .bd-root .bd-playtest {
+    scroll-behavior: auto;
+    animation: none;
+    transition: none;
+  }
+}
+
+.bd-root .bd-skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap;
+}

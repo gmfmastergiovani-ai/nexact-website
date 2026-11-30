@@ -505,38 +505,38 @@ model UserSession {
 }
 
 model App {
-  id                 String                 @id @default(cuid())
-  slug               String                 @unique
-  internalCode       String?                @unique
-  name               String
-  shortName          String
-  description        String
-  longDescription    String?
-  catalogKind        CatalogItemKind        @default(PRODUCT)
-  category           String
-  status             AppStatus              @default(COMING_SOON)
-  version            String                 @default("0.0.0")
-  minimumVersion     String?
-  iconAssetId        String?
-  coverAssetId       String?
-  supportedPlatforms Platform[]
-  tags               String[]
-  featured           Boolean                @default(false)
-  order              Int                    @default(0)
-  metadata           Json?
-  createdAt          DateTime               @default(now())
-  updatedAt          DateTime               @updatedAt
-  deletedAt          DateTime?
-  licenses           License[]
-  downloads          Download[]
-  installers         InstallerPackage[]
-  releases           ProductRelease[]
-  devices            UserDevice[]
-  feedbacks          Feedback[]
-  documentation      DocumentationArticle[]
-  features           ProductFeature[]
-  packageItems       PackageProduct[]
-  featureFlags       FeatureFlag[]
+  id                   String                 @id @default(cuid())
+  slug                 String                 @unique
+  internalCode         String?                @unique
+  name                 String
+  shortName            String
+  description          String
+  longDescription      String?
+  catalogKind          CatalogItemKind        @default(PRODUCT)
+  category             String
+  status               AppStatus              @default(COMING_SOON)
+  version              String                 @default("0.0.0")
+  minimumVersion       String?
+  iconAssetId          String?
+  coverAssetId         String?
+  supportedPlatforms   Platform[]
+  tags                 String[]
+  featured             Boolean                @default(false)
+  order                Int                    @default(0)
+  metadata             Json?
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  deletedAt            DateTime?
+  licenses             License[]
+  downloads            Download[]
+  installers           InstallerPackage[]
+  releases             ProductRelease[]
+  devices              UserDevice[]
+  feedbacks            Feedback[]
+  documentation        DocumentationArticle[]
+  features             ProductFeature[]
+  packageItems         PackageProduct[]
+  featureFlags         FeatureFlag[]
   remoteConfigurations RemoteConfiguration[]
   syncRecords          SyncRecord[]
 
@@ -548,23 +548,23 @@ model App {
 }
 
 model FeatureFlag {
-  id                String            @id @default(cuid())
+  id                String                @id @default(cuid())
   appId             String
   key               String
   name              String
   description       String
-  kind              FeatureFlagKind   @default(PERMANENT)
-  status            FeatureFlagStatus @default(DRAFT)
-  enabled           Boolean           @default(false)
-  rolloutPercentage Int               @default(100)
+  kind              FeatureFlagKind       @default(PERMANENT)
+  status            FeatureFlagStatus     @default(DRAFT)
+  enabled           Boolean               @default(false)
+  rolloutPercentage Int                   @default(100)
   rules             Json?
-  cacheTtlSeconds   Int               @default(300)
+  cacheTtlSeconds   Int                   @default(300)
   responsibleId     String?
-  version           Int               @default(1)
-  createdAt         DateTime          @default(now())
-  updatedAt         DateTime          @updatedAt
+  version           Int                   @default(1)
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
   deletedAt         DateTime?
-  app               App               @relation(fields: [appId], references: [id], onDelete: Cascade)
+  app               App                   @relation(fields: [appId], references: [id], onDelete: Cascade)
   history           ConfigurationChange[]
 
   @@unique([appId, key])
@@ -574,23 +574,23 @@ model FeatureFlag {
 }
 
 model RemoteConfiguration {
-  id              String          @id @default(cuid())
+  id              String                @id @default(cuid())
   appId           String
   key             String
   name            String
   description     String
   value           Json
   valueType       RemoteValueType
-  enabled         Boolean         @default(true)
-  critical        Boolean         @default(false)
+  enabled         Boolean               @default(true)
+  critical        Boolean               @default(false)
   rules           Json?
-  cacheTtlSeconds Int             @default(300)
+  cacheTtlSeconds Int                   @default(300)
   responsibleId   String?
-  version         Int             @default(1)
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
+  version         Int                   @default(1)
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
   deletedAt       DateTime?
-  app             App             @relation(fields: [appId], references: [id], onDelete: Cascade)
+  app             App                   @relation(fields: [appId], references: [id], onDelete: Cascade)
   history         ConfigurationChange[]
 
   @@unique([appId, key])
@@ -637,8 +637,8 @@ model SyncRecord {
 }
 
 model SyncOperation {
-  id               String   @id @default(cuid())
-  clientMutationId String   @unique
+  id               String    @id @default(cuid())
+  clientMutationId String    @unique
   appId            String
   scopeKey         String
   collection       String
@@ -647,7 +647,7 @@ model SyncOperation {
   resultVersion    Int?
   status           String
   conflict         Json?
-  createdAt        DateTime @default(now())
+  createdAt        DateTime  @default(now())
   completedAt      DateTime?
 
   @@index([appId, scopeKey, createdAt])
@@ -1349,4 +1349,232 @@ model OrganizationSetting {
   @@unique([companyId, key])
   @@index([companyId])
   @@index([encrypted])
+}
+
+model BdExpeditionSession {
+  id              String            @id @db.Uuid
+  tokenHash       String            @unique @db.VarChar(64)
+  expeditionId    String            @db.VarChar(80)
+  currentEpoch    String            @db.Uuid
+  revision        Int               @default(0)
+  progressVersion Int               @default(1)
+  headHash        String            @default("") @db.VarChar(64)
+  receiptCount    Int               @default(0)
+  accountId       String?
+  account         BdAccount?        @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  status          String            @default("ACTIVE") @db.VarChar(16)
+  attempts        Json              @default("[]")
+  createdAt       DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime          @db.Timestamptz(3)
+  expiresAt       DateTime          @db.Timestamptz(3)
+  purgeAfter      DateTime          @db.Timestamptz(3)
+  epochs          BdProgressEpoch[]
+
+  @@unique([accountId, expeditionId])
+  @@index([expeditionId, updatedAt])
+  @@index([expiresAt])
+  @@index([purgeAfter])
+}
+
+model BdProgressEpoch {
+  id           String                @id @db.Uuid
+  sessionId    String                @db.Uuid
+  baseRevision Int
+  headRevision Int
+  headHash     String                @default("") @db.VarChar(64)
+  receiptCount Int                   @default(0)
+  status       String                @default("ACTIVE") @db.VarChar(16)
+  createdAt    DateTime              @default(now()) @db.Timestamptz(3)
+  closedAt     DateTime?             @db.Timestamptz(3)
+  session      BdExpeditionSession   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  receipts     BdProgressReceipt[]
+  operations   BdIdempotencyRecord[]
+
+  @@unique([sessionId, id])
+}
+
+model BdProgressReceipt {
+  receiptId           String          @id @db.Uuid
+  sessionId           String          @db.Uuid
+  expeditionId        String          @db.VarChar(80)
+  epoch               String          @db.Uuid
+  sequence            Int
+  eventType           String          @db.VarChar(40)
+  eventJson           String          @db.Text
+  answerPolicyVersion Int?
+  previousReceiptHash String          @db.VarChar(64)
+  payloadDigest       String          @db.VarChar(64)
+  signatureVersion    Int
+  signature           String          @db.VarChar(64)
+  progressVersion     Int
+  issuedAt            DateTime        @db.Timestamptz(3)
+  epochRecord         BdProgressEpoch @relation(fields: [sessionId, epoch], references: [sessionId, id], onDelete: Cascade)
+
+  @@unique([sessionId, epoch, sequence])
+  @@index([expeditionId])
+}
+
+model BdIdempotencyRecord {
+  sessionId         String          @db.Uuid
+  epoch             String          @db.Uuid
+  idempotencyKey    String          @db.VarChar(80)
+  commandDigest     String          @db.VarChar(64)
+  resultStatus      String          @db.VarChar(24)
+  resultingRevision Int
+  createdAt         DateTime        @default(now()) @db.Timestamptz(3)
+  epochRecord       BdProgressEpoch @relation(fields: [sessionId, epoch], references: [sessionId, id], onDelete: Cascade)
+
+  @@id([sessionId, epoch, idempotencyKey])
+  @@index([createdAt])
+}
+
+model BdAccount {
+  id              String                @id @default(uuid())
+  email           String                @db.VarChar(254)
+  normalizedEmail String                @unique @db.VarChar(254)
+  passwordHash    String                @db.Text
+  emailVerifiedAt DateTime?             @db.Timestamptz(3)
+  status          String                @default("PENDING_VERIFICATION") @db.VarChar(24)
+  createdAt       DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime              @updatedAt @db.Timestamptz(3)
+  sessions        BdAccountSession[]
+  tokens          BdAccountToken[]
+  licenses        BdExpeditionLicense[]
+  progress        BdExpeditionSession[]
+}
+
+model BdAccountSession {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique @db.VarChar(64)
+  accountId String
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  account   BdAccount @relation(fields: [accountId], references: [id], onDelete: Restrict)
+
+  @@index([accountId, expiresAt])
+}
+
+model BdAccountToken {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique @db.VarChar(64)
+  accountId String
+  purpose   String    @db.VarChar(24)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime  @db.Timestamptz(3)
+  usedAt    DateTime? @db.Timestamptz(3)
+  account   BdAccount @relation(fields: [accountId], references: [id], onDelete: Restrict)
+
+  @@index([accountId, purpose])
+}
+
+model BdActivationBatch {
+  id           String             @id @default(uuid())
+  expeditionId String             @db.VarChar(80)
+  quantity     Int
+  label        String             @db.VarChar(160)
+  status       String             @default("ACTIVE") @db.VarChar(16)
+  createdAt    DateTime           @default(now()) @db.Timestamptz(3)
+  codes        BdActivationCode[]
+}
+
+model BdActivationCode {
+  id                  String               @id @default(uuid())
+  expeditionId        String               @db.VarChar(80)
+  codeHash            String               @unique @db.VarChar(64)
+  namespace           String               @db.VarChar(16)
+  status              String               @default("AVAILABLE") @db.VarChar(16)
+  batchId             String
+  createdAt           DateTime             @default(now()) @db.Timestamptz(3)
+  expiresAt           DateTime?            @db.Timestamptz(3)
+  redeemedAt          DateTime?            @db.Timestamptz(3)
+  redeemedByAccountId String?
+  revokedAt           DateTime?            @db.Timestamptz(3)
+  batch               BdActivationBatch    @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  license             BdExpeditionLicense?
+
+  @@index([batchId, status])
+}
+
+model BdExpeditionLicense {
+  id               String           @id @default(uuid())
+  accountId        String
+  expeditionId     String           @db.VarChar(80)
+  activationCodeId String           @unique
+  status           String           @default("ACTIVE") @db.VarChar(16)
+  grantedAt        DateTime         @default(now()) @db.Timestamptz(3)
+  revokedAt        DateTime?        @db.Timestamptz(3)
+  source           String           @default("PHYSICAL_COPY") @db.VarChar(24)
+  account          BdAccount        @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  activationCode   BdActivationCode @relation(fields: [activationCodeId], references: [id], onDelete: Restrict)
+
+  @@unique([accountId, expeditionId])
+}
+
+model BdAccountAudit {
+  id        String   @id @default(uuid())
+  event     String   @db.VarChar(40)
+  accountId String?
+  subjectId String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([accountId, createdAt])
+}
+
+model BdAuthRateLimit {
+  key       String   @id @db.VarChar(64)
+  hits      Int      @default(1)
+  expiresAt DateTime @db.Timestamptz(3)
+
+  @@index([expiresAt])
+}
+
+model BdPlaytestSession {
+  id String @id @db.Uuid
+  label String @unique @db.VarChar(32)
+  tokenHash String @unique @db.VarChar(64)
+  bindingHash String @db.VarChar(64)
+  epochHash String @db.VarChar(64)
+  expeditionId String @db.VarChar(80)
+  status String @default("ACTIVE") @db.VarChar(16)
+  source String @default("OBSERVED") @db.VarChar(16)
+  partial Boolean @default(false)
+  startedAt DateTime @db.Timestamptz(3)
+  endedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  events BdPlaytestEvent[]
+  review BdPlaytestReview?
+  @@unique([bindingHash, epochHash])
+  @@index([expeditionId, startedAt])
+}
+model BdPlaytestEvent {
+  id String @id @db.Uuid
+  sessionId String @db.Uuid
+  dedupeKey String @db.VarChar(64)
+  type String @db.VarChar(32)
+  at DateTime @db.Timestamptz(3)
+  checkpointId String? @db.VarChar(8)
+  stageId String? @db.VarChar(32)
+  entryId String? @db.VarChar(80)
+  sceneId String? @db.VarChar(80)
+  hotspotId String? @db.VarChar(80)
+  milestoneId String? @db.VarChar(80)
+  attemptNumber Int?
+  accepted Boolean?
+  session BdPlaytestSession @relation(fields:[sessionId], references:[id], onDelete:Cascade)
+  @@unique([sessionId,dedupeKey])
+  @@index([sessionId,at])
+}
+model BdPlaytestReview {
+  sessionId String @id @db.Uuid
+  moderatorIntervention String @default("NO_INTERVENTION") @db.VarChar(24)
+  notes String @default("") @db.VarChar(2000)
+  cp01PlayerBlind String @default("NOT_TESTED") @db.VarChar(24)
+  cp02PhysicalOverlay String @default("NOT_TESTED") @db.VarChar(24)
+  cp03PlayerBlind String @default("NOT_TESTED") @db.VarChar(24)
+  overallDecision String @default("NOT_TESTED") @db.VarChar(24)
+  checklist Json @default("{}")
+  printer String @default("") @db.VarChar(200)
+  reviewedAt DateTime? @db.Timestamptz(3)
+  session BdPlaytestSession @relation(fields:[sessionId], references:[id], onDelete:Cascade)
 }

@@ -1,0 +1,3 @@
+{"mode":"host","playtest":false,"noHints":false,"status":"PASS","viewports":3}
+{"mode":"standalone","playtest":false,"noHints":false,"status":"PASS","viewports":3}
+{"mode":"host","playtest":false,"noHints":true,"status":"PASS","viewports":1}

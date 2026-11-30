@@ -1,0 +1,180 @@
+
+> nexact-website@0.1.0 test
+> vitest run --testTimeout=15000
+
+
+ RUN  v4.1.10 C:/Users/giova/OneDrive/Documentos/NEXACT Website
+
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts (30 tests | 18 failed) 188ms
+     × derives supplemental envelope without mutating frozen spatial data 11ms
+     × covers every room footprint and places neutral ceilings above it 1ms
+     × does not invent a connection to the enclosed lateral chamber 2ms
+     × keeps entrance observer clear of frozen walls and sarcophagus 4ms
+     × keeps antechamber observer clear of frozen walls and sarcophagus 1ms
+     × keeps burial observer clear of frozen walls and sarcophagus 1ms
+     × clamps extreme and invalid look at entrance without camera translation 1ms
+     × clamps extreme and invalid look at antechamber without camera translation 1ms
+     × clamps extreme and invalid look at burial without camera translation 1ms
+     × uses a comfortable fixed FOV and conservative height disclosure 1ms
+     × leaves west and lateral walls neutral and unique signs unrepeated 1ms
+     × keeps archive bounds, views, hotspots and sceneId equal to baseline 1ms
+     × produces the same envelope at different revisions without granting progress 1ms
+     × authorizes q00 through the existing scene authority 55ms
+     × authorizes q08 through the existing scene authority 2ms
+     × authorizes n01 through the existing scene authority 2ms
+     × authorizes r07 through the existing scene authority 5ms
+     × never exposes private photo-match poses or source regions in player projection 7ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > derives supplemental envelope without mutating frozen spatial data
+TypeError: Cannot read properties of null (reading 'volumes')
+ ❯ Module.site17Interior src/features/beyond-discovery/site17/interior.server.ts:7:25
+      5| // This supplementary envelope never writes into the frozen structural…
+      6| export function site17Interior(config: SceneConfig): InteriorConfig {
+      7|   const floors = config.volumes.filter((v) => v.material === "floor");
+       |                         ^
+      8|   const height = 2.6;
+      9|   const envelope: EnvelopeElement[] = floors.map((f, i) => ({
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts:62:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > covers every room footprint and places neutral ceilings above it
+TypeError: Cannot read properties of null (reading 'volumes')
+ ❯ Module.site17Interior src/features/beyond-discovery/site17/interior.server.ts:7:25
+      5| // This supplementary envelope never writes into the frozen structural…
+      6| export function site17Interior(config: SceneConfig): InteriorConfig {
+      7|   const floors = config.volumes.filter((v) => v.material === "floor");
+       |                         ^
+      8|   const height = 2.6;
+      9|   const envelope: EnvelopeElement[] = floors.map((f, i) => ({
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts:70:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > does not invent a connection to the enclosed lateral chamber
+TypeError: Cannot read properties of null (reading 'volumes')
+ ❯ Module.site17Interior src/features/beyond-discovery/site17/interior.server.ts:7:25
+      5| // This supplementary envelope never writes into the frozen structural…
+      6| export function site17Interior(config: SceneConfig): InteriorConfig {
+      7|   const floors = config.volumes.filter((v) => v.material === "floor");
+       |                         ^
+      8|   const height = 2.6;
+      9|   const envelope: EnvelopeElement[] = floors.map((f, i) => ({
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts:81:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > keeps entrance observer clear of frozen walls and sarcophagus
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > keeps antechamber observer clear of frozen walls and sarcophagus
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > keeps burial observer clear of frozen walls and sarcophagus
+TypeError: Cannot read properties of null (reading 'volumes')
+ ❯ Module.site17Interior src/features/beyond-discovery/site17/interior.server.ts:7:25
+      5| // This supplementary envelope never writes into the frozen structural…
+      6| export function site17Interior(config: SceneConfig): InteriorConfig {
+      7|   const floors = config.volumes.filter((v) => v.material === "floor");
+       |                         ^
+      8|   const height = 2.6;
+      9|   const envelope: EnvelopeElement[] = floors.map((f, i) => ({
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts:94:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > clamps extreme and invalid look at entrance without camera translation
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > clamps extreme and invalid look at antechamber without camera translation
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > clamps extreme and invalid look at burial without camera translation
+TypeError: Cannot read properties of null (reading 'volumes')
+ ❯ Module.site17Interior src/features/beyond-discovery/site17/interior.server.ts:7:25
+      5| // This supplementary envelope never writes into the frozen structural…
+      6| export function site17Interior(config: SceneConfig): InteriorConfig {
+      7|   const floors = config.volumes.filter((v) => v.material === "floor");
+       |                         ^
+      8|   const height = 2.6;
+      9|   const envelope: EnvelopeElement[] = floors.map((f, i) => ({
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts:113:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > uses a comfortable fixed FOV and conservative height disclosure
+TypeError: Cannot read properties of null (reading 'volumes')
+ ❯ Module.site17Interior src/features/beyond-discovery/site17/interior.server.ts:7:25
+      5| // This supplementary envelope never writes into the frozen structural…
+      6| export function site17Interior(config: SceneConfig): InteriorConfig {
+      7|   const floors = config.volumes.filter((v) => v.material === "floor");
+       |                         ^
+      8|   const height = 2.6;
+      9|   const envelope: EnvelopeElement[] = floors.map((f, i) => ({
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts:124:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > leaves west and lateral walls neutral and unique signs unrepeated
+TypeError: Cannot read properties of null (reading 'volumes')
+ ❯ Module.site17Interior src/features/beyond-discovery/site17/interior.server.ts:7:25
+      5| // This supplementary envelope never writes into the frozen structural…
+      6| export function site17Interior(config: SceneConfig): InteriorConfig {
+      7|   const floors = config.volumes.filter((v) => v.material === "floor");
+       |                         ^
+      8|   const height = 2.6;
+      9|   const envelope: EnvelopeElement[] = floors.map((f, i) => ({
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts:131:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > keeps archive bounds, views, hotspots and sceneId equal to baseline
+TypeError: Cannot read properties of null (reading 'volumes')
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts:154:14
+    152|       "sceneId",
+    153|     ] as const)
+    154|       expect(c[k]).toEqual(b[k]);
+       |              ^
+    155|   });
+    156|   it("produces the same envelope at different revisions without granti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 architectural envelope and stations > produces the same envelope at different revisions without granting progress
+TypeError: Cannot read properties of null (reading 'revision')
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts:160:47
+    158|       before = JSON.stringify(s),
+    159|       c = projectSite17(s)!;
+    160|     expect(site17Interior({ ...c, revision: c.revision + 100 })).toEqu…
+       |                                               ^
+    161|       site17Interior(c),
+    162|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 protected maps and projection > authorizes q00 through the existing scene authority
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 protected maps and projection > authorizes q08 through the existing scene authority
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 protected maps and projection > authorizes n01 through the existing scene authority
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 protected maps and projection > authorizes r07 through the existing scene authority
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/integration/beyond-discovery-site17-interior.test.ts:175:24
+    173|     async (id) => {
+    174|       const r = await GET(req("?asset=" + id + "&quality=LOW"), params…
+    175|       expect(r.status).toBe(200);
+       |                        ^
+    176|       expect(r.headers.get("cache-control")).toContain("private, no-st…
+    177|       expect(r.headers.get("vary")).toBe("Cookie");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  tests/integration/beyond-discovery-site17-interior.test.ts > R1 protected maps and projection > never exposes private photo-match poses or source regions in player projection
+SyntaxError: Unexpected token 'R', "Registro reservado" is not valid JSON
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+
+ Test Files  1 failed | 22 passed (23)
+      Tests  18 failed | 405 passed (423)
+   Start at  13:06:00
+   Duration  21.18s (transform 7.35s, setup 0ms, import 13.41s, tests 34.61s, environment 5ms)
+

@@ -1,0 +1,14 @@
+{
+  "engine": "three.js r186",
+  "fidelity": "HIGH",
+  "detailStatus": "ready",
+  "textureBytes": "891868",
+  "drawCalls": "40",
+  "triangles": "65782",
+  "quality": "DESKTOP",
+  "initMs": "625",
+  "textureMemory": "108216320",
+  "materialCount": "12",
+  "textureCount": "10",
+  "detailReadyMs": "1751"
+}

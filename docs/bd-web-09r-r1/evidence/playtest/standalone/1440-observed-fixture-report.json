@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "classification": "MODERATOR / SPOILER-SENSITIVE",
+  "mode": "READ ONLY",
+  "sessions": {
+    "total": 1,
+    "completed": 1,
+    "abandoned": 0,
+    "active": 0,
+    "partial": 0
+  },
+  "duration": {
+    "unit": "minutes",
+    "samples": 1,
+    "median": 0.16885,
+    "average": 0.16885,
+    "min": 0.16885,
+    "max": 0.16885,
+    "distribution": {
+      "under90": 1,
+      "90toUnder120": 0,
+      "120to150": 0,
+      "over150to180": 0,
+      "over180": 0
+    },
+    "target": "120–150 minutes",
+    "scope": "completed, non-partial observations only"
+  },
+  "checkpoints": {
+    "01": {
+      "viewed": 1,
+      "completed": 1,
+      "completionPercent": 100,
+      "attempts": {
+        "samples": 1,
+        "median": 2,
+        "average": 2,
+        "min": 2,
+        "max": 2
+      },
+      "elapsedMinutes": {
+        "samples": 1,
+        "median": 0.06706666666666666,
+        "average": 0.06706666666666666,
+        "min": 0.06706666666666666,
+        "max": 0.06706666666666666
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 0,
+          "percent": 0
+        },
+        "1": {
+          "count": 0,
+          "percent": 0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0
+        },
+        "3": {
+          "count": 1,
+          "percent": 100
+        }
+      },
+      "abandoned": 0,
+      "humanGates": {
+        "NOT_TESTED": 1,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "INSUFFICIENT_DATA",
+        "reasons": [
+          "Sample below configured minimum"
+        ]
+      }
+    },
+    "02": {
+      "viewed": 1,
+      "completed": 1,
+      "completionPercent": 100,
+      "attempts": {
+        "samples": 1,
+        "median": 2,
+        "average": 2,
+        "min": 2,
+        "max": 2
+      },
+      "elapsedMinutes": {
+        "samples": 1,
+        "median": 0.0347,
+        "average": 0.0347,
+        "min": 0.0347,
+        "max": 0.0347
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 0,
+          "percent": 0
+        },
+        "1": {
+          "count": 0,
+          "percent": 0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0
+        },
+        "3": {
+          "count": 1,
+          "percent": 100
+        }
+      },
+      "abandoned": 0,
+      "humanGates": {
+        "NOT_TESTED": 1,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "INSUFFICIENT_DATA",
+        "reasons": [
+          "Sample below configured minimum"
+        ]
+      }
+    },
+    "03": {
+      "viewed": 1,
+      "completed": 1,
+      "completionPercent": 100,
+      "attempts": {
+        "samples": 1,
+        "median": 2,
+        "average": 2,
+        "min": 2,
+        "max": 2
+      },
+      "elapsedMinutes": {
+        "samples": 1,
+        "median": 0.03208333333333333,
+        "average": 0.03208333333333333,
+        "min": 0.03208333333333333,
+        "max": 0.03208333333333333
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 0,
+          "percent": 0
+        },
+        "1": {
+          "count": 0,
+          "percent": 0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0
+        },
+        "3": {
+          "count": 1,
+          "percent": 100
+        }
+      },
+      "abandoned": 0,
+      "humanGates": {
+        "NOT_TESTED": 1,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "INSUFFICIENT_DATA",
+        "reasons": [
+          "Sample below configured minimum"
+        ]
+      }
+    }
+  },
+  "assistance": {
+    "NO_INTERVENTION": 0,
+    "LIGHT_CLARIFICATION": 1,
+    "DIRECT_ASSISTANCE": 0,
+    "NOT_REVIEWED": 0
+  },
+  "physicalChecklist": {},
+  "PHYSICAL_OVERLAY_VALIDATED": "HUMAN DECISION",
+  "thresholds": {
+    "minimumSessions": 3,
+    "majority": 0.5,
+    "strongHintShare": 0.4,
+    "highAssistanceShare": 0.4,
+    "checkpointMinutes": 45,
+    "longGapMinutes": 15
+  },
+  "limitations": [
+    "Wall time between events includes off-screen work and breaks; active interaction time is unknown.",
+    "Long gaps are observations, not evidence of inactivity or difficulty.",
+    "Missing telemetry cannot be reconstructed as an observed interaction. No raw responses are captured; recurring semantic errors require human review.",
+    "Fairness is a configurable diagnostic, never automatic homologation. Sessions without a view event are excluded from that checkpoint denominator."
+  ],
+  "rows": [
+    {
+      "id": "b4e84802-2920-4325-b085-7e63a262f35b",
+      "label": "PT-0744F78296F1",
+      "source": "FIXTURE",
+      "status": "COMPLETED",
+      "partial": false,
+      "elapsedMinutes": 0.16885,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 0.06755,
+        "conference": 0.0077666666666666665,
+        "external": 0.041683333333333336,
+        "interpretation": 0.04243333333333334,
+        "closing": 0.008816666666666667
+      },
+      "timeUntilCP01Minutes": 0.0010166666666666666,
+      "postSolutionMinutes": 0.008866666666666667,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.06706666666666666
+        },
+        "02": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.0347
+        },
+        "03": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.03208333333333333
+        }
+      },
+      "intervention": "LIGHT_CLARIFICATION"
+    }
+  ]
+}

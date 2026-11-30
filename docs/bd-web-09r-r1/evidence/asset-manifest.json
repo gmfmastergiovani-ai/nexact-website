@@ -1,0 +1,1271 @@
+[
+  {
+    "assetId": "q00",
+    "type": "ALBEDO / MASK / NORMAL / ROUGHNESS",
+    "protected": true,
+    "derivedFromPhoto": true,
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "VISUAL APPROXIMATION; derived normal is not metric depth. Feather removes hard photo boundary. No glyph synthesis.",
+    "sourceDocument": "D07",
+    "sourceHash": "313fb1af9d5dc52cc43570c653ea0202fce7b4244aa340b19247a386cb256d35",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          410,
+          72
+        ],
+        [
+          740,
+          72
+        ],
+        [
+          740,
+          143
+        ],
+        [
+          410,
+          147
+        ]
+      ]
+    },
+    "usage": "unsigned ceiling stone; neutral material microstructure",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "local exposure compression and warm neutral luminance matching",
+      "irregular smooth alpha feather; original glyph interiors retained",
+      "small luminance-gradient tangent normal and bounded roughness variation",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "assetId": "q00",
+        "type": "ALBEDO_MASK",
+        "quality": "LOW",
+        "file": "q00-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 12292,
+        "sha256": "e5e8ed92fc07b5722287f6036419bbe64ef96e51f505de2e356fd238f091493a"
+      },
+      {
+        "assetId": "n00",
+        "type": "NORMAL",
+        "quality": "LOW",
+        "file": "n00-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 3260,
+        "sha256": "91ee099c312c8e24e08d8f648e7f2dae9d92d4d130873bac4219f5c723e27cb7"
+      },
+      {
+        "assetId": "r00",
+        "type": "ROUGHNESS",
+        "quality": "LOW",
+        "file": "r00-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 112,
+        "sha256": "baae14ea2f8740e9e5555f37090a0b740fe6b2c6c67282847cdc417454bfa256"
+      },
+      {
+        "assetId": "q00",
+        "type": "ALBEDO_MASK",
+        "quality": "STANDARD",
+        "file": "q00-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 39984,
+        "sha256": "e9c571c32293d5e48964efc2a61fc5cea9b1732a911bbf5411a12ec858961847"
+      },
+      {
+        "assetId": "n00",
+        "type": "NORMAL",
+        "quality": "STANDARD",
+        "file": "n00-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 8752,
+        "sha256": "626ba1fb0566232fff273e4c82a70a3e2125db5d7a31baacf86fee5f34a69a98"
+      },
+      {
+        "assetId": "r00",
+        "type": "ROUGHNESS",
+        "quality": "STANDARD",
+        "file": "r00-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 402,
+        "sha256": "4a9d87e4434cbe1790152a7fbd747d2b3f98414916845e6dff22b6c5878dc494"
+      },
+      {
+        "assetId": "q00",
+        "type": "ALBEDO_MASK",
+        "quality": "HIGH",
+        "file": "q00-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 64748,
+        "sha256": "b150db237a1b8196a11644923fb34245e8a71678c10727126c0c5278668a0b87"
+      },
+      {
+        "assetId": "n00",
+        "type": "NORMAL",
+        "quality": "HIGH",
+        "file": "n00-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 19254,
+        "sha256": "e63fcb7c061ba14f8209bbfec163127b6a11f8d77108b9c06bfbb7f3af889428"
+      },
+      {
+        "assetId": "r00",
+        "type": "ROUGHNESS",
+        "quality": "HIGH",
+        "file": "r00-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 1420,
+        "sha256": "68f68c5792ede96682931b6b2cf2544915d71858b0bbf8b593305b10273ff3c3"
+      }
+    ]
+  },
+  {
+    "assetId": "q08",
+    "type": "ALBEDO / MASK / NORMAL / ROUGHNESS",
+    "protected": true,
+    "derivedFromPhoto": true,
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "VISUAL APPROXIMATION; derived normal is not metric depth. Feather removes hard photo boundary. No glyph synthesis.",
+    "sourceDocument": "D08",
+    "sourceHash": "250a1c73d1a1c64f154379bcf98de00c5602a1d005bd746870b59d4d5ad80b30",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          383,
+          211
+        ],
+        [
+          518,
+          211
+        ],
+        [
+          518,
+          414
+        ],
+        [
+          383,
+          414
+        ]
+      ]
+    },
+    "usage": "antechamber front-left carved surface; no doorway pixels",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "local exposure compression and warm neutral luminance matching",
+      "irregular smooth alpha feather; original glyph interiors retained",
+      "small luminance-gradient tangent normal and bounded roughness variation",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "assetId": "q08",
+        "type": "ALBEDO_MASK",
+        "quality": "LOW",
+        "file": "q08-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 38608,
+        "sha256": "3be07162fd181c8139c7f6367da55aca9eadabaeda8b2b01f3be38036615f88e"
+      },
+      {
+        "assetId": "n08",
+        "type": "NORMAL",
+        "quality": "LOW",
+        "file": "n08-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 7742,
+        "sha256": "f5b49864b150b67abac424d0966d5832fe2378cbdc4efa02641bfb7eaafc1e24"
+      },
+      {
+        "assetId": "r08",
+        "type": "ROUGHNESS",
+        "quality": "LOW",
+        "file": "r08-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 186,
+        "sha256": "d2fbdd5f2c20e4535908493a26def5ed2d7ca76ef67cb237ce0eb36fc627fbcd"
+      },
+      {
+        "assetId": "q08",
+        "type": "ALBEDO_MASK",
+        "quality": "STANDARD",
+        "file": "q08-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 114988,
+        "sha256": "8b7d16bcf3e14a9bcfd4afb9c56ce57422e7b33139d453b430eb595b7f084fac"
+      },
+      {
+        "assetId": "n08",
+        "type": "NORMAL",
+        "quality": "STANDARD",
+        "file": "n08-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 23200,
+        "sha256": "b86b35c3e3876896c2e558fb2063c399b3e1b0b4fbdf0f951f288f18ef6f6615"
+      },
+      {
+        "assetId": "r08",
+        "type": "ROUGHNESS",
+        "quality": "STANDARD",
+        "file": "r08-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 2094,
+        "sha256": "189085e33e98a98e98d63412f38b113deee518451e89047ec46f39eb451c709b"
+      },
+      {
+        "assetId": "q08",
+        "type": "ALBEDO_MASK",
+        "quality": "HIGH",
+        "file": "q08-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 206720,
+        "sha256": "7ac2888e4ba6c061744c00e0ba1ca81d42dcffd1d0fa44adab1ce63cbc3b46da"
+      },
+      {
+        "assetId": "n08",
+        "type": "NORMAL",
+        "quality": "HIGH",
+        "file": "n08-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 50302,
+        "sha256": "91b6684b173692af83e4bb9f93bec65f057265640637d93780ded9dc99c85330"
+      },
+      {
+        "assetId": "r08",
+        "type": "ROUGHNESS",
+        "quality": "HIGH",
+        "file": "r08-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 5284,
+        "sha256": "5e787b239e441e9cdeb2260a59d476fc4e58e8428cfa0049786254b8bffe7f48"
+      }
+    ]
+  },
+  {
+    "assetId": "q01",
+    "type": "ALBEDO / MASK / NORMAL / ROUGHNESS",
+    "protected": true,
+    "derivedFromPhoto": true,
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "VISUAL APPROXIMATION; derived normal is not metric depth. Feather removes hard photo boundary. No glyph synthesis.",
+    "sourceDocument": "D07",
+    "sourceHash": "313fb1af9d5dc52cc43570c653ea0202fce7b4244aa340b19247a386cb256d35",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          45,
+          73
+        ],
+        [
+          362,
+          204
+        ],
+        [
+          360,
+          420
+        ],
+        [
+          45,
+          468
+        ]
+      ]
+    },
+    "usage": "entry photo-left wall",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "local exposure compression and warm neutral luminance matching",
+      "irregular smooth alpha feather; original glyph interiors retained",
+      "small luminance-gradient tangent normal and bounded roughness variation",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "assetId": "q01",
+        "type": "ALBEDO_MASK",
+        "quality": "LOW",
+        "file": "q01-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 57246,
+        "sha256": "54fb2a11e893461d2b08d6703750c6373b1c3d8b95accb8e347943aa1971a412"
+      },
+      {
+        "assetId": "n01",
+        "type": "NORMAL",
+        "quality": "LOW",
+        "file": "n01-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 8138,
+        "sha256": "ebb82f29d53b691fa264dd245cec26df6513d6bbbe00a665009c764bb634d5cf"
+      },
+      {
+        "assetId": "r01",
+        "type": "ROUGHNESS",
+        "quality": "LOW",
+        "file": "r01-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 360,
+        "sha256": "8595815c1296d8400c9865062bdd7eec55042f5951ceca6739022ed982e2e4c5"
+      },
+      {
+        "assetId": "q01",
+        "type": "ALBEDO_MASK",
+        "quality": "STANDARD",
+        "file": "q01-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 169450,
+        "sha256": "911c247386190ccb029a63c82f061d0e2073a02dfd7abd4fba0bcd808faa425a"
+      },
+      {
+        "assetId": "n01",
+        "type": "NORMAL",
+        "quality": "STANDARD",
+        "file": "n01-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 29434,
+        "sha256": "88288cf5c3541ea3fc222341f3a0e65eba54de9261169f99f46dd4f9caf64002"
+      },
+      {
+        "assetId": "r01",
+        "type": "ROUGHNESS",
+        "quality": "STANDARD",
+        "file": "r01-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 3058,
+        "sha256": "c924a5bad0f80e0a03781bb2dac83b84a7d773f78171f864d0541646ff52b440"
+      },
+      {
+        "assetId": "q01",
+        "type": "ALBEDO_MASK",
+        "quality": "HIGH",
+        "file": "q01-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 290824,
+        "sha256": "9a269e92e3c08304764ff4f92c77a78b3008b270e77f90e49c67e55f827ef78a"
+      },
+      {
+        "assetId": "n01",
+        "type": "NORMAL",
+        "quality": "HIGH",
+        "file": "n01-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 81936,
+        "sha256": "e4abe5bd6cffc917323d4f24b59a5278ad13fa0cd86806b16d9166c3f4a24614"
+      },
+      {
+        "assetId": "r01",
+        "type": "ROUGHNESS",
+        "quality": "HIGH",
+        "file": "r01-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 9128,
+        "sha256": "41eaaaf1b2364da663546f2efb1f16aefee4b34af3144693d25f090f2073da13"
+      }
+    ]
+  },
+  {
+    "assetId": "q02",
+    "type": "ALBEDO / MASK / NORMAL / ROUGHNESS",
+    "protected": true,
+    "derivedFromPhoto": true,
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "VISUAL APPROXIMATION; derived normal is not metric depth. Feather removes hard photo boundary. No glyph synthesis.",
+    "sourceDocument": "D07",
+    "sourceHash": "313fb1af9d5dc52cc43570c653ea0202fce7b4244aa340b19247a386cb256d35",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          795,
+          203
+        ],
+        [
+          1056,
+          72
+        ],
+        [
+          1056,
+          460
+        ],
+        [
+          796,
+          400
+        ]
+      ]
+    },
+    "usage": "entry photo-right wall",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "local exposure compression and warm neutral luminance matching",
+      "irregular smooth alpha feather; original glyph interiors retained",
+      "small luminance-gradient tangent normal and bounded roughness variation",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "assetId": "q02",
+        "type": "ALBEDO_MASK",
+        "quality": "LOW",
+        "file": "q02-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 46590,
+        "sha256": "5fe4116cd3ba91a5bdc9e0c533c266ffbf079f46d4bd140a9f129d261f60a6d0"
+      },
+      {
+        "assetId": "n02",
+        "type": "NORMAL",
+        "quality": "LOW",
+        "file": "n02-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 7138,
+        "sha256": "ad10629ab0ba92c48fcd1dffc21ed35fd75acddb2c082e420eaf5d7d4d9cbdcd"
+      },
+      {
+        "assetId": "r02",
+        "type": "ROUGHNESS",
+        "quality": "LOW",
+        "file": "r02-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 196,
+        "sha256": "df237362faee19760eb2948dbd1588fb1ea63fd7a719615fd4ef4e0a2d4c5c4d"
+      },
+      {
+        "assetId": "q02",
+        "type": "ALBEDO_MASK",
+        "quality": "STANDARD",
+        "file": "q02-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 141428,
+        "sha256": "8bf7fbf08a52e56deb98ca3a10cb5b149d0387060a2c269a104bb928152e625b"
+      },
+      {
+        "assetId": "n02",
+        "type": "NORMAL",
+        "quality": "STANDARD",
+        "file": "n02-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 26388,
+        "sha256": "30f3cb366c4176b00c90caf50e970ed01c8b6b09d5c7760d06c8c9d03efe018d"
+      },
+      {
+        "assetId": "r02",
+        "type": "ROUGHNESS",
+        "quality": "STANDARD",
+        "file": "r02-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 1972,
+        "sha256": "a19f3a180a657e4c5eadd8015956ccaa3a543d834eb47c187135b7c80ddeaa28"
+      },
+      {
+        "assetId": "q02",
+        "type": "ALBEDO_MASK",
+        "quality": "HIGH",
+        "file": "q02-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 244474,
+        "sha256": "4e3bc861d28f7ed0c564721ef1c41f5537826476555e83e9c6ed0890c89eb2ce"
+      },
+      {
+        "assetId": "n02",
+        "type": "NORMAL",
+        "quality": "HIGH",
+        "file": "n02-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 69674,
+        "sha256": "61c269181e1d95fc35b3065f43f7e4c671fd5b6067960dbfd3a0ba69472ff3bc"
+      },
+      {
+        "assetId": "r02",
+        "type": "ROUGHNESS",
+        "quality": "HIGH",
+        "file": "r02-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 6490,
+        "sha256": "39c233d78db290c4e6c3df48278bbe511dd2ab95ae87a1f98702732e85a2f8a6"
+      }
+    ]
+  },
+  {
+    "assetId": "q03",
+    "type": "ALBEDO / MASK / NORMAL / ROUGHNESS",
+    "protected": true,
+    "derivedFromPhoto": true,
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "VISUAL APPROXIMATION; derived normal is not metric depth. Feather removes hard photo boundary. No glyph synthesis.",
+    "sourceDocument": "D08",
+    "sourceHash": "250a1c73d1a1c64f154379bcf98de00c5602a1d005bd746870b59d4d5ad80b30",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          45,
+          73
+        ],
+        [
+          374,
+          211
+        ],
+        [
+          374,
+          431
+        ],
+        [
+          45,
+          471
+        ]
+      ]
+    },
+    "usage": "antechamber photo-left wall",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "local exposure compression and warm neutral luminance matching",
+      "irregular smooth alpha feather; original glyph interiors retained",
+      "small luminance-gradient tangent normal and bounded roughness variation",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "assetId": "q03",
+        "type": "ALBEDO_MASK",
+        "quality": "LOW",
+        "file": "q03-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 63166,
+        "sha256": "bce178d6cd6adb18e200b8fd6778bafa3a3b5def0e7fc859f5d3f030fde5001a"
+      },
+      {
+        "assetId": "n03",
+        "type": "NORMAL",
+        "quality": "LOW",
+        "file": "n03-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 8450,
+        "sha256": "6ca1403e82992cd6196e259f206ef7048ef3712bb215237ce70bcbb882c81b8f"
+      },
+      {
+        "assetId": "r03",
+        "type": "ROUGHNESS",
+        "quality": "LOW",
+        "file": "r03-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 330,
+        "sha256": "c388fa7716c579fd3440a3999f6bf5a9a3a687cd8b2ed32fd2c5f1d3dfa2746e"
+      },
+      {
+        "assetId": "q03",
+        "type": "ALBEDO_MASK",
+        "quality": "STANDARD",
+        "file": "q03-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 188204,
+        "sha256": "0079ff472ec3fabe34ba08f2d6959d423fde7b0304c35f58ecb1131d66994da7"
+      },
+      {
+        "assetId": "n03",
+        "type": "NORMAL",
+        "quality": "STANDARD",
+        "file": "n03-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 31362,
+        "sha256": "0b58663b492c9871ad97afab53df763eec61802225bd36df676ad01b608bcafd"
+      },
+      {
+        "assetId": "r03",
+        "type": "ROUGHNESS",
+        "quality": "STANDARD",
+        "file": "r03-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 3572,
+        "sha256": "82b2360109573967db5530cfcda4c1c8d37c4461b539c2585f7f5f2f9299c77d"
+      },
+      {
+        "assetId": "q03",
+        "type": "ALBEDO_MASK",
+        "quality": "HIGH",
+        "file": "q03-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 306748,
+        "sha256": "852009e6fdd8ad71d0ef73dbb056c19870b33c8cd7e7bd5d27824738c803d7d7"
+      },
+      {
+        "assetId": "n03",
+        "type": "NORMAL",
+        "quality": "HIGH",
+        "file": "n03-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 87268,
+        "sha256": "9faae3c5bcb59a0888357b39161bf2f6d3329ec88d0e38fd8b998b6d9cb1dc37"
+      },
+      {
+        "assetId": "r03",
+        "type": "ROUGHNESS",
+        "quality": "HIGH",
+        "file": "r03-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 10882,
+        "sha256": "b2d9d7e0854c9a2b651972bec8bc9a928255ec91de4b2b6780c04eb9e0bbf08f"
+      }
+    ]
+  },
+  {
+    "assetId": "q04",
+    "type": "ALBEDO / MASK / NORMAL / ROUGHNESS",
+    "protected": true,
+    "derivedFromPhoto": true,
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "VISUAL APPROXIMATION; derived normal is not metric depth. Feather removes hard photo boundary. No glyph synthesis.",
+    "sourceDocument": "D08",
+    "sourceHash": "250a1c73d1a1c64f154379bcf98de00c5602a1d005bd746870b59d4d5ad80b30",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          797,
+          209
+        ],
+        [
+          1055,
+          72
+        ],
+        [
+          1055,
+          423
+        ],
+        [
+          797,
+          384
+        ]
+      ]
+    },
+    "usage": "antechamber photo-right wall",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "local exposure compression and warm neutral luminance matching",
+      "irregular smooth alpha feather; original glyph interiors retained",
+      "small luminance-gradient tangent normal and bounded roughness variation",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "assetId": "q04",
+        "type": "ALBEDO_MASK",
+        "quality": "LOW",
+        "file": "q04-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 46002,
+        "sha256": "2a66cc4cdbfc96565741d70a57bd91f24911e9abd1ebec3e48e354d9ac6ea88c"
+      },
+      {
+        "assetId": "n04",
+        "type": "NORMAL",
+        "quality": "LOW",
+        "file": "n04-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 7162,
+        "sha256": "0b8079b85629b1ea1d378dad43ae16f2c0daac53ed35b6aceeab41552cb8df26"
+      },
+      {
+        "assetId": "r04",
+        "type": "ROUGHNESS",
+        "quality": "LOW",
+        "file": "r04-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 172,
+        "sha256": "426ce09cc89c4910fdb2682fe535b10818a700cff17fa01be45739c6fce9aa0c"
+      },
+      {
+        "assetId": "q04",
+        "type": "ALBEDO_MASK",
+        "quality": "STANDARD",
+        "file": "q04-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 135854,
+        "sha256": "b09da2457d6d98da571529b4ac2c58cf6dfedda30eed802d896bf4ac53488420"
+      },
+      {
+        "assetId": "n04",
+        "type": "NORMAL",
+        "quality": "STANDARD",
+        "file": "n04-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 25958,
+        "sha256": "87696e82ddb71cc3511fbc47d586bf2b8dffbbfba8c774226bcbf5fcfed2f878"
+      },
+      {
+        "assetId": "r04",
+        "type": "ROUGHNESS",
+        "quality": "STANDARD",
+        "file": "r04-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 2058,
+        "sha256": "8bf499b7c01251d32e2b726fa15e14ca5a2c9dcac8772846944d8f5ca4ec2b2e"
+      },
+      {
+        "assetId": "q04",
+        "type": "ALBEDO_MASK",
+        "quality": "HIGH",
+        "file": "q04-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 234744,
+        "sha256": "4be16ced4ec84cf3d773e5cbd244083306a6c51557e565f65e32144c5669c9da"
+      },
+      {
+        "assetId": "n04",
+        "type": "NORMAL",
+        "quality": "HIGH",
+        "file": "n04-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 66898,
+        "sha256": "3e6d0756331dba85bef27c5d551a7f721a838f04932df66ff65af12ba1a15f4a"
+      },
+      {
+        "assetId": "r04",
+        "type": "ROUGHNESS",
+        "quality": "HIGH",
+        "file": "r04-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 6642,
+        "sha256": "4f09d31c3d040f467d44918b317d7e299d65919c48b7da023c5659c9ebca2eff"
+      }
+    ]
+  },
+  {
+    "assetId": "q05",
+    "type": "ALBEDO / MASK / NORMAL / ROUGHNESS",
+    "protected": true,
+    "derivedFromPhoto": true,
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "VISUAL APPROXIMATION; derived normal is not metric depth. Feather removes hard photo boundary. No glyph synthesis.",
+    "sourceDocument": "D09",
+    "sourceHash": "63a97e6f2a31c84c3c0f8fe9660aa4bf3a27ad1db8ac0b4baca0f35ee6edbf1e",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          367,
+          142
+        ],
+        [
+          785,
+          141
+        ],
+        [
+          785,
+          347
+        ],
+        [
+          367,
+          347
+        ]
+      ]
+    },
+    "usage": "burial far wall, compass uncertain",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "local exposure compression and warm neutral luminance matching",
+      "irregular smooth alpha feather; original glyph interiors retained",
+      "small luminance-gradient tangent normal and bounded roughness variation",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "assetId": "q05",
+        "type": "ALBEDO_MASK",
+        "quality": "LOW",
+        "file": "q05-LOW.webp",
+        "width": 512,
+        "height": 256,
+        "bytes": 31686,
+        "sha256": "892f1ad4976634eb33e15f86ababa20502e608a3dfb6716fba0c73936a4b5a2c"
+      },
+      {
+        "assetId": "n05",
+        "type": "NORMAL",
+        "quality": "LOW",
+        "file": "n05-LOW.webp",
+        "width": 128,
+        "height": 64,
+        "bytes": 3056,
+        "sha256": "b9a7563dcf47c772301a94be1de16d912aad0e65699492f2592446fdba7e62ea"
+      },
+      {
+        "assetId": "r05",
+        "type": "ROUGHNESS",
+        "quality": "LOW",
+        "file": "r05-LOW.webp",
+        "width": 128,
+        "height": 64,
+        "bytes": 96,
+        "sha256": "54329e73de5d651821b06dcd3afc8f2d07cf68f1acd46d484f0af331434d4c56"
+      },
+      {
+        "assetId": "q05",
+        "type": "ALBEDO_MASK",
+        "quality": "STANDARD",
+        "file": "q05-STANDARD.webp",
+        "width": 1024,
+        "height": 512,
+        "bytes": 95472,
+        "sha256": "c55db809fa007a5722fb595d649dff812880ffd8e899ea294e877e36daa88ea6"
+      },
+      {
+        "assetId": "n05",
+        "type": "NORMAL",
+        "quality": "STANDARD",
+        "file": "n05-STANDARD.webp",
+        "width": 256,
+        "height": 128,
+        "bytes": 13978,
+        "sha256": "e3f2d9a1565cd245b58096cb2e54c49b174df9cbf6debed200c10da7027aefd6"
+      },
+      {
+        "assetId": "r05",
+        "type": "ROUGHNESS",
+        "quality": "STANDARD",
+        "file": "r05-STANDARD.webp",
+        "width": 256,
+        "height": 128,
+        "bytes": 594,
+        "sha256": "568fdf5fc3133b7496cb4bb226256f5b5e505d06735fffb72128c4c8b6646a61"
+      },
+      {
+        "assetId": "q05",
+        "type": "ALBEDO_MASK",
+        "quality": "HIGH",
+        "file": "q05-HIGH.webp",
+        "width": 1536,
+        "height": 768,
+        "bytes": 156036,
+        "sha256": "b8b144e16455614fb32dfac02b19cf7d6cc926f181197c70bb6eb8d65db63d0c"
+      },
+      {
+        "assetId": "n05",
+        "type": "NORMAL",
+        "quality": "HIGH",
+        "file": "n05-HIGH.webp",
+        "width": 512,
+        "height": 256,
+        "bytes": 48494,
+        "sha256": "37b5cb1335681e87c79235126fb8679fe9286e9a069b7a65668f9ea7a2082d0d"
+      },
+      {
+        "assetId": "r05",
+        "type": "ROUGHNESS",
+        "quality": "HIGH",
+        "file": "r05-HIGH.webp",
+        "width": 512,
+        "height": 256,
+        "bytes": 3452,
+        "sha256": "584eace64f83ad8d6e44390cf84734e4f38c2b2e4535fc825baf982e9a884a38"
+      }
+    ]
+  },
+  {
+    "assetId": "q06",
+    "type": "ALBEDO / MASK / NORMAL / ROUGHNESS",
+    "protected": true,
+    "derivedFromPhoto": true,
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "VISUAL APPROXIMATION; derived normal is not metric depth. Feather removes hard photo boundary. No glyph synthesis.",
+    "sourceDocument": "D09",
+    "sourceHash": "63a97e6f2a31c84c3c0f8fe9660aa4bf3a27ad1db8ac0b4baca0f35ee6edbf1e",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          824,
+          150
+        ],
+        [
+          1057,
+          70
+        ],
+        [
+          1057,
+          491
+        ],
+        [
+          828,
+          417
+        ]
+      ]
+    },
+    "usage": "burial photo-right wall",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "local exposure compression and warm neutral luminance matching",
+      "irregular smooth alpha feather; original glyph interiors retained",
+      "small luminance-gradient tangent normal and bounded roughness variation",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "assetId": "q06",
+        "type": "ALBEDO_MASK",
+        "quality": "LOW",
+        "file": "q06-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 48150,
+        "sha256": "6a3f34eb5c61799450a1af12ed340264e13235732e82f1d8f7e16e0ee406056d"
+      },
+      {
+        "assetId": "n06",
+        "type": "NORMAL",
+        "quality": "LOW",
+        "file": "n06-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 6992,
+        "sha256": "45dd0a4ada2c321b157e55f2158702661c27fc6ade7a1b0520cd030782b5cd93"
+      },
+      {
+        "assetId": "r06",
+        "type": "ROUGHNESS",
+        "quality": "LOW",
+        "file": "r06-LOW.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 204,
+        "sha256": "c34f3eb661696e780c352944b35ddb4506d157dcdfb39dc320114226387d7c01"
+      },
+      {
+        "assetId": "q06",
+        "type": "ALBEDO_MASK",
+        "quality": "STANDARD",
+        "file": "q06-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 144496,
+        "sha256": "288ad1b7af8508a4af2b014f5c87087d9f7624b85cc6cf3209f8248de1b2b2d4"
+      },
+      {
+        "assetId": "n06",
+        "type": "NORMAL",
+        "quality": "STANDARD",
+        "file": "n06-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 26194,
+        "sha256": "43894ac4200960527bdaaaffb22e760982608b793a7e487a23225959464a1266"
+      },
+      {
+        "assetId": "r06",
+        "type": "ROUGHNESS",
+        "quality": "STANDARD",
+        "file": "r06-STANDARD.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 2326,
+        "sha256": "9913f10cb23e4a7f2bf5f74e20819d91b0b4d5ca32acdb3abdfc3c31688c387e"
+      },
+      {
+        "assetId": "q06",
+        "type": "ALBEDO_MASK",
+        "quality": "HIGH",
+        "file": "q06-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 248116,
+        "sha256": "3cccf3b0ba5f0c84b1ccc5653def1b372995fcee88052e409fa9ca35975e6fdf"
+      },
+      {
+        "assetId": "n06",
+        "type": "NORMAL",
+        "quality": "HIGH",
+        "file": "n06-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 69554,
+        "sha256": "17e5dfd7a97188c2d22242e465416da463674f8e6a405160e135ca08b98e7aa8"
+      },
+      {
+        "assetId": "r06",
+        "type": "ROUGHNESS",
+        "quality": "HIGH",
+        "file": "r06-HIGH.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 7252,
+        "sha256": "b7fea65d394f60234c31411ed681484c3afa3602cc89c164137247e11bc6ab34"
+      }
+    ]
+  },
+  {
+    "assetId": "q07",
+    "type": "ALBEDO / MASK / NORMAL / ROUGHNESS",
+    "protected": true,
+    "derivedFromPhoto": true,
+    "qualityProfiles": [
+      "LOW",
+      "STANDARD",
+      "HIGH"
+    ],
+    "notes": "VISUAL APPROXIMATION; derived normal is not metric depth. Feather removes hard photo boundary. No glyph synthesis.",
+    "sourceDocument": "D09",
+    "sourceHash": "63a97e6f2a31c84c3c0f8fe9660aa4bf3a27ad1db8ac0b4baca0f35ee6edbf1e",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          409,
+          411
+        ],
+        [
+          716,
+          407
+        ],
+        [
+          722,
+          517
+        ],
+        [
+          409,
+          509
+        ]
+      ]
+    },
+    "usage": "sarcophagus front relief",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "local exposure compression and warm neutral luminance matching",
+      "irregular smooth alpha feather; original glyph interiors retained",
+      "small luminance-gradient tangent normal and bounded roughness variation",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "assetId": "q07",
+        "type": "ALBEDO_MASK",
+        "quality": "LOW",
+        "file": "q07-LOW.webp",
+        "width": 512,
+        "height": 179,
+        "bytes": 21814,
+        "sha256": "6e15af7ed90d697381a4abe6f2432f94f3a8a706bc9f90c526406081fd6c7d3f"
+      },
+      {
+        "assetId": "n07",
+        "type": "NORMAL",
+        "quality": "LOW",
+        "file": "n07-LOW.webp",
+        "width": 128,
+        "height": 45,
+        "bytes": 2942,
+        "sha256": "e00aa0bff7117143a6673f4f77e5aae9b9bddf39826d297c286cf54b166ac32d"
+      },
+      {
+        "assetId": "r07",
+        "type": "ROUGHNESS",
+        "quality": "LOW",
+        "file": "r07-LOW.webp",
+        "width": 128,
+        "height": 45,
+        "bytes": 102,
+        "sha256": "0c09d8b9155edac61cf730785feb2401974862122cca2362b335d8ede6e20041"
+      },
+      {
+        "assetId": "q07",
+        "type": "ALBEDO_MASK",
+        "quality": "STANDARD",
+        "file": "q07-STANDARD.webp",
+        "width": 1024,
+        "height": 358,
+        "bytes": 65198,
+        "sha256": "8fdd22f1bfebbb40d215270d26f837e4094f0cfb1eee558eab11934f00b0348f"
+      },
+      {
+        "assetId": "n07",
+        "type": "NORMAL",
+        "quality": "STANDARD",
+        "file": "n07-STANDARD.webp",
+        "width": 256,
+        "height": 90,
+        "bytes": 11226,
+        "sha256": "dfa8e3fa676ec089a890e153e1f58ee94d48ea2630cc2f2f790e3f358f080d2f"
+      },
+      {
+        "assetId": "r07",
+        "type": "ROUGHNESS",
+        "quality": "STANDARD",
+        "file": "r07-STANDARD.webp",
+        "width": 256,
+        "height": 90,
+        "bytes": 962,
+        "sha256": "2b3e232bb06c559193143d875e75c792494bc692e328f2932a17dbab75831a8b"
+      },
+      {
+        "assetId": "q07",
+        "type": "ALBEDO_MASK",
+        "quality": "HIGH",
+        "file": "q07-HIGH.webp",
+        "width": 1536,
+        "height": 538,
+        "bytes": 106342,
+        "sha256": "4482e84d777a5b5dd51312e313e6558eb3dc151efcd9f39bb3ab59ead4e4a3d8"
+      },
+      {
+        "assetId": "n07",
+        "type": "NORMAL",
+        "quality": "HIGH",
+        "file": "n07-HIGH.webp",
+        "width": 512,
+        "height": 179,
+        "bytes": 31764,
+        "sha256": "56312561764760515a509514d6a194b3564c41715c04e38420859f46cede8b6d"
+      },
+      {
+        "assetId": "r07",
+        "type": "ROUGHNESS",
+        "quality": "HIGH",
+        "file": "r07-HIGH.webp",
+        "width": 512,
+        "height": 179,
+        "bytes": 3334,
+        "sha256": "e6002ceace67bdc93fab6ddd55658cea9d0b5d0d04fcafaea156458e67db0dbc"
+      }
+    ]
+  }
+]

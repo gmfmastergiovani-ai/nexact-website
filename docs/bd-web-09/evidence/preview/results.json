@@ -1,0 +1,235 @@
+{
+  "status": "PASS",
+  "root": "http://127.0.0.1:3108/beyonddiscovery",
+  "entry": "http://127.0.0.1:3108/beyonddiscovery/archive/bd-101/record/fa-04",
+  "results": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "PASS",
+      "metrics": {
+        "initMs": 333,
+        "drawCalls": 7,
+        "triangles": 2904
+      },
+      "openRequests": [
+        {
+          "path": "/beyonddiscovery/archive/bd-101/scene/site17-main",
+          "type": "fetch"
+        },
+        {
+          "path": "/_next/static/chunks/32ojb7suyrph4.js",
+          "type": "script"
+        },
+        {
+          "path": "/beyonddiscovery/archive/bd-101",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/account",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive/bd-101",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/account",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery",
+          "type": "fetch"
+        }
+      ],
+      "progressAfterRefresh": "CP01 preserved; no reset",
+      "playtest": "OFF"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "status": "PASS",
+      "metrics": {
+        "initMs": 226,
+        "drawCalls": 7,
+        "triangles": 2904
+      },
+      "openRequests": [
+        {
+          "path": "/beyonddiscovery/archive/bd-101/scene/site17-main",
+          "type": "fetch"
+        },
+        {
+          "path": "/_next/static/chunks/32ojb7suyrph4.js",
+          "type": "script"
+        },
+        {
+          "path": "/beyonddiscovery/archive/bd-101",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/account",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive/bd-101",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/account",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery",
+          "type": "fetch"
+        }
+      ],
+      "progressAfterRefresh": "CP01 preserved; no reset",
+      "playtest": "OFF"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "status": "PASS",
+      "metrics": {
+        "initMs": 155,
+        "drawCalls": 7,
+        "triangles": 2904
+      },
+      "openRequests": [
+        {
+          "path": "/beyonddiscovery/archive/bd-101/scene/site17-main",
+          "type": "fetch"
+        },
+        {
+          "path": "/_next/static/chunks/32ojb7suyrph4.js",
+          "type": "script"
+        },
+        {
+          "path": "/beyonddiscovery/archive/bd-101",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/account",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive/bd-101",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/account",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery/archive",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery",
+          "type": "fetch"
+        },
+        {
+          "path": "/beyonddiscovery",
+          "type": "fetch"
+        }
+      ],
+      "progressAfterRefresh": "CP01 preserved; no reset",
+      "playtest": "OFF"
+    }
+  ]
+}

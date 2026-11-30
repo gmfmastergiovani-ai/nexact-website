@@ -1,0 +1,13 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "chain": [
+    "NEXACT ID",
+    "licensing/validate",
+    "licensing/entitlement",
+    "signature"
+  ],
+  "status": "NOT_RUN",
+  "reason": "No production Early Access license is assigned and no authorized production admin session exists to create it through the canonical flow.",
+  "tokenRecorded": false,
+  "secretRecorded": false
+}

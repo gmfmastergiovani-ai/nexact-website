@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "classification": "MODERATOR / SPOILER-SENSITIVE",
+  "mode": "READ ONLY",
+  "sessions": {
+    "total": 1,
+    "completed": 1,
+    "abandoned": 0,
+    "active": 0,
+    "partial": 0
+  },
+  "duration": {
+    "unit": "minutes",
+    "samples": 1,
+    "median": 0.15798333333333334,
+    "average": 0.15798333333333334,
+    "min": 0.15798333333333334,
+    "max": 0.15798333333333334,
+    "distribution": {
+      "under90": 1,
+      "90toUnder120": 0,
+      "120to150": 0,
+      "over150to180": 0,
+      "over180": 0
+    },
+    "target": "120–150 minutes",
+    "scope": "completed, non-partial observations only"
+  },
+  "checkpoints": {
+    "01": {
+      "viewed": 1,
+      "completed": 1,
+      "completionPercent": 100,
+      "attempts": {
+        "samples": 1,
+        "median": 2,
+        "average": 2,
+        "min": 2,
+        "max": 2
+      },
+      "elapsedMinutes": {
+        "samples": 1,
+        "median": 0.06386666666666667,
+        "average": 0.06386666666666667,
+        "min": 0.06386666666666667,
+        "max": 0.06386666666666667
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 0,
+          "percent": 0
+        },
+        "1": {
+          "count": 0,
+          "percent": 0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0
+        },
+        "3": {
+          "count": 1,
+          "percent": 100
+        }
+      },
+      "abandoned": 0,
+      "humanGates": {
+        "NOT_TESTED": 1,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "INSUFFICIENT_DATA",
+        "reasons": [
+          "Sample below configured minimum"
+        ]
+      }
+    },
+    "02": {
+      "viewed": 1,
+      "completed": 1,
+      "completionPercent": 100,
+      "attempts": {
+        "samples": 1,
+        "median": 2,
+        "average": 2,
+        "min": 2,
+        "max": 2
+      },
+      "elapsedMinutes": {
+        "samples": 1,
+        "median": 0.032483333333333336,
+        "average": 0.032483333333333336,
+        "min": 0.032483333333333336,
+        "max": 0.032483333333333336
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 0,
+          "percent": 0
+        },
+        "1": {
+          "count": 0,
+          "percent": 0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0
+        },
+        "3": {
+          "count": 1,
+          "percent": 100
+        }
+      },
+      "abandoned": 0,
+      "humanGates": {
+        "NOT_TESTED": 1,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "INSUFFICIENT_DATA",
+        "reasons": [
+          "Sample below configured minimum"
+        ]
+      }
+    },
+    "03": {
+      "viewed": 1,
+      "completed": 1,
+      "completionPercent": 100,
+      "attempts": {
+        "samples": 1,
+        "median": 2,
+        "average": 2,
+        "min": 2,
+        "max": 2
+      },
+      "elapsedMinutes": {
+        "samples": 1,
+        "median": 0.027316666666666666,
+        "average": 0.027316666666666666,
+        "min": 0.027316666666666666,
+        "max": 0.027316666666666666
+      },
+      "hintDistribution": {
+        "0": {
+          "count": 0,
+          "percent": 0
+        },
+        "1": {
+          "count": 0,
+          "percent": 0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0
+        },
+        "3": {
+          "count": 1,
+          "percent": 100
+        }
+      },
+      "abandoned": 0,
+      "humanGates": {
+        "NOT_TESTED": 1,
+        "PASS": 0,
+        "PASS_WITH_OBSERVATION": 0,
+        "FAIL": 0
+      },
+      "fairness": {
+        "signal": "INSUFFICIENT_DATA",
+        "reasons": [
+          "Sample below configured minimum"
+        ]
+      }
+    }
+  },
+  "assistance": {
+    "NO_INTERVENTION": 0,
+    "LIGHT_CLARIFICATION": 1,
+    "DIRECT_ASSISTANCE": 0,
+    "NOT_REVIEWED": 0
+  },
+  "physicalChecklist": {},
+  "PHYSICAL_OVERLAY_VALIDATED": "HUMAN DECISION",
+  "thresholds": {
+    "minimumSessions": 3,
+    "majority": 0.5,
+    "strongHintShare": 0.4,
+    "highAssistanceShare": 0.4,
+    "checkpointMinutes": 45,
+    "longGapMinutes": 15
+  },
+  "limitations": [
+    "Wall time between events includes off-screen work and breaks; active interaction time is unknown.",
+    "Long gaps are observations, not evidence of inactivity or difficulty.",
+    "Missing telemetry cannot be reconstructed as an observed interaction. No raw responses are captured; recurring semantic errors require human review.",
+    "Fairness is a configurable diagnostic, never automatic homologation. Sessions without a view event are excluded from that checkpoint denominator."
+  ],
+  "rows": [
+    {
+      "id": "09770442-afd8-4fb7-ab22-fcc4125d3ec5",
+      "label": "PT-48E7CB5DBFBE",
+      "source": "FIXTURE",
+      "status": "COMPLETED",
+      "partial": false,
+      "elapsedMinutes": 0.15798333333333334,
+      "activeInteractionMinutes": null,
+      "stageMinutes": {
+        "initial": 0.0644,
+        "conference": 0.0072833333333333335,
+        "external": 0.03978333333333333,
+        "interpretation": 0.037066666666666664,
+        "closing": 0.008933333333333333
+      },
+      "timeUntilCP01Minutes": 0.001,
+      "postSolutionMinutes": 0.008983333333333333,
+      "longEventGapsMinutes": [],
+      "checkpoints": {
+        "01": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.06386666666666667
+        },
+        "02": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.032483333333333336
+        },
+        "03": {
+          "viewed": true,
+          "completed": true,
+          "attempts": 2,
+          "hintMax": 3,
+          "elapsedMinutes": 0.027316666666666666
+        }
+      },
+      "intervention": "LIGHT_CLARIFICATION"
+    }
+  ]
+}

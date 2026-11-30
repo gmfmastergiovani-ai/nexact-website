@@ -1,0 +1,2805 @@
+{
+  "numTotalTestSuites": 34,
+  "numPassedTestSuites": 34,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 263,
+  "numPassedTests": 263,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1789044747239,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture exposes health status without requiring a database connection",
+          "status": "passed",
+          "title": "exposes health status without requiring a database connection",
+          "duration": 5.686799999999948,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps Supabase/PostgreSQL optional in local mode",
+          "status": "passed",
+          "title": "keeps Supabase/PostgreSQL optional in local mode",
+          "duration": 0.6398999999998978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture documents required authentication providers",
+          "status": "passed",
+          "title": "documents required authentication providers",
+          "duration": 2.3187000000000353,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture enforces RBAC permission mapping",
+          "status": "passed",
+          "title": "enforces RBAC permission mapping",
+          "duration": 1.542699999999968,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture applies an in-memory rate limit contract",
+          "status": "passed",
+          "title": "applies an in-memory rate limit contract",
+          "duration": 0.5398999999999887,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture maps admin routes to protected permissions",
+          "status": "passed",
+          "title": "maps admin routes to protected permissions",
+          "duration": 0.27060000000005857,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps the AI provider abstract and swappable",
+          "status": "passed",
+          "title": "keeps the AI provider abstract and swappable",
+          "duration": 0.4752000000000862,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture exposes the central platform infrastructure manifest",
+          "status": "passed",
+          "title": "exposes the central platform infrastructure manifest",
+          "duration": 0.9356000000000222,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture standardizes platform errors, logs and shared utilities",
+          "status": "passed",
+          "title": "standardizes platform errors, logs and shared utilities",
+          "duration": 1.3465000000001055,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps the central database schema and baseline migration aligned with P02 domains",
+          "status": "passed",
+          "title": "keeps the central database schema and baseline migration aligned with P02 domains",
+          "duration": 1.869799999999941,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps device management schema, migration and documentation aligned with P04",
+          "status": "passed",
+          "title": "keeps device management schema, migration and documentation aligned with P04",
+          "duration": 1.9764000000000124,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps central licensing schema, migration and documentation aligned with P05",
+          "status": "passed",
+          "title": "keeps central licensing schema, migration and documentation aligned with P05",
+          "duration": 1.1781000000000859,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps the NEXACT Admin module aligned with P06",
+          "status": "passed",
+          "title": "keeps the NEXACT Admin module aligned with P06",
+          "duration": 0.7992999999999029,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps central platform APIs aligned with P07",
+          "status": "passed",
+          "title": "keeps central platform APIs aligned with P07",
+          "duration": 1.577600000000075,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps distribution and updates infrastructure aligned with P08",
+          "status": "passed",
+          "title": "keeps distribution and updates infrastructure aligned with P08",
+          "duration": 1.2567999999998847,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps release management aligned with P09",
+          "status": "passed",
+          "title": "keeps release management aligned with P09",
+          "duration": 1.9583000000000084,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps the central feedback panel aligned with P10",
+          "status": "passed",
+          "title": "keeps the central feedback panel aligned with P10",
+          "duration": 2.853599999999915,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps the official Download Center aligned with P11",
+          "status": "passed",
+          "title": "keeps the official Download Center aligned with P11",
+          "duration": 1.9131999999999607,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps central user and organization management aligned with P12",
+          "status": "passed",
+          "title": "keeps central user and organization management aligned with P12",
+          "duration": 2.9003999999999905,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps the central product, plan and license catalog aligned with P13",
+          "status": "passed",
+          "title": "keeps the central product, plan and license catalog aligned with P13",
+          "duration": 2.7414000000001124,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps the IAM/RBAC system aligned with P14",
+          "status": "passed",
+          "title": "keeps the IAM/RBAC system aligned with P14",
+          "duration": 2.129599999999982,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps monitoring, observability and audit aligned with P15",
+          "status": "passed",
+          "title": "keeps monitoring, observability and audit aligned with P15",
+          "duration": 1.8772999999998774,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend architecture"],
+          "fullName": "backend architecture keeps the developer portal and technical documentation aligned with P16",
+          "status": "passed",
+          "title": "keeps the developer portal and technical documentation aligned with P16",
+          "duration": 1.838899999999967,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044752748,
+      "endTime": 1789044752788.8389,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/backend-architecture.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation contains D01-D40 and exactly three physical envelopes",
+          "status": "passed",
+          "title": "contains D01-D40 and exactly three physical envelopes",
+          "duration": 2.873199999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation renders canonical landing and archive without demo copy",
+          "status": "passed",
+          "title": "renders canonical landing and archive without demo copy",
+          "duration": 17.742100000000164,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation starts with one available stage and later checkpoints locked",
+          "status": "passed",
+          "title": "starts with one available stage and later checkpoints locked",
+          "duration": 0.781400000000076,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation tracks IN_PROGRESS without completing",
+          "status": "passed",
+          "title": "tracks IN_PROGRESS without completing",
+          "duration": 0.26539999999999964,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 accepts 1,4",
+          "status": "passed",
+          "title": "CP01 accepts 1,4",
+          "duration": 0.5768000000000484,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 accepts 1.4",
+          "status": "passed",
+          "title": "CP01 accepts 1.4",
+          "duration": 0.2038000000000011,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 accepts 1,40",
+          "status": "passed",
+          "title": "CP01 accepts 1,40",
+          "duration": 0.15189999999984138,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 accepts 1.40",
+          "status": "passed",
+          "title": "CP01 accepts 1.40",
+          "duration": 0.11900000000014188,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 accepts 1,35",
+          "status": "passed",
+          "title": "CP01 accepts 1,35",
+          "duration": 0.1247000000000753,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 accepts 1.45",
+          "status": "passed",
+          "title": "CP01 accepts 1.45",
+          "duration": 0.14180000000010295,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 accepts 1,35000000",
+          "status": "passed",
+          "title": "CP01 accepts 1,35000000",
+          "duration": 0.10549999999989268,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 accepts 1.45000000",
+          "status": "passed",
+          "title": "CP01 accepts 1.45000000",
+          "duration": 0.08969999999999345,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 accepts 1,40 m",
+          "status": "passed",
+          "title": "CP01 accepts 1,40 m",
+          "duration": 0.10859999999979664,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 accepts  1.40 metros ",
+          "status": "passed",
+          "title": "CP01 accepts  1.40 metros ",
+          "duration": 0.08529999999996107,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects 1.3499",
+          "status": "passed",
+          "title": "CP01 rejects 1.3499",
+          "duration": 0.26640000000020336,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects 1.4501",
+          "status": "passed",
+          "title": "CP01 rejects 1.4501",
+          "duration": 0.1230000000000473,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects 0",
+          "status": "passed",
+          "title": "CP01 rejects 0",
+          "duration": 0.06910000000016225,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects -1.4",
+          "status": "passed",
+          "title": "CP01 rejects -1.4",
+          "duration": 0.05490000000008877,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects 140",
+          "status": "passed",
+          "title": "CP01 rejects 140",
+          "duration": 0.04690000000005057,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects 1,4,0",
+          "status": "passed",
+          "title": "CP01 rejects 1,4,0",
+          "duration": 0.047700000000077125,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects 1e0",
+          "status": "passed",
+          "title": "CP01 rejects 1e0",
+          "duration": 0.04489999999987049,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects 0x1",
+          "status": "passed",
+          "title": "CP01 rejects 0x1",
+          "duration": 0.04239999999981592,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects Infinity",
+          "status": "passed",
+          "title": "CP01 rejects Infinity",
+          "duration": 0.05160000000000764,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects NaN",
+          "status": "passed",
+          "title": "CP01 rejects NaN",
+          "duration": 0.05379999999991014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects CAMPO-42",
+          "status": "passed",
+          "title": "CP01 rejects CAMPO-42",
+          "duration": 0.04349999999999454,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects 1.40cm",
+          "status": "passed",
+          "title": "CP01 rejects 1.40cm",
+          "duration": 0.04870000000005348,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects 1.40 lixo",
+          "status": "passed",
+          "title": "CP01 rejects 1.40 lixo",
+          "duration": 0.04179999999996653,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 rejects ",
+          "status": "passed",
+          "title": "CP01 rejects ",
+          "duration": 0.04010000000016589,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP02 accepts H-3",
+          "status": "passed",
+          "title": "CP02 accepts H-3",
+          "duration": 0.46869999999989886,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP02 accepts H3",
+          "status": "passed",
+          "title": "CP02 accepts H3",
+          "duration": 0.151299999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP02 accepts h-3",
+          "status": "passed",
+          "title": "CP02 accepts h-3",
+          "duration": 0.07609999999999673,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP02 accepts h3",
+          "status": "passed",
+          "title": "CP02 accepts h3",
+          "duration": 0.06579999999985375,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP02 accepts  H - 3 ",
+          "status": "passed",
+          "title": "CP02 accepts  H - 3 ",
+          "duration": 0.05420000000003711,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP02 rejects H-4",
+          "status": "passed",
+          "title": "CP02 rejects H-4",
+          "duration": 0.09780000000000655,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP02 rejects 3",
+          "status": "passed",
+          "title": "CP02 rejects 3",
+          "duration": 0.05510000000003856,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP02 rejects H33",
+          "status": "passed",
+          "title": "CP02 rejects H33",
+          "duration": 0.051300000000082946,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP02 rejects HH3",
+          "status": "passed",
+          "title": "CP02 rejects HH3",
+          "duration": 0.0725999999999658,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation server refuses later checkpoints and hints before prerequisites",
+          "status": "passed",
+          "title": "server refuses later checkpoints and hints before prerequisites",
+          "duration": 0.27319999999986067,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 accepts CONVERGÊNCIA",
+          "status": "passed",
+          "title": "CP03 accepts CONVERGÊNCIA",
+          "duration": 0.2718999999999596,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 accepts convergencia",
+          "status": "passed",
+          "title": "CP03 accepts convergencia",
+          "duration": 0.10490000000004329,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 accepts convergência das referências independentes",
+          "status": "passed",
+          "title": "CP03 accepts convergência das referências independentes",
+          "duration": 0.11580000000003565,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 accepts As referências independentes convergem para o mesmo ponto.",
+          "status": "passed",
+          "title": "CP03 accepts As referências independentes convergem para o mesmo ponto.",
+          "duration": 0.0727999999999156,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 accepts referências independentes apontam para um mesmo ponto",
+          "status": "passed",
+          "title": "CP03 accepts referências independentes apontam para um mesmo ponto",
+          "duration": 0.08750000000009095,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 accepts referências independentes convergem para a mesma relação",
+          "status": "passed",
+          "title": "CP03 accepts referências independentes convergem para a mesma relação",
+          "duration": 0.08609999999998763,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 rejects direção",
+          "status": "passed",
+          "title": "CP03 rejects direção",
+          "duration": 0.10969999999997526,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 rejects mapa",
+          "status": "passed",
+          "title": "CP03 rejects mapa",
+          "duration": 0.05940000000009604,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 rejects caminho",
+          "status": "passed",
+          "title": "CP03 rejects caminho",
+          "duration": 0.07280000000014297,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 rejects seta",
+          "status": "passed",
+          "title": "CP03 rejects seta",
+          "duration": 0.07110000000011496,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 rejects ponto",
+          "status": "passed",
+          "title": "CP03 rejects ponto",
+          "duration": 0.06060000000002219,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 rejects mesmo ponto",
+          "status": "passed",
+          "title": "CP03 rejects mesmo ponto",
+          "duration": 0.05690000000004147,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 rejects não é convergência",
+          "status": "passed",
+          "title": "CP03 rejects não é convergência",
+          "duration": 0.09090000000014697,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 rejects convergência ou divergência",
+          "status": "passed",
+          "title": "CP03 rejects convergência ou divergência",
+          "duration": 0.06580000000008113,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 rejects convergência não",
+          "status": "passed",
+          "title": "CP03 rejects convergência não",
+          "duration": 0.05910000000017135,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP03 rejects as referências não convergem para o mesmo ponto",
+          "status": "passed",
+          "title": "CP03 rejects as referências não convergem para o mesmo ponto",
+          "duration": 0.06989999999996144,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation rejects invalid identifiers, oversized input and prototype keys",
+          "status": "passed",
+          "title": "rejects invalid identifiers, oversized input and prototype keys",
+          "duration": 0.26939999999990505,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP01 reveals II; physical acknowledgement opens III and CP02",
+          "status": "passed",
+          "title": "CP01 reveals II; physical acknowledgement opens III and CP02",
+          "duration": 0.24319999999988795,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation CP02 reveals D27; CP03 reveals D39 but not D40",
+          "status": "passed",
+          "title": "CP02 reveals D27; CP03 reveals D39 but not D40",
+          "duration": 0.27330000000006294,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation D40 follows acknowledged D39 and completion follows D40",
+          "status": "passed",
+          "title": "D40 follows acknowledged D39 and completion follows D40",
+          "duration": 0.15420000000017353,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation cannot jump milestones or complete locked checkpoints",
+          "status": "passed",
+          "title": "cannot jump milestones or complete locked checkpoints",
+          "duration": 0.4048999999999978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation tracks REVEALED without authorizing future stages",
+          "status": "passed",
+          "title": "tracks REVEALED without authorizing future stages",
+          "duration": 0.13409999999998945,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation discards unknown/premature state and duplicates",
+          "status": "passed",
+          "title": "discards unknown/premature state and duplicates",
+          "duration": 0.23870000000010805,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation ignores legacy, corrupt and cross-expedition storage",
+          "status": "passed",
+          "title": "ignores legacy, corrupt and cross-expedition storage",
+          "duration": 0.42269999999984975,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation roundtrips through storage and resets only one expedition",
+          "status": "passed",
+          "title": "roundtrips through storage and resets only one expedition",
+          "duration": 1.2179000000000997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation supplies three progressive hints without literal answers",
+          "status": "passed",
+          "title": "supplies three progressive hints without literal answers",
+          "duration": 0.9104999999999563,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation masks locked presentation and spoilers in initial HTML",
+          "status": "passed",
+          "title": "masks locked presentation and spoilers in initial HTML",
+          "duration": 18.058700000000044,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-02 canonical reconciliation"],
+          "fullName": "BD-WEB-02 canonical reconciliation keeps canonical imports separate from legacy and actions server-side",
+          "status": "passed",
+          "title": "keeps canonical imports separate from legacy and actions server-side",
+          "duration": 75.39589999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044751283,
+      "endTime": 1789044751408.396,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/beyond-discovery-canonical.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority checks migration and read/write health with rollback",
+          "status": "passed",
+          "title": "checks migration and read/write health with rollback",
+          "duration": 472.6065000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority persists complete progression, hints, reset and history across connections",
+          "status": "passed",
+          "title": "persists complete progression, hints, reset and history across connections",
+          "duration": 1309.4581000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority serializes concurrent first session creation",
+          "status": "passed",
+          "title": "serializes concurrent first session creation",
+          "duration": 38.95330000000013,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority serializes checkpoint duplicates across clients",
+          "status": "passed",
+          "title": "serializes checkpoint duplicates across clients",
+          "duration": 438.0474000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority serializes hint duplicates across clients",
+          "status": "passed",
+          "title": "serializes hint duplicates across clients",
+          "duration": 219.41570000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority serializes milestone duplicates across clients",
+          "status": "passed",
+          "title": "serializes milestone duplicates across clients",
+          "duration": 274.0365999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority rejects stale revision and keeps reset dominant during a checkpoint race",
+          "status": "passed",
+          "title": "rejects stale revision and keeps reset dominant during a checkpoint race",
+          "duration": 149.54629999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority rolls back work atomically and emits no rows",
+          "status": "passed",
+          "title": "rolls back work atomically and emits no rows",
+          "duration": 129.51599999999962,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority rolls back receipt insertion when an operation constraint fails",
+          "status": "passed",
+          "title": "rolls back receipt insertion when an operation constraint fails",
+          "duration": 65.39509999999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority keeps the eight-attempt window across connections and reset",
+          "status": "passed",
+          "title": "keeps the eight-attempt window across connections and reset",
+          "duration": 939.6695,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority reconciles durable idempotency and rejects same key with a different command",
+          "status": "passed",
+          "title": "reconciles durable idempotency and rejects same key with a different command",
+          "duration": 71.42559999999958,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority looks up durable idempotency older than the in-memory window",
+          "status": "passed",
+          "title": "looks up durable idempotency older than the in-memory window",
+          "duration": 8782.0163,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority fails closed on corrupted eventType",
+          "status": "passed",
+          "title": "fails closed on corrupted eventType",
+          "duration": 51.36769999999888,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority fails closed on corrupted sequence",
+          "status": "passed",
+          "title": "fails closed on corrupted sequence",
+          "duration": 57.264900000000125,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority fails closed on corrupted previousReceiptHash",
+          "status": "passed",
+          "title": "fails closed on corrupted previousReceiptHash",
+          "duration": 57.43549999999959,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority fails closed on corrupted signature",
+          "status": "passed",
+          "title": "fails closed on corrupted signature",
+          "duration": 57.362999999999374,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority audits closed epochs and detects truncation of the active chain",
+          "status": "passed",
+          "title": "audits closed epochs and detects truncation of the active chain",
+          "duration": 127.10549999999967,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority enforces sequence uniqueness, epoch uniqueness, foreign keys and CAS",
+          "status": "passed",
+          "title": "enforces sequence uniqueness, epoch uniqueness, foreign keys and CAS",
+          "duration": 261.15980000000127,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority isolates sessions and expeditions without storing cookie tokens or answers",
+          "status": "passed",
+          "title": "isolates sessions and expeditions without storing cookie tokens or answers",
+          "duration": 96.84590000000026,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority expires after inactivity, audits without writes, and purges only on explicit retention",
+          "status": "passed",
+          "title": "expires after inactivity, audits without writes, and purges only on explicit retention",
+          "duration": 90.21290000000045,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority fails closed with the wrong signing secret",
+          "status": "passed",
+          "title": "fails closed with the wrong signing secret",
+          "duration": 30.748900000000503,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority preserves exact signed timestamps across different connection time zones",
+          "status": "passed",
+          "title": "preserves exact signed timestamps across different connection time zones",
+          "duration": 154.73240000000078,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority detects inconsistent durable idempotency metadata",
+          "status": "passed",
+          "title": "detects inconsistent durable idempotency metadata",
+          "duration": 52.861799999998766,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-04 PostgreSQL durable authority"],
+          "fullName": "BD-WEB-04 PostgreSQL durable authority retention rechecks an expired candidate after a concurrent session renewal",
+          "status": "passed",
+          "title": "retention rechecks an expired candidate after a concurrent session renewal",
+          "duration": 110.41319999999905,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044748684,
+      "endTime": 1789044762725.413,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/beyond-discovery-durable.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP01 1,4",
+          "status": "passed",
+          "title": "CP01 1,4",
+          "duration": 12.138500000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP01 1.4",
+          "status": "passed",
+          "title": "CP01 1.4",
+          "duration": 1.3378000000000156,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP01 1,40",
+          "status": "passed",
+          "title": "CP01 1,40",
+          "duration": 0.9184000000000196,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP01 1.40",
+          "status": "passed",
+          "title": "CP01 1.40",
+          "duration": 0.8438000000000443,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP01 1,35",
+          "status": "passed",
+          "title": "CP01 1,35",
+          "duration": 0.8453999999999837,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP01 1.45",
+          "status": "passed",
+          "title": "CP01 1.45",
+          "duration": 0.6322000000000116,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP01 1.4 m",
+          "status": "passed",
+          "title": "CP01 1.4 m",
+          "duration": 1.0281000000000518,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP01 1,40 metro",
+          "status": "passed",
+          "title": "CP01 1,40 metro",
+          "duration": 0.8239000000000374,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP01  1.40 metros ",
+          "status": "passed",
+          "title": "CP01  1.40 metros ",
+          "duration": 0.8851000000000226,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects 1e0",
+          "status": "passed",
+          "title": "rejects 1e0",
+          "duration": 0.7665999999999826,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects 0x1",
+          "status": "passed",
+          "title": "rejects 0x1",
+          "duration": 0.394299999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects NaN",
+          "status": "passed",
+          "title": "rejects NaN",
+          "duration": 0.19300000000004047,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects 1.4 1.5",
+          "status": "passed",
+          "title": "rejects 1.4 1.5",
+          "duration": 0.12590000000000146,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects 1,4,0",
+          "status": "passed",
+          "title": "rejects 1,4,0",
+          "duration": 0.10319999999995844,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects 1.349999",
+          "status": "passed",
+          "title": "rejects 1.349999",
+          "duration": 0.21300000000002228,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects 1.450001",
+          "status": "passed",
+          "title": "rejects 1.450001",
+          "duration": 0.26029999999997244,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects 1.4cm",
+          "status": "passed",
+          "title": "rejects 1.4cm",
+          "duration": 0.16500000000002046,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP02 H-3",
+          "status": "passed",
+          "title": "CP02 H-3",
+          "duration": 2.326599999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP02 H3",
+          "status": "passed",
+          "title": "CP02 H3",
+          "duration": 0.9733999999999696,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP02 h-3",
+          "status": "passed",
+          "title": "CP02 h-3",
+          "duration": 2.5073999999999614,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP02 h3",
+          "status": "passed",
+          "title": "CP02 h3",
+          "duration": 3.594699999999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority CP02  H - 3 ",
+          "status": "passed",
+          "title": "CP02  H - 3 ",
+          "duration": 1.7051999999999907,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 convergencia",
+          "status": "passed",
+          "title": "versioned CP03 convergencia",
+          "duration": 0.3608000000000402,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 relacoes diferentes encontram o mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 relacoes diferentes encontram o mesmo ponto",
+          "duration": 0.09109999999998308,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 relacoes independentes convergem para o mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 relacoes independentes convergem para o mesmo ponto",
+          "duration": 0.058400000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 convergencia das referencias",
+          "status": "passed",
+          "title": "versioned CP03 convergencia das referencias",
+          "duration": 0.05169999999998254,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 convergencia de referencias",
+          "status": "passed",
+          "title": "versioned CP03 convergencia de referencias",
+          "duration": 0.048199999999951615,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 convergencia de referencias independentes",
+          "status": "passed",
+          "title": "versioned CP03 convergencia de referencias independentes",
+          "duration": 0.06579999999996744,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 convergencia das referencias independentes",
+          "status": "passed",
+          "title": "versioned CP03 convergencia das referencias independentes",
+          "duration": 0.08330000000000837,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 convergencia para um mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 convergencia para um mesmo ponto",
+          "duration": 0.05489999999997508,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 convergencia para o mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 convergencia para o mesmo ponto",
+          "duration": 0.0846000000000231,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 referencias independentes convergindo para o mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 referencias independentes convergindo para o mesmo ponto",
+          "duration": 0.07359999999994216,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 referencias independentes convergindo para um mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 referencias independentes convergindo para um mesmo ponto",
+          "duration": 0.05099999999993088,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 referencias independentes convergem para o mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 referencias independentes convergem para o mesmo ponto",
+          "duration": 0.04689999999993688,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 referencias independentes convergem para um mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 referencias independentes convergem para um mesmo ponto",
+          "duration": 0.04869999999993979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 as referencias independentes convergem para o mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 as referencias independentes convergem para o mesmo ponto",
+          "duration": 0.04769999999996344,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 as referencias independentes convergem para um mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 as referencias independentes convergem para um mesmo ponto",
+          "duration": 0.05089999999995598,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 referencias independentes apontam para o mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 referencias independentes apontam para o mesmo ponto",
+          "duration": 0.04899999999997817,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 referencias independentes apontam para um mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 referencias independentes apontam para um mesmo ponto",
+          "duration": 0.047700000000077125,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 as referencias independentes apontam para um mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 as referencias independentes apontam para um mesmo ponto",
+          "duration": 0.060100000000034015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 as referencias independentes apontam para o mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 as referencias independentes apontam para o mesmo ponto",
+          "duration": 0.09569999999996526,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 referencias independentes convergem para a mesma relacao",
+          "status": "passed",
+          "title": "versioned CP03 referencias independentes convergem para a mesma relacao",
+          "duration": 0.07979999999997744,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 referencias independentes convergem para uma mesma relacao",
+          "status": "passed",
+          "title": "versioned CP03 referencias independentes convergem para uma mesma relacao",
+          "duration": 0.04939999999999145,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 referencias independentes se encontram no mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 referencias independentes se encontram no mesmo ponto",
+          "duration": 0.04660000000001219,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 encontro de referencias independentes em um mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 encontro de referencias independentes em um mesmo ponto",
+          "duration": 0.05750000000000455,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority versioned CP03 encontro de referencias independentes no mesmo ponto",
+          "status": "passed",
+          "title": "versioned CP03 encontro de referencias independentes no mesmo ponto",
+          "duration": 0.04539999999997235,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects ambiguous CP03 direcao",
+          "status": "passed",
+          "title": "rejects ambiguous CP03 direcao",
+          "duration": 0.16769999999996799,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects ambiguous CP03 mapa",
+          "status": "passed",
+          "title": "rejects ambiguous CP03 mapa",
+          "duration": 0.06380000000001473,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects ambiguous CP03 caminho",
+          "status": "passed",
+          "title": "rejects ambiguous CP03 caminho",
+          "duration": 0.048599999999964894,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects ambiguous CP03 seta",
+          "status": "passed",
+          "title": "rejects ambiguous CP03 seta",
+          "duration": 0.056100000000014916,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects ambiguous CP03 ponto",
+          "status": "passed",
+          "title": "rejects ambiguous CP03 ponto",
+          "duration": 0.05719999999996617,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects ambiguous CP03 cruzamento",
+          "status": "passed",
+          "title": "rejects ambiguous CP03 cruzamento",
+          "duration": 0.06979999999998654,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects ambiguous CP03 as linhas se cruzam",
+          "status": "passed",
+          "title": "rejects ambiguous CP03 as linhas se cruzam",
+          "duration": 0.04750000000001364,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects ambiguous CP03 nao ha convergencia",
+          "status": "passed",
+          "title": "rejects ambiguous CP03 nao ha convergencia",
+          "duration": 0.06380000000001473,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects ambiguous CP03 convergencia ou divergencia",
+          "status": "passed",
+          "title": "rejects ambiguous CP03 convergencia ou divergencia",
+          "duration": 0.052800000000047476,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rejects future transitions and payloads",
+          "status": "passed",
+          "title": "rejects future transitions and payloads",
+          "duration": 2.2187000000000126,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority derives the canonical chain, D39 before D40, and completion once",
+          "status": "passed",
+          "title": "derives the canonical chain, D39 before D40, and completion once",
+          "duration": 15.767600000000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority same key retries and simultaneous calls advance once",
+          "status": "passed",
+          "title": "same key retries and simultaneous calls advance once",
+          "duration": 1.2940999999999576,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority duplicate milestone and hints are idempotent; hints never approve checkpoint",
+          "status": "passed",
+          "title": "duplicate milestone and hints are idempotent; hints never approve checkpoint",
+          "duration": 7.097099999999955,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority reset wins over delayed checkpoint, rejects old epoch replay",
+          "status": "passed",
+          "title": "reset wins over delayed checkpoint, rejects old epoch replay",
+          "duration": 1.20150000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority reset wins over delayed hint, rejects old epoch replay",
+          "status": "passed",
+          "title": "reset wins over delayed hint, rejects old epoch replay",
+          "duration": 0.4029999999999063,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority reset after accepted request invalidates its chain",
+          "status": "passed",
+          "title": "reset after accepted request invalidates its chain",
+          "duration": 0.7069000000000187,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority stale concurrent commands reconcile without branching",
+          "status": "passed",
+          "title": "stale concurrent commands reconcile without branching",
+          "duration": 0.7781999999999698,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority lost response and missing/corrupt/incomplete/forged cache recover from authority",
+          "status": "passed",
+          "title": "lost response and missing/corrupt/incomplete/forged cache recover from authority",
+          "duration": 1.5189000000000306,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority never promotes v2 achievements into new session",
+          "status": "passed",
+          "title": "never promotes v2 achievements into new session",
+          "duration": 1.2269000000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority authenticates all receipt fields and rejects truncation against server head",
+          "status": "passed",
+          "title": "authenticates all receipt fields and rejects truncation against server head",
+          "duration": 2.380700000000047,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority invalid authoritative chain fails closed",
+          "status": "passed",
+          "title": "invalid authoritative chain fails closed",
+          "duration": 1.1326999999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority rate limit uses controlled time and survives reset",
+          "status": "passed",
+          "title": "rate limit uses controlled time and survives reset",
+          "duration": 1.2594000000000278,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority separates future expedition and preserves anonymous account association slot",
+          "status": "passed",
+          "title": "separates future expedition and preserves anonymous account association slot",
+          "duration": 0.7015999999999849,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority logs no answer, signature, cookie, or secret",
+          "status": "passed",
+          "title": "logs no answer, signature, cookie, or secret",
+          "duration": 0.684099999999944,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority production missing/short secret fails closed; test secret is explicit",
+          "status": "passed",
+          "title": "production missing/short secret fails closed; test secret is explicit",
+          "duration": 0.5667000000000826,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-03 authority"],
+          "fullName": "BD-WEB-03 authority derivation rejects premature completion, repeated reset, and wrong answer policy",
+          "status": "passed",
+          "title": "derivation rejects premature completion, repeated reset, and wrong answer policy",
+          "duration": 0.42210000000000036,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "retains explicitly approved historical answer policy versions",
+          "status": "passed",
+          "title": "retains explicitly approved historical answer policy versions",
+          "duration": 0.33219999999994343,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044754984,
+      "endTime": 1789044755060.3323,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/beyond-discovery-hardening.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience explains the physical and digital relationship on the landing",
+          "status": "passed",
+          "title": "explains the physical and digital relationship on the landing",
+          "duration": 16.98070000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience catalogues only BD-101 with the requested capacity and status",
+          "status": "passed",
+          "title": "catalogues only BD-101 with the requested capacity and status",
+          "duration": 2.8853999999998905,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience starts with Initial available and all later stages locked",
+          "status": "passed",
+          "title": "starts with Initial available and all later stages locked",
+          "duration": 0.6983000000000175,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience completes Initial and makes Envelope II available after the fixture",
+          "status": "passed",
+          "title": "completes Initial and makes Envelope II available after the fixture",
+          "duration": 0.23979999999983193,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience restores visual stages from validated persisted progress",
+          "status": "passed",
+          "title": "restores visual stages from validated persisted progress",
+          "duration": 1.1972000000000662,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience reset returns later stages to locked",
+          "status": "passed",
+          "title": "reset returns later stages to locked",
+          "duration": 0.25090000000000146,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience discards unknown checkpoint IDs instead of advancing future envelopes",
+          "status": "passed",
+          "title": "discards unknown checkpoint IDs instead of advancing future envelopes",
+          "duration": 0.20949999999993452,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience hides locked record and media titles, content, and source in presentation",
+          "status": "passed",
+          "title": "hides locked record and media titles, content, and source in presentation",
+          "duration": 1.8099999999999454,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience offers local audio controls and a text description only after unlock",
+          "status": "passed",
+          "title": "offers local audio controls and a text description only after unlock",
+          "duration": 2.1825000000001182,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience ships a valid three second mono PCM fixture",
+          "status": "passed",
+          "title": "ships a valid three second mono PCM fixture",
+          "duration": 2.213999999999942,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience renders shell areas and routes hints directly to the fixture checkpoint",
+          "status": "passed",
+          "title": "renders shell areas and routes hints directly to the fixture checkpoint",
+          "duration": 4.332300000000032,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience does not reveal hints or a fixture answer on direct entry",
+          "status": "passed",
+          "title": "does not reveal hints or a fixture answer on direct entry",
+          "duration": 3.8938000000000557,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-01 visual experience"],
+          "fullName": "BD-WEB-01 visual experience provides a direct archive return on shell and QR entry",
+          "status": "passed",
+          "title": "provides a direct archive return on shell and QR entry",
+          "duration": 0.8713999999999942,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044749877,
+      "endTime": 1789044749915.8713,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/beyond-discovery-visual.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine renders the landing and its archive CTA",
+          "status": "passed",
+          "title": "renders the landing and its archive CTA",
+          "duration": 20.193700000000035,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine renders only the registered expedition in archive",
+          "status": "passed",
+          "title": "renders only the registered expedition in archive",
+          "duration": 3.0737000000000307,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine finds BD-101 and rejects unknown expeditions",
+          "status": "passed",
+          "title": "finds BD-101 and rejects unknown expeditions",
+          "duration": 0.7617000000000189,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine builds a stable checkpoint deep link",
+          "status": "passed",
+          "title": "builds a stable checkpoint deep link",
+          "duration": 0.2942999999999074,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine rejects an invalid checkpoint",
+          "status": "passed",
+          "title": "rejects an invalid checkpoint",
+          "duration": 0.24230000000000018,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine rejects inherited object keys",
+          "status": "passed",
+          "title": "rejects inherited object keys",
+          "duration": 0.22410000000002128,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine returns incorrect without the solution",
+          "status": "passed",
+          "title": "returns incorrect without the solution",
+          "duration": 0.20650000000000546,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine validates fictitious response on the server",
+          "status": "passed",
+          "title": "validates fictitious response on the server",
+          "duration": 0.14470000000005712,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine rejects oversized input",
+          "status": "passed",
+          "title": "rejects oversized input",
+          "duration": 0.161200000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine provides exactly three progressive hints",
+          "status": "passed",
+          "title": "provides exactly three progressive hints",
+          "duration": 0.3410000000000082,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine rejects invalid hint levels",
+          "status": "passed",
+          "title": "rejects invalid hint levels",
+          "duration": 0.25749999999993634,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine starts locked and unlocks only the completed checkpoint",
+          "status": "passed",
+          "title": "starts locked and unlocks only the completed checkpoint",
+          "duration": 0.22649999999998727,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine does not duplicate checkpoint completion",
+          "status": "passed",
+          "title": "does not duplicate checkpoint completion",
+          "duration": 0.3482999999999947,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine persists completion, hints and ending in a versioned record",
+          "status": "passed",
+          "title": "persists completion, hints and ending in a versioned record",
+          "duration": 0.4248999999999796,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine reset produces empty progress and expedition keys are isolated",
+          "status": "passed",
+          "title": "reset produces empty progress and expedition keys are isolated",
+          "duration": 0.7029999999999745,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine ignores corrupt and obsolete storage",
+          "status": "passed",
+          "title": "ignores corrupt and obsolete storage",
+          "duration": 0.32960000000002765,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine filters unknown checkpoints and premature endings",
+          "status": "passed",
+          "title": "filters unknown checkpoints and premature endings",
+          "duration": 0.2277000000000271,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine keeps solution and hints out of public configuration",
+          "status": "passed",
+          "title": "keeps solution and hints out of public configuration",
+          "duration": 0.5831999999999198,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine declares the server-action boundary",
+          "status": "passed",
+          "title": "declares the server-action boundary",
+          "duration": 2.699799999999982,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["BD-WEB-00 — fixtures and engine"],
+          "fullName": "BD-WEB-00 — fixtures and engine provides accessible control semantics and confirmations",
+          "status": "passed",
+          "title": "provides accessible control semantics and confirmations",
+          "duration": 0.9844000000000506,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044753504,
+      "endTime": 1789044753536.9844,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/beyond-discovery.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["cache local seguro"],
+          "fullName": "cache local seguro criptografa conteúdo e valida integridade com AES-GCM",
+          "status": "passed",
+          "title": "criptografa conteúdo e valida integridade com AES-GCM",
+          "duration": 13.427300000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["sincronização inteligente"],
+          "fullName": "sincronização inteligente mantém a fila intacta durante operação offline",
+          "status": "passed",
+          "title": "mantém a fila intacta durante operação offline",
+          "duration": 2.8962000000000216,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["sincronização inteligente"],
+          "fullName": "sincronização inteligente recupera sessão, licença, configurações, dispositivo e dados na ordem correta",
+          "status": "passed",
+          "title": "recupera sessão, licença, configurações, dispositivo e dados na ordem correta",
+          "duration": 2.4938999999999965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["sincronização inteligente"],
+          "fullName": "sincronização inteligente envia alterações pendentes e busca somente lotes incrementais",
+          "status": "passed",
+          "title": "envia alterações pendentes e busca somente lotes incrementais",
+          "duration": 0.7265000000000441,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["sincronização inteligente"],
+          "fullName": "sincronização inteligente resolve conflito por versão e data sem descartar dados silenciosamente",
+          "status": "passed",
+          "title": "resolve conflito por versão e data sem descartar dados silenciosamente",
+          "duration": 0.5357999999999947,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044758546,
+      "endTime": 1789044758566.7266,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/intelligent-sync.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["NMC-CP03 — página pública do Marketing Center"],
+          "fullName": "NMC-CP03 — página pública do Marketing Center publica a rota com metadata, canonical e headings semânticos",
+          "status": "passed",
+          "title": "publica a rota com metadata, canonical e headings semânticos",
+          "duration": 5.684100000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NMC-CP03 — página pública do Marketing Center"],
+          "fullName": "NMC-CP03 — página pública do Marketing Center mantém o CTA em uma rota institucional sem expor a origem técnica",
+          "status": "passed",
+          "title": "mantém o CTA em uma rota institucional sem expor a origem técnica",
+          "duration": 2.8654999999999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NMC-CP03 — página pública do Marketing Center"],
+          "fullName": "NMC-CP03 — página pública do Marketing Center classifica e valida todos os CTAs da página",
+          "status": "passed",
+          "title": "classifica e valida todos os CTAs da página",
+          "duration": 1.2696000000000254,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NMC-CP03 — página pública do Marketing Center"],
+          "fullName": "NMC-CP03 — página pública do Marketing Center explica a experiência navegável e os efeitos externos bloqueados",
+          "status": "passed",
+          "title": "explica a experiência navegável e os efeitos externos bloqueados",
+          "duration": 2.069499999999948,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NMC-CP03 — página pública do Marketing Center"],
+          "fullName": "NMC-CP03 — página pública do Marketing Center explica as capacidades sem oferta pública ou pricing definitivo",
+          "status": "passed",
+          "title": "explica as capacidades sem oferta pública ou pricing definitivo",
+          "duration": 1.8641999999999825,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NMC-CP03 — página pública do Marketing Center"],
+          "fullName": "NMC-CP03 — página pública do Marketing Center integra a rota à descoberta de produtos e ao sitemap",
+          "status": "passed",
+          "title": "integra a rota à descoberta de produtos e ao sitemap",
+          "duration": 1.7664999999999509,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NMC-CP03 — página pública do Marketing Center"],
+          "fullName": "NMC-CP03 — página pública do Marketing Center usa uma arte social própria e válida",
+          "status": "passed",
+          "title": "usa uma arte social própria e válida",
+          "duration": 4.664800000000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NMC-CP03 — página pública do Marketing Center"],
+          "fullName": "NMC-CP03 — página pública do Marketing Center mantém FAQ nativo e representação visual corretamente identificada",
+          "status": "passed",
+          "title": "mantém FAQ nativo e representação visual corretamente identificada",
+          "duration": 1.6999999999999886,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NMC-CP03 — página pública do Marketing Center"],
+          "fullName": "NMC-CP03 — página pública do Marketing Center mantém migrations fora do build da Vercel",
+          "status": "passed",
+          "title": "mantém migrations fora do build da Vercel",
+          "duration": 1.5826000000000136,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044757637,
+      "endTime": 1789044757660.5825,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/marketing-center-product-page.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["NEXACT ID"],
+          "fullName": "NEXACT ID hashes and verifies passwords without storing plaintext",
+          "status": "passed",
+          "title": "hashes and verifies passwords without storing plaintext",
+          "duration": 165.0585000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NEXACT ID"],
+          "fullName": "NEXACT ID creates and validates signed access tokens",
+          "status": "passed",
+          "title": "creates and validates signed access tokens",
+          "duration": 2.527900000000045,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NEXACT ID"],
+          "fullName": "NEXACT ID documents the official API contract for NEXACT ID",
+          "status": "passed",
+          "title": "documents the official API contract for NEXACT ID",
+          "duration": 1.3677999999999884,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NEXACT ID"],
+          "fullName": "NEXACT ID creates transactional email templates for account verification and password reset",
+          "status": "passed",
+          "title": "creates transactional email templates for account verification and password reset",
+          "duration": 1.3728000000000975,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NEXACT ID"],
+          "fullName": "NEXACT ID keeps transactional email safe when no provider key is configured",
+          "status": "passed",
+          "title": "keeps transactional email safe when no provider key is configured",
+          "duration": 2.010300000000143,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044748376,
+      "endTime": 1789044748549.0103,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/nexact-id.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["NexactSdk"],
+          "fullName": "NexactSdk disponibiliza todos os módulos oficiais",
+          "status": "passed",
+          "title": "disponibiliza todos os módulos oficiais",
+          "duration": 6.623899999999935,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NexactSdk"],
+          "fullName": "NexactSdk autentica e mantém tokens somente no armazenamento criptografado",
+          "status": "passed",
+          "title": "autentica e mantém tokens somente no armazenamento criptografado",
+          "duration": 63.69870000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NexactSdk"],
+          "fullName": "NexactSdk renova a sessão uma vez após 401 e repete a chamada original",
+          "status": "passed",
+          "title": "renova a sessão uma vez após 401 e repete a chamada original",
+          "duration": 10.111499999999978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NexactSdk"],
+          "fullName": "NexactSdk consulta flags e parâmetros por uma interface simples",
+          "status": "passed",
+          "title": "consulta flags e parâmetros por uma interface simples",
+          "duration": 6.15339999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["NexactSdk"],
+          "fullName": "NexactSdk bloqueia telemetria sem consentimento e transporte inseguro",
+          "status": "passed",
+          "title": "bloqueia telemetria sem consentimento e transporte inseguro",
+          "duration": 2.8439999999999372,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044754348,
+      "endTime": 1789044754437.844,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/nexact-sdk.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Página pública de compatibilidade DWG"],
+          "fullName": "Página pública de compatibilidade DWG explica o fluxo assistido sem prometer suporte nativo ou automático",
+          "status": "passed",
+          "title": "explica o fluxo assistido sem prometer suporte nativo ou automático",
+          "duration": 9.19580000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Página pública de compatibilidade DWG"],
+          "fullName": "Página pública de compatibilidade DWG documenta limites do perfil certificado e a responsabilidade de terceiros",
+          "status": "passed",
+          "title": "documenta limites do perfil certificado e a responsabilidade de terceiros",
+          "duration": 1.9892000000000394,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044758133,
+      "endTime": 1789044758143.9893,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/nexactcad-dwg-compatibility-page.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Página oficial do NexactCAD"],
+          "fullName": "Página oficial do NexactCAD publica uma galeria completa usando evidências reais existentes",
+          "status": "passed",
+          "title": "publica uma galeria completa usando evidências reais existentes",
+          "duration": 8.323399999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Página oficial do NexactCAD"],
+          "fullName": "Página oficial do NexactCAD descreve somente grupos funcionais existentes no Beta",
+          "status": "passed",
+          "title": "descreve somente grupos funcionais existentes no Beta",
+          "duration": 0.6236999999999853,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Página oficial do NexactCAD"],
+          "fullName": "Página oficial do NexactCAD reutiliza a versão oficial definida pela Central de Downloads",
+          "status": "passed",
+          "title": "reutiliza a versão oficial definida pela Central de Downloads",
+          "duration": 0.36820000000000164,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044759928,
+      "endTime": 1789044759937.3682,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/nexactcad-product-page.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Feed público de atualização do NexactCAD"],
+          "fullName": "Feed público de atualização do NexactCAD publica o Build 64 somente para entrega manual enquanto não há Authenticode",
+          "status": "passed",
+          "title": "publica o Build 64 somente para entrega manual enquanto não há Authenticode",
+          "duration": 9.427700000000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Feed público de atualização do NexactCAD"],
+          "fullName": "Feed público de atualização do NexactCAD mantém canais sem release desabilitados",
+          "status": "passed",
+          "title": "mantém canais sem release desabilitados",
+          "duration": 0.8369999999999891,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Feed público de atualização do NexactCAD"],
+          "fullName": "Feed público de atualização do NexactCAD rejeita canais desconhecidos",
+          "status": "passed",
+          "title": "rejeita canais desconhecidos",
+          "duration": 0.5553000000000452,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044759018,
+      "endTime": 1789044759028.837,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/nexactcad-update-feed.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Central pública de Downloads"],
+          "fullName": "Central pública de Downloads publica metadados oficiais do Beta sem versionar binários grandes",
+          "status": "passed",
+          "title": "publica metadados oficiais do Beta sem versionar binários grandes",
+          "duration": 4.659400000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Central pública de Downloads"],
+          "fullName": "Central pública de Downloads mantém o endereço oficial centralizado e substituível por ambiente",
+          "status": "passed",
+          "title": "mantém o endereço oficial centralizado e substituível por ambiente",
+          "duration": 0.7560000000000855,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Central pública de Downloads"],
+          "fullName": "Central pública de Downloads prepara contador público e histórico de downloads por versão",
+          "status": "passed",
+          "title": "prepara contador público e histórico de downloads por versão",
+          "duration": 32.71519999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Central pública de Downloads"],
+          "fullName": "Central pública de Downloads expõe somente o NexactCAD como download disponível nesta versão",
+          "status": "passed",
+          "title": "expõe somente o NexactCAD como download disponível nesta versão",
+          "duration": 0.6112000000000535,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044757206,
+      "endTime": 1789044757244.715,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/public-download-center.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["targeting de Feature Flags"],
+          "fullName": "targeting de Feature Flags combina canal, versão, licença, organização, usuário, grupo e região",
+          "status": "passed",
+          "title": "combina canal, versão, licença, organização, usuário, grupo e região",
+          "duration": 3.87279999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["targeting de Feature Flags"],
+          "fullName": "targeting de Feature Flags mantém rollout determinístico por sujeito",
+          "status": "passed",
+          "title": "mantém rollout determinístico por sujeito",
+          "duration": 0.46270000000004075,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["RuntimeConfigClient"],
+          "fullName": "RuntimeConfigClient persiste snapshot válido e o reutiliza sem nova chamada",
+          "status": "passed",
+          "title": "persiste snapshot válido e o reutiliza sem nova chamada",
+          "duration": 49.656099999999924,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["RuntimeConfigClient"],
+          "fullName": "RuntimeConfigClient usa a última configuração válida quando a API fica indisponível",
+          "status": "passed",
+          "title": "usa a última configuração válida quando a API fica indisponível",
+          "duration": 2.5867000000000644,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044756352,
+      "endTime": 1789044756409.5867,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/remote-config.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["telemetryService"],
+          "fullName": "telemetryService bloqueia eventos sem opt-in explícito",
+          "status": "passed",
+          "title": "bloqueia eventos sem opt-in explícito",
+          "duration": 3.7339999999999804,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["telemetryService"],
+          "fullName": "telemetryService registra evento técnico após aceite de telemetria",
+          "status": "passed",
+          "title": "registra evento técnico após aceite de telemetria",
+          "duration": 2.4221999999999753,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["telemetryService"],
+          "fullName": "telemetryService revogação impede novos envios",
+          "status": "passed",
+          "title": "revogação impede novos envios",
+          "duration": 0.43439999999998236,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["telemetryService"],
+          "fullName": "telemetryService sanitiza relatórios técnicos antes do armazenamento",
+          "status": "passed",
+          "title": "sanitiza relatórios técnicos antes do armazenamento",
+          "duration": 1.6254000000000133,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1789044759479,
+      "endTime": 1789044759486.6255,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/giova/OneDrive/Documentos/NEXACT Website/tests/integration/telemetry.test.ts"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+scripts/bd-web-09r-accessibility-check.mjs 656ms
+scripts/bd-web-09r-account-audit.mjs 13ms (unchanged)
+scripts/bd-web-09r-account-browser-check.mjs 42ms (unchanged)
+scripts/bd-web-09r-browser-check.mjs 59ms
+scripts/bd-web-09r-browser-common.mjs 37ms (unchanged)
+scripts/bd-web-09r-build-materials.mjs 14ms (unchanged)
+scripts/bd-web-09r-fixtures.mjs 8ms (unchanged)
+scripts/bd-web-09r-guidance-check.mjs 3ms (unchanged)
+scripts/bd-web-09r-hint-audit.mjs 11ms (unchanged)
+scripts/bd-web-09r-maintenance-check.mjs 7ms (unchanged)
+scripts/bd-web-09r-photo-match-check.mjs 16ms
+scripts/bd-web-09r-playtest-check.mjs 2ms (unchanged)
+scripts/bd-web-09r-playtest-cleanup.mjs 3ms (unchanged)
+scripts/bd-web-09r-playtest-report.mjs 9ms (unchanged)
+scripts/bd-web-09r-playtest-review.mjs 2ms (unchanged)
+scripts/bd-web-09r-prepare-harness.mjs 9ms (unchanged)
+scripts/bd-web-09r-preview-check.mjs 10ms
+scripts/bd-web-09r-regression-check.mjs 9ms
+scripts/bd-web-09r-run-gates.mjs 7ms
+scripts/bd-web-09r-runtime.mjs 3ms (unchanged)
+scripts/bd-web-09r-security-check.mjs 9ms (unchanged)
+scripts/bd-web-09r-source-check.mjs 10ms
+docs/bd-web-09r/MATERIALS-STYLE-GUIDE.md 40ms
+docs/bd-web-09r/PHOTO-MATCH-REPORT.md 12ms
+docs/bd-web-09r/PHOTO-REFERENCE-ANALYSIS.md 9ms
+docs/bd-web-09r/SITE17-PHOTOREALISTIC-REVIEW.md 5ms
+docs/bd-web-09/SITE17-3D-SOURCE-MATRIX.md 21ms
+docs/bd-web-09/VR-READINESS.md 5ms
+tests/integration/beyond-discovery-site17-fidelity.test.ts 69ms (unchanged)
+scripts/bd-web-06-portability-check.mjs 8ms (unchanged)

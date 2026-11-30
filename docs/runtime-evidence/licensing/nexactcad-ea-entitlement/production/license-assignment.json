@@ -1,0 +1,16 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "planSlug": "nexactcad-early-access",
+  "appSlug": "nexactcad",
+  "source": "ADMIN_EARLY_ACCESS",
+  "existingAssignments": 0,
+  "assignmentPerformed": false,
+  "status": "BLOCKED",
+  "reason": "Production has no ADMIN or DEVELOPER NEXACT ID subject authorized by assertAdminWriteUser. The visible website admin and customer pages are static/mock surfaces and the login UI is not active. Direct SQL assignment was not used because it would bypass the canonical audited admin flow.",
+  "targetAccount": {
+    "resolved": false,
+    "candidateCountWithRecentLogin": 2,
+    "piiRecorded": false
+  },
+  "requiredHumanAction": "Identify the homologation account and establish an authorized ADMIN or DEVELOPER NEXACT ID session/role through the platform governance process; then POST the canonical admin license grant."
+}

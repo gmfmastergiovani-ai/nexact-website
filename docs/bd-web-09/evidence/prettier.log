@@ -1,0 +1,26 @@
+scripts/bd-web-09-accessibility-check.mjs 825ms
+scripts/bd-web-09-account-audit.mjs 13ms (unchanged)
+scripts/bd-web-09-account-browser-check.mjs 38ms (unchanged)
+scripts/bd-web-09-browser-check.mjs 54ms (unchanged)
+scripts/bd-web-09-browser-common.mjs 35ms (unchanged)
+scripts/bd-web-09-fixtures.mjs 7ms (unchanged)
+scripts/bd-web-09-guidance-check.mjs 3ms (unchanged)
+scripts/bd-web-09-hint-audit.mjs 8ms (unchanged)
+scripts/bd-web-09-maintenance-check.mjs 7ms (unchanged)
+scripts/bd-web-09-playtest-check.mjs 2ms (unchanged)
+scripts/bd-web-09-playtest-cleanup.mjs 5ms (unchanged)
+scripts/bd-web-09-playtest-report.mjs 10ms (unchanged)
+scripts/bd-web-09-playtest-review.mjs 2ms (unchanged)
+scripts/bd-web-09-prepare-harness.mjs 8ms (unchanged)
+scripts/bd-web-09-preview-check.mjs 9ms
+scripts/bd-web-09-regression-check.mjs 4ms (unchanged)
+scripts/bd-web-09-runtime.mjs 2ms (unchanged)
+scripts/bd-web-09-security-check.mjs 7ms
+scripts/bd-web-09-source-check.mjs 4ms (unchanged)
+docs/BD-WEB-09-SITE17-3D-REPORT.md 55ms
+docs/bd-web-09/HINT-COPY-AUDIT.md 16ms
+docs/bd-web-09/PERFORMANCE-BUDGET.md 2ms (unchanged)
+docs/bd-web-09/SITE17-3D-SOURCE-MATRIX.md 11ms
+docs/bd-web-09/VR-READINESS.md 3ms (unchanged)
+src/app/beyonddiscovery/archive/[expedition]/scene/[scene]/route.ts 29ms
+package.json 2ms (unchanged)

@@ -1,0 +1,20 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "verifiedAt": "2026-10-01T00:17:00-03:00",
+  "request": {
+    "method": "POST",
+    "url": "https://www.nexact.com.br/api/v1/licensing/entitlement",
+    "authorization": "none"
+  },
+  "response": {
+    "http": 401,
+    "contentType": "application/json",
+    "isJson": true,
+    "ok": false,
+    "errorCode": "UNAUTHORIZED",
+    "xMatchedPath": "/api/v1/licensing/entitlement"
+  },
+  "hardGate": "PASS",
+  "html": false,
+  "notFound": false
+}

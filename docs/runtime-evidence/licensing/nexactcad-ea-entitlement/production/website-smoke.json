@@ -1,0 +1,25 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "verifiedAt": "2026-10-01T00:17:00-03:00",
+  "result": "PASS",
+  "pages": [
+    { "path": "/", "http": 200, "contentType": "text/html; charset=utf-8" },
+    {
+      "path": "/tools",
+      "http": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/nexactcad",
+      "http": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads",
+      "http": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    { "path": "/login", "http": 200, "contentType": "text/html; charset=utf-8" }
+  ],
+  "loginObservation": "The page is reachable, but explicitly reports that the visual authentication flow is not active."
+}

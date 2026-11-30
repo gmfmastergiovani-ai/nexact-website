@@ -1,0 +1,554 @@
+[
+  {
+    "assetId": "t08",
+    "sourceDocument": "D08",
+    "sourceHash": "250a1c73d1a1c64f154379bcf98de00c5602a1d005bd746870b59d4d5ad80b30",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          383,
+          211
+        ],
+        [
+          518,
+          211
+        ],
+        [
+          518,
+          414
+        ],
+        [
+          383,
+          414
+        ]
+      ]
+    },
+    "usage": "antechamber front-left carved surface; no doorway pixels",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "protected": true,
+    "channels": {
+      "R": "bounded de-lit height proxy",
+      "G": "localized low contrast photo detail",
+      "B": "relief edge support"
+    },
+    "method": "original pixels rectified once; slight denoise; subtract low-frequency illumination; tanh robust clamp; neutral architectural edge transition; no glyph synthesis, inversion or repetition",
+    "maxDepthApproxVisual": 0.018,
+    "notArchaeologicalMeasurement": true,
+    "outputs": [
+      {
+        "assetId": "t08",
+        "file": "t08-LOW.webp",
+        "quality": "LOW",
+        "width": 512,
+        "height": 512,
+        "bytes": 153536,
+        "sha256": "1c2a8fc79855a8e1dff012cc8392aa987f5f92d3a2b314a7c1135d4d25cddde6"
+      },
+      {
+        "assetId": "t08",
+        "file": "t08-STANDARD.webp",
+        "quality": "STANDARD",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 469950,
+        "sha256": "7624cef009c207560c821a5fcb998fdd5956a8248e86ba1b577e32d13f81e21b"
+      },
+      {
+        "assetId": "t08",
+        "file": "t08-HIGH.webp",
+        "quality": "HIGH",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 927282,
+        "sha256": "f787d6b4b6be46c907c95ffd4c27dd8e80deea96aa0345d2dcd3d0debb535d2d"
+      }
+    ]
+  },
+  {
+    "assetId": "t01",
+    "sourceDocument": "D07",
+    "sourceHash": "313fb1af9d5dc52cc43570c653ea0202fce7b4244aa340b19247a386cb256d35",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          45,
+          73
+        ],
+        [
+          362,
+          204
+        ],
+        [
+          360,
+          420
+        ],
+        [
+          45,
+          468
+        ]
+      ]
+    },
+    "usage": "entry photo-left wall",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "protected": true,
+    "channels": {
+      "R": "bounded de-lit height proxy",
+      "G": "localized low contrast photo detail",
+      "B": "relief edge support"
+    },
+    "method": "original pixels rectified once; slight denoise; subtract low-frequency illumination; tanh robust clamp; neutral architectural edge transition; no glyph synthesis, inversion or repetition",
+    "maxDepthApproxVisual": 0.018,
+    "notArchaeologicalMeasurement": true,
+    "outputs": [
+      {
+        "assetId": "t01",
+        "file": "t01-LOW.webp",
+        "quality": "LOW",
+        "width": 512,
+        "height": 512,
+        "bytes": 184784,
+        "sha256": "714653719bc92dd1c9ae58c7fc2c51ae73d7b87c01162eb69970d2c9e4f98e57"
+      },
+      {
+        "assetId": "t01",
+        "file": "t01-STANDARD.webp",
+        "quality": "STANDARD",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 579020,
+        "sha256": "1da5994b3398196a38e4c9f7e7504307eb2e7aa545d5ef862d24eb9bfafd7dce"
+      },
+      {
+        "assetId": "t01",
+        "file": "t01-HIGH.webp",
+        "quality": "HIGH",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 1109198,
+        "sha256": "05169461a6e38e61b58b02e089d7bc9166452f565d93ed1feaf20a678ebb8e2a"
+      }
+    ]
+  },
+  {
+    "assetId": "t02",
+    "sourceDocument": "D07",
+    "sourceHash": "313fb1af9d5dc52cc43570c653ea0202fce7b4244aa340b19247a386cb256d35",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          795,
+          203
+        ],
+        [
+          1056,
+          72
+        ],
+        [
+          1056,
+          460
+        ],
+        [
+          796,
+          400
+        ]
+      ]
+    },
+    "usage": "entry photo-right wall",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "protected": true,
+    "channels": {
+      "R": "bounded de-lit height proxy",
+      "G": "localized low contrast photo detail",
+      "B": "relief edge support"
+    },
+    "method": "original pixels rectified once; slight denoise; subtract low-frequency illumination; tanh robust clamp; neutral architectural edge transition; no glyph synthesis, inversion or repetition",
+    "maxDepthApproxVisual": 0.018,
+    "notArchaeologicalMeasurement": true,
+    "outputs": [
+      {
+        "assetId": "t02",
+        "file": "t02-LOW.webp",
+        "quality": "LOW",
+        "width": 512,
+        "height": 512,
+        "bytes": 169736,
+        "sha256": "039155246369dd1a202ac80185777eca84443ab8b80206dc80daef1163d26379"
+      },
+      {
+        "assetId": "t02",
+        "file": "t02-STANDARD.webp",
+        "quality": "STANDARD",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 528216,
+        "sha256": "84e84a02fb96566bc7dc9ba776f1df9b5d6a93ba648684b8200243cfaca9b28c"
+      },
+      {
+        "assetId": "t02",
+        "file": "t02-HIGH.webp",
+        "quality": "HIGH",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 1019848,
+        "sha256": "444891d20544923ea130780fddca383e8d047ecaa3e04cd0d708f213a15097a3"
+      }
+    ]
+  },
+  {
+    "assetId": "t03",
+    "sourceDocument": "D08",
+    "sourceHash": "250a1c73d1a1c64f154379bcf98de00c5602a1d005bd746870b59d4d5ad80b30",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          45,
+          73
+        ],
+        [
+          374,
+          211
+        ],
+        [
+          374,
+          431
+        ],
+        [
+          45,
+          471
+        ]
+      ]
+    },
+    "usage": "antechamber photo-left wall",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "protected": true,
+    "channels": {
+      "R": "bounded de-lit height proxy",
+      "G": "localized low contrast photo detail",
+      "B": "relief edge support"
+    },
+    "method": "original pixels rectified once; slight denoise; subtract low-frequency illumination; tanh robust clamp; neutral architectural edge transition; no glyph synthesis, inversion or repetition",
+    "maxDepthApproxVisual": 0.018,
+    "notArchaeologicalMeasurement": true,
+    "outputs": [
+      {
+        "assetId": "t03",
+        "file": "t03-LOW.webp",
+        "quality": "LOW",
+        "width": 512,
+        "height": 512,
+        "bytes": 192974,
+        "sha256": "56e90a141d7317871f719f6b88ed1ea4c0ec64d27a752792b80f619d0e454390"
+      },
+      {
+        "assetId": "t03",
+        "file": "t03-STANDARD.webp",
+        "quality": "STANDARD",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 603372,
+        "sha256": "519d2853e1d07fef8ff8ed23ae841f83e76c8a3c36b57d8b5c78f8eeb4781762"
+      },
+      {
+        "assetId": "t03",
+        "file": "t03-HIGH.webp",
+        "quality": "HIGH",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 1149294,
+        "sha256": "fab42fd47807cdd9f4cc57e8bd1f65562a946aaa4fd233cd235b7d7a84f1e795"
+      }
+    ]
+  },
+  {
+    "assetId": "t04",
+    "sourceDocument": "D08",
+    "sourceHash": "250a1c73d1a1c64f154379bcf98de00c5602a1d005bd746870b59d4d5ad80b30",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          797,
+          209
+        ],
+        [
+          1055,
+          72
+        ],
+        [
+          1055,
+          423
+        ],
+        [
+          797,
+          384
+        ]
+      ]
+    },
+    "usage": "antechamber photo-right wall",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "protected": true,
+    "channels": {
+      "R": "bounded de-lit height proxy",
+      "G": "localized low contrast photo detail",
+      "B": "relief edge support"
+    },
+    "method": "original pixels rectified once; slight denoise; subtract low-frequency illumination; tanh robust clamp; neutral architectural edge transition; no glyph synthesis, inversion or repetition",
+    "maxDepthApproxVisual": 0.018,
+    "notArchaeologicalMeasurement": true,
+    "outputs": [
+      {
+        "assetId": "t04",
+        "file": "t04-LOW.webp",
+        "quality": "LOW",
+        "width": 512,
+        "height": 512,
+        "bytes": 167314,
+        "sha256": "b3ec34450be505630e1f77ba293d2f1c6ff0c5fa2c9a20477f7932a451b354da"
+      },
+      {
+        "assetId": "t04",
+        "file": "t04-STANDARD.webp",
+        "quality": "STANDARD",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 514802,
+        "sha256": "3a312f222dd2bd834aeeccc8e2c2c86e18c611722c1fcf9b8dbc05bd26992729"
+      },
+      {
+        "assetId": "t04",
+        "file": "t04-HIGH.webp",
+        "quality": "HIGH",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 987902,
+        "sha256": "604a2eae5dbd2bb8e9880e9ed40f9d2858512656cffc66592ae5cdcc4bc941ad"
+      }
+    ]
+  },
+  {
+    "assetId": "t05",
+    "sourceDocument": "D09",
+    "sourceHash": "63a97e6f2a31c84c3c0f8fe9660aa4bf3a27ad1db8ac0b4baca0f35ee6edbf1e",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          367,
+          142
+        ],
+        [
+          785,
+          141
+        ],
+        [
+          785,
+          347
+        ],
+        [
+          367,
+          347
+        ]
+      ]
+    },
+    "usage": "burial far wall, compass uncertain",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "protected": true,
+    "channels": {
+      "R": "bounded de-lit height proxy",
+      "G": "localized low contrast photo detail",
+      "B": "relief edge support"
+    },
+    "method": "original pixels rectified once; slight denoise; subtract low-frequency illumination; tanh robust clamp; neutral architectural edge transition; no glyph synthesis, inversion or repetition",
+    "maxDepthApproxVisual": 0.018,
+    "notArchaeologicalMeasurement": true,
+    "outputs": [
+      {
+        "assetId": "t05",
+        "file": "t05-LOW.webp",
+        "quality": "LOW",
+        "width": 512,
+        "height": 256,
+        "bytes": 94020,
+        "sha256": "bc8a8b441fc268f242fd5cbea697257189a5f3619444d76d7c803b07a4be8b0a"
+      },
+      {
+        "assetId": "t05",
+        "file": "t05-STANDARD.webp",
+        "quality": "STANDARD",
+        "width": 1024,
+        "height": 512,
+        "bytes": 309284,
+        "sha256": "1d0418af5930ef4ac047372fb43c27f5494001827449350654ebc9255caa744e"
+      },
+      {
+        "assetId": "t05",
+        "file": "t05-HIGH.webp",
+        "quality": "HIGH",
+        "width": 1536,
+        "height": 768,
+        "bytes": 596440,
+        "sha256": "20150addd7939734d21795397fb7548b5295bba77e53c1336ae2e690c7da1f03"
+      }
+    ]
+  },
+  {
+    "assetId": "t06",
+    "sourceDocument": "D09",
+    "sourceHash": "63a97e6f2a31c84c3c0f8fe9660aa4bf3a27ad1db8ac0b4baca0f35ee6edbf1e",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          824,
+          150
+        ],
+        [
+          1057,
+          70
+        ],
+        [
+          1057,
+          491
+        ],
+        [
+          828,
+          417
+        ]
+      ]
+    },
+    "usage": "burial photo-right wall",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "protected": true,
+    "channels": {
+      "R": "bounded de-lit height proxy",
+      "G": "localized low contrast photo detail",
+      "B": "relief edge support"
+    },
+    "method": "original pixels rectified once; slight denoise; subtract low-frequency illumination; tanh robust clamp; neutral architectural edge transition; no glyph synthesis, inversion or repetition",
+    "maxDepthApproxVisual": 0.018,
+    "notArchaeologicalMeasurement": true,
+    "outputs": [
+      {
+        "assetId": "t06",
+        "file": "t06-LOW.webp",
+        "quality": "LOW",
+        "width": 512,
+        "height": 512,
+        "bytes": 170964,
+        "sha256": "c065903ebf9ed4546e9b5035f250a9b5dbbebea934092c17647afd5f37c6e7ca"
+      },
+      {
+        "assetId": "t06",
+        "file": "t06-STANDARD.webp",
+        "quality": "STANDARD",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 526400,
+        "sha256": "ce3bfbfdf4fd251fb915f3d7d20f2045ca2dfa17745e95631fbebd69f1fb61d1"
+      },
+      {
+        "assetId": "t06",
+        "file": "t06-HIGH.webp",
+        "quality": "HIGH",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 1005782,
+        "sha256": "f65faa804455824ec3da14c19a2d6d9ad9c4dde979f96818cc14346ba957b38a"
+      }
+    ]
+  },
+  {
+    "assetId": "t07",
+    "sourceDocument": "D09",
+    "sourceHash": "63a97e6f2a31c84c3c0f8fe9660aa4bf3a27ad1db8ac0b4baca0f35ee6edbf1e",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          409,
+          411
+        ],
+        [
+          716,
+          407
+        ],
+        [
+          722,
+          517
+        ],
+        [
+          409,
+          509
+        ]
+      ]
+    },
+    "usage": "sarcophagus front relief",
+    "classification": "PHOTO_DERIVED_RELIEF_APPROXIMATION",
+    "protected": true,
+    "channels": {
+      "R": "bounded de-lit height proxy",
+      "G": "localized low contrast photo detail",
+      "B": "relief edge support"
+    },
+    "method": "original pixels rectified once; slight denoise; subtract low-frequency illumination; tanh robust clamp; neutral architectural edge transition; no glyph synthesis, inversion or repetition",
+    "maxDepthApproxVisual": 0.018,
+    "notArchaeologicalMeasurement": true,
+    "outputs": [
+      {
+        "assetId": "t07",
+        "file": "t07-LOW.webp",
+        "quality": "LOW",
+        "width": 512,
+        "height": 179,
+        "bytes": 66622,
+        "sha256": "f6f62f684cc8310855c58f652ac1844dba54a43102d46b33e8fdccbe876d5d03"
+      },
+      {
+        "assetId": "t07",
+        "file": "t07-STANDARD.webp",
+        "quality": "STANDARD",
+        "width": 1024,
+        "height": 358,
+        "bytes": 205582,
+        "sha256": "5a1cd0a71da2b54b71a2982a38724a13835371f010b740f9f8ca19b403c38e00"
+      },
+      {
+        "assetId": "t07",
+        "file": "t07-HIGH.webp",
+        "quality": "HIGH",
+        "width": 1536,
+        "height": 538,
+        "bytes": 395202,
+        "sha256": "d706828a133595db10aa26b528b9041b2d2e45028f1749bf1cda92064009b782"
+      }
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+.bd-account-page {
+  max-width: 1000px;
+  overflow-wrap: anywhere;
+}
+.bd-account-page h1 {
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+}
+.bd-account-form {
+  max-width: 580px;
+  display: grid;
+  gap: 18px;
+  margin: 28px 0;
+}
+.bd-account-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+.bd-account-form input {
+  min-height: 48px;
+  border: 1px solid var(--bd-line);
+  background: #fffdf7;
+  padding: 10px 12px;
+  width: 100%;
+}
+.bd-account-form button {
+  justify-self: start;
+}
+.bd-account-note {
+  font-size: 0.9rem;
+}
+.bd-account-links {
+  display: flex;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 24px 0;
+}
+.bd-account-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.bd-account-result {
+  border-left: 3px solid var(--bd-ink);
+  padding: 12px;
+}
+.bd-license-list {
+  display: grid;
+  gap: 24px;
+  margin: 30px 0 !important;
+}
+.bd-license-list > li {
+  padding: 24px;
+  border: 1px solid var(--bd-line);
+}
+.bd-license-list details {
+  margin-top: 20px;
+}
+.bd-license-list summary {
+  cursor: pointer;
+  min-height: 44px;
+}
+.bd-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  justify-content: flex-end;
+}
+@media (max-width: 500px) {
+  .bd-header nav {
+    max-width: 180px;
+  }
+  .bd-license-list > li {
+    padding: 16px;
+  }
+}

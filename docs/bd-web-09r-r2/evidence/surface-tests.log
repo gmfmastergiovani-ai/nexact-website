@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/giova/OneDrive/Documentos/NEXACT Website
+
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  16:42:42
+   Duration  6.77s (transform 558ms, setup 0ms, import 1.20s, tests 3.75s, environment 0ms)
+

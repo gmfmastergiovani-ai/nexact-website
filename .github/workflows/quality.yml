@@ -127,3 +127,39 @@ jobs:
           name: production-readiness
           path: /tmp/nexact-domain-check.txt
           retention-days: 30
+
+  bd-durable-progress:
+    name: BD durable PostgreSQL gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18.4
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: isolated-ci-password
+          POSTGRES_DB: bd_web04_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d bd_web04_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ci:isolated-ci-password@127.0.0.1:5432/bd_web04_test
+      BD_TEST_DATABASE_URL: postgresql://ci:isolated-ci-password@127.0.0.1:5432/bd_web04_test
+      BD_PROGRESS_SECRET: isolated-ci-progress-secret-never-use-in-production
+      BD_PROGRESS_REPOSITORY: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run db:validate
+      - run: npm run db:migrate:deploy
+      - run: npx prisma migrate status
+      - run: node scripts/bd-web-04-migration-check.mjs
+      - run: npx vitest run tests/integration/beyond-discovery-durable.test.ts
+      - run: node --conditions=react-server scripts/bd-web-04-audit.mjs health
+      - run: node --conditions=react-server scripts/bd-web-04-audit.mjs

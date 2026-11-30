@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-10T16:25:08.476Z",
+  "results": [
+    {
+      "test": "missing-secret",
+      "status": "PASS",
+      "publicLanding": true,
+      "authoritativeUnlock": false
+    },
+    {
+      "test": "production-memory-denied",
+      "status": "PASS",
+      "publicLanding": true,
+      "authoritativeUnlock": false
+    },
+    {
+      "test": "missing-repository",
+      "status": "PASS",
+      "publicLanding": true,
+      "authoritativeUnlock": false
+    },
+    {
+      "test": "unreachable-repository",
+      "status": "PASS",
+      "publicLanding": true,
+      "authoritativeUnlock": false
+    },
+    {
+      "test": "Production client bundle scan",
+      "status": "PASS",
+      "files": 23,
+      "sensitiveMarkersFound": 0
+    }
+  ]
+}

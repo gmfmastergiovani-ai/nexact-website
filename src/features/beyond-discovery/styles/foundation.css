@@ -1,0 +1,77 @@
+/* Minimal product-scoped defaults formerly supplied by host/Tailwind preflight. */
+:where(.bd-root),
+:where(.bd-root)::before,
+:where(.bd-root)::after,
+:where(.bd-root) *,
+:where(.bd-root) *::before,
+:where(.bd-root) *::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+}
+:where(.bd-root) {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.bd-root) a {
+  color: inherit;
+  text-decoration: inherit;
+  text-underline-offset: 0.2em;
+}
+:where(.bd-root) button,
+:where(.bd-root) input,
+:where(.bd-root) textarea,
+:where(.bd-root) select {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+:where(.bd-root) button {
+  background: transparent;
+  text-align: inherit;
+  cursor: pointer;
+}
+:where(.bd-root) h1,
+:where(.bd-root) h2,
+:where(.bd-root) h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+:where(.bd-root) figure,
+:where(.bd-root) dl,
+:where(.bd-root) dd,
+:where(.bd-root) ol,
+:where(.bd-root) ul {
+  margin: 0;
+  padding: 0;
+}
+:where(.bd-root) ol,
+:where(.bd-root) ul {
+  list-style: none;
+}
+:where(.bd-root) img,
+:where(.bd-root) video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+:where(.bd-root) ::selection {
+  background: #bda57670;
+  color: #1c211f;
+}
+:where(.bd-root) .bd-skip-link {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 100;
+  transform: translateY(-200%);
+  background: #efe9dc;
+  color: #1c211f;
+  padding: 12px 16px;
+}
+:where(.bd-root) .bd-skip-link:focus {
+  transform: translateY(0);
+}

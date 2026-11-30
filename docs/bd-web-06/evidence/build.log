@@ -1,0 +1,221 @@
+
+> nexact-website@0.1.0 prebuild
+> node scripts/vercel-prebuild.mjs
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+✔ Generated Prisma Client (v7.8.0) to .\node_modules\@prisma\client in 633ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+
+[prebuild] migrations ignoradas no ambiente de build; execute-as em uma etapa operacional dedicada.
+
+> nexact-website@0.1.0 build
+> next build
+
+▲ Next.js 16.2.10 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 13.3s
+  Running TypeScript ...
+  Finished TypeScript in 26.9s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/143) ...
+  Generating static pages using 11 workers (35/143) 
+  Generating static pages using 11 workers (71/143) 
+  Generating static pages using 11 workers (107/143) 
+✓ Generating static pages using 11 workers (143/143) in 1950ms
+  Finalizing page optimization ...
+
+Route (app)                                                        Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├ ○ /404
+├ ○ /admin
+├ ○ /admin/ai
+├ ƒ /admin/analytics
+├ ○ /admin/apps
+├ ƒ /admin/audit
+├ ○ /admin/blog
+├ ○ /admin/content
+├ ƒ /admin/dashboard
+├ ○ /admin/devices
+├ ƒ /admin/downloads
+├ ƒ /admin/feedback
+├ ○ /admin/help-center
+├ ○ /admin/licenses
+├ ƒ /admin/logs
+├ ○ /admin/notifications
+├ ƒ /admin/organizations
+├ ○ /admin/payments
+├ ƒ /admin/plans
+├ ƒ /admin/products
+├ ƒ /admin/releases
+├ ƒ /admin/roles
+├ ƒ /admin/settings
+├ ƒ /admin/telemetry
+├ ƒ /admin/users
+├ ƒ /api/admin/catalog/features
+├ ƒ /api/admin/catalog/packages
+├ ƒ /api/admin/catalog/plan-features
+├ ƒ /api/admin/configuration-history
+├ ƒ /api/admin/devices
+├ ƒ /api/admin/downloads
+├ ƒ /api/admin/feature-flags
+├ ƒ /api/admin/feedback
+├ ƒ /api/admin/feedback/[id]
+├ ƒ /api/admin/feedback/[id]/history
+├ ƒ /api/admin/iam/assignments
+├ ƒ /api/admin/iam/bootstrap
+├ ƒ /api/admin/iam/permissions
+├ ƒ /api/admin/iam/role-permissions
+├ ƒ /api/admin/iam/roles
+├ ƒ /api/admin/iam/roles/[id]/duplicate
+├ ƒ /api/admin/licenses
+├ ƒ /api/admin/observability
+├ ƒ /api/admin/observability/alerts
+├ ƒ /api/admin/observability/audit
+├ ƒ /api/admin/observability/logs
+├ ƒ /api/admin/observability/metrics
+├ ƒ /api/admin/organizations
+├ ƒ /api/admin/organizations/invitations
+├ ƒ /api/admin/organizations/invitations/[id]
+├ ƒ /api/admin/organizations/members/[id]
+├ ƒ /api/admin/organizations/teams
+├ ƒ /api/admin/organizations/teams/[id]
+├ ƒ /api/admin/overview
+├ ƒ /api/admin/plans
+├ ƒ /api/admin/products
+├ ƒ /api/admin/releases
+├ ƒ /api/admin/releases/[id]
+├ ƒ /api/admin/releases/[id]/cancel
+├ ƒ /api/admin/releases/[id]/clone
+├ ƒ /api/admin/releases/[id]/history
+├ ƒ /api/admin/releases/[id]/publish
+├ ƒ /api/admin/remote-configurations
+├ ƒ /api/admin/status
+├ ƒ /api/admin/telemetry
+├ ƒ /api/admin/users
+├ ƒ /api/health
+├ ƒ /api/v1
+├ ƒ /api/v1/ai
+├ ƒ /api/v1/apps
+├ ƒ /api/v1/audit
+├ ƒ /api/v1/auth
+├ ƒ /api/v1/companies
+├ ƒ /api/v1/configurations
+├ ƒ /api/v1/developer-portal
+├ ƒ /api/v1/devices
+├ ƒ /api/v1/devices/[id]
+├ ƒ /api/v1/distribution
+├ ƒ /api/v1/distribution/installers
+├ ƒ /api/v1/distribution/releases
+├ ƒ /api/v1/documentation
+├ ƒ /api/v1/downloads
+├ ƒ /api/v1/downloads/[id]
+├ ƒ /api/v1/downloads/history
+├ ƒ /api/v1/downloads/latest
+├ ƒ /api/v1/feedback
+├ ƒ /api/v1/feedbacks
+├ ƒ /api/v1/feedbacks/[id]
+├ ƒ /api/v1/licenses
+├ ƒ /api/v1/licensing/licenses
+├ ƒ /api/v1/licensing/licenses/[id]
+├ ƒ /api/v1/licensing/validate
+├ ƒ /api/v1/logs
+├ ƒ /api/v1/nexact-id
+├ ƒ /api/v1/nexact-id/email/verify
+├ ƒ /api/v1/nexact-id/login
+├ ƒ /api/v1/nexact-id/logout
+├ ƒ /api/v1/nexact-id/password/change
+├ ƒ /api/v1/nexact-id/password/forgot
+├ ƒ /api/v1/nexact-id/password/reset
+├ ƒ /api/v1/nexact-id/register
+├ ƒ /api/v1/nexact-id/session/refresh
+├ ƒ /api/v1/nexact-id/sessions
+├ ƒ /api/v1/notifications
+├ ƒ /api/v1/openapi.json
+├ ƒ /api/v1/organizations
+├ ƒ /api/v1/organizations/invitations/accept
+├ ƒ /api/v1/organizations/invitations/decline
+├ ƒ /api/v1/plans
+├ ƒ /api/v1/products
+├ ƒ /api/v1/runtime-config
+├ ƒ /api/v1/settings
+├ ƒ /api/v1/subscriptions
+├ ƒ /api/v1/sync
+├ ƒ /api/v1/telemetry/consent
+├ ƒ /api/v1/telemetry/events
+├ ƒ /api/v1/telemetry/reports
+├ ƒ /api/v1/updates/[channel]
+├ ƒ /api/v1/updates/check
+├ ƒ /api/v1/users
+├ ƒ /api/v1/users/[id]
+├ ○ /beyonddiscovery
+├ ƒ /beyonddiscovery/[...unknown]
+├ ○ /beyonddiscovery/archive
+├ ƒ /beyonddiscovery/archive/[expedition]
+├ ƒ /beyonddiscovery/archive/[expedition]/checkpoint/[checkpoint]
+├ ƒ /beyonddiscovery/archive/[expedition]/media/[record]
+├ ƒ /beyonddiscovery/archive/[expedition]/record/[record]
+├ ○ /blog
+├ ● /blog/[slug]
+│ ├ /blog/processos-digitais-mais-simples
+│ ├ /blog/checklists-que-geram-confianca
+│ └ /blog/seguranca-desde-a-concepcao
+├ ○ /cliente
+├ ○ /cliente/ajuda
+├ ○ /cliente/apps
+├ ○ /cliente/configuracoes
+├ ○ /cliente/conta
+├ ○ /cliente/dashboard
+├ ○ /cliente/documentacao
+├ ○ /cliente/downloads
+├ ○ /cliente/feedback
+├ ○ /cliente/licencas
+├ ○ /cliente/notificacoes
+├ ○ /cliente/perfil
+├ ○ /compatibilidade/dwg
+├ ○ /contato
+├ ○ /dashboard
+├ ƒ /desenvolvedores
+├ ƒ /desenvolvedores/api
+├ ○ /desenvolvedores/arquitetura
+├ ○ /desenvolvedores/guias
+├ ○ /desenvolvedores/sdk
+├ ○ /design-system
+├ ○ /downloads                                                             5m      1y
+├ ○ /downloads/nexactcad                                                   5m      1y
+├ ƒ /downloads/nexactcad/windows
+├ ○ /feedback-beta
+├ ○ /login
+├ ○ /manifest.webmanifest
+├ ○ /marketing-center
+├ ƒ /marketing-center/acessar
+├ ○ /nexactcad
+├ ○ /preview
+├ ○ /privacidade
+├ ○ /produtos
+├ ● /produtos/[slug]
+│ ├ /produtos/agenda-facil
+│ ├ /produtos/rotina-facil
+│ ├ /produtos/checklist-facil
+│ └ [+3 more paths]
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /sobre
+├ ○ /solucoes
+├ ○ /telemetria
+└ ○ /termos
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

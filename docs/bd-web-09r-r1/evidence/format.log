@@ -1,0 +1,30 @@
+scripts/bd-web-09r-r1-accessibility-check.mjs 382ms
+scripts/bd-web-09r-r1-account-audit.mjs 13ms (unchanged)
+scripts/bd-web-09r-r1-account-browser-check.mjs 42ms (unchanged)
+scripts/bd-web-09r-r1-browser-check.mjs 56ms
+scripts/bd-web-09r-r1-browser-common.mjs 33ms (unchanged)
+scripts/bd-web-09r-r1-build-materials.mjs 20ms (unchanged)
+scripts/bd-web-09r-r1-document-prep.mjs 13ms
+scripts/bd-web-09r-r1-fixtures.mjs 7ms (unchanged)
+scripts/bd-web-09r-r1-guidance-check.mjs 3ms (unchanged)
+scripts/bd-web-09r-r1-hint-audit.mjs 6ms (unchanged)
+scripts/bd-web-09r-r1-maintenance-check.mjs 6ms (unchanged)
+scripts/bd-web-09r-r1-photo-match-check.mjs 25ms (unchanged)
+scripts/bd-web-09r-r1-playtest-check.mjs 2ms (unchanged)
+scripts/bd-web-09r-r1-prepare-harness.mjs 8ms (unchanged)
+scripts/bd-web-09r-r1-preview-check.mjs 10ms (unchanged)
+scripts/bd-web-09r-r1-regression-check.mjs 4ms (unchanged)
+scripts/bd-web-09r-r1-run-gates.mjs 6ms
+scripts/bd-web-09r-r1-runtime.mjs 4ms (unchanged)
+scripts/bd-web-09r-r1-security-check.mjs 7ms (unchanged)
+scripts/bd-web-09r-r1-source-check.mjs 7ms
+tests/integration/beyond-discovery-site17-interior.test.ts 71ms (unchanged)
+src/features/beyond-discovery/site17/SceneExperience.tsx 59ms (unchanged)
+src/features/beyond-discovery/site17/runtime.ts 44ms (unchanged)
+src/features/beyond-discovery/site17/visual-runtime.ts 48ms (unchanged)
+src/features/beyond-discovery/site17/interior-model.ts 5ms (unchanged)
+src/features/beyond-discovery/site17/interior.server.ts 15ms (unchanged)
+src/features/beyond-discovery/site17/model.ts 10ms (unchanged)
+src/features/beyond-discovery/site17/protected-scene.server.ts 5ms (unchanged)
+src/features/beyond-discovery/site17/assets.server.ts 4ms (unchanged)
+src/features/beyond-discovery/styles/site17.css 34ms (unchanged)

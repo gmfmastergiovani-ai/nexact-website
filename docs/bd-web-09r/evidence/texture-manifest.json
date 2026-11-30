@@ -1,0 +1,443 @@
+[
+  {
+    "assetId": "p01",
+    "sourceDocument": "D07",
+    "sourceHash": "313fb1af9d5dc52cc43570c653ea0202fce7b4244aa340b19247a386cb256d35",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          45,
+          73
+        ],
+        [
+          362,
+          204
+        ],
+        [
+          360,
+          420
+        ],
+        [
+          45,
+          468
+        ]
+      ]
+    },
+    "usage": "entry photo-left wall",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "quality": "LOW",
+        "file": "p01-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 32608,
+        "sha256": "c6e7c2c2aa33a72106b5712433f6445b032b767f934eb414407a2f9f6eed154c"
+      },
+      {
+        "quality": "STANDARD",
+        "file": "p01-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 104828,
+        "sha256": "27422e97e1d36322a3161e964011fed73542858e31eb2b30f00cbf2729d338ef"
+      },
+      {
+        "quality": "HIGH",
+        "file": "p01-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 165102,
+        "sha256": "88c430e292e5ab3f4ae1a4a01756da40ac7b759732f370c79f0b12714a91c7e1"
+      }
+    ]
+  },
+  {
+    "assetId": "p02",
+    "sourceDocument": "D07",
+    "sourceHash": "313fb1af9d5dc52cc43570c653ea0202fce7b4244aa340b19247a386cb256d35",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          795,
+          203
+        ],
+        [
+          1056,
+          72
+        ],
+        [
+          1056,
+          460
+        ],
+        [
+          796,
+          400
+        ]
+      ]
+    },
+    "usage": "entry photo-right wall",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "quality": "LOW",
+        "file": "p02-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 24210,
+        "sha256": "7af678f4508d69a0c94904225d70b5471bcb17fd020deadd2bc756cb0f0da300"
+      },
+      {
+        "quality": "STANDARD",
+        "file": "p02-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 80058,
+        "sha256": "3bb5cf80acc620dc363185c98a0d0527baf4b0a70b7ebf4a84e620ce15d1a2f4"
+      },
+      {
+        "quality": "HIGH",
+        "file": "p02-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 131496,
+        "sha256": "129fb5da1f8f3fd794b850c1d49691a94ba41e8b4760fd70b6fa5106d104095c"
+      }
+    ]
+  },
+  {
+    "assetId": "p03",
+    "sourceDocument": "D08",
+    "sourceHash": "250a1c73d1a1c64f154379bcf98de00c5602a1d005bd746870b59d4d5ad80b30",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          45,
+          73
+        ],
+        [
+          374,
+          211
+        ],
+        [
+          374,
+          431
+        ],
+        [
+          45,
+          471
+        ]
+      ]
+    },
+    "usage": "antechamber photo-left wall",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "quality": "LOW",
+        "file": "p03-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 37732,
+        "sha256": "ac67f8129b91bf90def11827c7d0cd6f88b19dd4ab3cb4e9c17f8710b3422657"
+      },
+      {
+        "quality": "STANDARD",
+        "file": "p03-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 117318,
+        "sha256": "92e94400faf544b0aa8884930be542b6826d8fc282fc5acfa1650cc6a10ffedd"
+      },
+      {
+        "quality": "HIGH",
+        "file": "p03-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 183996,
+        "sha256": "dd0fcd02c1c9def3ddd81f3840a0bf116f37fd0b4b8993bc237e3f95c2fd2f95"
+      }
+    ]
+  },
+  {
+    "assetId": "p04",
+    "sourceDocument": "D08",
+    "sourceHash": "250a1c73d1a1c64f154379bcf98de00c5602a1d005bd746870b59d4d5ad80b30",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          797,
+          209
+        ],
+        [
+          1055,
+          72
+        ],
+        [
+          1055,
+          423
+        ],
+        [
+          797,
+          384
+        ]
+      ]
+    },
+    "usage": "antechamber photo-right wall",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "quality": "LOW",
+        "file": "p04-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 23900,
+        "sha256": "304fc5f5fa735c748d1c2988bce1d6f45c787d8e1126813a02e88c0d73ca2b11"
+      },
+      {
+        "quality": "STANDARD",
+        "file": "p04-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 78164,
+        "sha256": "33b1076fd2909a69b35a6f16ac4522390ae2ed874e3eda8e844b53e6a7ca2794"
+      },
+      {
+        "quality": "HIGH",
+        "file": "p04-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 124796,
+        "sha256": "97b9e6f15ebbac026874d8113edb16d557923ac94bb073af95cd3781657a9481"
+      }
+    ]
+  },
+  {
+    "assetId": "p05",
+    "sourceDocument": "D09",
+    "sourceHash": "63a97e6f2a31c84c3c0f8fe9660aa4bf3a27ad1db8ac0b4baca0f35ee6edbf1e",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          367,
+          142
+        ],
+        [
+          785,
+          141
+        ],
+        [
+          785,
+          347
+        ],
+        [
+          367,
+          347
+        ]
+      ]
+    },
+    "usage": "burial far wall, compass uncertain",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "quality": "LOW",
+        "file": "p05-LOW.webp",
+        "width": 512,
+        "height": 256,
+        "bytes": 17168,
+        "sha256": "a3a32b2fe0cacc87da39df7e7995db854058647216a5611526364a62b97a9e6e"
+      },
+      {
+        "quality": "STANDARD",
+        "file": "p05-STANDARD.webp",
+        "width": 1024,
+        "height": 512,
+        "bytes": 57172,
+        "sha256": "4d2a055f9ed248d008d2edf989f3b63ae86967cb8b556dbc33c6f9f93adf6676"
+      },
+      {
+        "quality": "HIGH",
+        "file": "p05-HIGH.webp",
+        "width": 1536,
+        "height": 768,
+        "bytes": 91304,
+        "sha256": "d71dbc8637c94762cad04f02d7475e0f928e0e9f8f87c8dc9733b2882cd8d4c3"
+      }
+    ]
+  },
+  {
+    "assetId": "p06",
+    "sourceDocument": "D09",
+    "sourceHash": "63a97e6f2a31c84c3c0f8fe9660aa4bf3a27ad1db8ac0b4baca0f35ee6edbf1e",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          824,
+          150
+        ],
+        [
+          1057,
+          70
+        ],
+        [
+          1057,
+          491
+        ],
+        [
+          828,
+          417
+        ]
+      ]
+    },
+    "usage": "burial photo-right wall",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "quality": "LOW",
+        "file": "p06-LOW.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 25840,
+        "sha256": "ad394ee433adbd36e0f801d804491b63e97417a41aa08b874590e5383212f537"
+      },
+      {
+        "quality": "STANDARD",
+        "file": "p06-STANDARD.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 86006,
+        "sha256": "dbdd889d9a4a1b6512423891f91472d794b8283b06b6319d86af332099fae1aa"
+      },
+      {
+        "quality": "HIGH",
+        "file": "p06-HIGH.webp",
+        "width": 1536,
+        "height": 1536,
+        "bytes": 135230,
+        "sha256": "81fbf6c280bae6a27400e11c711e862d0ea0f5a4df910f49edf5c82232feef20"
+      }
+    ]
+  },
+  {
+    "assetId": "p07",
+    "sourceDocument": "D09",
+    "sourceHash": "63a97e6f2a31c84c3c0f8fe9660aa4bf3a27ad1db8ac0b4baca0f35ee6edbf1e",
+    "sourceRegion": {
+      "referenceSize": [
+        1100,
+        733
+      ],
+      "quad": [
+        [
+          409,
+          411
+        ],
+        [
+          716,
+          407
+        ],
+        [
+          722,
+          517
+        ],
+        [
+          409,
+          509
+        ]
+      ]
+    },
+    "usage": "sarcophagus front relief",
+    "classification": "PHOTO-REFERENCED INTERPRETATION",
+    "transformations": [
+      "projective rectification",
+      "bilinear resampling",
+      "WebP encoding; no glyph synthesis or completion"
+    ],
+    "spoilerLevel": "PROTECTED: account + license + CP01",
+    "outputs": [
+      {
+        "quality": "LOW",
+        "file": "p07-LOW.webp",
+        "width": 512,
+        "height": 179,
+        "bytes": 11844,
+        "sha256": "ec2108879c69bb451c6dc46c6375ac4f8809ac3b1c3217e7801895f87dcd74d1"
+      },
+      {
+        "quality": "STANDARD",
+        "file": "p07-STANDARD.webp",
+        "width": 1024,
+        "height": 358,
+        "bytes": 38560,
+        "sha256": "64a959be8c70d1f41cdfc6cae9d5225ca87eb473241ad5af6c9faf694b090766"
+      },
+      {
+        "quality": "HIGH",
+        "file": "p07-HIGH.webp",
+        "width": 1536,
+        "height": 538,
+        "bytes": 59944,
+        "sha256": "a89620b22ff77ce544f9e96630a373fd6d4a1867a5ca4825bf7a95358b80a324"
+      }
+    ]
+  }
+]

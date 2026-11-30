@@ -1,0 +1,19 @@
+{
+  "engine": "three.js r186",
+  "mode": "ARCHIVE",
+  "fidelity": "LOW",
+  "detailStatus": "ready",
+  "textureBytes": "173302",
+  "drawCalls": "25",
+  "triangles": "33008",
+  "reliefStatus": "ready",
+  "station": "burial",
+  "quality": "MOBILE",
+  "initMs": "2408",
+  "textureMemory": "9314304",
+  "materialCount": "14",
+  "textureCount": "11",
+  "surfaceGeometryCount": "39",
+  "reliefReadyMs": "1427",
+  "detailReadyMs": "5416"
+}

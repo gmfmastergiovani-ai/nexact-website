@@ -1,0 +1,29 @@
+{
+  "branch": "codex/bd-web-08-player-guidance",
+  "head": "04a01d269759aa299a10c05f04fc87a535e0af2a",
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "next": "16.2.10",
+  "prisma": "7.8.0",
+  "postgres": "18.4",
+  "migrations": [
+    "000001_init",
+    "000002_device_management",
+    "000003_central_licensing",
+    "000004_feedback_center",
+    "000005_identity_organizations",
+    "000006_central_catalog",
+    "000007_iam_rbac",
+    "000008_observability_monitoring",
+    "000009_feature_flags_remote_config",
+    "000010_intelligent_sync",
+    "000011_bd_durable_progress",
+    "000012_bd_account_licensing",
+    "000013_bd_playtest"
+  ],
+  "preview": 200,
+  "freeBytes": 21111214080,
+  "files": 1911,
+  "hostBaseline": "BD08 PASS; rebuild BD09 required",
+  "standaloneBaseline": "BD08 PASS; rebuild BD09 required"
+}

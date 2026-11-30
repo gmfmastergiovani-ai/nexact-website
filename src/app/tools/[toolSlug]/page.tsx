@@ -1,0 +1,119 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { PageSchema } from "@/components/seo/PageSchema";
+import { ToolSchema } from "@/components/seo/ToolSchema";
+import { createPageMetadata } from "@/lib/metadata";
+import { ToolShell } from "@/modules/tools/catalog/ToolShell";
+import { getToolBySlug } from "@/modules/tools/catalog/registry";
+import { isNexactToolsEnabled } from "@/server/config/feature-flags";
+
+export const dynamic = "force-dynamic";
+
+type ToolPageProps = {
+  params: Promise<{ toolSlug: string }>;
+};
+
+export async function generateMetadata({
+  params,
+}: ToolPageProps): Promise<Metadata> {
+  const { toolSlug } = await params;
+  const tool = getToolBySlug(toolSlug);
+  const published = Boolean(
+    isNexactToolsEnabled() &&
+    tool?.status === "available" &&
+    tool.seo.indexable,
+  );
+  return {
+    ...createPageMetadata({
+      title: tool?.seo.title ?? "Ferramenta não encontrada",
+      description:
+        tool?.seo.description ?? "Ferramenta do NEXACT Tools não encontrada.",
+      path: tool ? `/tools/${tool.slug}` : "/tools",
+    }),
+    robots: { follow: published, index: published },
+  };
+}
+
+export default async function ToolPage({ params }: ToolPageProps) {
+  if (!isNexactToolsEnabled()) notFound();
+  const { toolSlug } = await params;
+  const tool = getToolBySlug(toolSlug);
+  if (!tool) notFound();
+
+  return (
+    <>
+      <PageSchema
+        description={tool.summary}
+        name={tool.name}
+        path={`/tools/${tool.slug}`}
+      />
+      {tool.id === "CON-01" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Conversão local de comprimento, área, volume, massa, pressão, vazão e ângulo",
+            "Parsing decimal pt-BR",
+            "Precisão configurável",
+            "Compartilhamento de estado escalar",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
+      {tool.id === "CAL-01" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Seis modos geométricos para inclinação, rampa e desnível",
+            "Unidades mm, cm, m e km",
+            "Precisão configurável",
+            "Compartilhamento de estado escalar",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
+      {tool.id === "TOP-01" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "COGO direta e inversa em plano cartesiano local",
+            "Azimute decimal e DMS",
+            "Unidades mm, cm, m e km",
+            "Compartilhamento de configuração sem coordenadas",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
+      {tool.id === "TOP-04" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Normalização local de PNEZD, PENZD, NEZ e ENZ",
+            "Detecção e confirmação de delimitador, decimal, cabeçalho e colunas",
+            "Relatório explícito de linhas válidas e rejeitadas",
+            "Exportação CSV/TXT UTF-8 com mitigação de fórmulas",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
+      {tool.id === "CAD-01" && tool.status === "available" ? (
+        <ToolSchema
+          description={tool.summary}
+          features={[
+            "Inspeção local de DXF ASCII sem upload",
+            "Versão, unidades, extents, layers, blocos e entidades",
+            "Suporte explícito por entidade: interpretada, parcial ou desconhecida",
+            "Relatório técnico derivado sem nomes, textos ou coordenadas",
+          ]}
+          name={tool.name}
+          path={`/tools/${tool.slug}`}
+        />
+      ) : null}
+      <ToolShell tool={tool} />
+    </>
+  );
+}

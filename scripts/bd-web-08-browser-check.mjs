@@ -1,0 +1,4 @@
+import { runGuidance } from "./bd-web-08-browser-common.mjs";
+await runGuidance({ mode: "host" });
+await runGuidance({ mode: "standalone" });
+await runGuidance({ mode: "host", noHints: true, widths: [390] });

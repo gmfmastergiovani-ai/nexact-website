@@ -1,0 +1,53 @@
+{
+  "date": "2026-09-10T11:27:09.509Z",
+  "origin": "http://127.0.0.1:3108",
+  "results": [
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "status": "PASS",
+      "flow": "legacy isolation, landing, archive, locked deep link, CP01/02/03 incorrect/correct, 3 progressive hints each with confirmation/cancel, physical acknowledgements, D27/D39/D40 unlock, persistence, completion, reset/cancel, cross-expedition isolation, mobile hints navigation",
+      "screenshots": 11,
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "status": "PASS",
+      "flow": "legacy isolation, landing, archive, locked deep link, CP01/02/03 incorrect/correct, 3 progressive hints each with confirmation/cancel, physical acknowledgements, D27/D39/D40 unlock, persistence, completion, reset/cancel, cross-expedition isolation, mobile hints navigation",
+      "screenshots": 11,
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "status": "PASS",
+      "flow": "legacy isolation, landing, archive, locked deep link, CP01/02/03 incorrect/correct, 3 progressive hints each with confirmation/cancel, physical acknowledgements, D27/D39/D40 unlock, persistence, completion, reset/cancel, cross-expedition isolation, mobile hints navigation",
+      "screenshots": 11,
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "test": "offline and storage failure recovery",
+      "status": "PASS"
+    },
+    {
+      "test": "NEXACT homepage preserved",
+      "status": "PASS"
+    }
+  ]
+}

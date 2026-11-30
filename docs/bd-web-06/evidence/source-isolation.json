@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "harnesses": [
+    {
+      "mode": "host",
+      "sourceFiles": 44,
+      "sha256Matches": true,
+      "buildId": "f67rB7yFp2ajq0zJR3zLf",
+      "routes": [
+        "/_not-found/page",
+        "/_global-error/page",
+        "/page",
+        "/beyonddiscovery/[...unknown]/page",
+        "/beyonddiscovery/archive/[expedition]/checkpoint/[checkpoint]/page",
+        "/beyonddiscovery/archive/[expedition]/page",
+        "/beyonddiscovery/archive/[expedition]/record/[record]/page",
+        "/beyonddiscovery/archive/page",
+        "/beyonddiscovery/page",
+        "/beyonddiscovery/archive/[expedition]/media/[record]/route"
+      ]
+    },
+    {
+      "mode": "standalone",
+      "sourceFiles": 44,
+      "sha256Matches": true,
+      "buildId": "H8d_liwqj04taBuc1HmyF",
+      "routes": [
+        "/_not-found/page",
+        "/_global-error/page",
+        "/[...unknown]/page",
+        "/archive/[expedition]/checkpoint/[checkpoint]/page",
+        "/archive/[expedition]/page",
+        "/archive/[expedition]/record/[record]/page",
+        "/archive/page",
+        "/page",
+        "/archive/[expedition]/media/[record]/route"
+      ]
+    }
+  ],
+  "protectedBaselineFiles": 304,
+  "protectedFilesUnchanged": true,
+  "receiptFormat": "v1 source byte-identical to BD05",
+  "schema": "unchanged"
+}

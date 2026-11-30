@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "files": 72,
+  "exclusions": [
+    {
+      "path": "legacy/",
+      "class": "E",
+      "reason": "Archived fixtures; runtime imports forbidden"
+    }
+  ],
+  "allowlist": [
+    {
+      "path": "deployment-config.ts",
+      "class": "B",
+      "reason": "Single host compatibility default; overridable at build"
+    }
+  ],
+  "findings": []
+}

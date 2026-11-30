@@ -1,0 +1,42 @@
+▲ Next.js 16.2.10 (webpack)
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.5s
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- allowJs was set to true
+  	- include was updated to add '.next/dev/types/**/*.ts'
+
+  Finished TypeScript in 10.5s ...
+  Collecting page data using 2 workers ...
+  Generating static pages using 2 workers (0/6) ...
+  Generating static pages using 2 workers (1/6) 
+  Generating static pages using 2 workers (2/6) 
+  Generating static pages using 2 workers (4/6) 
+✓ Generating static pages using 2 workers (6/6) in 447ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /beyonddiscovery
+├ ƒ /beyonddiscovery/[...unknown]
+├ ƒ /beyonddiscovery/account
+├ ƒ /beyonddiscovery/account/[view]
+├ ○ /beyonddiscovery/archive
+├ ƒ /beyonddiscovery/archive/[expedition]
+├ ƒ /beyonddiscovery/archive/[expedition]/checkpoint/[checkpoint]
+├ ƒ /beyonddiscovery/archive/[expedition]/media/[record]
+├ ƒ /beyonddiscovery/archive/[expedition]/record/[record]
+└ ƒ /beyonddiscovery/archive/[expedition]/scene/[scene]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

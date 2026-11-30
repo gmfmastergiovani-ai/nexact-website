@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "mode": "read-only",
+  "database": "bd_web04_test",
+  "counts": {
+    "BdAccount": 69,
+    "BdAccountSession": 172,
+    "BdAccountToken": 74,
+    "BdActivationBatch": 69,
+    "BdActivationCode": 76,
+    "BdExpeditionLicense": 68,
+    "BdAccountAudit": 583
+  },
+  "issues": []
+}

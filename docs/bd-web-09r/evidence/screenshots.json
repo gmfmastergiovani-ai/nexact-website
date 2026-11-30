@@ -1,0 +1,16 @@
+{
+  "A": "preview/1440-general.png",
+  "B": "preview/1440-entrance.png",
+  "C": "preview/1440-antechamber.png",
+  "D": "preview/1440-burial.png",
+  "E": "preview/1440-sarcophagus.png",
+  "F": "preview/1440-west-wall.png",
+  "G": "photo-match/D07_3D_MATCH.png",
+  "H": "photo-match/D08_3D_MATCH.png",
+  "I": "photo-match/D09_3D_MATCH.png",
+  "J": "preview/390-general.png",
+  "K": "preview/768-general.png",
+  "L": "preview/material-fallback.png",
+  "LOW": "preview/390-LOW.png",
+  "BEFORE": "before/general.png"
+}

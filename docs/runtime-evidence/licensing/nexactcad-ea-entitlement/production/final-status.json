@@ -1,0 +1,34 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "status": "BLOCKED",
+  "deployment": "PASS",
+  "migration": "PASS",
+  "configurationPresence": "PASS",
+  "anonymousEndpoint": "PASS",
+  "validateEndpoint": "PASS",
+  "websiteSmoke": "PASS",
+  "earlyAccessAssignment": "BLOCKED",
+  "authenticatedChain": "BLOCKED",
+  "productionSignatureVerification": "BLOCKED",
+  "grants": {
+    "architectureExpected": 36,
+    "architectureActual": null,
+    "topographyExpected": 51,
+    "topographyActual": null,
+    "totalExpected": 87,
+    "totalActual": null
+  },
+  "validation": {
+    "focusedEntitlementTests": "19/19 PASS",
+    "fullRegression": "368/368 PASS",
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS on Next.js 16.3.8",
+    "dependencyAudit": "PASS at critical threshold; 9 high and 7 moderate pre-existing/transitive findings recorded separately"
+  },
+  "blocker": "No production ADMIN or DEVELOPER NEXACT ID identity/session exists for the required canonical audited grant, and the homologation subject is not unambiguously identified.",
+  "decision": "DESKTOP INTEGRATION REMAINS BLOCKED",
+  "desktopChanged": false,
+  "build76Published": false,
+  "build77Generated": false
+}

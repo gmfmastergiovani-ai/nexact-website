@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "beforeOpenHeavyRequests": 0,
+  "scope": "First explicit open in fresh browser contexts; ordinary Next page prefetches counted separately from 3D resources.",
+  "preview": [
+    {
+      "width": 390,
+      "initMs": 333,
+      "drawCalls": 7,
+      "triangles": 2904,
+      "totalRequestsDuringOpen": 15,
+      "sceneRequests": 1,
+      "runtimeChunks": [
+        {
+          "path": "/_next/static/chunks/32ojb7suyrph4.js",
+          "bytes": 564294,
+          "gzip": 138431
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "initMs": 226,
+      "drawCalls": 7,
+      "triangles": 2904,
+      "totalRequestsDuringOpen": 15,
+      "sceneRequests": 1,
+      "runtimeChunks": [
+        {
+          "path": "/_next/static/chunks/32ojb7suyrph4.js",
+          "bytes": 564294,
+          "gzip": 138431
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "initMs": 155,
+      "drawCalls": 7,
+      "triangles": 2904,
+      "totalRequestsDuringOpen": 15,
+      "sceneRequests": 1,
+      "runtimeChunks": [
+        {
+          "path": "/_next/static/chunks/32ojb7suyrph4.js",
+          "bytes": 564294,
+          "gzip": 138431
+        }
+      ]
+    }
+  ],
+  "texture": "Generated 128x128 RGBA generic grain: 65536 CPU bytes; no texture network request."
+}

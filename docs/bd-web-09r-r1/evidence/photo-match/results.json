@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "privateEphemeralLoopbackOnly": true,
+  "playerViewsUnchanged": true,
+  "privateCameraPoses": {
+    "D07": {
+      "position": [
+        0,
+        1.6,
+        -4.1
+      ],
+      "target": [
+        0,
+        1.35,
+        -1.8
+      ]
+    },
+    "D08": {
+      "position": [
+        0.2,
+        1.6,
+        -1.12
+      ],
+      "target": [
+        1.425,
+        1.25,
+        2.05
+      ]
+    },
+    "D09": {
+      "position": [
+        1.425,
+        1.75,
+        7.15
+      ],
+      "target": [
+        1.425,
+        1.05,
+        9.5
+      ]
+    }
+  },
+  "privateFov": {
+    "D07": 58,
+    "D08": 58,
+    "D09": 60
+  },
+  "results": [
+    {
+      "id": "D07",
+      "version": "after",
+      "metrics": {
+        "engine": "three.js r186",
+        "mode": "INTERIOR",
+        "fidelity": "STANDARD",
+        "detailStatus": "ready",
+        "textureBytes": "1308604",
+        "drawCalls": "57",
+        "triangles": "17090",
+        "station": "entrance",
+        "quality": "DESKTOP",
+        "textureMemory": "58911403",
+        "materialCount": "14",
+        "textureCount": "31",
+        "detailReadyMs": "2007"
+      }
+    },
+    {
+      "id": "D08",
+      "version": "after",
+      "metrics": {
+        "engine": "three.js r186",
+        "mode": "INTERIOR",
+        "fidelity": "STANDARD",
+        "detailStatus": "ready",
+        "textureBytes": "1308604",
+        "drawCalls": "54",
+        "triangles": "16666",
+        "station": "entrance",
+        "quality": "DESKTOP",
+        "textureMemory": "58911403",
+        "materialCount": "14",
+        "textureCount": "31",
+        "detailReadyMs": "1232"
+      }
+    },
+    {
+      "id": "D09",
+      "version": "after",
+      "metrics": {
+        "engine": "three.js r186",
+        "mode": "INTERIOR",
+        "fidelity": "STANDARD",
+        "detailStatus": "ready",
+        "textureBytes": "1308604",
+        "drawCalls": "32",
+        "triangles": "14904",
+        "station": "entrance",
+        "quality": "DESKTOP",
+        "textureMemory": "58911403",
+        "materialCount": "14",
+        "textureCount": "31",
+        "detailReadyMs": "1346"
+      }
+    }
+  ],
+  "cadence": {
+    "medianFrameMs": 8.200000002980232,
+    "approxFps": 121.9512194678728,
+    "environment": "headless Edge + SwiftShader; not physical GPU certification"
+  }
+}

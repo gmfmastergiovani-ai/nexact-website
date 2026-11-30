@@ -1,0 +1,24 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "planCatalog": {
+    "architecture": 36,
+    "topography": 51,
+    "total": 87,
+    "productionPlanFeatureCount": 87,
+    "productionFutureCapabilityCount": 0
+  },
+  "issuedSnapshot": {
+    "architecture": null,
+    "topography": null,
+    "total": null,
+    "status": "NOT_ACQUIRED"
+  },
+  "excludedFutureCapabilities": [
+    "Push/Pull",
+    "B-Rep",
+    "CSG",
+    "generic PRO 3D authoring"
+  ],
+  "sourceAndLocalRegression": "PASS",
+  "productionGrantVerification": "BLOCKED"
+}

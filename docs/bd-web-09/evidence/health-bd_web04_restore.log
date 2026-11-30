@@ -1,0 +1,9 @@
+{
+  "date": "2026-09-11T01:26:33.465Z",
+  "ok": true,
+  "repository": "postgres",
+  "migration": "000011_bd_durable_progress",
+  "progressVersion": 1,
+  "signatureVersion": 1,
+  "writeProbe": "rolled-back"
+}

@@ -1,0 +1,11 @@
+Unlicensed premium HTML and media denied: PASS
+Registration, verification, login and host-only secure account cookie: PASS
+Activation and explicit anonymous claim preserve original receipt chain: PASS
+Licensed full canonical progression through D40: PASS
+Fresh standalone login recovers licenses and progress without copying account cookies: PASS
+Authenticated standalone restart retains receipt chain and completion: PASS
+Account library, licensed archive and media at three viewports: PASS
+Reset reconciles account progress across host and standalone: PASS
+Logout revokes server session and denies premium content: PASS
+Password reset uses isolated delivery, invalidates old sessions and preserves license/progress: PASS
+License revocation removes content and media access; no secrets in localStorage: PASS

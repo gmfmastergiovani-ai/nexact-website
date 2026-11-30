@@ -1,0 +1,44 @@
+[
+  {
+    "label": "Texto / pergaminho",
+    "fg": "#1c211f",
+    "bg": "#efe9dc",
+    "ratio": 13.49
+  },
+  {
+    "label": "Bronze / pergaminho",
+    "fg": "#78603d",
+    "bg": "#efe9dc",
+    "ratio": 4.9
+  },
+  {
+    "label": "Texto / carvão",
+    "fg": "#f0e7d6",
+    "bg": "#252b27",
+    "ratio": 11.77
+  },
+  {
+    "label": "CTA / bronze",
+    "fg": "#20251f",
+    "bg": "#d6bd8e",
+    "ratio": 8.57
+  },
+  {
+    "label": "Estado locked",
+    "fg": "#665e50",
+    "bg": "#efe9dc",
+    "ratio": 5.29
+  },
+  {
+    "label": "Pistas reservadas",
+    "fg": "#675e4c",
+    "bg": "#f8f4ea",
+    "ratio": 5.83
+  },
+  {
+    "label": "Media descrição",
+    "fg": "#d9ceb9",
+    "bg": "#252b27",
+    "ratio": 9.27
+  }
+]

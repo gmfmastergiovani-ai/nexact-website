@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "PASS",
+      "licensedLogin": true,
+      "media": true,
+      "refresh": true,
+      "hostHomepage": true,
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "status": "PASS",
+      "licensedLogin": true,
+      "media": true,
+      "refresh": true,
+      "hostHomepage": true,
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "status": "PASS",
+      "licensedLogin": true,
+      "media": true,
+      "refresh": true,
+      "hostHomepage": true,
+      "consoleErrors": []
+    }
+  ],
+  "note": "Explicit preview test account; no reset, fixture cleanup or restore against preview."
+}

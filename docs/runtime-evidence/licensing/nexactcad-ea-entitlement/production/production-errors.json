@@ -1,0 +1,41 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "verifiedAt": "2026-10-01T00:17:00-03:00",
+  "cases": [
+    {
+      "name": "anonymous entitlement",
+      "http": 401,
+      "contentType": "application/json",
+      "errorCode": "UNAUTHORIZED"
+    },
+    {
+      "name": "malformed entitlement without authentication",
+      "http": 401,
+      "contentType": "application/json",
+      "errorCode": "UNAUTHORIZED",
+      "note": "Authentication is intentionally evaluated before request parsing."
+    },
+    {
+      "name": "invalid product without authentication",
+      "http": 401,
+      "contentType": "application/json",
+      "errorCode": "UNAUTHORIZED",
+      "note": "Authenticated 400 validation remains pending."
+    },
+    {
+      "name": "invalid audience without authentication",
+      "http": 401,
+      "contentType": "application/json",
+      "errorCode": "UNAUTHORIZED",
+      "note": "Authenticated 400 validation remains pending."
+    },
+    {
+      "name": "anonymous validate",
+      "http": 401,
+      "contentType": "application/json",
+      "errorCode": "UNAUTHORIZED"
+    }
+  ],
+  "htmlResponses": 0,
+  "authenticatedErrorCoverage": "BLOCKED"
+}

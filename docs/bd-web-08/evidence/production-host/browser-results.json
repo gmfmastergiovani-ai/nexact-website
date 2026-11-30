@@ -1,0 +1,59 @@
+{
+  "date": "2026-09-10T23:01:20.585Z",
+  "origin": "http://127.0.0.1:3111",
+  "results": [
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "status": "PASS",
+      "flow": "legacy isolation, landing, archive, locked deep link, CP01/02/03 incorrect/correct, 3 progressive hints each with confirmation/cancel, physical acknowledgements, D27/D39/D40 unlock, persistence, completion, reset/cancel, cross-expedition isolation, mobile hints navigation",
+      "screenshots": 21,
+      "archive": "11 entries, server masking, related records, filters, lazy image, bounded zoom, keyboard trap, focus restore, mobile pinch/pan, deep links before/after unlock, reset",
+      "lockedMediaRequests": 0,
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "status": "PASS",
+      "flow": "legacy isolation, landing, archive, locked deep link, CP01/02/03 incorrect/correct, 3 progressive hints each with confirmation/cancel, physical acknowledgements, D27/D39/D40 unlock, persistence, completion, reset/cancel, cross-expedition isolation, mobile hints navigation",
+      "screenshots": 21,
+      "archive": "11 entries, server masking, related records, filters, lazy image, bounded zoom, keyboard trap, focus restore, mobile pinch/pan, deep links before/after unlock, reset",
+      "lockedMediaRequests": 0,
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "status": "PASS",
+      "flow": "legacy isolation, landing, archive, locked deep link, CP01/02/03 incorrect/correct, 3 progressive hints each with confirmation/cancel, physical acknowledgements, D27/D39/D40 unlock, persistence, completion, reset/cancel, cross-expedition isolation, mobile hints navigation",
+      "screenshots": 21,
+      "archive": "11 entries, server masking, related records, filters, lazy image, bounded zoom, keyboard trap, focus restore, mobile pinch/pan, deep links before/after unlock, reset",
+      "lockedMediaRequests": 0,
+      "overflow": false,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "test": "offline and storage failure recovery",
+      "status": "PASS"
+    },
+    {
+      "test": "NEXACT homepage preserved",
+      "status": "PASS"
+    }
+  ]
+}

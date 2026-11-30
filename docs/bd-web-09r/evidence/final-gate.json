@@ -1,0 +1,26 @@
+{
+  "milestone": "BD-WEB-09R",
+  "date": "2026-09-11",
+  "status": "FAIL",
+  "reason": "VISUAL_DIFFERENCE_GATE: still a cutaway maquette with applied photo panels",
+  "SITE17_PHOTOREALISTIC_VISUAL_REVIEW": "NOT_TESTED",
+  "geometry": "PASS",
+  "automatedRegressionGates": 21,
+  "tests": {
+    "passed": 393,
+    "total": 393,
+    "files": 22
+  },
+  "builds": {
+    "main": "PASS",
+    "host": "PASS",
+    "standalone": "PASS"
+  },
+  "branch": "codex/bd-web-09r-site17-photorealistic",
+  "head": "04a01d269759aa299a10c05f04fc87a535e0af2a",
+  "commits": 0,
+  "preview": "http://127.0.0.1:3108/beyonddiscovery/archive/bd-101/record/fa-04",
+  "report": "docs/BD-WEB-09R-PHOTOREALISTIC-3D-REPORT.md",
+  "web10Executed": false,
+  "published": false
+}

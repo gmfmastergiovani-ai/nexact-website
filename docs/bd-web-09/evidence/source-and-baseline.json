@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "baselineFiles": 1911,
+  "unchanged": 1901,
+  "changed": [
+    "scripts/bd-web-06-portability-check.mjs",
+    "src/features/beyond-discovery/ArchiveViewer.tsx",
+    "src/features/beyond-discovery/ProductLayout.tsx",
+    "src/features/beyond-discovery/archive-catalog.server.ts",
+    "src/features/beyond-discovery/playtest/actions.ts",
+    "src/features/beyond-discovery/playtest/model.ts",
+    "src/features/beyond-discovery/playtest/service.server.ts",
+    "package-lock.json",
+    "package.json",
+    "prisma/schema.prisma"
+  ],
+  "physicalSourcesUnchanged": 7,
+  "canonicalPolicyUnchanged": true,
+  "modes": [
+    {
+      "mode": "host",
+      "files": 72,
+      "identical": true
+    },
+    {
+      "mode": "standalone",
+      "files": 72,
+      "identical": true
+    }
+  ],
+  "publicChunks": 24,
+  "sourceMaps": 0,
+  "spoilerFindings": [],
+  "assets": "Procedural volume data returned only by licensed CP01 route; no GLB/textures/public scene asset."
+}

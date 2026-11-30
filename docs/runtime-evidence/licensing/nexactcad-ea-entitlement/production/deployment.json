@@ -1,0 +1,23 @@
+{
+  "milestone": "NXT-LIC-EA-01D",
+  "recordedAt": "2026-10-01T00:21:04-03:00",
+  "pipeline": "Git integration from origin/main",
+  "baseline": {
+    "branch": "main",
+    "commit": "2f581485c2a238cc3474c66281c2c8a278aac90d",
+    "nextVersion": "16.3.8"
+  },
+  "deployed": {
+    "commit": "d860c0c1ac69a52ccc0b8755252faac47545e5c6",
+    "deploymentId": "dpl_J9hxDUHRbyyg83kefktS3KLXEZTP",
+    "url": "https://nexact-platform-xhz7-bmq37xeue-nexact.vercel.app",
+    "productionAlias": "https://www.nexact.com.br",
+    "status": "READY",
+    "nextVersion": "16.3.8",
+    "routePresent": "/api/v1/licensing/entitlement"
+  },
+  "parallelWorkIncluded": false,
+  "desktopChanged": false,
+  "build76Published": false,
+  "build77Generated": false
+}

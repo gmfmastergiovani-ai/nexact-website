@@ -1,0 +1,242 @@
+[
+  {
+    "width": 390,
+    "status": "PASS",
+    "profiles": [
+      {
+        "profile": "LOW",
+        "qualityReadyMs": 306,
+        "reusedInitialProfile": true,
+        "cadence": {
+          "medianFrameMs": 8.299999997019768,
+          "approxFps": 120.4819277541041
+        },
+        "engine": "three.js r186",
+        "fidelity": "LOW",
+        "detailStatus": "ready",
+        "textureBytes": "173302",
+        "drawCalls": "24",
+        "triangles": "33006",
+        "quality": "MOBILE",
+        "initMs": "550",
+        "textureMemory": "9226923",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "904",
+        "width": 316,
+        "height": 338
+      },
+      {
+        "profile": "STANDARD",
+        "qualityReadyMs": 1096,
+        "reusedInitialProfile": false,
+        "cadence": {
+          "medianFrameMs": 8.200000002980232,
+          "approxFps": 121.9512194678728
+        },
+        "engine": "three.js r186",
+        "fidelity": "STANDARD",
+        "detailStatus": "ready",
+        "textureBytes": "562106",
+        "drawCalls": "40",
+        "triangles": "65782",
+        "quality": "MOBILE",
+        "initMs": "550",
+        "textureMemory": "42150571",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "2326",
+        "width": 316,
+        "height": 338
+      },
+      {
+        "profile": "HIGH",
+        "qualityReadyMs": 357,
+        "reusedInitialProfile": false,
+        "cadence": {
+          "medianFrameMs": 8.300000004470348,
+          "approxFps": 120.48192764595227
+        },
+        "engine": "three.js r186",
+        "fidelity": "HIGH",
+        "detailStatus": "ready",
+        "textureBytes": "891868",
+        "drawCalls": "40",
+        "triangles": "65782",
+        "quality": "MOBILE",
+        "initMs": "550",
+        "textureMemory": "108216320",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "2966",
+        "width": 316,
+        "height": 338
+      }
+    ],
+    "progressUnchanged": true,
+    "hotspotsUnchanged": true,
+    "noHeavyAssetsBeforeOpen": true,
+    "consoleErrors": [],
+    "unexpectedExternal": []
+  },
+  {
+    "width": 768,
+    "status": "PASS",
+    "profiles": [
+      {
+        "profile": "LOW",
+        "qualityReadyMs": 271,
+        "reusedInitialProfile": true,
+        "cadence": {
+          "medianFrameMs": 8.199999995529652,
+          "approxFps": 121.95121957867859
+        },
+        "engine": "three.js r186",
+        "fidelity": "LOW",
+        "detailStatus": "ready",
+        "textureBytes": "173302",
+        "drawCalls": "24",
+        "triangles": "33006",
+        "quality": "MOBILE",
+        "initMs": "443",
+        "textureMemory": "9226923",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "721",
+        "width": 670,
+        "height": 530
+      },
+      {
+        "profile": "STANDARD",
+        "qualityReadyMs": 484,
+        "reusedInitialProfile": false,
+        "cadence": {
+          "medianFrameMs": 8.299999997019768,
+          "approxFps": 120.4819277541041
+        },
+        "engine": "three.js r186",
+        "fidelity": "STANDARD",
+        "detailStatus": "ready",
+        "textureBytes": "562106",
+        "drawCalls": "40",
+        "triangles": "65782",
+        "quality": "MOBILE",
+        "initMs": "443",
+        "textureMemory": "42150571",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "1532",
+        "width": 670,
+        "height": 530
+      },
+      {
+        "profile": "HIGH",
+        "qualityReadyMs": 510,
+        "reusedInitialProfile": false,
+        "cadence": {
+          "medianFrameMs": 8.399999998509884,
+          "approxFps": 119.04761906873748
+        },
+        "engine": "three.js r186",
+        "fidelity": "HIGH",
+        "detailStatus": "ready",
+        "textureBytes": "891868",
+        "drawCalls": "40",
+        "triangles": "65782",
+        "quality": "MOBILE",
+        "initMs": "443",
+        "textureMemory": "108216320",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "2376",
+        "width": 670,
+        "height": 530
+      }
+    ],
+    "progressUnchanged": true,
+    "hotspotsUnchanged": true,
+    "noHeavyAssetsBeforeOpen": true,
+    "consoleErrors": [],
+    "unexpectedExternal": []
+  },
+  {
+    "width": 1440,
+    "status": "PASS",
+    "profiles": [
+      {
+        "profile": "LOW",
+        "qualityReadyMs": 335,
+        "reusedInitialProfile": false,
+        "cadence": {
+          "medianFrameMs": 8.199999995529652,
+          "approxFps": 121.95121957867859
+        },
+        "engine": "three.js r186",
+        "fidelity": "LOW",
+        "detailStatus": "ready",
+        "textureBytes": "173302",
+        "drawCalls": "24",
+        "triangles": "33006",
+        "quality": "DESKTOP",
+        "initMs": "433",
+        "textureMemory": "9226923",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "858",
+        "width": 940,
+        "height": 466
+      },
+      {
+        "profile": "STANDARD",
+        "qualityReadyMs": 357,
+        "reusedInitialProfile": false,
+        "cadence": {
+          "medianFrameMs": 8.299999997019768,
+          "approxFps": 120.4819277541041
+        },
+        "engine": "three.js r186",
+        "fidelity": "STANDARD",
+        "detailStatus": "ready",
+        "textureBytes": "562106",
+        "drawCalls": "40",
+        "triangles": "65782",
+        "quality": "DESKTOP",
+        "initMs": "433",
+        "textureMemory": "42150571",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "1566",
+        "width": 940,
+        "height": 466
+      },
+      {
+        "profile": "HIGH",
+        "qualityReadyMs": 470,
+        "reusedInitialProfile": false,
+        "cadence": {
+          "medianFrameMs": 8.100000001490116,
+          "approxFps": 123.45679010074507
+        },
+        "engine": "three.js r186",
+        "fidelity": "HIGH",
+        "detailStatus": "ready",
+        "textureBytes": "891868",
+        "drawCalls": "40",
+        "triangles": "65782",
+        "quality": "DESKTOP",
+        "initMs": "433",
+        "textureMemory": "108216320",
+        "materialCount": "12",
+        "textureCount": "10",
+        "detailReadyMs": "2360",
+        "width": 940,
+        "height": 466
+      }
+    ],
+    "progressUnchanged": true,
+    "hotspotsUnchanged": true,
+    "noHeavyAssetsBeforeOpen": true,
+    "consoleErrors": [],
+    "unexpectedExternal": []
+  }
+]
